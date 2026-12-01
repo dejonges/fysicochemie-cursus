@@ -839,7 +839,7 @@ Controle met vergelijking~\eqref{eq:adiabatische-compressie}: $T_2 = (313)(2)^{0
 \[
 \frac{p_2}{p_1} = \left(\frac{T_2}{T_1}\right)^{C_{p,\mathrm{m}}/R} = \left(\frac{423}{313}\right)^{1/0.288} = 2.8 .
 \]
-Twee trappen halen samen $2.8^2 \approx 8$: net genoeg, maar dan eindigt elke trap precies op de grens, zonder enige marge. De ontwerper kiest daarom drie trappen met elk een drukverhouding 2 ($2^3 = 8$). Elke trap eindigt dan op \SI{382}{\kelvin} (\SI{109}{\celsius}), ruim onder de grens.
+Twee trappen halen samen $2.8^2 \approx 8$: net genoeg, maar dan eindigt elke trap precies op de grens, zonder enige marge. De ontwerper kiest daarom drie trappen met elk een drukverhouding 2 ($2^3 = 8$). Elke trap eindigt dan op \SI{382}{\kelvin} (\SI{109}{\celsius}), ruim onder de grens (figuur~\ref{fig:drie-trappen}a).
 
 \emph{Stap 3: wat levert dat op?} Vergelijk de arbeid per mol:
 \begin{center}
@@ -853,7 +853,14 @@ isotherm minimum (figuur~\ref{fig:energie-grens}): $RT\ln 8$ & 5.41 \\
 \bottomrule
 \end{tabular}
 \end{center}
-De drie trappen lossen dus het temperatuurprobleem op \'en besparen bijna een vijfde van de arbeid.
+De drie trappen lossen dus het temperatuurprobleem op \'en besparen bijna een vijfde van de arbeid (figuur~\ref{fig:drie-trappen}b).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{Figuren/compressie_drie_trappen}
+    \caption{Synthesegas van \SI{25}{\bar} en \SI{40}{\celsius} gecomprimeerd tot \SI{200}{\bar}. (a) In \'e\'en trap loopt de temperatuur op tot bijna \SI{300}{\celsius}. Drie trappen met drukverhouding 2 eindigen elk op \SI{109}{\celsius}, onder de grens van \SI{150}{\celsius}, en na elke trap koelt een warmtewisselaar het gas terug tot \SI{40}{\celsius}. (b) In het $pV$-diagram volgen de drie trappen de isotherm (het minimum) veel dichter dan \'e\'en trap; de horizontale stukken zijn het terugkoelen bij constante druk.}
+    \label{fig:drie-trappen}
+\end{figure}
 
 \emph{Stap 4: wat betekent dat voor de fabriek?} Een fabriek van \SI{1000}{\tonne} \ce{NH3} per dag maakt $10^{9}\,\mathrm{g}/(17.03\,\mathrm{g\,mol^{-1}} \times 86\,400\,\mathrm{s}) = \SI{680}{\mole\per\second}$ ammoniak en moet daarvoor het dubbele aan synthesegas comprimeren:
 \[
