@@ -578,15 +578,16 @@ W = RT\ln\frac{p_2}{p_1} = (8.314)(313)\ln 8 = \SI{5.41}{\kilo\joule\per\mole}.
 \]
 In het $pV$-diagram is dat de oppervlakte onder de isotherm tussen begin- en eindtoestand (figuur~\ref{fig:energie-grens}b). Elke echte compressor heeft meer nodig.
 
-\emph{Volgende vraag.} Een echte compressor werkt veel te snel om isotherm te zijn: het gas komt er heet uit. Waar blijft de arbeid dan?
-\end{casusuitgewerkt}
-
-\begin{figure}[htb]
+\begin{figure}[H]
     \centering
     \includegraphics[width=\linewidth]{Figuren/energie_grens}
     \caption{(a) De compressor ontvangt arbeid via de as, de koeler geeft warmte af aan het koelwater; beide steken de systeemgrens over, maar arbeid is geordend en warmte niet. (b) De minste arbeid om \SI{1}{\mole} gas bij \SI{40}{\celsius} van \SI{25}{\bar} naar \SI{200}{\bar} te brengen, vraagt een reversibele isotherme compressie. De gekleurde oppervlakte onder de isotherm is $|W| = \SI{5.41}{\kilo\joule\per\mole}$.}
     \label{fig:energie-grens}
 \end{figure}
+
+\end{casusuitgewerkt}
+
+
 
 \section{De eerste hoofdwet van de thermodynamica}
 
@@ -598,11 +599,11 @@ Een compressor verdubbelt de druk van het synthesegas, van \SI{25}{\bar} naar \S
 
 Warmte en arbeid zijn twee manieren waarop energie de systeemgrens oversteekt. Wanneer je een gas verwarmt, neemt het energie op; wanneer het uitzet en een zuiger wegduwt, geeft het energie af. Hoewel de twee mechanismen heel verschillend zijn, gaat het telkens om energie. Dat roept de vraag op: hoe beschrijf je de energie \emph{in} het systeem, los van de manier waarop ze binnenkwam?
 
-\paragraph{De interne energie.} Daarvoor voeren we een nieuwe grootheid in, de \emph{interne energie} $U$. Ze omvat alle energie die op moleculaire schaal in het systeem zit: de translatie-energie van de moleculen die door elkaar vliegen, hun rotatie- en vibratie-energie, de potenti\"ele energie van de krachten tussen de moleculen, en de energie in de chemische bindingen. De kinetische en potenti\"ele energie van het systeem als geheel tellen niet mee: een gasfles in een rijdende vrachtwagen heeft dezelfde interne energie als een fles die stilstaat. Wat $U$ precies is op moleculair niveau, en waarom de energie in sommige vormen wel en in andere niet kan worden opgeslagen, zien we in hoofdstuk~\ref{ch:kwantum}.
+\paragraph{Interne energie.} Daarvoor voeren we een nieuwe grootheid in, de \emph{interne energie} $U$. Ze omvat alle energie die op moleculaire schaal in het systeem zit: de translatie-energie van de moleculen die door elkaar vliegen, hun rotatie- en vibratie-energie, de potenti\"ele energie van de krachten tussen de moleculen, en de energie in de chemische bindingen. De kinetische en potenti\"ele energie van het systeem als geheel tellen niet mee: een gasfles in een rijdende vrachtwagen heeft dezelfde interne energie als een fles die stilstaat. Wat $U$ precies is op moleculair niveau, en waarom de energie in sommige vormen wel en in andere niet kan worden opgeslagen, zien we in hoofdstuk~\ref{ch:kwantum}.
 
-Het belangrijkste kenmerk van $U$ is dat ze een \emph{toestandsfunctie} is. Breng je een systeem van toestand 1 naar toestand 2, dan is $\Delta U = U_2 - U_1$, welke combinatie van warmte en arbeid je daarvoor ook gebruikt. Dat is geen definitie maar een experimenteel feit, en het experiment dat het aantoonde, verdient een plaats.
+Het belangrijkste kenmerk van $U$ is dat ze een \emph{toestandsfunctie} is. Breng je een systeem van toestand 1 naar toestand 2, dan is $\Delta U = U_2 - U_1$, welke combinatie van warmte en arbeid je daarvoor ook gebruikt. Dat is geen definitie maar een experimenteel feit.
 
-\paragraph{De proef van Joule.} James Prescott Joule, brouwerszoon uit Manchester, liet tussen 1845 en 1850 een gewicht langzaam zakken over een hoogte $h$ (figuur~\ref{fig:joule-proef}). Het touw draaide een as rond met een schoepenrad in een goed ge\"isoleerd vat water. De schoepen roerden het water, en door de wrijving steeg de temperatuur een fractie van een graad. De arbeid die het gewicht leverde, $W = mgh$, is precies bekend; warmte kon er niet in of uit.
+\paragraph{De proef van Joule.} James Prescott Joule, brouwerszoon uit Manchester, liet rond 1845 een gewicht langzaam zakken over een hoogte $h$ (figuur~\ref{fig:joule-proef}). Het touw draaide een as rond met een schoepenrad in een goed ge\"isoleerd vat water. De schoepen roerden het water, en door de wrijving steeg de temperatuur een fractie van een graad. De arbeid die het gewicht leverde, $W = mgh$, is precies bekend; warmte kon er niet in of uit.
 
 \begin{figure}[htb]
     \centering
@@ -611,20 +612,12 @@ Het belangrijkste kenmerk van $U$ is dat ze een \emph{toestandsfunctie} is. Bren
     \label{fig:joule-proef}
 \end{figure}
 
-Joule vond drie dingen.
+Joule vond drie dingen:
 \begin{enumerate}
 \item \emph{Dezelfde arbeid geeft altijd dezelfde temperatuurstijging}, hoe je die arbeid ook levert: met een schoepenrad, door twee ijzeren ringen tegen elkaar te wrijven of met een elektrische stroom door een weerstand. Om een ge\"isoleerd systeem van toestand 1 naar toestand 2 te brengen, is dus altijd evenveel arbeid nodig, langs welke weg ook. Een grootheid waarvan de verandering niet van de weg afhangt, is een toestandsfunctie: dat is de interne energie, met $\Delta U = W$ in een ge\"isoleerd vat.
-\item \emph{Arbeid en warmte zijn uitwisselbaar.} Dezelfde temperatuurstijging kan je ook met een vlam bereiken. Een calorie, de warmte die \SI{1}{\gram} water \SI{1}{\kelvin} opwarmt, komt overeen met een vaste hoeveelheid arbeid. Joule vond \SI{4.16}{\joule}; de huidige waarde is $\SI{1}{cal} = \SI{4.184}{\joule}$.
-\item \emph{Gebeurt er beide}, arbeid \'en warmte, dan is de verandering van $U$ de som van beide. Wat er bij een gegeven $\Delta U$ niet als arbeid binnenkomt, moet als warmte binnenkomen: $Q = \Delta U - W$. Zo wordt warmte gedefinieerd als energie die de grens oversteekt omdat er een temperatuurverschil is.
+\item \emph{Arbeid en warmte zijn uitwisselbaar.} Dezelfde temperatuurstijging kan je ook met een vlam bereiken. Een calorie, de warmte die \SI{1}{\gram} water \SI{1}{\kelvin} opwarmt, komt overeen met een vaste hoeveelheid arbeid.
+\item \emph{Gebeurt er zowel arbeid als warmte}, dan is de verandering van $U$ de som van beide. Wat er bij een gegeven $\Delta U$ niet als arbeid binnenkomt, moet als warmte binnenkomen: $Q = \Delta U - W$. Zo wordt warmte gedefinieerd als energie die de grens oversteekt omdat er een temperatuurverschil is.
 \end{enumerate}
-
-Een rekenvoorbeeld maakt duidelijk waarom Joule zo nauwkeurig moest meten. Laat een gewicht van \SI{10}{\kilogram} twintig keer over \SI{2}{\metre} zakken in een vat met \SI{1}{\kilogram} water:
-\[
-W = 20\,mgh = 20\,(10)(9.81)(2) = \SI{3924}{\joule},
-\qquad
-\Delta T = \frac{W}{m_\text{water}\,c_\text{water}} = \frac{3924}{(1)(4184)} = \SI{0.94}{\kelvin}.
-\]
-Al dat werk geeft nog geen graad opwarming. Dezelfde \SI{3.9}{\kilo\joule} krijg je uit ongeveer \SI{0.1}{\gram} aardgas. Mechanische arbeid is een `dure' vorm van energie, warmte een `goedkope': een inzicht dat in hoofdstuk~\ref{ch:spontaniteit} een precieze betekenis krijgt.
 
 De resultaten van Joule samengevat in \'e\'en wet:
 
@@ -636,15 +629,13 @@ De verandering van de interne energie van een gesloten systeem is de som van de 
 Met enkel reversibele volumearbeid wordt dit $\dd U = \delta Q - p\,\dd V$.
 \end{definitie}
 
-Energie ontstaat dus niet en verdwijnt niet; ze verandert enkel van vorm of wordt uitgewisseld. $Q$ en $W$ zijn elk afzonderlijk padfuncties, maar hun som is dat niet: die hangt enkel af van begin- en eindtoestand. Voor een ge\"isoleerd systeem zijn $Q$ en $W$ allebei nul, zodat $\Delta U = 0$: de energie van een ge\"isoleerd systeem is constant.
+Energie ontstaat dus niet en verdwijnt niet; ze verandert enkel van vorm of wordt uitgewisseld. De eerste hoofdwet van de thermodynamica wordt daarom ook het behoud van energie genoemd. $Q$ en $W$ zijn elk afzonderlijk padfuncties, maar hun som is dat niet: die hangt enkel af van begin- en eindtoestand. Voor een ge\"isoleerd systeem zijn $Q$ en $W$ allebei nul, zodat $\Delta U = 0$: de energie van een ge\"isoleerd systeem is constant.
 
-\paragraph{De interne energie van een ideaal gas.} Bij een ideaal gas oefenen de moleculen geen krachten op elkaar uit, dus is er geen potenti\"ele energie tussen de moleculen. Zolang er geen reactie plaatsvindt, verandert ook de energie in de bindingen niet. Wat overblijft, is de energie van de beweging van de moleculen: translatie, rotatie en vibratie. Die hangt enkel af van de temperatuur; voor de translatie zagen we dat al in de kinetische gastheorie, $\tfrac12 M\langle v^2\rangle = \tfrac32 RT$ (vergelijking~\eqref{eq:vrms}). Daarom geldt voor een ideaal gas
+\paragraph{De interne energie van een ideaal gas.} Bij een ideaal gas oefenen de moleculen geen krachten op elkaar uit, dus is er geen potenti\"ele energie tussen de moleculen. Zolang er geen reactie plaatsvindt, verandert ook de energie in de bindingen niet. Wat overblijft, is de energie van de beweging van de moleculen: translatie, rotatie en vibratie. Voor elk van deze bewegingstypes hangt die enkel af van de temperatuur; voor de translatie zagen we dat al in de kinetische gastheorie, $\tfrac12 M\langle v^2\rangle = \tfrac32 RT$ (vergelijking~\eqref{eq:vrms}). Daarom geldt voor een ideaal gas
 \[
 U = U(T).
 \]
 Een ideaal gas heeft bij een gegeven temperatuur dus dezelfde interne energie per mol, ongeacht zijn druk of volume. Bij een re\"eel gas hangt $U$ ook af van de afstand tussen de moleculen, dus van het volume. Laat je een re\"eel gas uitzetten, dan moeten de moleculen tegen hun onderlinge aantrekking in uit elkaar worden getrokken; dat kost energie, die van de beweging komt, en het gas koelt af. Dat is het Joule--Thomson-effect uit \S\ref{sec:toestandsvergelijkingen}.
-
-\paragraph{Waarom wordt een gas warm bij compressie?} Duw je snel op een fietspomp, dan wordt het uiteinde warm. De eerste hoofdwet verklaart waarom. Bij een snelle compressie wordt arbeid op het gas verricht ($W > 0$), terwijl er nauwelijks tijd is om warmte af te geven ($Q \approx 0$). Dan is $\Delta U = W > 0$, en omdat $U$ van een (bijna) ideaal gas enkel van $T$ afhangt, moet de temperatuur stijgen. Merk op: het gas wordt niet warm \emph{omdat} het volume kleiner wordt, maar omdat de arbeid van de zuiger als interne energie in het gas terechtkomt. Moleculair bekeken krijgen de moleculen die tegen de naderende zuiger botsen telkens wat extra snelheid mee. Comprimeer je hetzelfde gas heel traag in een koud bad, dan wordt het volume even klein, maar blijft de temperatuur gelijk: de arbeid vloeit dan als warmte weg. Hoe warm het gas in de compressor van de ammoniakfabriek wordt, rekenen we uit in \S\ref{sec:compressor}, zodra we de warmtecapaciteit kennen.
 
 \begin{voorbeeld}{Arbeid bij isotherme compressie van een ideaal gas}
 \SI{1}{\mole} ideaal gas wordt reversibel en isotherm gecomprimeerd bij \SI{300}{\kelvin} van \SI{1}{\bar} naar \SI{10}{\bar}. Omdat $T$ constant is, is $\Delta U = 0$: alle arbeid moet als warmte naar de omgeving. Met $V_2/V_1 = p_1/p_2$:
@@ -659,8 +650,6 @@ De energie komt van de as van de compressor, die arbeid verricht op het gas. Een
 \Delta U = W.
 \]
 De arbeid blijft als interne energie in het gas. Omdat $U$ van een (bijna) ideaal gas enkel van $T$ afhangt, kan die extra energie maar op \'e\'en manier zichtbaar worden: als een hogere temperatuur. Het kleinere volume is dus niet de oorzaak. Comprimeer je even ver maar heel traag in een koud bad, dan krijg je hetzelfde eindvolume bij de begintemperatuur: dezelfde soort arbeid vloeit dan als warmte naar het bad, zoals in het voorbeeld hierboven.
-
-\emph{Volgende vraag.} Een compressor is geen gesloten cilinder: het gas stroomt er voortdurend in en uit. Geldt $\Delta U = W$ dan nog, of telt er nog iets mee?
 \end{casusuitgewerkt}
 
 \section{Enthalpie}
@@ -691,13 +680,13 @@ H = U + pV
 \end{equation}
 \end{definitie}
 
-Differenti\"eren en de eerste hoofdwet invullen geeft $\dd H = \delta Q + V\,\dd p$. Bij \emph{constante druk} valt de laatste term weg:
+Differenti\"eren levert $\dd H = \dd U + p \dd V + V\,\dd p$ op en vervolgens vullen we de eerste hoofdwet in waardoor we $\dd H = \delta Q + V\,\dd p$ krijgen. Bij \emph{constante druk} valt de laatste term weg:
 \begin{equation}
 \dd H = \delta Q_p .
 \end{equation}
 De enthalpieverandering is dus de warmte bij constante druk. Omdat de meeste processen bij (nagenoeg) constante druk lopen, rekenen ingenieurs bijna altijd met $H$: warmtewisselaars, kolommen en reactoren worden ontworpen met enthalpiebalansen. Voor vaste stoffen en vloeistoffen is $pV$ klein, zodat $\Delta H \approx \Delta U$; voor gassen is het verschil $\Delta(pV) = \Delta n_\text{gas}RT$.
 
-Waar gaat dat verschil naartoe? Stel dat een reactie bij constante druk $p$ in een cilinder met een vrij bewegende zuiger loopt (figuren~\ref{fig:enthalpie-thermolyse} en~\ref{fig:enthalpie-vet}). Ontstaat er gas, dan schuift de zuiger op en duwt het systeem de atmosfeer weg: het levert arbeid $W = -p\,\Delta V$. Verdwijnt er gas, dan duwt de atmosfeer de zuiger in en krijgt het systeem arbeid. Met de ideale gaswet is $p\,\Delta V = \Delta n_\text{gas}RT$ (het volume van vaste stoffen en vloeistoffen verwaarlozen we), zodat de eerste hoofdwet $\Delta U = Q_p + W$ wordt
+Stel dat een reactie bij constante druk $p$ in een cilinder met een vrij bewegende zuiger loopt (figuren~\ref{fig:enthalpie-thermolyse} en~\ref{fig:enthalpie-vet}). Ontstaat er gas, dan schuift de zuiger op en duwt het systeem de atmosfeer weg: het levert arbeid $W = -p\,\Delta V$. Verdwijnt er gas, dan duwt de atmosfeer de zuiger in en krijgt het systeem arbeid. Met de ideale gaswet is $p\,\Delta V = \Delta n_\text{gas}RT$ (het volume van vaste stoffen en vloeistoffen verwaarlozen we), zodat de eerste hoofdwet $\Delta U = Q_p + W$ wordt
 \begin{equation}
 \Delta U = \Delta H - \Delta n_\text{gas}RT .
 \label{eq:dU-dH}
@@ -748,8 +737,6 @@ Een stroom draagt niet enkel zijn interne energie $U$ mee, maar ook de stromings
 W_\text{as} = \Delta H = H_\text{uit} - H_\text{in}.
 \]
 De asarbeid is dus gelijk aan de enthalpiestijging van het gas, niet aan de stijging van zijn interne energie. Hetzelfde geldt voor elke pomp of turbine. Voor de reactor en de condensor, waar warmte wordt uitgewisseld bij nagenoeg constante druk, wordt de balans $Q = \Delta H$.
-
-\emph{Volgende vraag.} Als de compressor de enthalpie van het gas met een gegeven bedrag verhoogt, hoeveel stijgt dan de temperatuur?
 \end{casusuitgewerkt}
 
 \section{Warmtecapaciteiten}
@@ -796,7 +783,6 @@ C_{p,\mathrm{m}} - C_{V,\mathrm{m}} = R .
 \end{equation}
 \end{enumerate}
 De term $nR$ heeft een eenvoudige betekenis: het is de arbeid die het gas per kelvin levert wanneer het bij constante druk uitzet, want $p\,\Delta V = nR\,\Delta T$. Voor \SI{1}{\mole} gas is dat \SI{8.314}{\joule} per kelvin, die je bij constante druk extra moet toevoeren bovenop wat naar de interne energie gaat. Voor vaste stoffen en vloeistoffen is de uitzetting zo klein dat $C_p \approx C_V$.
-Een \'e\'enatomig gas heeft $C_{V,\mathrm{m}} = \tfrac{3}{2}R$ (enkel translatie); twee- en meeratomige gassen hebben meer, omdat ook rotatie en vibratie energie opnemen (\S~\ref{sec:moleculaire-beweging}).
 
 \begin{voorbeeld}{Opwarmen van water versus lucht}
 Om \SI{1}{\kilogram} op te warmen van \SI{20}{\celsius} naar \SI{30}{\celsius} heeft water ($c_p = \SI{4.18}{\kilo\joule\per\kilogram\per\kelvin}$) \SI{41.8}{\kilo\joule} nodig, lucht ($c_p = \SI{1.00}{\kilo\joule\per\kilogram\per\kelvin}$) slechts \SI{10.0}{\kilo\joule}. Per kilogram neemt water dus vier keer meer warmte op: daarom is het zo'n goede koelvloeistof.
@@ -805,7 +791,7 @@ Om \SI{1}{\kilogram} op te warmen van \SI{20}{\celsius} naar \SI{30}{\celsius} h
 \subsection{Toepassing: waarom wordt een compressor warm?}
 \label{sec:compressor}
 
-Persluchtinstallaties, koelmachines en warmtepompen, de aardgastransportleiding: overal wordt gas gecomprimeerd. De gecomprimeerde lucht van een werkplaatscompressor verlaat de compressor gloeiend heet. Met de eerste hoofdwet en de warmtecapaciteit kunnen we nu berekenen hoe heet, en waarom dat ingenieurs zorgen baart.
+Persluchtinstallaties, koelmachines en warmtepompen, aardgasleidingen: overal wordt gas gecomprimeerd. De gecomprimeerde lucht van een werkplaatscompressor verlaat de compressor gloeiend heet. Met de eerste hoofdwet en de warmtecapaciteit kunnen we nu berekenen hoe heet, en waarom dat ingenieurs zorgen baart.
 
 \paragraph{Stap 1: de compressie is adiabatisch.}
 Een gaspakketje doorloopt een compressor in een fractie van een seconde. Warmteoverdracht naar de wand is daarvoor veel te traag, zodat $Q \approx 0$. De eerste hoofdwet voor dat pakketje wordt dan $\dd U = \delta W = -p\,\dd V$: alle arbeid blijft als interne energie in het gas.
