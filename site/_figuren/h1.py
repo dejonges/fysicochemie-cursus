@@ -175,7 +175,7 @@ def _boyle(ax):
     label(ax, 3.4, 52, r"$pV = nRT$   ($n$ = 1 mol)", K.tekst, fontsize=12)
     ax.set_xlim(0, 6.8)
     ax.set_ylim(0, 60)
-    ax.set_xlabel(r"volume $V$ (L)")
+    ax.set_xlabel(r"volume $V$ (l)")
     ax.set_ylabel(r"druk $p$ (bar)")
 
 
@@ -249,7 +249,7 @@ def _isothermen_co2(ax):
 
     ax.set_xlim(0, 0.62)
     ax.set_ylim(0, 140)
-    ax.set_xlabel(r"molair volume $V_m$ (L mol$^{-1}$)")
+    ax.set_xlabel(r"molair volume $V_m$ (l mol$^{-1}$)")
     ax.set_ylabel(r"druk $p$ (bar)")
 
 
@@ -269,7 +269,7 @@ def _co2_ideaal(ax):
     label(ax, 0.2, 34, "$p = RT/V_m$: geen condensatie,\ngeen kritisch punt", K.tekst, fontsize=10.5)
     ax.set_xlim(0, 0.62)
     ax.set_ylim(0, 140)
-    ax.set_xlabel(r"molair volume $V_m$ (L mol$^{-1}$)")
+    ax.set_xlabel(r"molair volume $V_m$ (l mol$^{-1}$)")
     ax.set_ylabel(r"druk $p$ (bar)")
 
 
@@ -433,7 +433,7 @@ def compressie_pv():
     ax.legend(loc="upper right")
     ax.set_xlim(0, V1 * 1.12)
     ax.set_ylim(0, 9.2)
-    ax.set_xlabel("volume $V$ (L, 1 mol lucht)")
+    ax.set_xlabel("volume $V$ (l, 1 mol lucht)")
     ax.set_ylabel("druk $p$ (bar)")
     return kader(fig)
 
@@ -701,7 +701,7 @@ def arbeid_weg():
         label(ax, 10, p2 + 1.6, "2", K.tekst, ha="center", fontsize=12, fontweight="bold")
         ax.set_xlim(0, 11)
         ax.set_ylim(0, 28)
-        ax.set_xlabel("volume $V$ (L)")
+        ax.set_xlabel("volume $V$ (l)")
     # links: reversibel
     ax1.fill_between(V, p, color=K.vlak_blauw, lw=0)
     ax1.plot(V, p, color=K.blauw, lw=2.4)
@@ -1051,7 +1051,7 @@ def gaswetten():
         label(a1, 1.02, 0.08314 * T, f"{T} K", k, va="center", fontsize=10.5)
     a1.set_xlim(0, 1.2)
     a1.set_ylim(0, 42)
-    a1.set_xlabel(r"$1/V$ (L$^{-1}$)")
+    a1.set_xlabel(r"$1/V$ (l$^{-1}$)")
     a1.set_ylabel(r"druk $p$ (bar)")
     a1.set_title(r"(a) Boyle: bij vaste $T$ is $p \propto 1/V$", fontsize=11.5, color=K.tekst)
     label(a1, 0.05, 37, r"1 mol gas", K.zacht, fontsize=10.5)
@@ -1070,7 +1070,7 @@ def gaswetten():
     a2.set_xlim(-300, 370)
     a2.set_ylim(0, 54)
     a2.set_xlabel(r"temperatuur $t$ (°C)")
-    a2.set_ylabel(r"volume $V$ (L) bij 1 bar")
+    a2.set_ylabel(r"volume $V$ (l) bij 1 bar")
     a2.set_title("(b) Charles: bij vaste $p$ is $V \\propto T$", fontsize=11.5, color=K.tekst)
     return kader(fig)
 
@@ -1211,8 +1211,8 @@ def energie_grens():
     a2.fill_between(V, p, color=K.vlak_paars, lw=0)
     a2.plot(V, p, color=K.paars, lw=2.4)
     a2.plot([V1, V2], [25, 200], "o", color=K.tekst, ms=7, zorder=6)
-    label(a2, V1, 25 + 9, f"1: 25 bar\n{V1:.2f} L", K.tekst, ha="center", va="bottom", fontsize=10)
-    label(a2, V2 + 0.04, 200, f"2: 200 bar, {V2:.2f} L", K.tekst, va="center", fontsize=10)
+    label(a2, V1, 25 + 9, f"1: 25 bar\n{V1:.2f} l", K.tekst, ha="center", va="bottom", fontsize=10)
+    label(a2, V2 + 0.04, 200, f"2: 200 bar, {V2:.2f} l", K.tekst, va="center", fontsize=10)
     i = 120
     pijl(a2, (V[i + 25], p[i + 25] + 6), (V[i], p[i] + 6), K.paars, lw=1.6)
     W = R * T * np.log(8) / 1000
@@ -1221,7 +1221,7 @@ def energie_grens():
     label(a2, 0.5, 120, "reversibel en isotherm\nbij 40 °C: de minimale\narbeid", K.paars, fontsize=10)
     a2.set_xlim(0, 1.2)
     a2.set_ylim(0, 225)
-    a2.set_xlabel("volume $V\\,$ van 1 mol (L)")
+    a2.set_xlabel("volume $V\\,$ van 1 mol (l)")
     a2.set_ylabel("druk $p$ (bar)")
     a2.set_title("(b) minimale arbeid voor de compressie", fontsize=11.5, color=K.tekst)
     return kader(fig)
