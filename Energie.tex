@@ -824,6 +824,13 @@ W_\text{adiabatisch} = \Delta H_\mathrm{m} = C_{p,\mathrm{m}}(T_2 - T_1) = (29.1
 \]
 Zou je het gas tijdens de compressie perfect koelen (isotherm), dan is $W = \int V\,\dd p = RT\ln(p_2/p_1) = (8.314)(293)\ln 8 = \SI{5.07}{\kilo\joule\per\mole}$. De adiabatische compressie kost dus \SI{37}{\percent} meer arbeid. De reden zie je in $\int V\,\dd p$: het opgewarmde gas neemt bij elke druk een groter volume in, en dat volume moet de compressor verder samendrukken. In figuur~\ref{fig:compressie} is dat het gekleurde vlak tussen beide curven.
 
+\begin{figure}[htb]
+    \centering
+    \includegraphics[width=0.75\linewidth]{Figuren/compressie_pv}
+    \caption{Compressie van \SI{1}{\mole} lucht van \SI{1}{\bar} naar \SI{8}{\bar}, vertrekkend van \SI{20}{\celsius}. Isotherm: het gas wordt perfect gekoeld. Adiabatisch: alle arbeid blijft als interne energie in het gas. Tweetraps: adiabatisch tot \SI{2.83}{\bar}, terugkoelen tot \SI{20}{\celsius}, opnieuw adiabatisch. Het gekleurde vlak is de extra arbeid van de adiabatische compressie ten opzichte van de isotherme.}
+    \label{fig:compressie}
+\end{figure}
+
 \paragraph{Stap 5: de oplossing is tussenkoeling.}
 Perfect koelen tijdens de compressie lukt niet, maar je kan de compressie wel in stukken hakken. Een meertrapscompressor comprimeert in enkele trappen en koelt het gas na elke trap in een \emph{tussenkoeler} terug tot de begintemperatuur. Elke trap heeft dan een kleinere drukverhouding, dus een lagere eindtemperatuur, en het gas dat de volgende trap binnenkomt, neemt minder volume in. In figuur~\ref{fig:compressie} volgt de groene weg zo de isotherm veel dichter dan de adiabaat: voor lucht van 1 naar \SI{8}{\bar} daalt de arbeid met twee trappen al van 6.92 naar \SI{5.90}{\kilo\joule\per\mole}. Hoe meer trappen, hoe dichter bij het isotherme minimum. Hoeveel trappen je kiest, is een ontwerpbeslissing; in de casus hieronder maken we die voor de ammoniakfabriek.
 
@@ -870,13 +877,6 @@ en met wrijving en lekverliezen nog een derde meer. Dat is het vermogen van enke
 \end{casusuitgewerkt}
 
 
-\begin{figure}[htb]
-    \centering
-    \includegraphics[width=0.75\linewidth]{Figuren/compressie_pv}
-    \caption{Compressie van \SI{1}{\mole} lucht van \SI{1}{\bar} naar \SI{8}{\bar}, vertrekkend van \SI{20}{\celsius}. Isotherm: het gas wordt perfect gekoeld. Adiabatisch: alle arbeid blijft als interne energie in het gas. Tweetraps: adiabatisch tot \SI{2.83}{\bar}, terugkoelen tot \SI{20}{\celsius}, opnieuw adiabatisch. Het gekleurde vlak is de extra arbeid van de adiabatische compressie ten opzichte van de isotherme.}
-    \label{fig:compressie}
-\end{figure}
-
 Hetzelfde effect benut men in een dieselmotor. Daar wordt lucht snel samengedrukt tot een twintigste van haar volume. Met vergelijking~\eqref{eq:adiabatische-compressie} herschreven naar volumes, $T_2/T_1 = (V_1/V_2)^{R/C_{V,\mathrm{m}}}$, en $C_{V,\mathrm{m}} = C_{p,\mathrm{m}} - R = \SI{20.8}{\joule\per\mole\per\kelvin}$ voor lucht, loopt ze op van \SI{20}{\celsius} tot bijna \SI{700}{\celsius}, heet genoeg om de ingespoten diesel zonder bougie te ontsteken. Het omgekeerde voel je wanneer je lucht uit een fietsband laat ontsnappen: bij een snelle (adiabatische) expansie levert het gas arbeid, en daalt zijn temperatuur.
 
 
@@ -893,7 +893,7 @@ Bij opwarmen bij constante druk neemt de enthalpie toe volgens
 \begin{equation}
 \Delta H = \int_{T_1}^{T_2} C_p(T)\,\dd T \;\approx\; C_p\,(T_2-T_1) \quad\text{(als $C_p$ ongeveer constant is).}
 \end{equation}
-Over een groot temperatuurbereik is $C_p$ niet constant: hoe warmer, hoe meer vibraties worden aangeslagen, zodat $C_p$ stijgt (figuur~\ref{fig:cp-temperatuur}). Eenatomige gassen zoals helium hebben geen vibraties en dus een constante $C_p = \tfrac{5}{2}R$. Voor nauwkeurige berekeningen gebruikt men een empirische veelterm,
+Over een groot temperatuurbereik is $C_p$ niet constant: hoe warmer, hoe meer vibraties worden aangeslagen, zodat $C_p$ stijgt (figuur~\ref{fig:cp-temperatuur}). Voor nauwkeurige berekeningen gebruikt men een empirische veelterm,
 \begin{equation}
 C_{p,\mathrm{m}} = a+bT+cT^2 ,
 \end{equation}
@@ -902,7 +902,7 @@ met co\"effici\"enten zoals in tabel~\ref{tab:cp_coeff}. Processimulatoren (Aspe
 \begin{figure}[htb]
     \centering
     \includegraphics[width=0.7\linewidth]{Figuren/cp_temperatuur}
-    \caption{Molaire warmtecapaciteit van enkele gassen tussen \SI{300}{\kelvin} en \SI{1000}{\kelvin} (correlaties uit tabel~\ref{tab:cp_coeff}, bron NIST). Hoe meer atomen, hoe meer vibraties en hoe sterker $C_p$ stijgt; helium blijft vlak op $\tfrac{5}{2}R$.}
+    \caption{Molaire warmtecapaciteit van enkele gassen tussen \SI{300}{\kelvin} en \SI{1000}{\kelvin}. Hoe meer atomen, hoe meer vibraties en hoe sterker $C_p$ stijgt}
     \label{fig:cp-temperatuur}
 \end{figure}
 
@@ -941,7 +941,7 @@ Met een constante $C_{p,\mathrm{m}} = \SI{29.7}{\joule\per\mole\per\kelvin}$ (de
 \subsection{Faseovergangen: enthalpie zonder temperatuurstijging}
 \label{sec:faseovergangen}
 
-Zolang een stof in dezelfde fase blijft, stijgt de enthalpie geleidelijk met $\int C_p\,\dd T$. Bij smelten, verdampen of sublimeren wordt echter warmte opgenomen zonder dat de temperatuur verandert: de enthalpie maakt een sprong (figuur~\ref{fig:opwarmcurve}). De warmte per mol bij constante druk is de \emph{overgangsenthalpie}: $\Delta H_\text{fus}$ (smelten), $\Delta H_\text{vap}$ (verdampen) en $\Delta H_\text{sub} = \Delta H_\text{fus} + \Delta H_\text{vap}$ (sublimeren). Voor water is $\Delta H_\text{fus} = \SI{6.0}{\kilo\joule\per\mole}$ bij \SI{0}{\celsius} en $\Delta H_\text{vap} = \SI{40.7}{\kilo\joule\per\mole}$ bij \SI{100}{\celsius}. De energie gaat naar het verbreken van intermoleculaire bindingen (hoofdstuk~\ref{ch:intermoleculair}).
+Zolang een stof in dezelfde fase blijft, stijgt de enthalpie geleidelijk met $\int C_p\,\dd T$. Bij smelten, verdampen of sublimeren wordt echter warmte opgenomen zonder dat de temperatuur verandert: de enthalpie maakt een sprong (figuur~\ref{fig:opwarmcurve}). De warmte per mol bij constante druk is de \emph{overgangsenthalpie}: $\Delta H_\text{fus}$ (smelten), $\Delta H_\text{vap}$ (verdampen) en $\Delta H_\text{sub} = \Delta H_\text{fus} + \Delta H_\text{vap}$ (sublimeren). Voor water is $\Delta H_\text{fus} = \SI{6.0}{\kilo\joule\per\mole}$ bij \SI{0}{\celsius} en $\Delta H_\text{vap} = \SI{40.7}{\kilo\joule\per\mole}$ bij \SI{100}{\celsius}. De energie gaat naar het verbreken van intermoleculaire krachten (Hoofdstuk~\ref{ch:intermoleculair}).
 
 \begin{figure}[htb]
     \centering
@@ -955,17 +955,15 @@ Om \SI{1}{\mole} water op te warmen van \SI{0}{\celsius} tot \SI{100}{\celsius} 
 \end{voorbeeld}
 
 \begin{casusuitgewerkt}{de condensor}
-In de condensor van figuur~\ref{fig:ammoniakfabriek} gebeurt het omgekeerde van verdampen: gasvormige ammoniak condenseert en geeft daarbij zijn verdampingsenthalpie af. Bij het normale kookpunt (\SI{-33}{\celsius}) is $\Delta H_\text{vap}(\ce{NH3}) = \SI{23.3}{\kilo\joule\per\mole}$ (Atkins \& de Paula); bij de condensortemperatuur van ongeveer \SI{-10}{\celsius} is ze iets kleiner, ongeveer \SI{22}{\kilo\joule\per\mole}, omdat de verdampingsenthalpie daalt naarmate je de kritische temperatuur nadert.
+In de condensor van figuur~\ref{fig:ammoniakfabriek} gebeurt het omgekeerde van verdampen: gasvormige ammoniak condenseert en geeft daarbij zijn verdampingsenthalpie af. Bij het normale kookpunt (\SI{-33}{\celsius}) is $\Delta H_\text{vap}(\ce{NH3}) = \SI{23.3}{\kilo\joule\per\mole}$; bij de condensortemperatuur van ongeveer \SI{-10}{\celsius} is ze iets kleiner, ongeveer \SI{22}{\kilo\joule\per\mole}, omdat de verdampingsenthalpie daalt naarmate je de kritische temperatuur nadert.
 
-Hoeveel koelvermogen vraagt een fabriek van \SI{1000}{\tonne} \ce{NH3} per dag?
+Hoeveel koelvermogen vraagt een ammoniakproces met een productie van \SI{1000}{\tonne} \ce{NH3} per dag?
 \[
 \dot n = \frac{10^{9}\ \si{\gram}}{(17.03\ \si{\gram\per\mole})(86\,400\ \si{\second})} = \SI{680}{\mole\per\second},
-\qquad
 \dot Q = \dot n\,\Delta H_\text{vap} = (680)(22\times10^{3}) = \SI{15}{\mega\watt}.
 \]
-Dat is enkel de faseovergang; het afkoelen van het hete gas komt er nog bij. Omdat de condensor onder \SI{0}{\celsius} werkt, kan gewoon koelwater dit niet: er is een koelmachine nodig, en die verbruikt zelf weer elektrische energie. Waarom warmte niet vanzelf van koud naar warm stroomt en hoeveel arbeid een koelmachine daarvoor minstens nodig heeft, is een vraag voor hoofdstuk~\ref{ch:spontaniteit}.
+Dat is enkel de faseovergang; het afkoelen van het hete gas komt er nog bij. Omdat de condensor onder \SI{0}{\celsius} werkt, kan gewoon koelwater dit niet: er is een koelmachine nodig, en die verbruikt zelf weer elektrische energie. Waarom warmte niet vanzelf van koud naar warm stroomt en hoeveel arbeid een koelmachine daarvoor minstens nodig heeft, is een vraag voor Hoofdstuk~\ref{ch:spontaniteit}.
 
-\emph{Volgende vraag.} Die ammoniak ontstaat in de reactor, en daar komt bij de vorming zelf warmte vrij. Hoeveel?
 \end{casusuitgewerkt}
 
 \section{Reactiewarmte: calorimetrie en de wet van Hess}
@@ -979,7 +977,7 @@ Per mol ammoniak die in de reactor ontstaat, komt warmte vrij. Hoeveel, en hoe b
 
 \subsection{Reactiewarmte meten: calorimetrie}
 
-Hoe weet men hoeveel warmte een reactie afgeeft? Door ze te laten verlopen in een \emph{calorimeter} en de temperatuurstijging te meten. Voor verbrandingen gebruikt men een \emph{bomcalorimeter} (figuur~\ref{fig:bomcalorimeter}). Een afgewogen staal ligt in een stalen vat, de bom, gevuld met zuivere zuurstof onder ongeveer \SI{30}{\bar}. De bom staat in een gekende hoeveelheid water, met een roerder en een nauwkeurige thermometer, en het geheel is van de omgeving ge\"isoleerd. Een korte stroomstoot door een gloeidraad ontsteekt het staal; de verbranding is in enkele seconden volledig, en de vrijgekomen warmte verdeelt zich over de bom en het water.
+De hoeveelheid warmte die een reactie afgeeft wordt gemeten door de reactie te laten verlopen in een \emph{calorimeter} en de temperatuurstijging te meten. Voor verbrandingen gebruikt men een \emph{bomcalorimeter} (figuur~\ref{fig:bomcalorimeter}). Een afgewogen staal ligt in een stalen vat, de bom, gevuld met zuivere zuurstof onder ongeveer \SI{30}{\bar}. De bom staat in een gekende hoeveelheid water, met een roerder en een nauwkeurige thermometer, en het geheel is van de omgeving ge\"isoleerd. Een korte stroomstoot door een gloeidraad ontsteekt het staal; de verbranding is in enkele seconden volledig, en de vrijgekomen warmte verdeelt zich over de bom en het water.
 
 \begin{figure}[htb]
     \centering
@@ -1052,7 +1050,6 @@ Voor de ammoniaksynthese is de rekening eenvoudig, omdat \ce{N2} en \ce{H2} elem
 per 2 mol \ce{NH3}, bij \SI{25}{\celsius}.
 Per mol ammoniak is dat \SI{46.1}{\kilo\joule}, bijna twintig keer minder dan bij de verbranding van een mol methaan: de reactie is exotherm, maar bescheiden. Voor een fabriek van \SI{1000}{\tonne} per dag (\SI{680}{\mole\per\second}) is het toch $(680)(46.1) = \SI{31}{\mega\watt}$ aan warmte.
 
-\emph{Volgende vraag.} Dat getal geldt bij \SI{25}{\celsius}, maar de katalysator werkt pas bij 400 tot \SI{500}{\celsius}. Komt er daar evenveel warmte vrij?
 \end{casusuitgewerkt}
 
 \section{Temperatuurafhankelijkheid van reactie-enthalpie\"en: de wet van Kirchhoff}
