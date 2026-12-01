@@ -1168,3 +1168,60 @@ def bomcalorimeter():
     ax.set_xlim(0.1, 8.0)
     ax.set_ylim(0.1, 5.1)
     return kader(fig)
+
+
+def energie_grens():
+    """Casus 'energie over de grens': (a) arbeid via de as van de compressor, warmte naar het koelwater;
+    (b) minimale arbeid = reversibele isotherme compressie van 1 mol van 25 naar 200 bar bij 40 °C."""
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(11.0, 4.4), gridspec_kw=dict(width_ratios=[1.25, 1]))
+    fig.get_layout_engine().set(w_pad=0.25)
+    # (a) schema
+    _schema(fig, a1)
+    a1.set_aspect("auto")
+    pijl(a1, (0.0, 1.5), (1.15, 1.5), K.zacht, lw=2.2)
+    label(a1, 0.05, 1.62, "gas\n25 bar, 40 °C", K.zacht, fontsize=9.5, va="bottom")
+    # compressor (trapezium)
+    a1.add_patch(plt.Polygon([(1.2, 0.85), (1.2, 2.15), (2.6, 1.8), (2.6, 1.2)], fc=K.vlak_paars, ec=K.paars, lw=1.8))
+    label(a1, 1.9, 1.5, "compressor", K.paars, ha="center", va="center", fontsize=10.5)
+    a1.plot([1.9, 1.9], [2.0, 3.2], color=K.as_, lw=3)
+    pijl(a1, (2.1, 3.25), (2.1, 2.55), K.paars, lw=2.6)
+    label(a1, 2.25, 2.95, "arbeid $W$ via de as\ngeordend: alle moleculen\nin dezelfde richting", K.paars,
+          fontsize=9.5, va="center")
+    pijl(a1, (2.65, 1.5), (3.6, 1.5), K.rood, lw=2.2)
+    label(a1, 3.1, 1.62, "heet gas", K.rood, ha="center", va="bottom", fontsize=9.5)
+    # koeler
+    a1.add_patch(plt.Rectangle((3.65, 0.95), 1.5, 1.1, fc=K.vlak_blauw, ec=K.blauw, lw=1.8))
+    label(a1, 4.4, 1.5, "koeler", K.blauw, ha="center", va="center", fontsize=10.5)
+    pijl(a1, (5.2, 1.5), (6.6, 1.5), K.zacht, lw=2.2)
+    label(a1, 6.05, 1.62, "gas\n200 bar, 40 °C", K.zacht, ha="center", va="bottom", fontsize=9.5)
+    pijl(a1, (4.4, 0.9), (4.4, -0.2), K.blauw, lw=2.6)
+    label(a1, 4.55, 0.1, "warmte $Q$ naar het koelwater\nongeordend, bij lage temperatuur", K.blauw,
+          fontsize=9.5, va="center")
+    a1.add_patch(plt.Rectangle((0.95, 0.55), 4.5, 1.95, fc="none", ec=K.tekst, lw=1.1, ls=(0, (4, 3))))
+    label(a1, 5.4, 2.58, "systeemgrens", K.tekst, fontsize=9.5, va="bottom", ha="right")
+    a1.set_xlim(-0.05, 6.7)
+    a1.set_ylim(-0.45, 3.6)
+    a1.set_title("(a) twee manieren om energie uit te wisselen", fontsize=11.5, color=K.tekst)
+    # (b) pV-diagram
+    R, T = 8.314, 313.15
+    p1, p2 = 25e5, 200e5
+    V1, V2 = R * T / p1 * 1e3, R * T / p2 * 1e3  # L
+    V = np.linspace(V2, V1, 300)
+    p = R * T / (V * 1e-3) / 1e5
+    a2.fill_between(V, p, color=K.vlak_paars, lw=0)
+    a2.plot(V, p, color=K.paars, lw=2.4)
+    a2.plot([V1, V2], [25, 200], "o", color=K.tekst, ms=7, zorder=6)
+    label(a2, V1, 25 + 9, f"1: 25 bar\n{V1:.2f} L", K.tekst, ha="center", va="bottom", fontsize=10)
+    label(a2, V2 + 0.04, 200, f"2: 200 bar, {V2:.2f} L", K.tekst, va="center", fontsize=10)
+    i = 120
+    pijl(a2, (V[i + 25], p[i + 25] + 6), (V[i], p[i] + 6), K.paars, lw=1.6)
+    W = R * T * np.log(8) / 1000
+    label(a2, 0.62, 10, f"$|W|$ = $RT\\,\\ln(p_2/p_1)$ = {W:.2f} kJ/mol", K.paars, ha="center", fontsize=10.5,
+          fontweight="bold")
+    label(a2, 0.5, 120, "reversibel en isotherm\nbij 40 °C: de minimale\narbeid", K.paars, fontsize=10)
+    a2.set_xlim(0, 1.2)
+    a2.set_ylim(0, 225)
+    a2.set_xlabel("volume $V\\,$ van 1 mol (L)")
+    a2.set_ylabel("druk $p$ (bar)")
+    a2.set_title("(b) minimale arbeid voor de compressie", fontsize=11.5, color=K.tekst)
+    return kader(fig)

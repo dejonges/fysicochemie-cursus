@@ -27,7 +27,7 @@ Wie zo'n installatie ontwerpt of bedient, botst meteen op verschillende vragen o
 \item Wat kost het om de ammoniak als vloeistof uit het gas te halen (\S\ref{sec:faseovergangen})?
 \end{itemize}
 
-Al die vragen worden beantwoord door de \emph{thermodynamica}, de leer van hoe energie wordt opgeslagen, uitgewisseld en omgezet. Het bijzondere is dat je daarvoor de individuele moleculen niet hoeft te meten. Een handvol macroscopische grootheden, zoals temperatuur, druk, volume en samenstelling, volstaat om het gedrag van een installatie met $10^{30}$ moleculen nauwkeurig te voorspellen. In dit hoofdstuk bouwen we die begrippen stap voor stap op, en we keren telkens terug naar de het ammonialproces om ze toe te passen. Dezelfde begrippen gebruik je later voor elke warmtewisselaar, destillatiekolom, koelinstallatie of bioreactor.
+Al die vragen worden beantwoord door de \emph{thermodynamica}, de leer van hoe energie wordt opgeslagen, uitgewisseld en omgezet. Het bijzondere is dat je daarvoor de individuele moleculen niet hoeft te meten. Een handvol macroscopische grootheden, zoals temperatuur, druk, volume en samenstelling, volstaat om het gedrag van een installatie met $10^{30}$ moleculen nauwkeurig te voorspellen. In dit hoofdstuk bouwen we die begrippen stap voor stap op, en we keren telkens terug naar het ammoniakproces om ze toe te passen. Dezelfde begrippen gebruik je later voor elke warmtewisselaar, destillatiekolom, koelinstallatie of bioreactor.
 
 \section{Het thermodynamisch systeem}
 \label{sec:systeem}
@@ -570,16 +570,23 @@ Zuiver isotherm en reversibel bestaat in de industrie niet: het zou oneindig tra
 
 \begin{casusuitgewerkt}{energie over de grens}
 
-\emph{Twee soorten overdracht.} De as van de compressor levert \emph{arbeid}: een geordende duw van schoepen of zuiger op alle moleculen in dezelfde richting. De koeler wisselt \emph{warmte} uit: ongeordende botsingen met een koudere wand. Beide veranderen de energie van het gas, maar ze zijn niet gelijkwaardig. Arbeid kan je volledig in warmte omzetten, omgekeerd lukt dat nooit volledig (hoofdstuk~\ref{ch:spontaniteit}). De warmte uit de koeler, op een lage temperatuur, is als aandrijving zo goed als waardeloos.
+\emph{Twee soorten overdracht.} Figuur~\ref{fig:energie-grens}a toont beide overdrachten over de systeemgrens. De as van de compressor levert \emph{arbeid}: een geordende duw van schoepen of zuiger op alle moleculen in dezelfde richting. De koeler wisselt \emph{warmte} uit: ongeordende botsingen met een koudere wand. Beide veranderen de energie van het gas, maar ze zijn niet gelijkwaardig. Arbeid kan je volledig in warmte omzetten, omgekeerd lukt dat nooit volledig (hoofdstuk~\ref{ch:spontaniteit}). De warmte uit de koeler, op een lage temperatuur, is als aandrijving zo goed als waardeloos.
 
 \emph{Minimale arbeid.} Arbeid hangt af van de weg. De minste arbeid vraagt een reversibele, isotherme compressie: het spiegelbeeld van de isotherme expansie hierboven. Bij \SI{40}{\celsius} is dat per mol
 \[
 W = RT\ln\frac{p_2}{p_1} = (8.314)(313)\ln 8 = \SI{5.41}{\kilo\joule\per\mole}.
 \]
-Elke echte compressor heeft meer nodig.
+In het $pV$-diagram is dat de oppervlakte onder de isotherm tussen begin- en eindtoestand (figuur~\ref{fig:energie-grens}b). Elke echte compressor heeft meer nodig.
 
 \emph{Volgende vraag.} Een echte compressor werkt veel te snel om isotherm te zijn: het gas komt er heet uit. Waar blijft de arbeid dan?
 \end{casusuitgewerkt}
+
+\begin{figure}[htb]
+    \centering
+    \includegraphics[width=\linewidth]{Figuren/energie_grens}
+    \caption{(a) De compressor ontvangt arbeid via de as, de koeler geeft warmte af aan het koelwater; beide steken de systeemgrens over, maar arbeid is geordend en warmte niet. (b) De minste arbeid om \SI{1}{\mole} gas bij \SI{40}{\celsius} van \SI{25}{\bar} naar \SI{200}{\bar} te brengen, vraagt een reversibele isotherme compressie. De gekleurde oppervlakte onder de isotherm is $|W| = \SI{5.41}{\kilo\joule\per\mole}$.}
+    \label{fig:energie-grens}
+\end{figure}
 
 \section{De eerste hoofdwet van de thermodynamica}
 
