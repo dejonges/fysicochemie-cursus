@@ -19,23 +19,22 @@ Figuur~\ref{fig:ammoniakfabriek} toont het hart van zo'n fabriek. Een mengsel va
     \label{fig:ammoniakfabriek}
 \end{figure}
 
-Wie zo'n installatie ontwerpt of bedient, botst meteen op vragen over energie. Volg het gas door de lus van figuur~\ref{fig:ammoniakfabriek}:
+Wie zo'n installatie ontwerpt of bedient, botst meteen op verschillende vragen over energie. Als we het gas volgen door de installatie van figuur~\ref{fig:ammoniakfabriek} merken we de volgende zaken:
 \begin{itemize}
-\item Het synthesegas moet van ongeveer \SI{25}{\bar} naar \SI{200}{\bar}. Wat gebeurt er met het gas als je het samenperst, welke problemen levert dat op, en hoeveel energie kost het (\S\ref{sec:compressor})?
-\item Hoeveel gas past er bij die druk in de reactor, en mag je daarvoor nog rekenen met $pV = nRT$ (\S\ref{sec:toestandsvergelijkingen})?
+\item Het synthesegas moet van ongeveer \SI{25}{\bar} naar \SI{200}{\bar}. Wat gebeurt er met het gas als je het samenperst, welke moeilijkheden zijn hieraan verbonden, en hoeveel energie kost het (\S\ref{sec:compressor})?
+\item Hoeveel gas past er bij die druk in de reactor, en mag je daarvoor nog rekenen met de ideale gaswet, $pV = nRT$ (\S\ref{sec:toestandsvergelijkingen})?
 \item In de reactor komt warmte vrij. Hoeveel, en wat doet die warmte met het gas en met de omzetting (\S\ref{sec:hess} tot \S\ref{sec:katalysatorbed})?
 \item Wat kost het om de ammoniak als vloeistof uit het gas te halen (\S\ref{sec:faseovergangen})?
 \end{itemize}
-We beantwoorden die vragen niet meteen. Elke sectie start met een concreet probleem uit de fabriek, een \emph{casus}. Daarna bouwen we de theorie op die nodig is om het op te lossen, en op het einde van de sectie werken we de casus volledig uit. Vaak roept dat antwoord meteen de volgende vraag op, zodat het hoofdstuk het gas stap voor stap door de fabriek volgt.
 
-Al die vragen worden beantwoord door de \emph{thermodynamica}, de leer van hoe energie wordt opgeslagen, uitgewisseld en omgezet. Het bijzondere is dat je daarvoor de individuele moleculen niet hoeft te volgen. Een handvol macroscopische grootheden, zoals temperatuur, druk, volume en samenstelling, volstaat om het gedrag van een installatie met $10^{30}$ moleculen nauwkeurig te voorspellen. In dit hoofdstuk bouwen we die begrippen stap voor stap op, en we keren telkens terug naar de fabriek om ze toe te passen. Dezelfde begrippen gebruik je later voor elke warmtewisselaar, destillatiekolom, koelinstallatie of bioreactor.
+Al die vragen worden beantwoord door de \emph{thermodynamica}, de leer van hoe energie wordt opgeslagen, uitgewisseld en omgezet. Het bijzondere is dat je daarvoor de individuele moleculen niet hoeft te meten. Een handvol macroscopische grootheden, zoals temperatuur, druk, volume en samenstelling, volstaat om het gedrag van een installatie met $10^{30}$ moleculen nauwkeurig te voorspellen. In dit hoofdstuk bouwen we die begrippen stap voor stap op, en we keren telkens terug naar de het ammonialproces om ze toe te passen. Dezelfde begrippen gebruik je later voor elke warmtewisselaar, destillatiekolom, koelinstallatie of bioreactor.
 
 \section{Het thermodynamisch systeem}
 \label{sec:systeem}
 
 Elke analyse begint met het afbakenen van het \emph{systeem}: het deel van de werkelijkheid dat je bestudeert. Alles daarbuiten is de \emph{omgeving}, en de scheiding tussen beide is de \emph{systeemgrens}. Die keuze lijkt triviaal, maar alle massa- en energiebalansen hangen ervan af. Neem de compressor uit figuur~\ref{fig:ammoniakfabriek}. Kies je enkel de compressor als systeem, dan stroomt er gas in en uit, komt er mechanische arbeid binnen via de as en gaat er wat warmte naar buiten. Neem je de elektromotor mee in het systeem, dan verdwijnt de asarbeid uit de balans en komt er elektrische energie voor in de plaats. Beide beschrijvingen zijn juist, zolang je de gekozen grens consequent volhoudt.
 
-Systemen worden ingedeeld volgens wat de grens mag oversteken (figuur~\ref{fig:systemen}). Een \emph{open systeem} wisselt massa en energie uit met de omgeving. Bijna elk industrieel toestel is open: de compressor, de reactor en de condensor van de ammoniakfabriek, maar ook pompen, warmtewisselaars en kolommen. Omdat de stromen energie meevoeren, zullen we daarvoor een nieuwe grootheid nodig hebben, de \emph{enthalpie} (\S\ref{sec:enthalpie}). Een \emph{gesloten systeem} wisselt geen massa uit, wel warmte en arbeid. Het schoolvoorbeeld is een gas in een cilinder met een zuiger. Omdat er geen massa over de grens gaat, zijn de basiswetten daar het eenvoudigst, en daarom leiden we ze eerst voor gesloten systemen af.
+Systemen worden ingedeeld volgens wat de grens mag oversteken (figuur~\ref{fig:systemen}). Een \emph{open systeem} wisselt massa en energie uit met de omgeving. Bijna elk industrieel toestel is open: de compressor, de reactor en de condensor van de ammoniakfabriek, maar ook pompen, warmtewisselaars en kolommen. Omdat de stromen energie meevoeren, zullen we daarvoor een nieuwe grootheid nodig hebben, de \emph{enthalpie} (\S\ref{sec:enthalpie}). Een \emph{gesloten systeem} wisselt geen massa uit, wel warmte en arbeid. Het schoolvoorbeeld is een gas in een cilinder met een zuiger. Omdat er geen massa over de grens gaat, zijn de basiswetten daar het eenvoudigst, en daarom leiden we ze eerst voor gesloten systemen af. Laat de grens geen warmte door ($Q = 0$), dan noemen we het systeem \emph{adiabatisch}. Dat gebeurt bij goede isolatie, maar ook wanneer een proces zo snel verloopt dat er geen tijd is voor warmte-uitwisseling. Een gaspakketje doorloopt een compressor in een fractie van een seconde, en een katalysatorbed in de ammoniakreactor is zo groot en zo goed ge\"isoleerd dat de reactiewarmte niet naar buiten kan. In beide gevallen blijft de energie in het gas en stijgt de temperatuur, zoals we in \S\ref{sec:compressor} en \S\ref{sec:warmte-effecten} zullen berekenen. Adiabatisch zegt enkel iets over warmte: een adiabatisch systeem kan zowel open als gesloten zijn. Een \emph{ge\"isoleerd systeem}, ten slotte, wisselt helemaal niets uit. Een thermosfles of een calorimeter benadert het; het universum als geheel is het enige echte voorbeeld.
 
 \begin{figure}[htb]
     \centering
@@ -43,8 +42,6 @@ Systemen worden ingedeeld volgens wat de grens mag oversteken (figuur~\ref{fig:s
     \caption{Open, gesloten, adiabatisch en ge\"isoleerd systeem. Een open systeem wisselt massa en energie uit, een gesloten systeem enkel energie (warmte $Q$ en arbeid $W$), een adiabatisch systeem enkel arbeid, een ge\"isoleerd systeem niets.}
     \label{fig:systemen}
 \end{figure}
-
-Laat de grens geen warmte door ($Q = 0$), dan noemen we het systeem \emph{adiabatisch}. Dat gebeurt bij goede isolatie, maar ook wanneer een proces zo snel verloopt dat er geen tijd is voor warmte-uitwisseling. Een gaspakketje doorloopt een compressor in een fractie van een seconde, en een katalysatorbed in de ammoniakreactor is zo groot en zo goed ge\"isoleerd dat de reactiewarmte niet naar buiten kan. In beide gevallen blijft de energie in het gas en stijgt de temperatuur, zoals we in \S\ref{sec:compressor} en \S\ref{sec:warmte-effecten} zullen berekenen. Adiabatisch zegt enkel iets over warmte: een adiabatisch systeem kan zowel open als gesloten zijn. Een \emph{ge\"isoleerd systeem}, ten slotte, wisselt helemaal niets uit. Een thermosfles of een calorimeter benadert het; het universum als geheel is het enige echte voorbeeld.
 
 \section{Thermodynamisch evenwicht}
 
@@ -70,17 +67,17 @@ Een \emph{intensieve grootheid} hangt niet af van de grootte: temperatuur $T$, d
 
 \subsection{Temperatuur en druk}
 
-Twee toestandsvariabelen komen in elke berekening terug en verdienen een woordje uitleg: temperatuur en druk.
+Twee toestandsvariabelen komen in elke berekening terug en verdienen extra aandacht: temperatuur en druk.
 
-\paragraph{Temperatuur.} De temperatuur is de grootheid die gelijk is voor twee systemen in thermisch evenwicht. Een thermometer steunt op de nulde hoofdwet: hij komt in evenwicht met het voorwerp en toont daarna zijn eigen temperatuur, bijvoorbeeld via de uitzetting van een vloeistof of de weerstand van een draad.
+\paragraph{Temperatuur.} De temperatuur is de grootheid die gelijk is voor twee systemen die in thermisch evenwicht zijn met elkaar. Een thermometer steunt op de nulde hoofdwet: hij komt in evenwicht met het voorwerp en toont daarna zijn eigen temperatuur, bijvoorbeeld via de uitzetting van een vloeistof of de weerstand van een draad.
 
 De celsiusschaal legt haar nulpunt willekeurig bij smeltend ijs. In de thermodynamica rekenen we altijd met de \emph{absolute} of \emph{kelvinschaal}:
 \begin{equation}
 T/\si{\kelvin} = t/\si{\celsius} + 273.15 .
 \end{equation}
-Een graad kelvin is even groot als een graad celsius; enkel het nulpunt verschilt. Dat het absolute nulpunt bij \SI{-273.15}{\celsius} ligt, is geen afspraak maar een meetresultaat, dat we in \S\ref{sec:ideale-gaswet} uit het gedrag van gassen afleiden. Een temperatuur\emph{verschil} is in kelvin en in graden celsius hetzelfde getal; in een formule zoals $pV = nRT$ moet $T$ wel altijd in kelvin staan.
+Een graad kelvin is even groot als een graad celsius; enkel het nulpunt verschilt. Dat het absolute nulpunt bij \SI{-273.15}{\celsius} ligt, is geen afspraak maar een meetresultaat, dat we in \S\ref{sec:ideale-gaswet} uit het gedrag van gassen afleiden. Een temperatuur\emph{verschil} is in kelvin en in graden celsius hetzelfde getal; in een formule zoals $pV = nRT$ moet $T$ echter wel altijd in kelvin uitgedrukt worden.
 
-\paragraph{Druk.} Druk is kracht per oppervlakte, $p = F/A$, met als SI-eenheid de pascal, $\SI{1}{\pascal} = \SI{1}{\newton\per\metre\squared}$. Dat is een kleine eenheid; in de praktijk gebruik je de bar ($\SI{1}{\bar} = \SI{e5}{\pascal}$) en soms de atmosfeer ($\SI{1}{atm} = \SI{1.01325}{\bar}$). In een gas ontstaat de druk door de botsingen van de moleculen tegen de wand; hoe dat precies tot $pV = nRT$ leidt, zie je in \S\ref{sec:kinetische-gastheorie}.
+\paragraph{Druk.} Druk is kracht per oppervlakte, $p = F/A$, met als SI-eenheid de pascal, $\SI{1}{\pascal} = \SI{1}{\newton\per\metre\squared}$. Dat is een kleine eenheid; in de praktijk gebruik je eerder de eenheid bar ($\SI{1}{\bar} = \SI{e5}{\pascal}$) en soms de atmosfeer ($\SI{1}{atm} = \SI{1.01325}{\bar}$). In een gas ontstaat de druk door de botsingen van de moleculen tegen de wand; hoe dat precies tot $pV = nRT$ leidt, zie je in \S\ref{sec:kinetische-gastheorie}.
 
 Let op het onderscheid tussen \emph{absolute druk} en \emph{overdruk}. Een manometer op een fietsband of een gasfles meet meestal het verschil met de buitenlucht. Toont de bandenpomp \SI{2.2}{\bar}, dan is de absolute druk in de band ongeveer $2.2 + 1.0 = \SI{3.2}{\bar}$. In de industrie schrijft men daarom vaak barg (\emph{gauge}, overdruk) of bara (absoluut). Thermodynamische formules gebruiken altijd de absolute druk.
 
@@ -107,7 +104,7 @@ De reactor van de ammoniakfabriek staat op \SI{200}{\bar} en ongeveer \SI{450}{\
 \emph{Schat eerst zelf:} reken met $pV = nRT$. Zit er in werkelijkheid meer of minder gas in? Denk aan wat er gebeurt als moleculen zo dicht op elkaar zitten.
 \end{casus}
 
-Toestandsvariabelen zijn niet onafhankelijk: een \emph{toestandsvergelijking} verbindt ze. De eenvoudigste is de ideale gaswet. We bekijken eerst waarom ze werkt, dan wanneer ze faalt, en ten slotte hoe je dat corrigeert. Je zal in je verdere opleiding overal gassen tegenkomen, van perslucht tot stoom en koelmiddel, en dit is de plaats waar je leert inschatten hoe ver je met $pV = nRT$ komt.
+Toestandsvariabelen zijn niet onafhankelijk: een \emph{toestandsvergelijking} verbindt ze. De eenvoudigste is de ideale gaswet. We bekijken eerst waarom ze werkt, dan wanneer ze faalt, en ten slotte hoe je dat corrigeert. Je zal in je verdere opleiding overal gassen tegenkomen, van perslucht tot stoom en koelmiddel. Het is dus belangrijk dat je kan inschatten wanneer $pV = nRT$ mag gebruikt worden.
 
 \subsection{De ideale gaswet: drie experimentele wetten}
 \label{sec:ideale-gaswet}
@@ -120,7 +117,7 @@ pV = \text{constant} \qquad (\text{vaste } n \text{ en } T).
 \end{equation}
 Zet je de druk uit tegen $1/V$, dan krijg je een rechte door de oorsprong (figuur~\ref{fig:gaswetten}a). Bij een hogere temperatuur is de helling groter: hetzelfde gas in hetzelfde volume oefent dan een grotere druk uit. Je merkt de wet van Boyle wanneer je het uiteinde van een fietspomp dichthoudt en de zuiger induwt: halveer je het volume, dan voel je de tegendruk verdubbelen.
 
-\paragraph{Wet van Charles en Gay-Lussac (1787--1802): volume en temperatuur bij vaste druk.} Verwarm je een gas in een cilinder met een vrij bewegende zuiger, zodat de druk constant blijft, dan zet het uit. Het volume blijkt \emph{lineair} toe te nemen met de temperatuur in graden celsius (figuur~\ref{fig:gaswetten}b). De opmerkelijke vaststelling komt wanneer je die rechten naar lagere temperaturen doortrekt: voor elk gas en elke hoeveelheid snijden ze de temperatuuras in hetzelfde punt, bij \SI{-273.15}{\celsius}. Daar zou het volume nul worden. Een negatief volume bestaat niet, dus kan geen enkele temperatuur lager zijn: dat punt is het \emph{absolute nulpunt}. Kies je het als nulpunt van een nieuwe temperatuurschaal, de kelvinschaal, dan wordt het verband een eenvoudige evenredigheid:
+\paragraph{Wet van Charles en Gay-Lussac (1787--1802): volume en temperatuur bij vaste druk.} Verwarm je een gas in een cilinder met een vrij bewegende zuiger, zodat de druk constant blijft, dan zet het uit. Het volume blijkt \emph{lineair} toe te nemen met de temperatuur in graden celsius (figuur~\ref{fig:gaswetten}b). De opmerkelijke vaststelling komt wanneer je die rechten naar lagere temperaturen doortrekt: voor elk gas en elke hoeveelheid snijden ze de temperatuuras in hetzelfde punt, bij \SI{-273.15}{\celsius}. Daar zou het volume nul worden. Een negatief volume bestaat niet, dus kan geen enkele temperatuur lager zijn: dat punt is het \emph{absolute nulpunt}. Kies je het als nulpunt van een temperatuurschaal, de kelvinschaal, dan wordt het verband een eenvoudige evenredigheid:
 \begin{equation}
 V \propto T \qquad (\text{vaste } n \text{ en } p).
 \end{equation}
@@ -138,7 +135,7 @@ Een echt gas condenseert natuurlijk lang voor het zo koud is; de extrapolatie is
 V \propto n \qquad (\text{vaste } p \text{ en } T).
 \end{equation}
 
-\paragraph{Samenvoegen tot \'e\'en wet.} De drie wetten zeggen elk iets over \'e\'en paar variabelen. We combineren ze in drie stappen.
+\paragraph{Samenvoegen tot \'e\'en wet.} De drie wetten afzonderlijk zeggen elk iets over \'e\'en paar variabelen. We combineren ze in drie stappen.
 \begin{enumerate}
 \item Boyle en Charles samen: $V$ is evenredig met $T$ en omgekeerd evenredig met $p$, dus $V \propto T/p$, of $pV/T$ is constant voor een vaste hoeveelheid gas.
 \item Avogadro: die constante is evenredig met de hoeveelheid stof, dus $pV/T = n \times (\text{een constante})$.
@@ -148,20 +145,18 @@ Het resultaat is de \emph{ideale gaswet}:
 \begin{equation}
 \boxed{pV = nRT}
 \end{equation}
-met $R = \SI{8.314}{\joule\per\mole\per\kelvin}$ (in SI-eenheden; met bar en liter wordt dat \SI{0.08314}{\litre\bar\per\mole\per\kelvin}). Controleer daarom altijd of je eenheden bij de gekozen waarde van $R$ passen. Een handig ijkpunt: \'e\'en mol ideaal gas neemt bij \SI{0}{\celsius} en \SI{1}{\bar} \SI{22.7}{\litre} in, bij \SI{25}{\celsius} \SI{24.8}{\litre}.
+met $R = \SI{8.314}{\joule\per\mole\per\kelvin}$ (in SI-eenheden; met bar en liter wordt dat \SI{0.08314}{\litre\bar\per\mole\per\kelvin}). Controleer daarom altijd of je eenheden bij de gekozen waarde van $R$ passen. Een handig ijkpunt: \'e\'en mol ideaal gas neemt bij \SI{0}{\celsius} en \SI{1}{\bar} \SI{22.7}{\litre} in, bij \SI{25}{\celsius} is dat \SI{24.8}{\litre}.
 
-De ideale gaswet is een \emph{limietwet}. De metingen van Boyle en Charles gebeurden bij lage druk, en hoe nauwkeuriger men later mat, hoe duidelijker bleek dat echte gassen er een beetje van afwijken. In de limiet $p \to 0$ voldoet elk gas er wel exact aan, en elke betere toestandsvergelijking moet in die limiet tot $pV = nRT$ herleiden. Waarom gassen zich zo eenvoudig gedragen, en wanneer dat ophoudt, verklaart de kinetische gastheorie.
+De ideale gaswet is een \emph{limietwet}. De metingen van Boyle en Charles gebeurden bij lage druk, en hoe nauwkeuriger men nadien mat, hoe duidelijker bleek dat echte gassen er een beetje van afwijken. In de limiet $p \to 0$ voldoet elk gas er wel exact aan, en elke betere toestandsvergelijking moet in die limiet tot $pV = nRT$ herleiden.
 
-\subsection{De ideale gaswet vanuit de moleculen: kinetische gastheorie}
+\subsection{Kinetische gastheorie}
 \label{sec:kinetische-gastheorie}
 
-De ideale gaswet werd experimenteel gevonden, maar ze laat zich ook afleiden uit een eenvoudig beeld van bewegende moleculen. Die afleiding is de moeite waard: ze toont wat druk en temperatuur op moleculair niveau \emph{betekenen}.
-
-We maken drie aannames: 
+De ideale gaswet werd experimenteel gevonden, maar ze laat zich ook afleiden uit een eenvoudig beeld van bewegende moleculen. Die afleiding is interessant omdat ze toont wat druk en temperatuur op moleculair niveau \emph{betekenen}. We maken drie aannames: 
 \begin{enumerate}
     \item Het gas bestaat uit $N$ moleculen met massa $m$ die vrij en willekeurig door elkaar bewegen.
     \item De moleculen zelf nemen geen volume in.
-    \item Er werken geen krachten tussen de moleculen; ze botsen enkel elastisch tegen de wand.
+    \item Onderling oefenen de moleculen geen kracht uit op elkaar; ze botsen enkel elastisch tegen de wand.
 \end{enumerate}
 
 De afleiding verloopt in drie stappen (figuur~\ref{fig:kmt-botsing}).
@@ -173,24 +168,21 @@ De afleiding verloopt in drie stappen (figuur~\ref{fig:kmt-botsing}).
     \label{fig:kmt-botsing}
 \end{figure}
 
-\textbf{Stap 1: \'e\'en botsing.} Een molecule met snelheidscomponent $v_x$ botst elastisch tegen de wand loodrecht op $x$. Alleen $v_x$ keert om; $v_y$ en $v_z$ blijven gelijk. De impuls in de $x$-richting gaat van $+mv_x$ naar $-mv_x$, dus de wand krijgt een stoot $2mv_x$.
+\textbf{Stap 1: \'e\'en botsing.} Een molecule met snelheidscomponent $v_x$ botst elastisch tegen de wand loodrecht op $x$. Alleen $v_x$ keert om; $v_y$ en $v_z$ blijven gelijk. De impuls in de $x$-richting gaat van $+mv_x$ naar $-mv_x$, dus de wand krijgt een impulsverandering $2mv_x$.
 
-\textbf{Stap 2: hoe vaak?} Na de botsing moet de molecule naar de overkant en terug, een afstand $2L$. Dat duurt $2L/v_x$, dus ze botst $v_x/(2L)$ keer per seconde tegen dezelfde wand. De gemiddelde kracht van deze ene molecule is stoot maal frequentie:
+\textbf{Stap 2: aantal botsingen} Na de botsing moet de molecule naar de overkant en terug, een totale afstand $2L$. De volledige afstand kan afgelegd worden in een tijd $2L/v_x$, dus ze botst $v_x/(2L)$ keer per seconde tegen dezelfde wand. De gemiddelde kracht van deze ene molecule is impulsverandering maal frequentie:
 \[
 F_1 = 2mv_x \cdot \frac{v_x}{2L} = \frac{m v_x^2}{L}.
 \]
-Merk op dat $v_x$ hier \emph{twee keer} meetelt: een snellere molecule botst harder \'en vaker. Daarom verschijnt het kwadraat.
+Merk op dat $v_x$ hier \emph{twee keer} in de formule voorkomt: een snellere molecule botst harder \'en vaker. Daarom verschijnt het kwadraat.
 
-\textbf{Stap 3: alle moleculen samen.} Niet alle moleculen zijn even snel: sommige hebben een grote $v_x$, andere een kleine. We tellen de krachten van alle $N$ moleculen op en delen door de wandoppervlakte $L^2$. Met $L^3 = V$ wordt dat
+\textbf{Stap 3: alle moleculen samen.} Niet alle moleculen zijn even snel: sommige hebben een grotere $v_x$, andere een kleinere. We tellen de krachten van alle $N$ moleculen op en delen door de wandoppervlakte $A$. Met $AL = V$, het volume, wordt dat
 \[
-p = \frac{Nm\langle v_x^2\rangle}{V},
+p = N\frac{m\langle v_x^2\rangle}{V},
 \]
 met $\langle v_x^2\rangle$ het gemiddelde van $v_x^2$ over alle moleculen.
 
-\paragraph{Waarom $\langle v^2\rangle$ en niet de gemiddelde snelheid?}
-Je zou kunnen proberen te rekenen met \'e\'en ``gemiddelde'' snelheid, maar dat werkt niet. Het gemiddelde van $v_x$ zelf is nul: er bewegen evenveel moleculen naar links als naar rechts. Toch oefenen ze allemaal druk uit, elk op de wand waar ze naartoe vliegen. Wat telt is $v_x^2$, en dat is altijd positief. Het gemiddelde van een kwadraat is bovendien niet het kwadraat van een gemiddelde: wie $\langle v_x^2\rangle$ vervangt door $\langle |v_x|\rangle^2$, onderschat de druk, omdat de snelle moleculen in het kwadraat zwaarder doorwegen.
-
-Rest nog de stap van $v_x$ naar de volledige snelheid. Voor elke molecule is $v^2 = v_x^2 + v_y^2 + v_z^2$ (Pythagoras). In een gas is geen enkele richting bevoordeeld (het gas is \emph{isotroop}), zodat de drie gemiddelden gelijk zijn: $\langle v_x^2\rangle = \langle v_y^2\rangle = \langle v_z^2\rangle = \tfrac{1}{3}\langle v^2\rangle$. Dus
+Rest nog de stap van $v_x$ naar de totale snelheid. Voor elke molecule is $v^2 = v_x^2 + v_y^2 + v_z^2$. In een gas is geen enkele richting bevoordeeld (het gas is \emph{isotroop}), zodat de drie gemiddelden gelijk zijn: $\langle v_x^2\rangle = \langle v_y^2\rangle = \langle v_z^2\rangle = \tfrac{1}{3}\langle v^2\rangle$. Dus
 \begin{equation}
 pV = \tfrac{1}{3}\,N m \langle v^2\rangle .
 \label{eq:kmt-druk}
@@ -198,13 +190,14 @@ pV = \tfrac{1}{3}\,N m \langle v^2\rangle .
 Druk is dus niets anders dan het gevolg van ontelbare kleine botsingen tegen de wand.
 
 Vergelijken we dit met $pV = nRT$, dan volgt met $Nm = nM$ (molaire massa $M$):
+
 \begin{equation}
 \boxed{\tfrac{1}{2}M\langle v^2\rangle = \tfrac{3}{2}RT}
 \qquad\text{of}\qquad
 \boxed{v_\mathrm{rms} = \sqrt{\langle v^2\rangle} = \sqrt{\frac{3RT}{M}}}
 \label{eq:vrms}
 \end{equation}
-De wortel uit het gemiddelde kwadraat heet de \emph{rms-snelheid} (root mean square). Ze is iets groter dan de gemiddelde snelheid $\bar v = \sqrt{8RT/\pi M}$, die we in hoofdstuk~\ref{ch:kinetiek} gebruiken voor botsingen tussen moleculen: $\bar v = 0.92\,v_\mathrm{rms}$. Voor de druk en de energie is $v_\mathrm{rms}$ de juiste grootheid, omdat beide met $v^2$ gaan. De temperatuur is dus een rechtstreekse maat voor de gemiddelde kinetische energie van de moleculen: $\tfrac{3}{2}RT$ per mol, of $\tfrac{3}{2}k_\mathrm{B}T$ per molecule. Voor een \'e\'enatomig ideaal gas is dat meteen de volledige interne energie, $U_\mathrm{m} = \tfrac{3}{2}RT$, zodat $C_{V,\mathrm{m}} = \tfrac{3}{2}R$ (zie \S~\ref{sec:warmtecapaciteiten}).
+De wortel uit het gemiddelde kwadraat heet de \emph{rms-snelheid} (root mean square). Ze is iets groter dan de gemiddelde snelheid $\bar v = \sqrt{8RT/\pi M}$, die we in hoofdstuk~\ref{ch:kinetiek} gebruiken voor botsingen tussen moleculen: $\bar v = 0.92\,v_\mathrm{rms}$. Voor de druk en de energie is $v_\mathrm{rms}$ de juiste grootheid, omdat beide met $v^2$ gaan. De temperatuur is dus een rechtstreekse maat voor de gemiddelde kinetische energie van de moleculen: $\tfrac{3}{2}RT$ per mol, of $\tfrac{3}{2}k_\mathrm{B}T$ per molecule. $k_\mathrm{B}$ is de Boltzmann constante en is gelijk aan $R/N_A$ (\SI{1.380e-23}{\joule\per\kelvin}). Voor een \'e\'enatomig ideaal gas is dat meteen de volledige interne energie, $U_\mathrm{m} = \tfrac{3}{2}RT$, zodat $C_{V,\mathrm{m}} = \tfrac{3}{2}R$ (zie \S~\ref{sec:warmtecapaciteiten}).
 
 \begin{voorbeeld}{Hoe snel bewegen luchtmoleculen?}
 Voor stikstof bij \SI{25}{\celsius} ($M = \SI{0.028}{\kilo\gram\per\mole}$):
@@ -230,7 +223,7 @@ Wanneer een gas door een zeer klein gaatje ontsnapt (\emph{effusie}), is de snel
 
 \subsection{Afwijkingen van ideaal gedrag}
 
-Bij hoge druk en lage temperatuur gaan aannames (2) en (3) niet meer op. Dat blijkt uit drie soorten metingen, die elk een ander aspect van het re\"ele gas blootleggen.
+Bij hoge druk en lage temperatuur gaan aannames (2) en (3) van de ideale gaswet niet meer op. Dat blijkt uit drie soorten metingen, die elk een ander aspect van het re\"ele gas blootleggen.
 
 \paragraph{Eerste waarneming: $pV$ is niet constant.} Regnault (1845) en later Amagat (1870--1890) herhaalden de proef van Boyle met veel grotere nauwkeurigheid en tot drukken van \SI{3000}{\bar}. Ze maten het product $pV$ bij constante temperatuur. Voor een ideaal gas blijft dat constant, hoe hoog de druk ook wordt. Voor echte gassen daalt $pV$ eerst wat bij stijgende druk, en stijgt het bij nog hogere druk sterk. Vergelijk je beide panelen van figuur~\ref{fig:Boyle}, dan zie je hoe groot de afwijking voor \ce{CO2} wordt: bij \SI{20}{\celsius} en \SI{0.5}{\litre\per\mole} voorspelt de ideale gaswet \SI{48.7}{\bar}, terwijl de werkelijke druk ongeveer \SI{37}{\bar} is, bijna een kwart lager. Voor stikstof bij kamertemperatuur blijft de afwijking onder \SI{10}{\bar} kleiner dan \SI{1}{\percent}, maar bij enkele honderden bar loopt ze op tot tientallen procenten. Precies in dat gebied werkt de ammoniakreactor.
 
@@ -257,18 +250,18 @@ Dat effect is geen curiositeit. Je voelt het wanneer je een duikfles of een pers
 \subsection{De vergelijking van Van der Waals}
 \label{sec:vdw-afleiding}
 
-Aannames (2) en (3) uit de ideale gaswet zijn niet exact: moleculen hebben wel een eigen volume en trekken elkaar wel aan. In 1873 corrigeerde Johannes Diderik van der Waals de ideale gaswet voor beide effecten, niet met een empirische fit maar vanuit hun fysische oorsprong. Hij verkreeg hiervoor de  Nobelprijs in 1910. Hieronder bespreken we zijn redenering in drie stappen.
+Uit deze bovenstaande waarnemingen was duidelijk dat de ideale gaswet niet exact is en dat komt voornamelijk doordat moleculen wel een eigen volume hebben en elkaar wal aantrekken. In 1873 corrigeerde Johannes Diderik van der Waals de ideale gaswet voor beide effecten, niet met een empirische fit maar vanuit hun fysische oorsprong. Hij verkreeg hiervoor de  Nobelprijs in 1910. Hieronder bespreken we zijn redenering in drie stappen.
 
 \subsubsection{Stap 1: het uitgesloten volume}
 
 \begin{figure}[htb]
     \centering
-    \includegraphics[width=0.6\linewidth]{Figuren/vdw_uitgesloten}
+    \includegraphics[width=0.8\linewidth]{Figuren/vdw_uitgesloten}
     \caption{Het uitgesloten volume. Rond molecule A ligt een bol met straal $2r$ waarin het middelpunt van B niet kan komen; dat volume is niet beschikbaar voor de beweging.}
     \label{fig:vdw-uitgesloten}
 \end{figure}
 
-Moleculen zijn geen puntmassa's (figuur~\ref{fig:vdw-uitgesloten}). Twee harde bollen met straal $r$ kunnen elkaars middelpunt niet dichter naderen dan $2r$. Rond elke molecule ligt dus een uitgesloten bol met volume $\tfrac{4}{3}\pi(2r)^3 = 8\cdot\tfrac{4}{3}\pi r^3$. Die bol is geen eigenschap van A alleen, maar van het paar A--B: hij beschrijft hoe dicht die twee elkaar kunnen naderen. Per molecule rekenen we hem dus maar half aan, zodat per molecule $4\cdot\tfrac{4}{3}\pi r^3$ is uitgesloten. Per mol is dat het \emph{co-volume} gelijk aan:
+Moleculen zijn geen puntmassa's (figuur~\ref{fig:vdw-uitgesloten}). Twee harde bollen met straal $r$ kunnen elkaars middelpunt niet dichter naderen dan $2r$. Rond elke molecule ligt dus een uitgesloten bol met volume $\tfrac{4}{3}\pi(2r)^3 = 8\cdot\tfrac{4}{3}\pi r^3$. Die bol is geen eigenschap van A alleen, maar van het paar A--B: hij beschrijft hoe dicht die twee elkaar kunnen naderen. Per molecule rekenen we hem dus maar half aan, zodat per molecule $4\cdot\tfrac{4}{3}\pi r^3$ is uitgesloten. Per mol is dat het \emph{co-volume} en is gelijk aan:
 \begin{equation*}
 b = 4 N_\mathrm{A} \cdot \tfrac{4}{3}\pi r^3 
 \end{equation*}
@@ -282,7 +275,7 @@ p(V - nb) = nRT.
 
 \begin{figure}[htb]
     \centering
-    \includegraphics[width=0.65\linewidth]{Figuren/vdw_aantrekking}
+    \includegraphics[width=0.8\linewidth]{Figuren/vdw_aantrekking}
     \caption{De aantrekking tussen moleculen. Een molecule in het midden van het gas wordt in alle richtingen even sterk aangetrokken, een molecule aan de wand enkel naar binnen. Ze botst daardoor zachter tegen de wand.}
     \label{fig:vdw-aantrekking}
 \end{figure}
@@ -306,8 +299,7 @@ Vervang in de ideale gaswet $p_{\mathrm{ideaal}} \to p + a n^2/V^2$ en $V_{\math
 \boxed{\;\left(p + \frac{a}{V_m^2}\right)(V_m - b) = RT\;}
 \label{eq:vdw}
 \end{equation}
-
-De parameters $a$ en $b$ zijn stofconstanten: je hoeft ze niet zelf te bepalen, maar zoekt ze op in tabellen. Tabel~\ref{tab:vdw-kort} geeft ze voor enkele veelgebruikte gassen; tabel~\ref{tab:kritiek} in bijlage~\ref{ch:tabellen} bevat een uitgebreidere lijst. De waarden tonen het fysische beeld van hierboven: kleine, apolaire moleculen (He, \ce{H2}) hebben een kleine $a$, polaire moleculen (\ce{NH3}, \ce{H2O}) en grotere moleculen (\ce{CO2}) een grote. De parameter $b$ volgt de grootte van de molecule.
+De parameters $a$ en $b$ zijn stofconstanten en terug te vinden in tabellen. Tabel~\ref{tab:vdw-kort} geeft ze voor enkele veelgebruikte gassen; tabel~\ref{tab:kritiek} in bijlage~\ref{ch:tabellen} bevat een uitgebreidere lijst. De waarden tonen het fysische beeld van hierboven: kleine, apolaire moleculen (He, \ce{H2}) hebben een kleine $a$, polaire moleculen (\ce{NH3}, \ce{H2O}) en grotere moleculen (\ce{CO2}) een grote. De parameter $b$ volgt de grootte van de molecule.
 
 \begin{table}[htb]
 \centering
@@ -365,7 +357,7 @@ V_{m,c} = 3b, \qquad T_c = \frac{8a}{27Rb}, \qquad p_c = \frac{a}{27b^2}
 a = \frac{27 R^2 T_c^2}{64 p_c}, \qquad b = \frac{R T_c}{8 p_c}.
 \label{eq:vdw-ab}
 \end{equation}
-Zo bepaalt men $a$ en $b$ ook in de praktijk: de kritieke temperatuur en druk zijn nauwkeurig meetbaar, en daaruit volgen de parameters. Je kan het model ook toetsen. Volgens Van der Waals is de compressibiliteitsfactor in het kritiek punt $p_cV_{m,c}/(RT_c) = 3/8 = 0.375$, voor elk gas. Gemeten waarden liggen voor de meeste gassen tussen 0.27 en 0.30: de vergelijking vangt het kritiek punt kwalitatief, maar niet exact. Dat is een van de redenen waarom men in de praktijk betere toestandsvergelijkingen gebruikt (\S\ref{sec:andere-toestandsvgl}).
+Zo bepaalt men $a$ en $b$ ook in de praktijk: de kritieke temperatuur en druk zijn nauwkeurig meetbaar, en daaruit volgen de parameters. Je kan het model ook toetsen.
 
 \begin{voorbeeld}{$a$ en $b$ voor $\mathrm{CO_2}$ uit het kritiek punt}
 Met $T_c = \SI{304.2}{\kelvin}$ en $p_c = \SI{73.8}{\bar}$ (tabel~\ref{tab:kritiek}):
@@ -377,6 +369,7 @@ Dit zijn precies de waarden van tabel~\ref{tab:vdw-kort}: zo zijn die tabelwaard
 \end{voorbeeld}
 
 \subsection{De compressibiliteitsfactor}
+\label{sec:Z}
 
 De afwijking wordt gemeten met de \emph{compressibiliteitsfactor}
 \begin{equation}
@@ -437,7 +430,7 @@ Ook in het kritiek punt kan je $Z$ berekenen. Van der Waals voorspelt voor elk g
 \[
 Z_c = \frac{p_c V_{m,c}}{RT_c} = \frac{3}{8} = 0.375.
 \]
-Gemeten waarden liggen lager en verschillen van stof tot stof: 0.301 (He), 0.290 (\ce{N2}), 0.274 (\ce{CO2}), 0.242 (\ce{NH3}) en 0.229 (\ce{H2O}) (tabel~\ref{tab:kritiek}). Van der Waals is dus kwalitatief juist, maar kwantitatief beperkt, vooral voor polaire stoffen.
+Gemeten waarden liggen lager en verschillen van stof tot stof: 0.301 (He), 0.290 (\ce{N2}), 0.274 (\ce{CO2}), 0.242 (\ce{NH3}) en 0.229 (\ce{H2O}) (tabel~\ref{tab:kritiek}). Van der Waals is dus kwalitatief juist, maar kwantitatief beperkt, vooral voor polaire stoffen. Dat is een van de redenen waarom men in de praktijk betere toestandsvergelijkingen gebruikt (\S\ref{sec:andere-toestandsvgl}).
 
 Zet je $Z$ uit tegen de \emph{gereduceerde druk} $p_r = p/p_c$ bij een vaste \emph{gereduceerde temperatuur} $T_r = T/T_c$, dan vallen de curves van heel verschillende gassen nagenoeg samen (figuur~\ref{fig:compchart}). Dit is de \emph{wet van de corresponderende toestanden}. Ingenieurs gebruiken zulke algemene compressibiliteitskaarten wanneer geen specifieke toestandsvergelijking beschikbaar is.
 
@@ -518,8 +511,6 @@ De viriaalvergelijking is vooral een \emph{fitvergelijking}. Ze vertrekt niet va
 \]
 
 \emph{Besluit.} Er zit \SI{5}{\percent} minder gas in de reactor dan de ideale gaswet voorspelt. De moleculen nemen zelf plaats in, en bij deze hoge temperatuur is hun onderlinge aantrekking te zwak om dat te compenseren ($Z > 1$). Na de compressor, bij \SI{40}{\celsius}, is de afwijking groter ($Z = 1.07$), en in een waterstoftank bij \SI{700}{\bar} loopt ze op tot \SI{50}{\percent}. Wie een reactor of een opslagtank dimensioneert, moet $Z$ dus kennen.
-
-\emph{Volgende vraag.} Om het gas op \SI{200}{\bar} te krijgen, moet een compressor het samenpersen. Daarbij wisselt het gas energie uit met zijn omgeving. Op welke manieren kan dat?
 \end{casusuitgewerkt}
 
 \section{Warmte en arbeid}
@@ -543,7 +534,7 @@ Tijdens compressie, expansie, opwarming of afkoeling wisselt een systeem energie
 
 \emph{Warmte} is energieoverdracht die enkel door een temperatuurverschil wordt gedreven. De snelle moleculen van een warme wand stoten tegen de tragere gasmoleculen, die daarna in willekeurige richtingen sneller bewegen. Die wanorde maakt dat warmte niet volledig in arbeid kan worden omgezet; dat is het onderwerp van hoofdstuk~\ref{ch:spontaniteit}.
 
-In chemische processen is de belangrijkste vorm van arbeid de \emph{volumearbeid}, verricht wanneer het volume verandert tegen een uitwendige druk:
+In chemische processen is de belangrijkste vorm van arbeid de \emph{volume-arbeid}, verricht wanneer het volume verandert tegen een uitwendige druk:
 \begin{equation}
 \boxed{\;\delta W = -p_{\text{ext}}\,\dd V\;}
 \end{equation}
@@ -554,9 +545,11 @@ We beschouwen energie die het systeem \emph{ontvangt} als positief. Bij expansie
 \[
 W = -\int_{V_1}^{V_2} \frac{nRT}{V}\,\dd V = -nRT \ln\frac{V_2}{V_1} = -(1)(8.314)(300)\ln 10 = -\SI{5.74}{\kilo\joule}.
 \]
-Het gas levert \SI{5.74}{\kilo\joule} arbeid. Laat je het gas in \'e\'en ruk expanderen tegen de constante einddruk $p_\text{ext} = nRT/V_2 = \SI{2.49}{\bar}$, dan is $W = -p_\text{ext}\Delta V = -(2.49\times10^{5})(0.009) = -\SI{2.24}{\kilo\joule}$. Zelfde begin- en eindtoestand, minder dan de helft van de arbeid: arbeid hangt af van de weg.
+Het gas levert \SI{5.74}{\kilo\joule} arbeid. 
 
-Figuur~\ref{fig:arbeid-weg} maakt dat zichtbaar. De arbeid is de oppervlakte onder de weg in het $pV$-diagram. Bij de reversibele expansie volgt de uitwendige druk de gasdruk langs de isotherm, en die oppervlakte is groot. In \'e\'en ruk valt de uitwendige druk meteen naar $p_2$, en het gas duwt de hele weg tegen die lage druk: de oppervlakte is enkel de rechthoek onder $p_2$.
+Laat je het gas in \'e\'en ruk expanderen tegen de constante einddruk $p_\text{ext} = nRT/V_2 = \SI{2.49}{\bar}$, dan is $W = -p_\text{ext}\Delta V = -(2.49\times10^{5})(0.009) = -\SI{2.24}{\kilo\joule}$. 
+
+Ondanks dat er een zelfde begin- en eindtoestand is, is er minder dan de helft van de arbeid geleverd. Zoals eerder gezegd, arbeid hangt af van de weg. Figuur~\ref{fig:arbeid-weg} maakt dat zichtbaar. De arbeid is de oppervlakte onder de weg in het $pV$-diagram. Bij de reversibele expansie volgt de uitwendige druk de gasdruk langs de isotherm, en die oppervlakte is groot. In \'e\'en ruk valt de uitwendige druk meteen naar $p_2$, en het gas duwt de hele weg tegen die lage druk: de oppervlakte is enkel de rechthoek onder $p_2$.
 
 \begin{figure}[H]
     \centering
