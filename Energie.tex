@@ -808,7 +808,7 @@ Het volume is in een compressor moeilijk te meten, de druk wel. Vervang daarom $
 \boxed{\;\frac{T_2}{T_1} = \left(\frac{p_2}{p_1}\right)^{R/C_{p,\mathrm{m}}}\;}
 \label{eq:adiabatische-compressie}
 \end{equation}
-De temperatuurstijging hangt dus enkel af van de \emph{drukverhouding}, niet van de absolute druk. Lucht bestaat uit tweeatomige moleculen met $C_{p,\mathrm{m}} \approx \tfrac{7}{2}R$, zodat $R/C_{p,\mathrm{m}} = 2/7 = 0.286$.
+De temperatuurstijging hangt dus enkel af van de \emph{drukverhouding}, niet van de absolute druk. Voor $C_{p,\mathrm{m}}$ gebruiken we gemeten waarden. Bij kamertemperatuur is $C_{p,\mathrm{m}}$ = \SI{29.1}{\joule\per\mole\per\kelvin} voor lucht en stikstof en \SI{28.8}{\joule\per\mole\per\kelvin} voor waterstof (NIST Chemistry WebBook). Voor lucht is dus $R/C_{p,\mathrm{m}} = 8.314/29.1 = 0.286$. Strikt genomen stijgt $C_{p,\mathrm{m}}$ licht met de temperatuur (figuur~\ref{fig:cp-temperatuur}), maar over het temperatuurgebied van een compressor maakt een constante waarde slechts een fout van enkele procent.
 
 \paragraph{Stap 3: hoe warm?}
 Lucht van \SI{20}{\celsius} wordt van \SI{1}{\bar} naar \SI{8}{\bar} gebracht, een gewone werkplaatsdruk:
@@ -820,36 +820,40 @@ Een re\"ele compressor heeft bovendien wrijving en verliezen, waardoor de lucht 
 \paragraph{Stap 4: hoeveel arbeid?}
 Een compressor is een open systeem. Volgens \S~\ref{sec:enthalpie} is $\dd H = \delta Q + V\,\dd p$; zonder warmte-uitwisseling is de arbeid die de compressor per mol levert dus gelijk aan de enthalpiestijging van het gas:
 \[
-W_\text{adiabatisch} = \Delta H_\mathrm{m} = C_{p,\mathrm{m}}(T_2 - T_1) = \tfrac{7}{2}(8.314)(531 - 293) = \SI{6.92}{\kilo\joule\per\mole}.
+W_\text{adiabatisch} = \Delta H_\mathrm{m} = C_{p,\mathrm{m}}(T_2 - T_1) = (29.1)(531 - 293) = \SI{6.92}{\kilo\joule\per\mole}.
 \]
 Zou je het gas tijdens de compressie perfect koelen (isotherm), dan is $W = \int V\,\dd p = RT\ln(p_2/p_1) = (8.314)(293)\ln 8 = \SI{5.07}{\kilo\joule\per\mole}$. De adiabatische compressie kost dus \SI{37}{\percent} meer arbeid. De reden zie je in $\int V\,\dd p$: het opgewarmde gas neemt bij elke druk een groter volume in, en dat volume moet de compressor verder samendrukken. In figuur~\ref{fig:compressie} is dat het gekleurde vlak tussen beide curven.
 
 \paragraph{Stap 5: de oplossing is tussenkoeling.}
-Perfect koelen tijdens de compressie lukt niet, maar je kan de compressie wel in stukken hakken. Een tweetrapscompressor brengt de lucht eerst van \SI{1}{\bar} naar \SI{2.83}{\bar} (drukverhouding $\sqrt{8}$), koelt ze in een \emph{tussenkoeler} terug tot \SI{20}{\celsius}, en comprimeert dan verder naar \SI{8}{\bar}. Elke trap haalt nu
-\[
-T = (293.15)\,(2.83)^{0.286} = \SI{395}{\kelvin} = \SI{121}{\celsius},
-\]
-en de totale arbeid daalt tot $2 \cdot \tfrac{7}{2}(8.314)(395 - 293) = \SI{5.90}{\kilo\joule\per\mole}$: \SI{15}{\percent} minder dan zonder tussenkoeling. De groene weg in figuur~\ref{fig:compressie} benadert de isotherm des te beter naarmate er meer trappen zijn. Daarom hebben compressoren voor hoge drukken, zoals die voor het vullen van duikflessen (\SI{200}{\bar}) of voor de ammoniaksynthese (150 tot \SI{300}{\bar}), drie tot vijf trappen met telkens een tussenkoeler.
+Perfect koelen tijdens de compressie lukt niet, maar je kan de compressie wel in stukken hakken. Een meertrapscompressor comprimeert in enkele trappen en koelt het gas na elke trap in een \emph{tussenkoeler} terug tot de begintemperatuur. Elke trap heeft dan een kleinere drukverhouding, dus een lagere eindtemperatuur, en het gas dat de volgende trap binnenkomt, neemt minder volume in. In figuur~\ref{fig:compressie} volgt de groene weg zo de isotherm veel dichter dan de adiabaat: voor lucht van 1 naar \SI{8}{\bar} daalt de arbeid met twee trappen al van 6.92 naar \SI{5.90}{\kilo\joule\per\mole}. Hoe meer trappen, hoe dichter bij het isotherme minimum. Hoeveel trappen je kiest, is een ontwerpbeslissing; in de casus hieronder maken we die voor de ammoniakfabriek.
 
 \begin{casusuitgewerkt}{hoe warm precies?}
 
-\emph{Stap 1: de \SI{70}{\kelvin} verklaard.} Synthesegas is tweeatomig, dus $C_{p,\mathrm{m}} \approx \tfrac72 R = \SI{29.1}{\joule\per\mole\per\kelvin}$. Met $W_\text{as} = \Delta H = C_{p,\mathrm{m}}\Delta T$:
+\emph{Stap 1: de \SI{70}{\kelvin} verklaard.} Synthesegas bestaat voor \SI{75}{\percent} uit waterstof en voor \SI{25}{\percent} uit stikstof. Met de gemeten waarden is $C_{p,\mathrm{m}} = (0.75)(28.8) + (0.25)(29.1) = \SI{28.9}{\joule\per\mole\per\kelvin}$, dus $R/C_{p,\mathrm{m}} = 0.288$. Met $W_\text{as} = \Delta H = C_{p,\mathrm{m}}\Delta T$:
 \[
-\Delta T = \frac{2000}{29.1} = \SI{69}{\kelvin}.
+\Delta T = \frac{2000}{28.9} = \SI{69}{\kelvin}.
 \]
-Controle met vergelijking~\eqref{eq:adiabatische-compressie}: $T_2 = (313)(2)^{0.286} = \SI{382}{\kelvin}$, ook \SI{69}{\kelvin} warmer dan de inlaat op \SI{40}{\celsius}.
+Controle met vergelijking~\eqref{eq:adiabatische-compressie}: $T_2 = (313)(2)^{0.288} = \SI{382}{\kelvin}$, ook \SI{69}{\kelvin} warmer dan de inlaat op \SI{40}{\celsius}.
 
-\emph{Stap 2: in \'e\'en keer naar \SI{200}{\bar}.} De drukverhouding is 8:
+\emph{Stap 2: hoeveel trappen zijn nodig?} In \'e\'en keer van 25 naar \SI{200}{\bar} (drukverhouding 8) zou het gas eindigen op $T_2 = (313)(8)^{0.288} = \SI{570}{\kelvin} = \SI{297}{\celsius}$. Dat is te heet voor afdichtingen en smering. Stel dat de ontwerper de uitlaat van elke trap beperkt tot \SI{150}{\celsius} (\SI{423}{\kelvin}). Keer vergelijking~\eqref{eq:adiabatische-compressie} om om de grootste toegelaten drukverhouding per trap te vinden:
 \[
-T_2 = (313)(8)^{0.286} = \SI{567}{\kelvin} = \SI{294}{\celsius}, \qquad W = (29.1)(567 - 313) = \SI{7.4}{\kilo\joule\per\mole}.
+\frac{p_2}{p_1} = \left(\frac{T_2}{T_1}\right)^{C_{p,\mathrm{m}}/R} = \left(\frac{423}{313}\right)^{1/0.288} = 2.8 .
 \]
-De temperatuurstijging is \SI{254}{\kelvin}: 3.7 keer zoveel als bij de verdubbeling, niet 4 keer. De temperatuur groeit met een macht van de drukverhouding, niet evenredig ermee. Het probleem is de eindtemperatuur: bij \SI{294}{\celsius} lijden afdichtingen en smering, en de arbeid ligt \SI{37}{\percent} boven het isotherme minimum van \SI{5.41}{\kilo\joule\per\mole}.
+Twee trappen halen samen $2.8^2 \approx 8$: net genoeg, maar dan eindigt elke trap precies op de grens, zonder enige marge. De ontwerper kiest daarom drie trappen met elk een drukverhouding 2 ($2^3 = 8$). Elke trap eindigt dan op \SI{382}{\kelvin} (\SI{109}{\celsius}), ruim onder de grens.
 
-\emph{Stap 3: de oplossing.} Comprimeer in drie trappen met elk een drukverhouding 2 ($2^3 = 8$) en koel het gas na elke trap terug tot \SI{40}{\celsius}. Elke trap eindigt dan op \SI{382}{\kelvin} (\SI{109}{\celsius}), en de totale arbeid is
-\[
-W = 3\,(29.1)(382 - 313) = \SI{6.0}{\kilo\joule\per\mole},
-\]
-al veel dichter bij het minimum.
+\emph{Stap 3: wat levert dat op?} Vergelijk de arbeid per mol:
+\begin{center}
+\begin{tabular}{lc}
+\toprule
+weg & $W$ (\si{\kilo\joule\per\mole}) \\
+\midrule
+\'e\'en trap: $(28.9)(570 - 313)$ & 7.4 \\
+drie trappen met tussenkoeling: $3\,(28.9)(382 - 313)$ & 6.0 \\
+isotherm minimum (figuur~\ref{fig:energie-grens}): $RT\ln 8$ & 5.41 \\
+\bottomrule
+\end{tabular}
+\end{center}
+De drie trappen lossen dus het temperatuurprobleem op \'en besparen bijna een vijfde van de arbeid.
 
 \emph{Stap 4: wat betekent dat voor de fabriek?} Een fabriek van \SI{1000}{\tonne} \ce{NH3} per dag maakt $10^{9}\,\mathrm{g}/(17.03\,\mathrm{g\,mol^{-1}} \times 86\,400\,\mathrm{s}) = \SI{680}{\mole\per\second}$ ammoniak en moet daarvoor het dubbele aan synthesegas comprimeren:
 \[
@@ -868,7 +872,7 @@ en met wrijving en lekverliezen nog een derde meer. Dat is het vermogen van enke
     \label{fig:compressie}
 \end{figure}
 
-Hetzelfde effect benut men in een dieselmotor. Daar wordt lucht snel samengedrukt tot een twintigste van haar volume. Met vergelijking~\eqref{eq:adiabatische-compressie} herschreven naar volumes, $T_2/T_1 = (V_1/V_2)^{R/C_{V,\mathrm{m}}}$, loopt ze op van \SI{20}{\celsius} tot bijna \SI{700}{\celsius}, heet genoeg om de ingespoten diesel zonder bougie te ontsteken. Het omgekeerde voel je wanneer je lucht uit een fietsband laat ontsnappen: bij een snelle (adiabatische) expansie levert het gas arbeid, en daalt zijn temperatuur.
+Hetzelfde effect benut men in een dieselmotor. Daar wordt lucht snel samengedrukt tot een twintigste van haar volume. Met vergelijking~\eqref{eq:adiabatische-compressie} herschreven naar volumes, $T_2/T_1 = (V_1/V_2)^{R/C_{V,\mathrm{m}}}$, en $C_{V,\mathrm{m}} = C_{p,\mathrm{m}} - R = \SI{20.8}{\joule\per\mole\per\kelvin}$ voor lucht, loopt ze op van \SI{20}{\celsius} tot bijna \SI{700}{\celsius}, heet genoeg om de ingespoten diesel zonder bougie te ontsteken. Het omgekeerde voel je wanneer je lucht uit een fietsband laat ontsnappen: bij een snelle (adiabatische) expansie levert het gas arbeid, en daalt zijn temperatuur.
 
 
 
