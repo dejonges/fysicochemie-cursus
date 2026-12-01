@@ -1225,3 +1225,59 @@ def energie_grens():
     a2.set_ylabel("druk $p$ (bar)")
     a2.set_title("(b) minimale arbeid voor de compressie", fontsize=11.5, color=K.tekst)
     return kader(fig)
+
+
+def compressie_drie_trappen():
+    """Casus: synthesegas van 25 naar 200 bar, 40 °C in. (a) temperatuur tegen druk: één trap vs drie trappen
+    met tussenkoeling, met de uitlaatgrens van 150 °C. (b) pV-diagram met isotherm, één trap en drie trappen."""
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(11.0, 4.6))
+    fig.get_layout_engine().set(w_pad=0.3)
+    R, Cp, T1 = 8.314, 28.9, 313.15
+    k = 0.288  # R/Cp afgerond zoals in de tekst
+    # (a) T tegen p
+    p = np.linspace(25, 200, 300)
+    a1.plot(p, T1 * (p / 25) ** k - 273.15, color=K.rood, lw=2.2)
+    label(a1, 196, T1 * 8 ** k - 273.15 + 6, f"één trap: {T1 * 8 ** k - 273.15:.0f} °C", K.rood, ha="right",
+          va="bottom", fontsize=10.5)
+    grenzen = [25, 50, 100, 200]
+    for i in range(3):
+        pp = np.linspace(grenzen[i], grenzen[i + 1], 100)
+        Tt = T1 * (pp / grenzen[i]) ** k - 273.15
+        a1.plot(pp, Tt, color=K.groen, lw=2.4)
+        a1.plot([grenzen[i + 1]] * 2, [Tt[-1], 40], color=K.blauw, lw=2.0, ls=(0, (3, 2)))
+        label(a1, grenzen[i + 1] * 1.03, (Tt[-1] + 40) / 2, "tussen-\nkoeler" if i < 2 else "nakoeler",
+              K.blauw, va="center", fontsize=9.5)
+        label(a1, grenzen[i] * 1.41, Tt[-1] + 6, f"trap {i + 1}", K.groen, ha="center", va="bottom", fontsize=10)
+    label(a1, 52, T1 * 2 ** k - 273.15 - 2, f"{T1 * 2 ** k - 273.15:.0f} °C", K.groen, va="top", fontsize=10)
+    a1.axhline(150, color=K.oker, lw=1.6, ls=(0, (6, 3)))
+    label(a1, 27, 153, "grens per trap: 150 °C", K.oker, va="bottom", fontsize=10.5)
+    a1.set_xscale("log")
+    a1.set_xticks([25, 50, 100, 200], ["25", "50", "100", "200"])
+    a1.minorticks_off()
+    a1.set_xlim(23, 260)
+    a1.set_ylim(0, 330)
+    a1.set_xlabel("druk $p$ (bar, logaritmische schaal)")
+    a1.set_ylabel("temperatuur van het gas (°C)")
+    a1.set_title("(a) temperatuur: elke trap verdubbelt de druk", fontsize=11.5, color=K.tekst)
+    # (b) pV
+    V_iso = R * T1 / (p * 1e5) * 1e3
+    T_ad = T1 * (p / 25) ** k
+    V_ad = R * T_ad / (p * 1e5) * 1e3
+    a2.plot(V_iso, p, color=K.blauw, lw=2.2, label="isotherm (minimum): 5.41 kJ/mol")
+    a2.plot(V_ad, p, color=K.rood, lw=2.2, label="één trap: 7.4 kJ/mol")
+    for i in range(3):
+        pp = np.linspace(grenzen[i], grenzen[i + 1], 100)
+        Vt = R * T1 * (pp / grenzen[i]) ** k / (pp * 1e5) * 1e3
+        a2.plot(Vt, pp, color=K.groen, lw=2.2, ls="--", label="drie trappen: 6.0 kJ/mol" if i == 0 else None)
+        if i < 2:
+            a2.plot([Vt[-1], R * T1 / (grenzen[i + 1] * 1e5) * 1e3], [grenzen[i + 1]] * 2, color=K.groen, lw=2.2,
+                    ls="--")
+    a2.plot([V_iso[0]], [25], "o", color=K.tekst, ms=6, zorder=5)
+    label(a2, V_iso[0], 33, "start:\n25 bar, 40 °C", K.tekst, ha="center", va="bottom", fontsize=10)
+    a2.legend(loc="upper right", fontsize=10)
+    a2.set_xlim(0, 1.2)
+    a2.set_ylim(0, 225)
+    a2.set_xlabel("volume $V\\,$ van 1 mol (l)")
+    a2.set_ylabel("druk $p$ (bar)")
+    a2.set_title("(b) arbeid: drie trappen volgen de isotherm beter", fontsize=11.5, color=K.tekst)
+    return kader(fig)
