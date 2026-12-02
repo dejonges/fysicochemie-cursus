@@ -16,3 +16,4 @@ Onderwerpen_H3.md                 : lijst van alle onderwerpen uit die versie en
 - Kwantum_2026-11-27b_voor_feedback.tex: H2 zoals online op 27/11, voor de verwerking van Stijns eerste leesfeedback (secties 2.2 tot 2.5 daarna uitgebreid).
 - Energie_2026-11-28_voor_verdieping.tex: H1 zoals online op 28/11, voor de verdieping naar het niveau van H2 (proeven als vertrekpunt).
 - Spontaniteit_2026-11-28_voor_verdieping.tex: H3 zoals online op 28/11, voor de verdieping naar het niveau van H2 (met Stijns originele H3 als referentie).
+- Kwantum_2026-12-02_voor_herwerking.tex: H2 zoals in Overleaf op 2/12, voor de verwerking van Stijns opmerkingen bij de analyse (opsplitsing 2.2, quantum dots, kwantumgetallen met eigen casus, afleidingen rotatie/vibratie/Boltzmann, activeringsenergie geschrapt).

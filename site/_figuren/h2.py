@@ -955,3 +955,333 @@ def radiale_1s():
     ax.set_xlabel(r"afstand tot de kern $r/a_0$")
     ax.set_ylabel("relatieve waarde (maximum = 1)")
     return kader(fig)
+
+
+def energieschalen():
+    """Energiestap per mol voor translatie, rotatie, vibratie en elektronische overgangen (log-schaal)."""
+    fig, ax = figuur(8.0, 4.0)
+    RT = 8.314e-3 * 298  # kJ/mol
+    trans = 3 * h**2 / (8 * 4.652e-26 * 0.10**2) * NA / 1e3        # N2 in vat van 10 cm
+    rot = 2 * (1.054571817e-34) ** 2 / (2 * 2.646e-47) * NA / 1e3  # HCl, J = 0 -> 1
+    vib = h * c * 2143e2 * NA / 1e3                                # CO
+    rijen = [
+        ("translatie\n(N$_2$ in een vat)", trans / 3, trans * 3, trans, K.blauw, "(continu)"),
+        ("rotatie\n(HCl)", 0.01, 0.5, rot, K.groen, "microgolven"),
+        ("vibratie\n(CO)", 5, 50, vib, K.oker, "infrarood"),
+        ("elektronisch\n(Na, H)", 200, 1000, 450, K.rood, "zichtbaar en UV"),
+    ]
+    teksten = [r"$2\times10^{-19}$ kJ/mol", f"{rot:.2f} kJ/mol", f"{vib:.0f} kJ/mol", "200 tot 1000 kJ/mol"]
+    for i, ((naam, lo, hi, w, k, gebied), tekst) in enumerate(zip(rijen, teksten)):
+        y = len(rijen) - 1 - i
+        ax.barh(y, np.log10(hi) - np.log10(lo), left=np.log10(lo), height=0.5, color=k, alpha=0.25,
+                lw=0)
+        ax.plot([np.log10(w)], [y], "o", color=k, ms=8)
+        ax.text(-21.3, y, naam, color=k, ha="right", va="center", fontsize=11)
+        ax.text(4.4, y, gebied, color=k, ha="left", va="center", fontsize=11)
+        ax.text(np.log10(lo) if i >= 2 else np.log10(w), y + 0.34, tekst, color=k,
+                ha="left" if i >= 2 else "center", va="bottom", fontsize=9.5)
+    ax.axvline(np.log10(RT), color=K.accent, lw=1.6, ls=(0, (4, 2)))
+    label(ax, np.log10(RT) + 0.25, 3.62, "$RT$ = 2.48 kJ/mol\n(298 K)", K.accent, fontsize=10.5, va="top")
+    label(ax, -12, -0.75, "← klassiek: veel niveaus bezet", K.zacht, ha="center", fontsize=10.5)
+    label(ax, 2.6, -0.75, "bevroren →", K.zacht, ha="center", fontsize=10.5)
+    ticks = list(range(-20, 5, 4))
+    ax.set_xticks(ticks, [f"$10^{{{t}}}$" for t in ticks])
+    ax.set_xlim(-21, 4.2)
+    ax.set_ylim(-1.0, 3.8)
+    ax.set_yticks([])
+    for s in ("left", "right", "top"):
+        ax.spines[s].set_visible(False)
+    ax.set_xlabel("energiestap per mol (kJ/mol, logaritmische schaal)")
+    fig.get_layout_engine().set(rect=(0.13, 0, 0.73, 1))
+    return kader(fig)
+
+
+def overlap_sigma_pi():
+    """Bindend en antibindend sigma (1s) en pi (2p): golffunctie en kansdichtheid langs/rond de as."""
+    fig, axs = plt.subplots(2, 2, figsize=(8.4, 5.6))
+    fig.get_layout_engine().set(w_pad=0.2, h_pad=0.2)
+    n = 300
+    x = np.linspace(-3.2, 3.2, n)
+    y = np.linspace(-3.0, 3.0, n)
+    X, Y = np.meshgrid(x, y)
+    d = 0.75  # halve kernafstand
+
+    def s(xc):
+        return np.exp(-np.hypot(X - xc, Y))
+
+    def p(xc):  # p-orbitaal loodrecht op de as (lobben in +y en -y)
+        return Y * np.exp(-np.hypot(X - xc, Y) / 0.75)
+
+    gevallen = [
+        ("(a) σ: in fase → bindend", s(-d) + s(d), K.accent),
+        ("(b) σ*: in tegenfase → antibindend", s(-d) - s(d), K.rood),
+        ("(c) π: in fase → bindend", p(-d) + p(d), K.accent),
+        ("(d) π*: in tegenfase → antibindend", p(-d) - p(d), K.rood),
+    ]
+    from matplotlib.colors import LinearSegmentedColormap
+    cmap = LinearSegmentedColormap.from_list("teken", [K.rood, K.achtergrond, K.accent])
+    for ax, (titel, psi, k) in zip(axs.flat, gevallen):
+        schema(fig, ax)
+        m = np.abs(psi).max()
+        dichtheid = (psi / m) ** 2 * np.sign(psi)
+        ax.imshow(dichtheid, extent=(x[0], x[-1], y[0], y[-1]), origin="lower", cmap=cmap, vmin=-1,
+                  vmax=1, interpolation="bilinear")
+        ax.contour(X, Y, psi / m, levels=[-0.5, -0.2, 0.2, 0.5], colors=[K.rood, K.rood, K.accent, K.accent],
+                   linewidths=0.8)
+        ax.axhline(0, color=K.zacht, lw=0.6, ls=(0, (3, 3)))
+        for xc in (-d, d):
+            ax.plot(xc, 0, "o", color=K.tekst, ms=5)
+        if "antibindend" in titel:
+            ax.axvline(0, color=K.tekst, lw=1.1, ls=(0, (2, 2)))
+            label(ax, 0.1, -2.85, "knoopvlak", K.tekst, fontsize=9.5)
+        ax.set_title(titel, fontsize=11.5, color=k)
+    return kader(fig)
+
+
+def orbitaalniveaus():
+    """Orbitaalenergieën: waterstof (enkel n) tegenover een veel-elektronatoom (s < p < d, 4s onder 3d)."""
+    fig, ax = figuur(7.6, 5.2)
+    schema(fig, ax)
+    ax.set_aspect("auto")
+    kl = {"s": K.accent, "p": K.blauw, "d": K.oker}
+    breedte, tussen = 0.32, 0.06
+
+    def hokjes(xc, y, aantal, k):
+        tot = aantal * breedte + (aantal - 1) * tussen
+        for i in range(aantal):
+            x0 = xc - tot / 2 + i * (breedte + tussen)
+            ax.plot([x0, x0 + breedte], [y, y], color=k, lw=2.6, solid_capstyle="butt")
+        return xc + tot / 2
+
+    # waterstof: E ~ -1/n^2
+    xH = {"s": 0.5, "p": 1.45, "d": 3.0}
+    for nq in (1, 2, 3, 4):
+        yH = -13.6 / nq**2
+        for sub, aantal in (("s", 1), ("p", 3), ("d", 5)):
+            if (sub == "p" and nq < 2) or (sub == "d" and nq < 3):
+                continue
+            hokjes(xH[sub], yH, aantal, kl[sub])
+        label(ax, -0.05, yH, f"$n$ = {nq}", K.zacht, ha="right", va="center", fontsize=10)
+    label(ax, 1.6, 1.0, "waterstof", K.tekst, ha="center", fontsize=12.5)
+    # veel-elektronatoom (schematisch, in volgorde van opvulling)
+    niveaus = [("1s", -13.0, 1), ("2s", -8.6, 1), ("2p", -7.2, 3), ("3s", -5.3, 1), ("3p", -4.3, 3),
+               ("4s", -2.9, 1), ("3d", -2.3, 5), ("4p", -1.5, 3)]
+    xs = {"s": 5.4, "p": 6.35, "d": 7.95}
+    for naam, y, aantal in niveaus:
+        sub = naam[1]
+        rechts = hokjes(xs[sub], y, aantal, kl[sub])
+        label(ax, rechts + 0.12, y, naam, kl[sub], va="center", fontsize=10.5)
+    label(ax, 6.7, 1.0, "atoom met meer elektronen", K.tekst, ha="center", fontsize=12.5)
+    label(ax, 4.8, -2.9, "4s ligt\nonder 3d", K.rood, ha="center", va="center", fontsize=10)
+    for sub, xx in xH.items():
+        label(ax, xx, -14.6, sub, kl[sub], ha="center", va="top", fontsize=11)
+    pijl(ax, (-0.85, -14), (-0.85, 0.3), K.as_, lw=1.3)
+    label(ax, -1.0, -7, "energie", K.tekst, rotation=90, ha="center", va="center", fontsize=11)
+    ax.set_xlim(-1.2, 9.4)
+    ax.set_ylim(-15.4, 1.8)
+    return kader(fig)
+
+
+def ionisatie_energie():
+    """Eerste ionisatie-energie Z = 1..20 (NIST ASD), met edelgassen en alkalimetalen gemarkeerd."""
+    fig, ax = figuur(7.6, 4.4)
+    sym = ["H", "He", "Li", "Be", "B", "C", "N", "O", "F", "Ne", "Na", "Mg", "Al", "Si", "P", "S", "Cl",
+           "Ar", "K", "Ca"]
+    I = [1312.0, 2372.3, 520.2, 899.5, 800.6, 1086.5, 1402.3, 1313.9, 1681.0, 2080.7, 495.8, 737.7,
+         577.5, 786.5, 1011.8, 999.6, 1251.2, 1520.6, 418.8, 589.8]
+    Z = np.arange(1, 21)
+    for x in (2.5, 10.5, 18.5):
+        ax.axvline(x, color=K.rand, lw=1)
+    ax.plot(Z, I, color=K.accent, lw=1.6, zorder=1)
+    for z, s_, i in zip(Z, sym, I):
+        k = K.paars if s_ in ("He", "Ne", "Ar") else K.rood if s_ in ("Li", "Na", "K") else K.accent
+        ax.plot(z, i, "o", color=k, ms=7 if k != K.accent else 5, zorder=2)
+        dy = 60 if s_ not in ("Li", "Na", "K") else -70
+        ax.text(z, i + dy, s_, color=k, ha="center", va="bottom" if dy > 0 else "top", fontsize=9.5)
+    label(ax, 3.2, 2330, "edelgassen:\nvolle schil", K.paars, fontsize=10.5, va="top")
+    label(ax, 11.6, 300, "alkalimetalen: één elektron\nin een nieuwe schil", K.rood, fontsize=10.5, va="center")
+    for x, t in ((1.5, "rij 1"), (6.5, "rij 2"), (14.5, "rij 3"), (19.5, "rij 4")):
+        ax.text(x, 2580, t, color=K.zacht, ha="center", fontsize=10)
+    ax.set_xticks(Z[::1], [str(z) if z % 2 == 0 or z == 1 else "" for z in Z])
+    ax.set_xlim(0.4, 20.6)
+    ax.set_ylim(150, 2700)
+    ax.set_xlabel("atoomnummer $Z$")
+    ax.set_ylabel("eerste ionisatie-energie (kJ/mol)")
+    return kader(fig)
+
+
+def harmonische_oscillator():
+    """Harmonische put met niveaus (v + 1/2) h nu, golffuncties, nulpuntsenergie en echte (Morse) put."""
+    from math import factorial
+    fig, ax = figuur(7.0, 4.8)
+    x = np.linspace(-4.2, 4.2, 600)  # dimensieloze uitwijking
+    V = 0.5 * x**2  # in eenheden h nu
+    ax.plot(x, V, color=K.tekst, lw=2)
+    # Morse-put met dezelfde kromming in het minimum: D (1 - e^{-a x})^2, 2 D a^2 = 1
+    D = 20.0
+    a = np.sqrt(1 / (2 * D))
+    xm = np.linspace(-2.6, 4.2, 400)
+    ax.plot(xm, D * (1 - np.exp(-a * xm)) ** 2, color=K.zacht, lw=1.4, ls=(0, (3, 2)))
+    kl = [K.accent, K.blauw, K.oker, K.rood]
+
+    def herm(nv, t):
+        H = [np.ones_like(t), 2 * t]
+        for k in range(2, nv + 1):
+            H.append(2 * t * H[-1] - 2 * (k - 1) * H[-2])
+        return H[nv]
+
+    for v in range(4):
+        E = v + 0.5
+        xt = np.sqrt(2 * E)
+        ax.plot([-xt, xt], [E, E], color=kl[v], lw=1.4)
+        psi = herm(v, x) * np.exp(-x**2 / 2) / np.sqrt(2**v * factorial(v) * np.sqrt(np.pi))
+        mask = np.abs(x) < 3.6
+        ax.plot(x[mask], E + 0.55 * psi[mask], color=kl[v], lw=1.8)
+        label(ax, 4.35, E, f"$v$ = {v}", kl[v], va="center", fontsize=10.5)
+    pijl(ax, (-3.3, 0.5), (-3.3, 1.5), K.paars, lw=1.2, stijl="<|-|>")
+    label(ax, -3.45, 1.0, r"$h\nu$", K.paars, ha="right", va="center", fontsize=11)
+    pijl(ax, (-2.3, 0.0), (-2.3, 0.5), K.paars, lw=1.2, stijl="<|-|>")
+    label(ax, -2.45, 0.22, r"$\frac{1}{2}h\nu$", K.paars, ha="right", va="center", fontsize=11)
+    ax.plot([-2.6, 0], [0, 0], color=K.paars, lw=0.8, ls=(0, (2, 2)))
+    label(ax, -4.3, 4.75, r"$V = \frac{1}{2}kx^2$", K.tekst, fontsize=11)
+    label(ax, 4.2, 4.85, "echte binding", K.zacht, ha="center", fontsize=10)
+    ax.set_xlim(-4.4, 5.3)
+    ax.set_ylim(-0.3, 5.2)
+    ax.set_xticks([0], ["0"])
+    ax.set_yticks([])
+    ax.set_xlabel("uitwijking $x = r - r_e$")
+    ax.set_ylabel("energie")
+    return kader(fig)
+
+
+def starre_rotator():
+    """(a) Twee massa's rond hun zwaartepunt; (b) rotatieniveaus J(J+1) met overgangen Delta J = +1."""
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(8.6, 4.4), gridspec_kw=dict(width_ratios=[1, 1.05]))
+    schema(fig, a1)
+    m1, m2, r = 1.0, 3.0, 3.0
+    r1, r2 = m2 * r / (m1 + m2), m1 * r / (m1 + m2)
+    a1.add_patch(Circle((-r1, 0), 0.28, color=K.blauw))
+    a1.add_patch(Circle((r2, 0), 0.5, color=K.groen))
+    a1.plot([-r1, r2], [0, 0], color=K.zacht, lw=2, zorder=0)
+    a1.plot(0, 0, "+", color=K.rood, ms=14, mew=2)
+    label(a1, 0.05, -0.55, "zwaartepunt", K.rood, ha="center", va="top", fontsize=10)
+    label(a1, -r1, 0.45, "$m_1$", K.blauw, ha="center", fontsize=11)
+    label(a1, r2, 0.65, "$m_2$", K.groen, ha="center", fontsize=11)
+    for (x0, x1, y_, t, k) in ((-r1, 0, -1.25, "$r_1$", K.blauw), (0, r2, -1.25, "$r_2$", K.groen),
+                               (-r1, r2, -1.85, "$r$", K.tekst)):
+        pijl(a1, (x0, y_), (x1, y_), k, lw=1.1, stijl="<|-|>")
+        label(a1, (x0 + x1) / 2, y_ - 0.08, t, k, ha="center", va="top", fontsize=10.5)
+    th = np.linspace(0.6 * np.pi, 2.3 * np.pi, 100)
+    ex, ey = 0.55 * np.cos(th), 1.55 + 0.16 * np.sin(th)
+    a1.plot(ex, ey, color=K.accent, lw=1.3)
+    pijl(a1, (ex[-2], ey[-2]), (ex[-1], ey[-1]), K.accent, lw=1.3)
+    a1.plot([0, 0], [-0.3, 1.9], color=K.accent, lw=1, ls=(0, (3, 2)))
+    label(a1, 0.25, 2.0, r"as, hoeksnelheid $\omega$", K.accent, fontsize=10)
+    a1.set_xlim(-3.0, 1.8)
+    a1.set_ylim(-2.6, 2.4)
+    a1.set_title("(a) model", fontsize=11.5, color=K.tekst)
+
+    kl = [K.accent, K.blauw, K.groen, K.oker, K.rood]
+    for J in range(5):
+        E = J * (J + 1)
+        a2.plot([0, 3.2], [E, E], color=kl[J], lw=2)
+        label(a2, 3.3, E, f"$J$ = {J}:  {E}" + r"$\,\hbar^2/2I$" + f"   ({2*J+1}×)", kl[J], va="center",
+              fontsize=10)
+        if J < 4:
+            xx = 0.4 + 0.6 * J
+            pijl(a2, (xx, E), (xx, (J + 1) * (J + 2)), K.paars, lw=1.4)
+            a2.text(xx + 0.08, (E + (J + 1) * (J + 2)) / 2, f"{2*(J+1)}", color=K.paars, fontsize=9.5,
+                    va="center")
+    label(a2, 0.1, 23, r"stap $\Delta E = 2(J+1)\,\hbar^2/2I$", K.paars, fontsize=10)
+    a2.set_xlim(-0.1, 7.2)
+    a2.set_ylim(-1.2, 25)
+    a2.set_axis_off()
+    a2.set_title("(b) rotatieniveaus en overgangen", fontsize=11.5, color=K.tekst)
+    return kader(fig)
+
+
+def luchtkolom():
+    """(a) Krachtenbalans op een laagje lucht; (b) barometrische formule bij 273 K."""
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(8.6, 4.4), gridspec_kw=dict(width_ratios=[0.8, 1.2]))
+    schema(fig, a1)
+    a1.add_patch(plt.Rectangle((0, 0), 3, 5, fc=K.vlak_blauw, ec="none"))
+    a1.add_patch(plt.Rectangle((0.4, 2.0), 2.2, 0.8, fc=K.vlak_accent, ec=K.accent, lw=1.4))
+    pijl(a1, (1.5, 1.0), (1.5, 1.95), K.blauw, lw=1.6)
+    label(a1, 1.62, 1.25, "$p(h)\\,A$", K.blauw, fontsize=11)
+    pijl(a1, (1.5, 3.8), (1.5, 2.85), K.blauw, lw=1.6)
+    label(a1, 1.62, 3.4, "$p(h+\\mathrm{d}h)\\,A$", K.blauw, fontsize=11)
+    pijl(a1, (0.9, 2.4), (0.9, 1.5), K.rood, lw=1.6)
+    label(a1, 0.78, 1.45, "gewicht\n$\\rho g A\\,\\mathrm{d}h$", K.rood, ha="right", va="top", fontsize=10)
+    pijl(a1, (3.25, 2.0), (3.25, 2.8), K.zacht, lw=1, stijl="<|-|>")
+    label(a1, 3.35, 2.4, "d$h$", K.zacht, va="center", fontsize=10.5)
+    pijl(a1, (-0.3, 0), (-0.3, 5), K.as_, lw=1.2)
+    label(a1, -0.45, 4.6, "$h$", K.tekst, ha="right", fontsize=11)
+    a1.set_xlim(-1.3, 4.0)
+    a1.set_ylim(-0.3, 5.3)
+    a1.set_title("(a) krachtenbalans", fontsize=11.5, color=K.tekst)
+
+    H = 8.314 * 273 / (0.029 * 9.81) / 1000  # km
+    hh = np.linspace(0, 30, 300)
+    a2.plot(np.exp(-hh / H), hh, color=K.accent, lw=2.2)
+    for naam, z in (("Mont Blanc", 4.808), ("Everest", 8.849)):
+        pz = np.exp(-z / H)
+        a2.plot(pz, z, "o", color=K.rood, ms=6)
+        label(a2, pz + 0.03, z, f"{naam}: {pz:.2f} bar", K.rood, va="center", fontsize=10)
+    for k_ in (1, 2):
+        a2.plot([0, np.exp(-k_)], [k_ * H, k_ * H], color=K.zacht, lw=0.8, ls=(0, (2, 2)))
+        label(a2, 0.01, k_ * H - 0.5, "$p_0/\\mathrm{e}$" if k_ == 1 else "$p_0/\\mathrm{e}^2$", K.zacht,
+              fontsize=10, va="top")
+    a2.set_xlim(0, 1.05)
+    a2.set_ylim(0, 30)
+    a2.set_xlabel("druk $p$ (bar), met $p_0$ = 1 bar")
+    a2.set_ylabel("hoogte $h$ (km)")
+    a2.set_title("(b) druk tegenover hoogte (273 K)", fontsize=11.5, color=K.tekst)
+    return kader(fig)
+
+
+def bezetting_vibratie():
+    """Fractie N2-moleculen per vibratieniveau bij 300 K en 2000 K (Boltzmann, harmonisch)."""
+    fig, axs = plt.subplots(1, 2, figsize=(8.0, 3.9), sharey=True)
+    theta = h * c * 2330e2 / kB
+    v = np.arange(0, 5)
+    for ax, T, k in ((axs[0], 300, K.blauw), (axs[1], 2000, K.rood)):
+        x = np.exp(-theta / T)
+        f = (1 - x) * x**v
+        ax.bar(v, f, color=k, width=0.6)
+        for vi, fi in zip(v, f):
+            if fi >= 1e-3:
+                t = f"{fi:.3f}"
+            elif fi > 1e-12:
+                m_, e_ = f"{fi:.1e}".split("e")
+                t = f"${m_}\\cdot10^{{{int(e_)}}}$"
+            else:
+                t = "≈ 0"
+            ax.text(vi, fi + 0.02, t, color=k, ha="center", fontsize=9.5)
+        ax.set_title(f"{T} K", fontsize=12, color=k)
+        ax.set_xticks(v)
+        ax.set_xlabel("vibratieniveau $v$")
+    axs[0].set_ylabel("fractie van de moleculen")
+    axs[0].set_ylim(0, 1.12)
+    return kader(fig)
+
+
+def quantum_dots():
+    """Emissiegolflengte van CdSe-kristalletjes volgens deeltje-in-een-doos (3D, effectieve massa)."""
+    fig, ax = figuur(7.0, 4.4)
+    Eg = 1.74
+    L = np.linspace(2.6, 10, 300)
+    E = Eg + 8.68 / L**2
+    lam = 1239.84 / E
+    for i in range(len(L) - 1):
+        ax.plot(L[i:i + 2], lam[i:i + 2], color=_golflengte_kleur(lam[i]), lw=4, solid_capstyle="butt")
+    ax.axhline(1239.84 / Eg, color=K.zacht, lw=1, ls=(0, (3, 2)))
+    label(ax, 9.9, 1239.84 / Eg - 8, "gewoon CdSe: 712 nm", K.zacht, ha="right", va="top", fontsize=10)
+    for Lp, lp, kleur in ((3.1, 470, "blauw"), (3.8, 530, "groen"), (5.8, 620, "rood")):
+        lm = 1239.84 / (Eg + 8.68 / Lp**2)
+        ax.plot(Lp, lm, "o", color=K.tekst, ms=6, mfc=_golflengte_kleur(lm))
+        label(ax, Lp + 0.25, lm - 6, f"{kleur}: $L$ ≈ {Lp:.1f} nm", K.tekst, va="top", fontsize=10.5)
+    ax.set_xlim(2.5, 10)
+    ax.set_ylim(420, 730)
+    ax.set_xlabel("grootte van het kristal $L$ (nm)")
+    ax.set_ylabel("golflengte van het licht (nm)")
+    return kader(fig)
