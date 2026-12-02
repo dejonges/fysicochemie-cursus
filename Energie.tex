@@ -1212,7 +1212,7 @@ T_\text{uit} - T_\text{in} \approx \frac{\xi\,(-\Delta H_{\ce{NH3}})}{\sum_i n_i
 \end{equation}
 met $\Delta H_{\ce{NH3}}$ de reactie-enthalpie \emph{per mol gevormde ammoniak}. Dat is de helft van $\Delta_r H$ voor \ce{N2 + 3 H2 -> 2 NH3}, omdat die reactievergelijking twee mol ammoniak vormt. In de noemer staat de warmtecapaciteit van het gas dat het bed verlaat. Die verandert weinig over het bed, want het gas bestaat grotendeels uit waterstof en stikstof. De temperatuurstijging is dus evenredig met de hoeveelheid gevormde ammoniak: in een diagram van temperatuur tegen ammoniakgehalte volgt elk adiabatisch bed (bij benadering) een rechte, de \emph{adiabatische lijn}.
 
-Hoe ver kan het gas langs die lijn lopen? De eerste hoofdwet zegt enkel hoe warm het wordt, niet hoeveel ammoniak er kan ontstaan. Dat bepaalt het chemisch evenwicht. Voor een exotherme reactie zoals deze ligt het evenwicht bij hogere temperatuur bij \emph{minder} ammoniak. Waarom dat zo is (het principe van Le Chatelier en de vergelijking van Van 't Hoff), zien we in hoofdstuk~\ref{ch:reagerend} (\S\ref{sec:le-chatelier} en \S\ref{sec:vanthoff}). Hier volstaat het resultaat: hoe warmer het bed wordt, hoe lager het plafond voor de omzetting.
+De eerste hoofdwet zegt enkel hoe warm het wordt, niet hoeveel ammoniak er kan ontstaan. Dat bepaalt het chemisch evenwicht. Voor een exotherme reactie zoals deze ligt het evenwicht bij hogere temperatuur bij \emph{minder} ammoniak. Waarom dat zo is (het principe van Le Chatelier en de vergelijking van Van 't Hoff), zien we in hoofdstuk~\ref{ch:reagerend} (\S\ref{sec:le-chatelier} en \S\ref{sec:vanthoff}). Hier volstaat het resultaat: hoe warmer het bed wordt, hoe lager het plafond voor de omzetting.
 
 \begin{casusuitgewerkt}{hoe warm wordt een katalysatorbed?}
 Het gas komt het eerste bed binnen op \SI{400}{\celsius} met \SI{3}{\percent} \ce{NH3} (de rest die de condensor niet heeft opgevangen) en voor de rest \ce{N2} en \ce{H2} in de verhouding 1:3.
@@ -1234,15 +1234,15 @@ Het ammoniakgehalte steeg met 9 procentpunten (van 3 naar \SI{12}{\percent}), du
 
 \emph{Stap 2: waar stopt het bed?} Figuur~\ref{fig:ammoniak-bedden} zet de adiabatische lijn naast de evenwichtscurve. Het gas vertrekt op \SI{400}{\celsius} en \SI{3}{\percent} en wordt per procent ammoniak \SI{16}{\kelvin} warmer. Bij ongeveer \SI{12}{\percent} en iets boven \SI{530}{\celsius} botst de lijn op het evenwicht. Een langer bed helpt dan niet meer: de reactie is niet te traag, het evenwicht laat gewoon niet meer ammoniak toe bij die temperatuur. Daarom koelt een warmtewisselaar het gas terug tot ongeveer \SI{400}{\celsius}, waarna het in een tweede bed verder reageert. Drie bedden met tussenkoeling brengen het gehalte zo van \SI{3}{} naar ongeveer \SI{20}{\percent}.
 
-\emph{Stap 3: de warmte gaat niet verloren.} De warmte die de tussenkoelers afvoeren, maakt hogedrukstoom. Die stoom drijft de turbines aan van de compressoren uit \S\ref{sec:compressor}.
-\end{casusuitgewerkt}
-
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.75\linewidth]{Figuren/ammoniak_bedden}
-    \caption{Temperatuur en ammoniakgehalte in een reactor met drie adiabatische katalysatorbedden bij \SI{200}{\bar} (voeding \SI{400}{\celsius}, \SI{3}{\percent} \ce{NH3}). In elk bed stijgt de temperatuur langs een rechte, zoals de eerste hoofdwet voorschrijft, tot dicht bij het evenwicht. Tussenkoeling brengt het gas terug naar \SI{400}{\celsius}. Berekend met tabel~\ref{tab:cp_coeff} en, voor het evenwicht, met de ideale gaswet en standaardwaarden uit Atkins \& de Paula, zonder inerte gassen; in een echte reactor ligt het eindgehalte iets lager.}
+    \caption{Temperatuur en ammoniakgehalte in een reactor met drie adiabatische katalysatorbedden bij \SI{200}{\bar} (voeding \SI{400}{\celsius}, \SI{3}{\percent} \ce{NH3}). In elk bed stijgt de temperatuur langs een rechte, zoals de eerste hoofdwet voorschrijft, tot dicht bij het evenwicht. Tussenkoeling brengt het gas terug naar \SI{400}{\celsius}.}
     \label{fig:ammoniak-bedden}
 \end{figure}
+
+\emph{Stap 3: de warmte gaat niet verloren.} De warmte die de tussenkoelers afvoeren, maakt hogedrukstoom. Die stoom drijft de turbines aan van de compressoren uit \S\ref{sec:compressor}.
+\end{casusuitgewerkt}
 
 \subsection{Adiabatische temperatuurstijging in een vloeistofreactor}
 
@@ -1279,7 +1279,7 @@ Met de begrippen uit dit hoofdstuk kan je de energiehuishouding van de synthesel
 \item \emph{Reactor} (\S\ref{sec:kirchhoff} en \S\ref{sec:katalysatorbed}): bij \SI{450}{\celsius} komt \SI{53}{\kilo\joule} per mol \ce{NH3} vrij; in een adiabatisch bed stijgt de temperatuur ongeveer \SI{16}{\kelvin} per procent gevormde ammoniak, en daarom zijn er tussenkoelers.
 \item \emph{Condensor} (\S\ref{sec:faseovergangen}): het condenseren van de ammoniak vraagt zo'n \SI{15}{\mega\watt} koeling onder \SI{0}{\celsius}.
 \end{itemize}
-Dezelfde redeneringen gelden voor elke installatie: een warmtepomp, een stoomketel, een fermentor of een koelkast.
+Dezelfde redeneringen gelden voor elke installatie: een warmtepomp, een stoomketel, een fermentor, en veel meer.
 
 \section{Oefeningen}
 
