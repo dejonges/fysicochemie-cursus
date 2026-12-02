@@ -1203,30 +1203,39 @@ Merk op dat bijna twee derde van de warmtecapaciteit van het rookgas afkomstig i
 \subsection{Temperatuurstijging in een katalysatorbed}
 \label{sec:katalysatorbed}
 
-Terug naar de reactor van de ammoniakfabriek. Elk katalysatorbed is groot en goed ge\"isoleerd, zodat het zich gedraagt als een adiabatische reactor: alle reactiewarmte blijft in het gas. Hoe warm wordt het?
+Terug naar de reactor van de ammoniakfabriek. Die bestaat uit enkele katalysatorbedden na elkaar: vaten gevuld met ijzerkatalysator, zonder koelbuizen erin. Dat is een bewuste keuze, want een eenvoudig vat is goedkoop en betrouwbaar bij \SI{200}{\bar}. Elk bed is bovendien groot en goed ge\"isoleerd, zodat het zich gedraagt als een adiabatische reactor: alle reactiewarmte blijft in het gas.
+
+Vergelijking~\eqref{eq:adiabatische-temperatuur} vertrekt van \SI{298}{\kelvin}, maar het gas komt het bed binnen op ongeveer \SI{400}{\celsius}. Omdat enthalpie een toestandsfunctie is, kiezen we een handigere weg: laat de reactie verlopen bij de inlaattemperatuur en warm daarna de producten op tot de uitlaattemperatuur. De reactie-enthalpie bij die hogere temperatuur haal je met de wet van Kirchhoff (\S\ref{sec:kirchhoff}). Worden er in het bed $\xi$ mol \ce{NH3} gevormd, dan wordt de energiebalans
+\begin{equation}
+T_\text{uit} - T_\text{in} \approx \frac{\xi\,(-\Delta H_{\ce{NH3}})}{\sum_i n_i \overline{C}_{p,i}},
+\label{eq:adiabatische-lijn}
+\end{equation}
+met $\Delta H_{\ce{NH3}}$ de reactie-enthalpie \emph{per mol gevormde ammoniak}. Dat is de helft van $\Delta_r H$ voor \ce{N2 + 3 H2 -> 2 NH3}, omdat die reactievergelijking twee mol ammoniak vormt. In de noemer staat de warmtecapaciteit van het gas dat het bed verlaat. Die verandert weinig over het bed, want het gas bestaat grotendeels uit waterstof en stikstof. De temperatuurstijging is dus evenredig met de hoeveelheid gevormde ammoniak: in een diagram van temperatuur tegen ammoniakgehalte volgt elk adiabatisch bed (bij benadering) een rechte, de \emph{adiabatische lijn}.
+
+Hoe ver kan het gas langs die lijn lopen? De eerste hoofdwet zegt enkel hoe warm het wordt, niet hoeveel ammoniak er kan ontstaan. Dat bepaalt het chemisch evenwicht. Voor een exotherme reactie zoals deze ligt het evenwicht bij hogere temperatuur bij \emph{minder} ammoniak. Waarom dat zo is (het principe van Le Chatelier en de vergelijking van Van 't Hoff), zien we in hoofdstuk~\ref{ch:reagerend} (\S\ref{sec:le-chatelier} en \S\ref{sec:vanthoff}). Hier volstaat het resultaat: hoe warmer het bed wordt, hoe lager het plafond voor de omzetting.
 
 \begin{casusuitgewerkt}{hoe warm wordt een katalysatorbed?}
-Het gas komt het eerste bed binnen op \SI{400}{\celsius} met \SI{3}{\percent} \ce{NH3} (de rest die de condensor niet heeft opgevangen) en voor de rest \ce{N2} en \ce{H2} in de verhouding 1:3. We rekenen per \SI{100}{\mole} voeding: \SI{3}{\mole} \ce{NH3}, \SI{24.25}{\mole} \ce{N2} en \SI{72.75}{\mole} \ce{H2}. Stel dat in het bed \SI{8}{\mole} \ce{NH3} gevormd wordt. Dan verbruik je \SI{4}{\mole} \ce{N2} en \SI{12}{\mole} \ce{H2}, en verlaat het bed
+Het gas komt het eerste bed binnen op \SI{400}{\celsius} met \SI{3}{\percent} \ce{NH3} (de rest die de condensor niet heeft opgevangen) en voor de rest \ce{N2} en \ce{H2} in de verhouding 1:3.
+
+\emph{Stap 1: hoeveel warmer per procent ammoniak?} We rekenen per \SI{100}{\mole} voeding: \SI{3}{\mole} \ce{NH3}, \SI{24.25}{\mole} \ce{N2} en \SI{72.75}{\mole} \ce{H2}. Als voorbeeld nemen we een bed dat \SI{8}{\mole} \ce{NH3} vormt. Dat verbruikt \SI{4}{\mole} \ce{N2} en \SI{12}{\mole} \ce{H2}, zodat het bed verlaten wordt door
 \[
 \SI{11}{\mole}\ \ce{NH3} + \SI{20.25}{\mole}\ \ce{N2} + \SI{60.75}{\mole}\ \ce{H2} = \SI{92}{\mole},
 \qquad y_{\ce{NH3}} = 11/92 = \SI{12.0}{\percent}.
 \]
-\emph{Vrijgekomen warmte.} Bij deze temperaturen is $\Delta_r H \approx \SI{-53.1}{\kilo\joule}$ per mol \ce{NH3} (de helft van de \SI{-106.2}{\kilo\joule} uit het voorbeeld bij de wet van Kirchhoff), dus komt er $8 \times 53.1 = \SI{425}{\kilo\joule}$ vrij.
-
-\emph{Warmtecapaciteit van het uitgaande gas.} Met tabel~\ref{tab:cp_coeff} bij ongeveer \SI{740}{\kelvin}: \ce{H2} \SI{29.6}{}, \ce{N2} \SI{31.0}{} en \ce{NH3} \SI{49.6}{\joule\per\mole\per\kelvin}, zodat
+Het totale aantal mol daalt, omdat vier gasmoleculen er twee worden. Uit het voorbeeld bij de wet van Kirchhoff is $\Delta_r H = \SI{-106.2}{\kilo\joule}$ bij \SI{450}{\celsius}, dus $\Delta H_{\ce{NH3}} = \SI{-53.1}{\kilo\joule\per\mole}$ en komt er $8 \times 53.1 = \SI{425}{\kilo\joule}$ vrij. De gemeten warmtecapaciteiten (tabel~\ref{tab:cp_coeff}) bij de gemiddelde temperatuur in het bed, ongeveer \SI{740}{\kelvin}, zijn \ce{H2} \SI{29.6}{}, \ce{N2} \SI{31.0}{} en \ce{NH3} \SI{49.6}{\joule\per\mole\per\kelvin}, zodat
 \[
 \sum_i n_i\overline{C}_{p,i} = 60.75(29.6) + 20.25(31.0) + 11(49.6) = \SI{2970}{\joule\per\kelvin}.
 \]
-\emph{Temperatuurstijging} (vergelijking~\eqref{eq:adiabatische-temperatuur-cp}):
+Vergelijking~\eqref{eq:adiabatische-lijn} geeft
 \[
-\Delta T_\mathrm{ad} = \frac{425\,000}{2970} = \SI{143}{\kelvin}, \qquad T_\text{uit} \approx \SI{543}{\celsius}.
+\Delta T = \frac{425\,000}{2970} = \SI{143}{\kelvin}.
 \]
-Elke procent ammoniak die gevormd wordt, verhoogt de temperatuur dus met ongeveer \SI{16}{\kelvin}.
+Het ammoniakgehalte steeg met 9 procentpunten (van 3 naar \SI{12}{\percent}), dus elke procent ammoniak verhoogt de temperatuur met ongeveer \SI{16}{\kelvin}. Voor het gas dat binnenkomt is $\sum n_i\overline{C}_{p,i} = \SI{3050}{\joule\per\kelvin}$, amper anders: daarom is de adiabatische lijn bijna recht.
 
-\emph{En de omzetting?} Hoe hoger de temperatuur, hoe minder ammoniak er bij evenwicht kan bestaan. Daardoor stopt de omzetting in een bed lang voordat al het gas is omgezet, zoals figuur~\ref{fig:ammoniak-bedden} hieronder toont.
+\emph{Stap 2: waar stopt het bed?} Figuur~\ref{fig:ammoniak-bedden} zet de adiabatische lijn naast de evenwichtscurve. Het gas vertrekt op \SI{400}{\celsius} en \SI{3}{\percent} en wordt per procent ammoniak \SI{16}{\kelvin} warmer. Bij ongeveer \SI{12}{\percent} en iets boven \SI{530}{\celsius} botst de lijn op het evenwicht. Een langer bed helpt dan niet meer: de reactie is niet te traag, het evenwicht laat gewoon niet meer ammoniak toe bij die temperatuur. Daarom koelt een warmtewisselaar het gas terug tot ongeveer \SI{400}{\celsius}, waarna het in een tweede bed verder reageert. Drie bedden met tussenkoeling brengen het gehalte zo van \SI{3}{} naar ongeveer \SI{20}{\percent}.
+
+\emph{Stap 3: de warmte gaat niet verloren.} De warmte die de tussenkoelers afvoeren, maakt hogedrukstoom. Die stoom drijft de turbines aan van de compressoren uit \S\ref{sec:compressor}.
 \end{casusuitgewerkt}
-
-Kan een langer bed dan meer ammoniak maken? Figuur~\ref{fig:ammoniak-bedden} toont het antwoord. In elk bed loopt de toestand langs een rechte: meer ammoniak betekent een hogere temperatuur, met de helling die we net berekenden. Maar bij hogere temperatuur ligt het chemisch evenwicht bij minder ammoniak (de gestippelde curve, hoofdstuk~\ref{ch:reagerend}). Rond \SI{530}{\celsius} botst de rechte op die curve en stopt de omzetting, hoe groot het bed ook is. Daarom koelt men het gas tussen de bedden terug tot ongeveer \SI{400}{\celsius} en laat het daarna verder reageren. Drie bedden met tussenkoeling brengen het gehalte zo van \SI{3}{} naar ongeveer \SI{20}{\percent}. De tussenkoeling is bovendien nuttig: de warmte die men daar afvoert, wordt gebruikt om stoom te maken, die op zijn beurt de compressoren aandrijft.
 
 \begin{figure}[H]
     \centering
