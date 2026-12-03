@@ -1265,23 +1265,42 @@ def bezetting_vibratie():
     return kader(fig)
 
 
-def quantum_dots():
-    """Emissiegolflengte van CdSe-kristalletjes volgens deeltje-in-een-doos (3D, effectieve massa)."""
-    fig, ax = figuur(7.0, 4.4)
-    Eg = 1.74
-    L = np.linspace(2.6, 10, 300)
-    E = Eg + 8.68 / L**2
-    lam = 1239.84 / E
-    for i in range(len(L) - 1):
-        ax.plot(L[i:i + 2], lam[i:i + 2], color=_golflengte_kleur(lam[i]), lw=4, solid_capstyle="butt")
-    ax.axhline(1239.84 / Eg, color=K.zacht, lw=1, ls=(0, (3, 2)))
-    label(ax, 9.9, 1239.84 / Eg - 8, "gewoon CdSe: 712 nm", K.zacht, ha="right", va="top", fontsize=10)
-    for Lp, lp, kleur in ((3.1, 470, "blauw"), (3.8, 530, "groen"), (5.8, 620, "rood")):
-        lm = 1239.84 / (Eg + 8.68 / Lp**2)
-        ax.plot(Lp, lm, "o", color=K.tekst, ms=6, mfc=_golflengte_kleur(lm))
-        label(ax, Lp + 0.25, lm - 6, f"{kleur}: $L$ ≈ {Lp:.1f} nm", K.tekst, va="top", fontsize=10.5)
-    ax.set_xlim(2.5, 10)
-    ax.set_ylim(420, 730)
-    ax.set_xlabel("grootte van het kristal $L$ (nm)")
-    ax.set_ylabel("golflengte van het licht (nm)")
+
+def zonnespectrum_lijnen():
+    """Zichtbaar zonlicht met de sterkste Fraunhoferlijnen: kleurband + intensiteit t.o.v. Planck 5800 K."""
+    fig, (a1, a2) = plt.subplots(2, 1, figsize=(8.4, 4.8), sharex=True,
+                                 gridspec_kw=dict(height_ratios=[0.8, 2.2]))
+    lam = np.linspace(380, 780, 2400)
+    B = _planck(lam / 1000, 5800)
+    B = B / B.max()
+    # (golflengte nm, diepte, halve breedte nm, label, soort)
+    lijnen = [(393.4, 0.85, 1.2, "Ca", "z"), (396.8, 0.8, 1.0, "", "z"), (410.2, 0.45, 0.5, r"H$_\delta$", "h"),
+              (434.0, 0.55, 0.5, r"H$_\gamma$", "h"), (486.1, 0.6, 0.5, r"H$_\beta$", "h"),
+              (516.7, 0.45, 0.3, "", "z"), (517.3, 0.45, 0.3, "Mg", "z"), (518.4, 0.5, 0.3, "", "z"),
+              (527.0, 0.35, 0.25, "Fe", "z"), (589.0, 0.7, 0.3, "", "z"), (589.6, 0.65, 0.3, "Na", "z"),
+              (656.3, 0.7, 0.5, r"H$_\alpha$", "h"), (686.7, 0.5, 0.8, r"O$_2$", "a"),
+              (759.4, 0.75, 1.0, r"O$_2$", "a")]
+    T = np.ones_like(lam)
+    for l0, d, w, _, _ in lijnen:
+        T *= 1 - d * np.exp(-0.5 * ((lam - l0) / w) ** 2)
+    # kleurband
+    kleuren = np.array([_golflengte_kleur(min(x, 749.0)) for x in lam])
+    a1.imshow((kleuren * T[:, None])[None, :, :], extent=(380, 780, 0, 1), aspect="auto")
+    a1.set_yticks([])
+    for s_ in a1.spines.values():
+        s_.set_visible(False)
+    a2.plot(lam, B * T, color=K.tekst, lw=1.3)
+    kl = {"h": K.rood, "z": K.accent, "a": K.blauw}
+    for l0, d, w, naam, soort in lijnen:
+        if naam:
+            y = np.interp(l0, lam, B) + 0.04
+            a2.text(l0, y, naam, color=kl[soort], ha="center", va="bottom", fontsize=10.5)
+    label(a2, 445, 0.28, "waterstof", K.rood, fontsize=10.5)
+    label(a2, 445, 0.18, "andere elementen in de zon", K.accent, fontsize=10.5)
+    label(a2, 445, 0.08, "zuurstof in de aardatmosfeer", K.blauw, fontsize=10.5)
+    a2.set_xlim(380, 780)
+    a2.set_ylim(0, 1.18)
+    a2.set_yticks([])
+    a2.set_ylabel("intensiteit")
+    a2.set_xlabel("golflengte (nm)")
     return kader(fig)
