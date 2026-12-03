@@ -1309,3 +1309,35 @@ def golfpakket():
     axs[3, 0].set_xlabel("golfgetal $k = p/\\hbar$")
     axs[3, 1].set_xlabel("positie $x$")
     return kader(fig)
+
+
+def doos_continuum():
+    """Deeltje in een doos: venster van +-10 % rond E_n voor n = 10, 100, 1000 en 10^27 (knikker)."""
+    fig, ax = figuur(7.6, 4.6)
+    kolommen = [(10, "$n \\approx 10$"), (100, "$n \\approx 100$"), (1000, "$n \\approx 1000$"),
+                (None, "knikker\n$n \\approx 10^{27}$")]
+    kl = [K.blauw, K.accent, K.groen, K.oker]
+    for i, ((n0, titel), k) in enumerate(zip(kolommen, kl)):
+        x0, x1 = i + 0.15, i + 0.85
+        if n0 is None:
+            ax.fill_between([x0, x1], 0.9, 1.1, color=k, alpha=0.35, lw=0)
+            aantal = "continu"
+        else:
+            n = np.arange(int(0.9 * n0) - 2, int(1.1 * n0) + 3)
+            r = (n / n0) ** 2
+            r = r[(r >= 0.9) & (r <= 1.1)]
+            for y in r:
+                ax.plot([x0, x1], [y, y], color=k, lw=2.0 if n0 < 1000 else 0.35, solid_capstyle="butt")
+            aantal = f"{len(r)} niveau" + ("s" if len(r) != 1 else "")
+            if n0 == 10:
+                ax.text(i + 0.5, 1.03, "volgende niveau\n21 % hoger", color=k, ha="center", fontsize=9.5)
+                ax.text(i + 0.5, 0.94, "vorige niveau\n19 % lager", color=k, ha="center", fontsize=9.5)
+        ax.text(i + 0.5, 1.115, titel, color=k, ha="center", va="bottom", fontsize=11)
+        ax.text(i + 0.5, 0.885, aantal, color=k, ha="center", va="top", fontsize=10.5)
+    ax.set_xlim(0, 4)
+    ax.set_ylim(0.85, 1.19)
+    ax.set_xticks([])
+    ax.set_yticks([0.9, 0.95, 1.0, 1.05, 1.1], ["−10 %", "−5 %", "$E_n$", "+5 %", "+10 %"])
+    ax.set_ylabel("energie rond $E_n$")
+    ax.spines["bottom"].set_visible(False)
+    return kader(fig)
