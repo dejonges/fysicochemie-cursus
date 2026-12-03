@@ -1,0 +1,227 @@
+::: {.callout-note}
+## Probeer zelf: deeltjes één voor één door twee spleten
+
+Elke stip is één deeltje (een elektron of een foton) dat op het scherm aankomt. Waar het volgende deeltje terechtkomt, is niet te voorspellen. Laat er genoeg door en het histogram onder het scherm volgt steeds beter de oranje lijn: de voorspelde waarschijnlijkheid, die na veel deeltjes zichtbaar wordt als de intensiteit van de banden. In §[-@sec-golffunctie] zie je dat die lijn $|\psi_1+\psi_2|^2$ is, de som van de golven uit beide spleten in het kwadraat. Kies daarna *meten door welke spleet*: de kans wordt dan $|\psi_1|^2+|\psi_2|^2$ en de banden verdwijnen.
+
+```{=html}
+<div class="dsp" id="dsp">
+  <div class="dsp-knoppen">
+    <button type="button" class="dsp-knop dsp-hoofd" data-actie="start">Start</button>
+    <button type="button" class="dsp-knop" data-actie="plus">+1000</button>
+    <button type="button" class="dsp-knop" data-actie="reset">Opnieuw</button>
+    <label class="dsp-snel">Snelheid
+      <input type="range" min="0" max="100" value="35" data-rol="snelheid">
+      <span data-rol="snelheidtekst"></span>
+    </label>
+  </div>
+  <div class="dsp-knoppen">
+    <label class="dsp-keuze">Opstelling
+      <select data-rol="modus">
+        <option value="beide">Beide spleten open, niet meten</option>
+        <option value="meten">Meten door welke spleet</option>
+      </select>
+    </label>
+    <label class="dsp-vink"><input type="checkbox" checked data-rol="curve"> Toon de voorspelling</label>
+  </div>
+  <div class="dsp-teller"><span data-rol="teller">0</span> <span data-rol="tellerwoord">deeltjes</span></div>
+  <canvas class="dsp-scherm" data-rol="scherm" aria-label="Detectiescherm waarop de deeltjes aankomen"></canvas>
+  <canvas class="dsp-hist" data-rol="hist" aria-label="Histogram van de aankomstposities met de voorspelde kansverdeling"></canvas>
+  <div class="dsp-legende">
+    <span><i class="dsp-staaf"></i> aantal inslagen per strookje</span>
+    <span data-rol="legendecurve"><i class="dsp-lijn"></i> <span data-rol="curvenaam"></span></span>
+  </div>
+</div>
+
+<style>
+.dsp { margin: 0.6rem 0 0.2rem; font-family: "Source Sans 3", system-ui, sans-serif; }
+.dsp-knoppen { display: flex; flex-wrap: wrap; gap: 0.5rem 0.9rem; align-items: center; margin-bottom: 0.55rem; }
+.dsp-knop { font: inherit; font-size: 0.95rem; padding: 0.25rem 0.9rem; border-radius: 999px;
+  border: 1px solid var(--accent); background: transparent; color: var(--accent); cursor: pointer; }
+.dsp-knop:hover { background: color-mix(in srgb, var(--accent) 10%, transparent); }
+.dsp-knop.dsp-hoofd { background: var(--accent); color: var(--bs-body-bg, #faf9f5); min-width: 5.5em; }
+.dsp-snel, .dsp-keuze, .dsp-vink { display: inline-flex; align-items: center; gap: 0.45rem; font-size: 0.95rem; margin: 0; }
+.dsp-snel input { width: 9rem; accent-color: var(--accent); }
+.dsp-vink input { accent-color: var(--accent); }
+.dsp-keuze select { font: inherit; font-size: 0.95rem; padding: 0.1rem 0.4rem; border-radius: 8px;
+  border: 1px solid var(--rand); background: var(--zoek); color: inherit; }
+.dsp-teller { font-size: 1.05rem; margin: 0.3rem 0 0.4rem; }
+.dsp-teller [data-rol="teller"] { font-weight: 600; font-variant-numeric: tabular-nums; }
+.dsp canvas { display: block; width: 100%; }
+.dsp-scherm { height: 150px; border-radius: 10px; background: #111418; }
+.dsp-hist { height: 170px; margin-top: 0.35rem; }
+.dsp-legende { display: flex; flex-wrap: wrap; gap: 0.3rem 1.2rem; font-size: 0.88rem; color: var(--tekst-zacht); margin-top: 0.2rem; }
+.dsp-legende i { display: inline-block; vertical-align: middle; margin-right: 0.25em; }
+.dsp-staaf { width: 0.8em; height: 0.8em; border-radius: 2px; background: color-mix(in srgb, var(--accent) 45%, transparent); }
+.dsp-lijn { width: 1.4em; height: 0; border-top: 2.5px solid #e07a3f; }
+</style>
+
+<script>
+(function () {
+  const wortel = document.getElementById("dsp");
+  if (!wortel) return;
+  const $ = r => wortel.querySelector('[data-rol="' + r + '"]');
+  const scherm = $("scherm"), hist = $("hist");
+
+  // ---- Fysica (Fraunhofer, kleine hoeken) ----
+  // u = positie op het scherm in eenheden lambda*L/a (eerste nulpunt van de enveloppe bij u = 1).
+  // Twee spleten met breedte a op afstand d = 5a:
+  //   |psi1 + psi2|^2  ~  cos^2(pi*(d/a)*u) * sinc^2(pi*u)   (interferentie x enveloppe van één spleet)
+  //   |psi1|^2 + |psi2|^2 ~ sinc^2(pi*u)   (geen interferentieterm: in het verre veld vallen
+  //                                          de twee enkelspleetpatronen samen, enkel de enveloppe blijft)
+  const D_OVER_A = 5, UMAX = 1.6, NBAK = 128;
+  const sinc2 = u => { if (Math.abs(u) < 1e-9) return 1; const x = Math.PI * u; const s = Math.sin(x) / x; return s * s; };
+  const kansBeide = u => { const c = Math.cos(Math.PI * D_OVER_A * u); return c * c * sinc2(u); };
+  const kansMeten = u => sinc2(u);
+  let modus = "beide";
+  const kans = u => modus === "beide" ? kansBeide(u) : kansMeten(u);   // beide hebben maximum 1 bij u = 0
+
+  // integraal van de kans over het getoonde gebied (voor de verwachte aantallen per strookje)
+  function integraal(f) { const n = 4000, h = 2 * UMAX / n; let s = 0; for (let i = 0; i <= n; i++) s += (i === 0 || i === n ? 0.5 : 1) * f(-UMAX + i * h); return s * h; }
+  const INT = { beide: integraal(kansBeide), meten: integraal(kansMeten) };
+
+  // één deeltje trekken (verwerpingsmethode): kies u uniform, aanvaard met kans P(u)/Pmax
+  function trek() { for (;;) { const u = (2 * Math.random() - 1) * UMAX; if (Math.random() < kans(u)) return u; } }
+
+  // ---- Toestand ----
+  const MAXDEELTJES = 250000;
+  const posU = new Float32Array(MAXDEELTJES), posV = new Float32Array(MAXDEELTJES);
+  let n = 0, bakken = new Uint32Array(NBAK), loopt = false, tegoed = 0, vorige = null, laatste = [];
+
+  // snelheid: schuif 0..100 -> 1 .. 5000 deeltjes per seconde (logaritmisch)
+  const snelheid = () => Math.round(Math.pow(10, 3.7 * $("snelheid").value / 100));
+  function toonSnelheid() { const s = snelheid(); $("snelheidtekst").textContent = getal(s) + "/s"; }
+
+  // ---- Tekenen ----
+  // getallen met een smalle spatie als duizendtalscheiding (de cursus gebruikt de punt als decimaalteken)
+  const getal = x => String(x).replace(/\B(?=(\d{3})+(?!\d))/g, "\u202f");
+  const kleur = naam => getComputedStyle(document.body).getPropertyValue(naam).trim() || "#1f5f6e";
+  let dpr = 1, sw = 0, sh = 0, laag = null, laagCtx = null;
+
+  function maatVoeg() {
+    dpr = window.devicePixelRatio || 1;
+    sw = scherm.clientWidth; sh = scherm.clientHeight;
+    scherm.width = Math.round(sw * dpr); scherm.height = Math.round(sh * dpr);
+    hist.width = Math.round(hist.clientWidth * dpr); hist.height = Math.round(hist.clientHeight * dpr);
+    laag = document.createElement("canvas"); laag.width = scherm.width; laag.height = scherm.height;
+    laagCtx = laag.getContext("2d");
+    laagCtx.fillStyle = "#111418"; laagCtx.fillRect(0, 0, laag.width, laag.height);
+    for (let i = 0; i < n; i++) stip(posU[i], posV[i]);
+  }
+  const ux = u => (u + UMAX) / (2 * UMAX);
+  function stip(u, v) {
+    // kleine, halfdoorzichtige stip: bij veel deeltjes kleurt het scherm geleidelijk wit, zoals een fotoplaat
+    laagCtx.fillStyle = "rgba(235, 245, 255, 0.55)";
+    const r = Math.max(1, 1.1 * dpr);
+    laagCtx.fillRect(ux(u) * laag.width - r / 2, v * laag.height - r / 2, r, r);
+  }
+
+  function tekenScherm() {
+    const c = scherm.getContext("2d");
+    c.drawImage(laag, 0, 0);
+    // de laatste inslagen even oplichten (enkel zichtbaar bij lage snelheid)
+    const nu = performance.now();
+    laatste = laatste.filter(s => nu - s.t < 600);
+    for (const s of laatste) {
+      const a = 1 - (nu - s.t) / 600;
+      c.beginPath();
+      c.arc(ux(s.u) * scherm.width, s.v * scherm.height, (2 + 6 * a) * dpr, 0, 2 * Math.PI);
+      c.fillStyle = "rgba(255, 214, 140," + (0.85 * a).toFixed(3) + ")";
+      c.fill();
+    }
+  }
+
+  function tekenHist() {
+    const c = hist.getContext("2d"), W = hist.width, H = hist.height;
+    c.clearRect(0, 0, W, H);
+    const acc = kleur("--accent"), zacht = kleur("--tekst-zacht"), lijnkleur = "#e07a3f";
+    const onder = H - 22 * dpr, boven = 8 * dpr, hoogte = onder - boven;
+    const bw = 2 * UMAX / NBAK;
+    // verwacht aantal per strookje: n * P(u) * breedte / integraal
+    const verwacht = u => n * kans(u) * bw / INT[modus];
+    let ymax = 0; for (let i = 0; i < NBAK; i++) ymax = Math.max(ymax, bakken[i]);
+    ymax = Math.max(ymax, verwacht(0), 1) * 1.08;
+    // staven
+    c.fillStyle = acc; c.globalAlpha = 0.45;
+    for (let i = 0; i < NBAK; i++) {
+      const h = bakken[i] / ymax * hoogte;
+      c.fillRect(i / NBAK * W + 0.5 * dpr, onder - h, W / NBAK - 1 * dpr, h);
+    }
+    c.globalAlpha = 1;
+    // as
+    c.strokeStyle = zacht; c.lineWidth = 1 * dpr;
+    c.beginPath(); c.moveTo(0, onder + 0.5); c.lineTo(W, onder + 0.5); c.stroke();
+    c.fillStyle = zacht; c.font = (13 * dpr) + 'px "Source Sans 3", system-ui, sans-serif';
+    c.textAlign = "center"; c.fillText("positie op het scherm", W / 2, H - 5 * dpr);
+    // voorspelde verdeling
+    if ($("curve").checked && n > 0) {
+      c.strokeStyle = lijnkleur; c.lineWidth = 2.5 * dpr; c.lineJoin = "round";
+      c.beginPath();
+      for (let k = 0; k <= 600; k++) {
+        const u = -UMAX + 2 * UMAX * k / 600;
+        const x = k / 600 * W, y = onder - verwacht(u) / ymax * hoogte;
+        k ? c.lineTo(x, y) : c.moveTo(x, y);
+      }
+      c.stroke();
+    }
+  }
+
+  function tekenTeller() {
+    $("teller").textContent = getal(n);
+    $("tellerwoord").textContent = n === 1 ? "deeltje" : "deeltjes";
+    $("curvenaam").innerHTML = modus === "beide" ? "voorspelling |ψ<sub>1</sub> + ψ<sub>2</sub>|²" : "voorspelling |ψ<sub>1</sub>|² + |ψ<sub>2</sub>|²";
+    $("legendecurve").style.visibility = $("curve").checked ? "visible" : "hidden";
+  }
+  function tekenAlles() { tekenScherm(); tekenHist(); tekenTeller(); }
+
+  // ---- Deeltjes toevoegen ----
+  function voegToe(aantal, oplichten) {
+    aantal = Math.min(aantal, MAXDEELTJES - n);
+    const nu = performance.now();
+    for (let i = 0; i < aantal; i++) {
+      const u = trek(), v = 0.04 + 0.92 * Math.random();
+      posU[n] = u; posV[n] = v; n++;
+      bakken[Math.min(NBAK - 1, Math.floor((u + UMAX) / (2 * UMAX) * NBAK))]++;
+      stip(u, v);
+      if (oplichten) laatste.push({u, v, t: nu});
+    }
+    if (n >= MAXDEELTJES) stop();
+  }
+
+  function stap(t) {
+    if (!loopt) return;
+    if (vorige !== null) {
+      tegoed += snelheid() * Math.min(0.1, (t - vorige) / 1000);
+      const aantal = Math.floor(tegoed); tegoed -= aantal;
+      if (aantal) voegToe(aantal, snelheid() <= 60);
+    }
+    vorige = t;
+    tekenAlles();
+    requestAnimationFrame(stap);
+  }
+  function start() { if (n >= MAXDEELTJES) return; loopt = true; vorige = null; knop.textContent = "Pauze"; requestAnimationFrame(stap); }
+  function stop() { loopt = false; knop.textContent = "Verder"; tekenAlles(); }
+  function reset() {
+    n = 0; bakken = new Uint32Array(NBAK); laatste = []; tegoed = 0;
+    laagCtx.fillStyle = "#111418"; laagCtx.fillRect(0, 0, laag.width, laag.height);
+    if (!loopt) knop.textContent = "Start";
+    tekenAlles();
+  }
+
+  const knop = wortel.querySelector('[data-actie="start"]');
+  knop.addEventListener("click", () => loopt ? stop() : start());
+  wortel.querySelector('[data-actie="plus"]').addEventListener("click", () => { voegToe(1000, false); tekenAlles(); });
+  wortel.querySelector('[data-actie="reset"]').addEventListener("click", reset);
+  $("snelheid").addEventListener("input", toonSnelheid);
+  $("curve").addEventListener("change", tekenAlles);
+  $("modus").addEventListener("change", e => { modus = e.target.value; reset(); });
+
+  // Bij een andere vensterbreedte of bij wisselen licht/donker opnieuw tekenen
+  new ResizeObserver(() => { maatVoeg(); tekenAlles(); }).observe(scherm);
+  new MutationObserver(tekenAlles).observe(document.body, {attributes: true, attributeFilter: ["class"]});
+  window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", tekenAlles);
+  toonSnelheid();
+  maatVoeg(); tekenAlles();
+})();
+</script>
+```
+:::
