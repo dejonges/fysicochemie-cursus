@@ -479,11 +479,9 @@ Ernest Solvay, rijk geworden met zijn sodaproces (\ce{Na2CO3}, nog steeds de bas
 \subsection{De golffunctie en haar betekenis}
 \label{sec:golffunctie}
 
-Elke golf wordt beschreven door een functie die op elke plaats en elk tijdstip de \emph{amplitude} geeft: de uitwijking van een gitaarsnaar $y(x,t)$, de luchtdruk bij geluid, of bij licht de elektrische veldsterkte. Die amplitude kan positief of negatief zijn: een snaar wijkt naar boven of naar onder uit. Wat je waarneemt, is echter niet de amplitude zelf, maar de \emph{intensiteit}, de energie die per seconde aankomt. Die is evenredig met het \emph{kwadraat} van de amplitude. Een lichtmeter of je oog meet dus amplitude in het kwadraat.
+Elke golf wordt beschreven door een functie die op elke plaats en elk tijdstip de \emph{amplitude} geeft: de uitwijking van een gitaarsnaar $y(x,t)$, de luchtdruk bij geluid, of bij licht de elektrische veldsterkte. Die amplitude kan positief of negatief zijn: een snaar wijkt naar boven of naar onder uit. Wat je waarneemt, is echter niet de amplitude zelf, maar de \emph{intensiteit}, de energie die per seconde aankomt. Die is evenredig met het \emph{kwadraat} van de amplitude. Een lichtmeter of je oog meet dus amplitude in het kwadraat. Deze intensiteit blijkt ook een kans te zijn, en is duidelijk uit het tweespletenexperiment en uitgelegd in de volgende drie stappen:
 
-Hoe wordt een kwadraat van een amplitude een kans? Dat zie je het best in drie stappen, met het licht achter twee spleten.
-
-\emph{Stap 1: klassiek is de intensiteit het kwadraat van de amplitude.} Achter de twee spleten tellen de golven uit beide spleten op: dat kan enkel omdat de golf door \emph{beide} spleten tegelijk gaat. Waar ze in fase aankomen, is de amplitude groot; waar een top een dal ontmoet, is ze nul. Op het scherm zie je de intensiteit $I \propto A^2$: heldere banden waar $A^2$ groot is, donkere banden waar $A^2 = 0$.
+\emph{Stap 1: klassiek is de intensiteit het kwadraat van de amplitude.} Achter de twee spleten tellen de golven uit beide spleten op: dat kan enkel omdat de golf door \emph{beide} spleten tegelijk gaat. Waar ze in fase aankomen, is de amplitude groot; waar een top een dal ontmoet, is ze nul. Op het scherm verschijnt de intensiteit $I \propto A^2$: heldere banden waar $A^2$ groot is, donkere banden waar $A^2 = 0$.
 
 \emph{Stap 2: intensiteit is een aantal fotonen.} Licht bestaat uit fotonen die elk een energie $h\nu$ dragen (\S\ref{sec:licht-pakketjes}). De energie die per seconde op een stukje scherm aankomt, is dus het aantal fotonen dat daar per seconde aankomt, maal $h\nu$. Een band die twee keer zo helder is, krijgt twee keer zoveel fotonen. Dus:
 \[
@@ -506,13 +504,11 @@ Met elektronen gebeurt exact hetzelfde. Figuur~\ref{fig:dubbelespleet} is het tw
 
 \interactief{dubbelspleet}
 
-\paragraph{De golffunctie van een elektron.}
 In de kwantummechanica wordt de toestand van een elektron, of van elk ander deeltje, beschreven door een \emph{golffunctie} $\psi(\vec r, t)$: de amplitude van de materiegolf op elke plaats $\vec r$ en elk tijdstip $t$. De golffunctie bevat alle informatie die over het deeltje te kennen is. Ze is zelf geen meetbare grootheid; je kunt nergens ``$\psi$ aflezen''. Ze kan positief of negatief zijn, en in het algemeen is ze zelfs een \emph{complex} getal.
 
 Waarom complex? Een golf heeft op elke plaats twee kenmerken: hoe groot de uitwijking is (de amplitude) en waar in de trilling ze zit (de \emph{fase}: op een top, in een dal, of ertussen). Een complex getal $\psi = |\psi|\,\mathrm{e}^{i\phi}$ draagt die twee in één getal. Voor een elektron dat met welbepaalde impuls $p = \hbar k$ in de $x$-richting beweegt, is de golffunctie $\psi = A\,\mathrm{e}^{i(kx-\omega t)}$. Het reële en het imaginaire deel zijn dan een cosinus- en een sinusgolf die een kwart golflengte verschoven zijn (figuur~\ref{fig:golffunctie}a).
 
-\paragraph{De betekenis van $\psi^*\psi$.}
-Max Born gaf in 1926 de interpretatie, naar analogie met de fotonen: het kwadraat van de amplitude is een kans. Omdat $\psi$ complex kan zijn, neem je niet gewoon $\psi^2$, maar het product van $\psi$ met zijn \emph{complex toegevoegde} $\psi^*$. Schrijf je $\psi = a + ib$, dan is $\psi^* = a - ib$ en
+Max Born stelde in 1926 het volgende, naar analogie met de fotonen: het kwadraat van de amplitude van de golffunctie is een kans. Omdat $\psi$ complex kan zijn, neem je niet gewoon $\psi^2$, maar het product van $\psi$ met zijn \emph{complex toegevoegde} $\psi^*$. Schrijf je $\psi = a + ib$, dan is $\psi^* = a - ib$ en
 \[
 \psi^*\psi = (a-ib)(a+ib) = a^2 + b^2 = |\psi|^2 .
 \]
@@ -540,7 +536,11 @@ Een golffunctie die hieraan voldoet, heet \emph{genormeerd}.
     \label{fig:golffunctie}
 \end{figure}
 
-Voor de golf $\psi = A\,\mathrm{e}^{i(kx-\omega t)}$ van een elektron met welbepaalde impuls is $\psi^*\psi = A\,\mathrm{e}^{-i(kx-\omega t)}\,A\,\mathrm{e}^{i(kx-\omega t)} = A^2$: overal even groot. Een elektron waarvan de impuls exact gekend is, kan overal zijn. Wil je het lokaliseren, zoals in figuur~\ref{fig:golffunctie}, dan moet je golven met verschillende impulsen combineren. Plaats en impuls zijn dus nooit tegelijk exact bepaald; dat is de \emph{onzekerheidsrelatie} van Heisenberg.
+Voor de golf $\psi = A\,\mathrm{e}^{i(kx-\omega t)}$ van een elektron met welbepaalde impuls 
+
+\[
+\psi^*\psi = A\,\mathrm{e}^{-i(kx-\omega t)}\,A\,\mathrm{e}^{i(kx-\omega t)} = A^2\]
+is overal even groot. Een elektron waarvan de impuls exact gekend is, kan overal zijn. Wil je het lokaliseren, zoals in figuur~\ref{fig:golffunctie}, dan moet je golven met verschillende impulsen combineren. Plaats en impuls zijn dus nooit tegelijk exact bepaald; dat is de \emph{onzekerheidsrelatie} van Heisenberg.
 
 \paragraph{Waarom de fase er toch toe doet.}
 In $\psi^*\psi$ valt de fase weg. Toch is ze belangrijk zodra twee golven samenkomen. In de dubbelspleetproef is de golffunctie op het scherm de som $\psi = \psi_1 + \psi_2$ van de golven uit elke spleet, en de kans is $|\psi_1 + \psi_2|^2$, niet $|\psi_1|^2 + |\psi_2|^2$. Waar beide in fase aankomen, versterken ze elkaar; waar ze tegengesteld zijn, wordt de kans nul. Dat is de oorsprong van de donkere banden. Hetzelfde mechanisme vormt verderop de chemische binding: twee atoomorbitalen die in fase overlappen, vergroten de kans om het elektron tussen de kernen te vinden (\S\ref{sec:molecuulorbitalen}).
