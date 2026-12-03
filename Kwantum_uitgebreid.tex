@@ -540,7 +540,32 @@ Voor de golf $\psi = A\,\mathrm{e}^{i(kx-\omega t)}$ van een elektron met welbep
 
 \[
 \psi^*\psi = A\,\mathrm{e}^{-i(kx-\omega t)}\,A\,\mathrm{e}^{i(kx-\omega t)} = A^2\]
-is overal even groot. Een elektron waarvan de impuls exact gekend is, kan overal zijn. Wil je het lokaliseren, zoals in figuur~\ref{fig:golffunctie}, dan moet je golven met verschillende impulsen combineren. Plaats en impuls zijn dus nooit tegelijk exact bepaald; dat is de \emph{onzekerheidsrelatie} van Heisenberg.
+is overal even groot. Een elektron waarvan de impuls exact gekend is, kan dus overal zijn: de kans is op elke plaats even groot.
+
+\paragraph{Plaats en impuls: de onzekerheidsrelatie.}
+Hoe krijg je dan een elektron dat op één plaats zit, zoals in figuur~\ref{fig:golffunctie}? Dat bouw je stap voor stap op door golven op te tellen (figuur~\ref{fig:golfpakket}).
+
+\emph{Stap 1: één golflengte.} Eén golf met golflengte $\lambda$ hoort bij één exacte impuls $p = h/\lambda$. Ze loopt zonder begin of einde door, en $|\psi|^2$ is overal even groot. De impuls is exact gekend, de plaats helemaal niet.
+
+\emph{Stap 2: enkele golflengtes optellen.} De golffunctie mag een som van golven zijn, een \emph{lineaire combinatie} of \emph{superpositie}. Tel je drie golven met een iets verschillende golflengte op, dan zijn ze op één plaats allemaal in fase en versterken ze elkaar. Iets verder lopen ze uit de pas en doven ze elkaar gedeeltelijk uit. De kans is nu groot in een bepaald gebied en klein erbuiten.
+
+\emph{Stap 3: meer golflengtes, smaller pakket.} Hoe meer golflengtes je combineert en hoe verder die uit elkaar liggen, hoe sneller de golven naast het centrum uit de pas lopen, en hoe smaller het gebied waar ze elkaar versterken. Zo ontstaat een \emph{golfpakket}: een golf die enkel in een beperkt gebied bestaat.
+
+\emph{Stap 4: de prijs.} Een golfpakket bevat vele golflengtes, en elke golflengte hoort bij een andere impuls. Meet je de impuls van het elektron, dan vind je één van die waarden, maar welke kan niemand voorspellen. Hoe beter de plaats bepaald is, hoe meer golflengtes nodig zijn, en hoe slechter de impuls bepaald is. In de limiet, een kans gelijk aan één op één exact punt, heb je een combinatie van \emph{alle} golflengtes nodig: de plaats is dan exact gekend, maar de impuls is volledig onbepaald.
+
+Werner Heisenberg maakte dit in 1927 kwantitatief. Noem $\Delta x$ de onzekerheid op de plaats (de breedte van het pakket) en $\Delta p$ de onzekerheid op de impuls (de spreiding van de impulsen in het pakket). Dan geldt de \emph{onzekerheidsrelatie} van Heisenberg:
+\begin{equation}
+\boxed{\Delta x\,\Delta p \geq \frac{\hbar}{2}}
+\label{eq:heisenberg}
+\end{equation}
+Dat is geen gebrek van onze meetinstrumenten, maar een eigenschap van golven: een golf kan niet tegelijk één golflengte hebben en op één plaats zitten. Voor een elektron in een atoom ($\Delta x \approx \SI{0.1}{\nano\metre}$) is $\Delta p \geq \hbar/(2\Delta x) = \SI{5.3e-25}{\kilo\gram\metre\per\second}$, of een onzekerheid op de snelheid van minstens $\Delta p/m_e = \SI{5.8e5}{\metre\per\second}$. Dat is een kwart van de snelheid die Bohr voor het elektron in waterstof berekende. Een elektron op een scherpe baan, met op elk ogenblik een exacte plaats en snelheid, is dus onmogelijk. Voor een knikker van \SI{1}{\gram} waarvan je de plaats tot op een micrometer kent, is de onzekerheid op de snelheid slechts \SI{5e-26}{\metre\per\second}, volledig onmerkbaar.
+
+\begin{figure}[htb]
+    \centering
+    \includegraphics[width=0.85\linewidth]{Figuren/golfpakket}
+    \caption{Een golfpakket ontstaat door golven met verschillende golflengtes op te tellen. Links: welke golfgetallen $k = 2\pi/\lambda = p/\hbar$ meedoen, en met welk gewicht. Rechts: de som (reëel deel, petrol) en de kans $|\psi|^2$ (oker). Eén golflengte geeft een exacte impuls, maar een kans die overal even groot is. Hoe meer golflengtes, hoe smaller het gebied waar het elektron zich bevindt, en hoe breder de spreiding op de impuls.}
+    \label{fig:golfpakket}
+\end{figure}
 
 \paragraph{Waarom de fase er toch toe doet.}
 In $\psi^*\psi$ valt de fase weg. Toch is ze belangrijk zodra twee golven samenkomen. In de dubbelspleetproef is de golffunctie op het scherm de som $\psi = \psi_1 + \psi_2$ van de golven uit elke spleet, en de kans is $|\psi_1 + \psi_2|^2$, niet $|\psi_1|^2 + |\psi_2|^2$. Waar beide in fase aankomen, versterken ze elkaar; waar ze tegengesteld zijn, wordt de kans nul. Dat is de oorsprong van de donkere banden. Hetzelfde mechanisme vormt verderop de chemische binding: twee atoomorbitalen die in fase overlappen, vergroten de kans om het elektron tussen de kernen te vinden (\S\ref{sec:molecuulorbitalen}).
