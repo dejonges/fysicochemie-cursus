@@ -834,37 +834,6 @@ def waterstof_opstelling():
     return kader(fig)
 
 
-def davisson_germer():
-    """Elektronendiffractie (Davisson en Germer, 1927): elektronen buigen af op een nikkelkristal."""
-    fig, ax = figuur(6.6, 3.9)
-    schema(fig, ax)
-    # kristal
-    for i in range(-5, 6):
-        for j in range(3):
-            ax.add_patch(Circle((i * 0.42, -0.25 - j * 0.42), 0.12, fc=K.vlak_grijs, ec=K.zacht, lw=1))
-    label(ax, 2.55, -0.67, "nikkelkristal\n$d$ = 0.215 nm", K.zacht, ha="left", va="center", fontsize=10.5)
-    # kanon
-    ax.add_patch(plt.Rectangle((-0.35, 2.7), 0.7, 0.9, fc=K.vlak_blauw, ec=K.blauw, lw=1.6))
-    label(ax, 0.5, 3.15, "elektronenkanon\n54 V", K.blauw, ha="left", va="center", fontsize=10.5)
-    pijl(ax, (0, 2.7), (0, 0.05), K.blauw, lw=2)
-    # verstrooide bundels
-    th = np.radians(50)
-    for a, w in [(20, 0.8), (35, 1.0), (50, 2.6), (65, 1.0), (80, 0.8)]:
-        r = np.radians(a)
-        pijl(ax, (0, 0.05), (2.3 * np.sin(r), 0.05 + 2.3 * np.cos(r)), K.oker if a == 50 else K.zacht,
-             lw=w)
-    # detector
-    dx, dy = 2.65 * np.sin(th), 0.05 + 2.65 * np.cos(th)
-    ax.add_patch(Circle((dx, dy), 0.2, fc=K.vlak_oker, ec=K.oker, lw=1.6))
-    label(ax, dx + 0.3, dy + 0.05, "detector:\nsterke piek bij 50°", K.oker, ha="left", va="center", fontsize=10.5)
-    t = np.linspace(0, th, 40)
-    ax.plot(0.9 * np.sin(t), 0.05 + 0.9 * np.cos(t), color=K.oker, lw=1.2)
-    label(ax, 0.33, 1.15, "50°", K.oker, fontsize=10.5)
-    ax.set_xlim(-2.5, 5.0)
-    ax.set_ylim(-1.3, 3.8)
-    return kader(fig)
-
-
 def golffunctie_betekenis():
     """Een golffunctie (reëel en imaginair deel) en de waarschijnlijkheidsdichtheid psi*psi."""
     fig, (a1, a2) = plt.subplots(2, 1, figsize=(7.4, 5.6), sharex=True)
