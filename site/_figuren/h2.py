@@ -1311,14 +1311,16 @@ def golfpakket():
     return kader(fig)
 
 
+
 def doos_continuum():
-    """Deeltje in een doos: venster van +-10 % rond E_n voor n = 10, 100, 1000 en 10^27 (knikker)."""
-    fig, ax = figuur(7.6, 4.6)
+    """(a) Doos: venster +-10 % rond E_n voor n = 10, 100, 1000, 10^27. (b) Waterstof: niveaus verdichten naar 0, continuum erboven."""
+    fig, (ax, aw) = plt.subplots(1, 2, figsize=(9.2, 4.8), gridspec_kw=dict(width_ratios=[2.1, 1]))
+    fig.get_layout_engine().set(w_pad=0.3)
     kolommen = [(10, "$n \\approx 10$"), (100, "$n \\approx 100$"), (1000, "$n \\approx 1000$"),
                 (None, "knikker\n$n \\approx 10^{27}$")]
     kl = [K.blauw, K.accent, K.groen, K.oker]
     for i, ((n0, titel), k) in enumerate(zip(kolommen, kl)):
-        x0, x1 = i + 0.15, i + 0.85
+        x0, x1 = i + 0.12, i + 0.88
         if n0 is None:
             ax.fill_between([x0, x1], 0.9, 1.1, color=k, alpha=0.35, lw=0)
             aantal = "continu"
@@ -1330,14 +1332,31 @@ def doos_continuum():
                 ax.plot([x0, x1], [y, y], color=k, lw=2.0 if n0 < 1000 else 0.35, solid_capstyle="butt")
             aantal = f"{len(r)} niveau" + ("s" if len(r) != 1 else "")
             if n0 == 10:
-                ax.text(i + 0.5, 1.03, "volgende niveau\n21 % hoger", color=k, ha="center", fontsize=9.5)
-                ax.text(i + 0.5, 0.94, "vorige niveau\n19 % lager", color=k, ha="center", fontsize=9.5)
-        ax.text(i + 0.5, 1.115, titel, color=k, ha="center", va="bottom", fontsize=11)
-        ax.text(i + 0.5, 0.885, aantal, color=k, ha="center", va="top", fontsize=10.5)
+                ax.text(i + 0.5, 1.03, "volgende\n21 % hoger", color=k, ha="center", fontsize=9.5)
+                ax.text(i + 0.5, 0.935, "vorige\n19 % lager", color=k, ha="center", fontsize=9.5)
+        ax.text(i + 0.5, 1.115, titel, color=k, ha="center", va="bottom", fontsize=10.5)
+        ax.text(i + 0.5, 0.885, aantal, color=k, ha="center", va="top", fontsize=10)
     ax.set_xlim(0, 4)
-    ax.set_ylim(0.85, 1.19)
+    ax.set_ylim(0.85, 1.2)
     ax.set_xticks([])
     ax.set_yticks([0.9, 0.95, 1.0, 1.05, 1.1], ["−10 %", "−5 %", "$E_n$", "+5 %", "+10 %"])
     ax.set_ylabel("energie rond $E_n$")
     ax.spines["bottom"].set_visible(False)
+    ax.set_title("(a) deeltje in een doos: $E_n \\propto n^2$", fontsize=11.5, color=K.tekst)
+
+    aw.fill_between([0, 1], 0, 2.2, color=K.rood, alpha=0.22, lw=0)
+    aw.text(0.5, 1.1, "continuüm\n(vrij elektron)", color=K.rood, ha="center", va="center", fontsize=10.5)
+    for nq in range(1, 60):
+        E = -13.6 / nq**2
+        aw.plot([0.12, 0.88], [E, E], color=K.blauw, lw=1.8 if nq <= 4 else 0.7, solid_capstyle="butt")
+        if nq <= 4:
+            aw.text(0.92, E, f"$n$ = {nq}", color=K.blauw, va="center", fontsize=9.5)
+    aw.axhline(0, color=K.rood, lw=1.0, ls=(0, (3, 2)))
+    aw.text(0.92, 0.05, "$E = 0$", color=K.rood, va="bottom", fontsize=9.5)
+    aw.set_xlim(0, 1.25)
+    aw.set_ylim(-14.5, 2.2)
+    aw.set_xticks([])
+    aw.spines["bottom"].set_visible(False)
+    aw.set_ylabel("energie (eV)")
+    aw.set_title("(b) waterstof: $E_n \\propto -1/n^2$", fontsize=11.5, color=K.tekst)
     return kader(fig)
