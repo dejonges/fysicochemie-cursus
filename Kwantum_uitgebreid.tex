@@ -284,11 +284,6 @@ E_\mathrm{m}(\SI{0.30}{\micro\metre}) = \SI{399}{\kilo\joule\per\mole}.
 \section{Discrete energieniveaus en lijnenspectra}
 \label{sec:lijnenspectra}
 
-\begin{casus}{scherpe lijnen}
-De CO$_2$-meter van figuur~\ref{fig:ndir} gebruikt een filter van \SI{4.26}{\micro\metre}. Bij \SI{4.0}{} of \SI{4.6}{\micro\metre} zou hij niets meten: daar absorbeert CO$_2$ niet. Een gas absorbeert dus niet geleidelijk over het hele spectrum, maar bij scherpe golflengten. Hoe kan dat? En is de energie van een foton van \SI{4.26}{\micro\metre} genoeg om, zoals in een atoom, een elektron naar een hoger niveau te brengen?
-
-\end{casus}
-
 \subsection{Het model van Bohr}
 \label{sec:bohr}
 
@@ -389,6 +384,25 @@ de eerste Lyman-lijn in het UV. De rode H$_\alpha$-lijn is de overgang $3 \to 2$
 Astronomen herkennen waterstof in verre sterrenstelsels aan precies deze lijn.
 \end{voorbeeld}
 
+\begin{voorbeeld}{De donkere lijnen in het zonlicht}
+Het zonlicht uit \S\ref{sec:straling} lijkt een glad spectrum van een zwarte straler bij \SI{5800}{\kelvin}. Splits je het met een goede tralie, dan zie je honderden smalle donkere lijnen (figuur~\ref{fig:zonnespectrum}). Joseph von Fraunhofer bracht ze in 1814 in kaart en gaf de sterkste een letter, nog voor iemand wist waar ze vandaan kwamen. Het hete binnenste van de zon zendt een doorlopend spectrum uit. Het koelere gas in de buitenste laag, de zonneatmosfeer, absorbeert daaruit enkel de fotonen die precies passen bij een sprong tussen twee van zijn eigen niveaus. Een donkere lijn is dus een absorptielijn.
+
+De rode lijn bij \SI{656}{\nano\metre} is de H$_\alpha$-lijn uit het vorige voorbeeld, maar nu in absorptie: waterstof in de zonneatmosfeer zit deels in $n = 2$ en neemt een foton op om naar $n = 3$ te springen. De sprong van $n = 2$ naar $n = 4$ geeft met~\eqref{eq:rydberg}
+\[
+\frac{1}{\lambda} = R\left(\frac{1}{4}-\frac{1}{16}\right) = \SI{2.058e6}{\per\metre} \quad\Rightarrow\quad \lambda = \SI{486}{\nano\metre}\ (\mathrm{H}_\beta).
+\]
+Dat zijn exact de golflengten van de heldere lijnen van de waterstoflamp: een atoom absorbeert bij dezelfde golflengten als het uitzendt. De andere lijnen horen bij andere elementen, elk met zijn eigen niveaus: het gele dubbel van natrium (\SI{589.0}{} en \SI{589.6}{\nano\metre}), magnesium in het groen (\SI{517}{} en \SI{518}{\nano\metre}) en twee sterke lijnen van calcium in het violet (\SI{393}{} en \SI{397}{\nano\metre}). Zo weten we waaruit de zon bestaat, zonder er ooit geweest te zijn. Helium werd in 1868 zelfs eerst in het zonlicht ontdekt, als een gele lijn die bij geen enkel gekend element paste, en pas 27 jaar later op aarde.
+
+Niet alle lijnen komen van de zon. De lijnen bij \SI{687}{} en \SI{759}{\nano\metre} zijn sterker als de zon laag staat en het licht een langere weg door onze lucht aflegt: ze komen van zuurstof in de aardatmosfeer. Hetzelfde principe werkt in het infrarood. CO$_2$ in de lucht haalt het licht van \SI{4.26}{\micro\metre} weg, en daarom werkt de CO$_2$-meter van figuur~\ref{fig:ndir} enkel bij die golflengte. Een foton van \SI{4.26}{\micro\metre} heeft wel slechts \SI{0.29}{\electronvolt} (\SI{28}{\kilo\joule\per\mole}), veel minder dan de enkele elektronvolt van een elektronische sprong. Bij die lijn verandert dus geen elektron van niveau, maar trilt de molecule (\S\ref{sec:moleculaire-beweging}).
+\end{voorbeeld}
+
+\begin{figure}[htb]
+    \centering
+    \includegraphics[width=0.9\linewidth]{Figuren/zonnespectrum_lijnen}
+    \caption{Het zichtbare zonlicht met de sterkste donkere (Fraunhofer)lijnen. Boven: het spectrum zoals je het door een tralie ziet. Onder: de intensiteit (schematisch), een glad spectrum zoals van een zwarte straler bij \SI{5800}{\kelvin}, met smalle dalen waar een gas het licht absorbeert. De waterstoflijnen H$_\alpha$ en H$_\beta$ liggen exact op de golflengten van de waterstoflamp. De zuurstoflijnen ontstaan pas in de aardatmosfeer.}
+    \label{fig:zonnespectrum}
+\end{figure}
+
 Toch bleek het model van Bohr ontoereikend, om drie fundamentele redenen:
 \begin{enumerate}
 \item Het werkt enkel voor systemen met precies één elektron (H, He$^+$, Li$^{2+}$). Voor elk atoom met meer elektronen geeft het verkeerde resultaten, omdat het de onderlinge afstoting van de elektronen niet beschrijft.
@@ -403,11 +417,6 @@ Elk element heeft andere energieniveaus en dus een eigen lijnenspectrum. Dat zie
 
 \section{Materie als golf}
 \label{sec:materiegolf}
-
-\begin{casus}{quantum dots}
-In de beeldschermen van QLED-televisies zitten \emph{quantum dots}: kristalletjes cadmiumselenide (CdSe) van enkele nanometer. Een blauwe led belicht ze, en ze zenden licht uit van één zuivere kleur. Die kleur hangt enkel af van de grootte van het kristalletje: dezelfde stof geeft rood of groen licht. Een gewoon, groot stuk CdSe zendt rood licht uit bij \SI{712}{\nano\metre}. Hoe groot moet een kristalletje zijn om groen licht van \SI{530}{\nano\metre} te geven?
-
-\end{casus}
 
 Het model van Bohr legde de kwantisatie op zonder te verklaren waar ze vandaan komt. De verklaring begint met een verrassende vaststelling: niet enkel licht, ook materie gedraagt zich als een golf.
 
@@ -467,6 +476,16 @@ Vrijwel tegelijk stuurde George Thomson elektronen door een dunne goudfolie en z
     \caption{Het experiment van Davisson en Germer (1927). Elektronen van \SI{54}{\electronvolt} worden door een nikkelkristal sterk teruggekaatst onder een hoek van \SI{50}{\degree}: ze buigen af als golven met de golflengte van De Broglie.}
     \label{fig:davisson-germer}
 \end{figure}
+
+\begin{voorbeeld}{De elektronenmicroscoop}
+Met een lichtmicroscoop zie je bacteriën, maar geen atomen. Elke golf buigt af aan een opening, en daardoor kan een microscoop geen details scheiden die kleiner zijn dan ongeveer de halve golflengte: met zichtbaar licht van \SI{500}{\nano\metre} ligt die grens rond \SI{200}{\nano\metre}. Atomen liggen \SIrange{0.1}{0.3}{\nano\metre} uit elkaar, duizend keer kleiner.
+
+Een elektron is ook een golf, met een golflengte die je kiest met de versnelspanning. In een transmissie-elektronenmicroscoop worden de elektronen versneld over $U = \SI{100}{\kilo\volt}$:
+\[
+\lambda = \frac{h}{\sqrt{2m_e eU}} = \frac{6.626\times10^{-34}}{\sqrt{2(9.109\times10^{-31})(1.602\times10^{-19})(1.00\times10^{5})}} = \SI{3.9e-12}{\metre} = \SI{3.9}{\pico\metre}.
+\]
+De elektronen halen dan meer dan de helft van de lichtsnelheid, en met de relativiteitstheorie wordt het \SI{3.7}{\pico\metre}. Dat is honderdduizend keer korter dan zichtbaar licht en kleiner dan een atoom. In de praktijk beperken de onvolmaakte magnetische lenzen de scherpte tot ongeveer \SI{0.1}{\nano\metre}, maar dat volstaat om afzonderlijke rijen atomen te zien. Zo controleert men de grootte van platinadeeltjes van enkele nanometer in een autokatalysator (hoofdstuk~\ref{ch:kinetiek}), de poriën van een zeoliet en de korrels in een staalsoort. In de cryo-elektronenmicroscopie brengt men zelfs de vorm van afzonderlijke eiwitten en virussen in beeld.
+\end{voorbeeld}
 
 \subsection{De dubbelspleetproef}
 \label{sec:dubbelspleet}
@@ -640,31 +659,6 @@ E_1 = \frac{(6.626\times10^{-34})^2}{8(9.109\times10^{-31})(1.0\times10^{-9})^2}
 \]
 en de sprong van $n=1$ naar $n=2$ is $3E_1 = \SI{1.1}{\electronvolt}$, een foton van \SI{1.1}{\micro\metre}. Een knikker van \SI{1}{\gram} in een doos van \SI{10}{\centi\metre} heeft daarentegen $E_1 = \SI{5.5e-63}{\joule}$: onmeetbaar klein.
 \end{voorbeeld}
-
-\begin{casusuitgewerkt}{quantum dots}
-\emph{Stap 1: waar komt het licht vandaan?} In een kristal CdSe kunnen de elektronen enkel energieën hebben in banden (hoofdstuk~\ref{ch:grensvlakken}). Tussen de bovenste gevulde band en de onderste lege band ligt een verboden zone, de \emph{bandkloof} $E_g$. Het blauwe licht tilt een elektron over die kloof; valt het terug, dan zendt het een foton uit. In een groot stuk CdSe is $E_g = hc/\lambda = \SI{1.74}{\electronvolt}$ (\SI{712}{\nano\metre}, rood).
-
-\emph{Stap 2: wat verandert er in een klein kristal?} In een kristalletje van enkele nanometer zit het aangeslagen elektron opgesloten zoals een deeltje in een doos. Het kan niet stilliggen: bovenop de bandkloof krijgt het de nulpuntsenergie van een driedimensionale doos~\eqref{eq:doos-3d}. Een elektron dat door een kristal beweegt, voelt bovendien het periodieke veld van de ionen en gedraagt zich alsof het lichter is: voor CdSe is die \emph{effectieve massa} $m^* = 0.13\,m_e$. De energie van het uitgezonden foton wordt dus
-\[
-E_\text{foton} = E_g + \frac{3h^2}{8m^*L^2} = \SI{1.74}{\electronvolt} + \frac{\SI{8.68}{\electronvolt\nano\metre\squared}}{L^2},
-\]
-met $3h^2/(8m^*) = 3(0.376)/0.13 = \SI{8.68}{\electronvolt\nano\metre\squared}$ (want $h^2/8m_e = \SI{0.376}{\electronvolt\nano\metre\squared}$).
-
-\emph{Stap 3: hoe groot voor groen?} Groen licht van \SI{530}{\nano\metre} vraagt $E_\text{foton} = 1239.8/530 = \SI{2.34}{\electronvolt}$, dus een opsluitingsenergie van $2.34 - 1.74 = \SI{0.60}{\electronvolt}$:
-\[
-L = \sqrt{\frac{8.68}{0.60}} = \SI{3.8}{\nano\metre}.
-\]
-Voor rood licht van \SI{620}{\nano\metre} (\SI{2.00}{\electronvolt}) vind je op dezelfde manier \SI{5.8}{\nano\metre}, voor blauw van \SI{470}{\nano\metre} \SI{3.1}{\nano\metre} (figuur~\ref{fig:quantum-dots}).
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.75\linewidth]{Figuren/quantum_dots}
-    \caption{Golflengte van het licht van een CdSe-kristalletje volgens het model van het deeltje in een doos, $E_\text{foton} = E_g + 3h^2/(8m^*L^2)$. Hoe kleiner het kristal, hoe groter de opsluitingsenergie en hoe blauwer het licht. Voor grote kristallen nadert de golflengte die van gewoon CdSe (\SI{712}{\nano\metre}).}
-    \label{fig:quantum-dots}
-\end{figure}
-
-\emph{Besluit.} Een kleiner kristal geeft blauwer licht, omdat de nulpuntsenergie stijgt met $1/L^2$. Fabrikanten gebruiken voor groen kristalletjes van ongeveer 3 à \SI{4}{\nano\metre} en voor rood van 5 à \SI{6}{\nano\metre}: het eenvoudige model zit er dicht bij. Het verwaarloost onder meer het ``gat'' dat het elektron achterlaat, dat zelf ook opgesloten is. De grootte, en niet de stof, kiest de kleur: dat is de nulpuntsenergie van een opgesloten golf, zichtbaar op je televisiescherm.
-\end{casusuitgewerkt}
 
 \section{Het atoom: orbitalen, kwantumgetallen en het periodiek systeem}
 \label{sec:atoombouw}
