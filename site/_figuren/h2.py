@@ -1273,3 +1273,39 @@ def zonnespectrum_lijnen():
     a2.set_ylabel("intensiteit")
     a2.set_xlabel("golflengte (nm)")
     return kader(fig)
+
+
+def golfpakket():
+    """Superpositie van steeds meer golflengtes: van overal-even-waarschijnlijk naar een gelokaliseerd pakket."""
+    fig, axs = plt.subplots(4, 2, figsize=(8.4, 6.4), sharex="col",
+                            gridspec_kw=dict(width_ratios=[1, 3.2]))
+    fig.get_layout_engine().set(h_pad=0.08, w_pad=0.15)
+    x = np.linspace(-30, 30, 3000)
+    k0 = 1.0
+    gevallen = [(1, 0.0, "1 golflengte"), (3, 0.12, "3 golflengtes"), (11, 0.3, "11 golflengtes"),
+                (61, 0.6, "61 golflengtes")]
+    for rij, (N, dk, titel) in enumerate(gevallen):
+        ak, ax = axs[rij]
+        ks = np.linspace(k0 - dk, k0 + dk, N) if N > 1 else np.array([k0])
+        w = np.exp(-0.5 * ((ks - k0) / (dk / 2)) ** 2) if N > 3 else np.ones(N)
+        w = w / w.sum()
+        psi = (w[:, None] * np.exp(1j * ks[:, None] * x[None, :])).sum(0)
+        P = np.abs(psi) ** 2
+        ak.vlines(ks, 0, w / w.max(), color=K.paars, lw=1.6)
+        ak.set_ylim(0, 1.25)
+        ak.set_yticks([])
+        ak.set_xlim(-0.05, 2.05)
+        ak.set_xticks([0, 1, 2], ["0", "$k_0$", "$2k_0$"])
+        ax.fill_between(x, P, color=K.oker, alpha=0.35, lw=0)
+        ax.plot(x, psi.real, color=K.accent, lw=1.2)
+        ax.set_ylim(-1.15, 1.15)
+        ax.set_yticks([])
+        ax.set_xlim(-30, 30)
+        ax.set_xticks([])
+        label(ax, -29, 0.85, titel, K.tekst, fontsize=10.5, bbox=achter())
+        if rij == 0:
+            ak.set_title("welke golflengtes?", fontsize=11, color=K.paars)
+            ax.set_title(r"golf (Re $\psi$, petrol) en kans $|\psi|^2$ (oker)", fontsize=11, color=K.tekst)
+    axs[3, 0].set_xlabel("golfgetal $k = p/\\hbar$")
+    axs[3, 1].set_xlabel("positie $x$")
+    return kader(fig)
