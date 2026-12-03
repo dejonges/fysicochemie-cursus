@@ -482,7 +482,7 @@ Het wordt nog vreemder wanneer de bron zo zwak is dat er telkens maar één elek
 \begin{figure}[htb]
     \centering
     \includegraphics[width=0.3\linewidth]{Afbeeldingen/Double-slit_experiment_results_Tonomura_2.jpg}
-    \caption{Dubbelspleetexperiment met afzonderlijke elektronen: na 11 (a), 200 (b), 6000 (c), 40\,000 (d) en 140\,000 (e) elektronen.}
+    \caption{Het tweespletenexperiment met afzonderlijke elektronen (Tonomura, 1989). Elke stip is één elektron. Na 11 (a), 200 (b), 6000 (c), 40\,000 (d) en 140\,000 (e) elektronen bouwen de stippen het interferentiepatroon op, net zoals de fotonen bij zwak licht.}
     \label{fig:dubbelespleet}
 \end{figure}
 
@@ -495,7 +495,21 @@ Ernest Solvay, rijk geworden met zijn sodaproces (\ce{Na2CO3}, nog steeds de bas
 
 Elke golf wordt beschreven door een functie die op elke plaats en elk tijdstip de \emph{amplitude} geeft: de uitwijking van een gitaarsnaar $y(x,t)$, de luchtdruk bij geluid, of bij licht de elektrische veldsterkte. Die amplitude kan positief of negatief zijn: een snaar wijkt naar boven of naar onder uit. Wat je waarneemt, is echter niet de amplitude zelf, maar de \emph{intensiteit}, de energie die per seconde aankomt. Die is evenredig met het \emph{kwadraat} van de amplitude. Een lichtmeter of je oog meet dus amplitude in het kwadraat.
 
-Denk nu aan fotonen. Laat je heel zwak licht op een fotoplaat vallen, dan komen de fotonen één voor één aan, elk op één punt. Waar de amplitude groot is, komen er veel aan; waar ze nul is, geen. Het kwadraat van de amplitude zegt dus \emph{hoe waarschijnlijk} het is dat een foton op een bepaalde plaats aankomt.
+Hoe wordt een kwadraat van een amplitude een kans? Dat zie je het best in drie stappen, met het licht achter twee spleten.
+
+\emph{Stap 1: klassiek is de intensiteit het kwadraat van de amplitude.} Achter de twee spleten tellen de golven uit beide spleten op. Waar ze in fase aankomen, is de amplitude groot; waar een top een dal ontmoet, is ze nul. Op het scherm zie je de intensiteit $I \propto A^2$: heldere banden waar $A^2$ groot is, donkere banden waar $A^2 = 0$.
+
+\emph{Stap 2: intensiteit is een aantal fotonen.} Licht bestaat uit fotonen die elk een energie $h\nu$ dragen (\S\ref{sec:licht-pakketjes}). De energie die per seconde op een stukje scherm aankomt, is dus het aantal fotonen dat daar per seconde aankomt, maal $h\nu$. Een band die twee keer zo helder is, krijgt twee keer zoveel fotonen. Dus:
+\[
+A^2 \;\propto\; I \;\propto\; \text{aantal fotonen per seconde op die plaats}.
+\]
+
+\emph{Stap 3: maak het licht zo zwak dat er telkens maar één foton onderweg is.} Een foton kan zich niet opdelen: het komt in zijn geheel aan, op één punt. Waar het volgende foton zal aankomen, kan niemand voorspellen. Toch bouwen de inslagen, één voor één, opnieuw precies hetzelfde patroon van banden op. Na vele fotonen is de fractie die op een bepaalde plaats is aangekomen dus evenredig met $A^2$ op die plaats. Voor één enkel foton kan die fractie maar één ding betekenen: de \emph{kans} dat het daar aankomt. Het kwadraat van de amplitude is dus een waarschijnlijkheid:
+\[
+A^2 \;\propto\; \text{kans dat een foton op die plaats aankomt}.
+\]
+
+Met elektronen gebeurt exact hetzelfde. Figuur~\ref{fig:dubbelespleet} is het tweespletenexperiment met elektronen die één voor één aankomen. Na 11 elektronen (a) zie je enkel losse stippen, verspreid zonder zichtbaar patroon. Na 200 (b) en 6000 (c) beginnen ze zich op te hopen in banden. Na \num{140000} (e) is het patroon even scherp als bij licht. Elke stip is één elektron dat als deeltje is gedetecteerd, maar de plaatsen waar de stippen vallen, volgen het kwadraat van een golfamplitude.
 
 \paragraph{De golffunctie van een elektron.}
 In de kwantummechanica wordt de toestand van een elektron, of van elk ander deeltje, beschreven door een \emph{golffunctie} $\psi(\vec r, t)$: de amplitude van de materiegolf op elke plaats $\vec r$ en elk tijdstip $t$. De golffunctie bevat alle informatie die over het deeltje te kennen is. Ze is zelf geen meetbare grootheid; je kunt nergens ``$\psi$ aflezen''. Ze kan positief of negatief zijn, en in het algemeen is ze zelfs een \emph{complex} getal.
