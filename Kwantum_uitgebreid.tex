@@ -678,8 +678,6 @@ Dat is onmeetbaar klein. Rolt de knikker aan een trage \SI{1}{\centi\metre\per\s
 
 \begin{casus}{natrium en neon}
 Natrium is zo reactief dat het onder olie bewaard wordt: in water reageert het heftig tot natronloog en waterstofgas. Neon, het element vlak ervoor in het periodiek systeem, reageert met niets en wordt zonder gevaar in lichtreclame gebruikt. Om een elektron uit een neonatoom te halen, is \SI{2081}{\kilo\joule\per\mole} nodig, uit een natriumatoom slechts \SI{496}{\kilo\joule\per\mole}. Waarom is het verschil zo groot, hoewel natrium met 11 protonen een grotere kernlading heeft dan neon met 10?
-
-\emph{Schat eerst zelf:} het elfde elektron van natrium moet ergens anders gaan zitten dan de tien van neon. Ligt het dichter bij de kern of verder weg? Hoeveel van de elf positieve ladingen van de kern ``ziet'' het nog?
 \end{casus}
 
 Het model van Bohr werkte enkel voor waterstof. Met de Schr\"odingervergelijking kunnen we nu elk atoom beschrijven. We beginnen opnieuw bij waterstof, want de oplossingen voor dat ene elektron vormen het alfabet waarmee alle andere atomen geschreven worden.
@@ -687,7 +685,6 @@ Het model van Bohr werkte enkel voor waterstof. Met de Schr\"odingervergelijking
 \subsection{Het waterstofatoom: energieniveaus en orbitalen}
 \label{sec:waterstofatoom}
 
-\paragraph{De Schr\"odingervergelijking voor waterstof.}
 In het waterstofatoom beweegt één elektron rond één proton. In plaats van de wanden van een doos houdt nu de Coulombaantrekking het elektron vast. De potentiële energie hangt enkel af van de afstand $r$ tot de kern:
 \[
 V(r) = -\frac{e^2}{4\pi\varepsilon_0 r}.
@@ -731,7 +728,6 @@ Dat is de grondtoestand van waterstof, nu volledig afgeleid uit de Schr\"odinger
 \end{equation}
 waarbij toestand $n$ in totaal $n-1$ knopen heeft. Dat zijn precies de energieniveaus van Bohr~\eqref{eq:bohr-energie}. Het model van Bohr was dus een gelukkige gok: het gaf de juiste energieën, maar om de verkeerde reden. De kwantisatie volgt, zoals bij de doos, uit de randvoorwaarde op de golffunctie. Voor een willekeurige negatieve energie groeit de oplossing ver van de kern onbeperkt aan; enkel voor deze welbepaalde energieën gaat ze netjes naar nul. De Schr\"odingervergelijking verklaart daarnaast ook atomen met meer elektronen en moleculen, waar Bohr faalde.
 
-\paragraph{Wanneer worden energieniveaus continu?}
 In de doos en in het atoom zijn de energieniveaus discreet, maar ze gedragen zich heel verschillend bij hogere energie. In de doos neemt de afstand tussen twee opeenvolgende niveaus toe, $E_{n+1}-E_n = (2n+1)E_1$, maar relatief tot de energie zelf wordt ze steeds kleiner: $\Delta E/E_n \approx 2/n$. Voor de knikker uit \S\ref{sec:discrete-energieniveaus}, met $n \approx 10^{27}$, lijkt de energie daardoor continu (figuur~\ref{fig:doos-continuum}a). In het waterstofatoom is het net omgekeerd. De niveaus $E_n = -\SI{13.6}{\electronvolt}/n^2$ liggen steeds dichter bij elkaar naarmate ze de ionisatiegrens $E = 0$ naderen. Boven die grens is het elektron niet meer gebonden. De randvoorwaarde van stap~2 valt dan weg: ver van de kern is de oplossing een sinusgolf, zoals bij een vrij deeltje, en elke positieve energie is toegelaten. Daar is de energie echt continu (figuur~\ref{fig:doos-continuum}b).
 
 \begin{figure}[htb]
@@ -741,7 +737,6 @@ In de doos en in het atoom zijn de energieniveaus discreet, maar ze gedragen zic
     \label{fig:doos-continuum}
 \end{figure}
 
-\paragraph{Van golffunctie naar orbitaal.}
 De oplossingen van de Schr\"odingervergelijking voor een elektron in een atoom heten \emph{atoomorbitalen}. Een orbitaal is dus een toegelaten golffunctie, geen baan. Het elektron draait niet zoals bij Bohr op een cirkel rond de kern; het orbitaal geeft via $|\psi|^2$ aan waar de kans groot of klein is om het elektron aan te treffen. Teken je die kans in drie dimensies, dan krijg je een \emph{elektronenwolk}. Die wolk is geen materiële wolk waarin de lading letterlijk uitgesmeerd is: bij elke meting vind je het elektron op één plaats, maar over vele metingen vormen de plaatsen deze wolk.
 
 Het eenvoudigste orbitaal is de grondtoestand die we hierboven vonden. Genormeerd is dat het \emph{1s-orbitaal}:
@@ -765,7 +760,7 @@ Een wolk heeft geen scherpe rand. Om toch een vorm te tekenen, kiest men het opp
 
 \begin{figure}[htb]
     \centering
-    \includegraphics[width=0.62\linewidth]{Figuren/orbitalen}
+    \includegraphics[width=0.8\linewidth]{Figuren/orbitalen}
     \caption{Typische waarschijnlijkheidsverdelingen van $s$-, $p$- en $d$-orbitalen.}
     \label{fig:orbitalen}
 \end{figure}
@@ -807,7 +802,7 @@ $n$ & $l$ & subschil & $m_l$ & aantal orbitalen & max.\ elektronen \\
 \end{tabular}
 \end{table}
 
-\paragraph{Knopen en energie.} Net als een trillende snaar hebben orbitalen \emph{knopen}: oppervlakken waar $\psi = 0$ en de kans om het elektron te vinden dus nul is. Het 1s-orbitaal heeft er geen, een 2s-orbitaal één bolvormig knoopoppervlak, een 2p-orbitaal één knoopvlak door de kern. Een orbitaal met hoofdkwantumgetal $n$ heeft in totaal $n-1$ knopen, net als toestand $n$ van het deeltje in een doos. Elke extra knoop betekent een sterker gekromde golffunctie, dus een grotere kinetische energie in vergelijking~\eqref{eq:Schrodinger}. Meer knopen geeft daarom een hogere energie, net zoals een boventoon van een snaar meer energie vraagt dan de grondtoon. Dezelfde logica keert terug bij rotatie en vibratie: meer structuur in de golffunctie betekent meer energie.
+Net als een trillende snaar hebben orbitalen \emph{knopen}: oppervlakken waar $\psi = 0$ en de kans om het elektron te vinden dus nul is. Het 1s-orbitaal heeft er geen, een 2s-orbitaal één bolvormig knoopoppervlak, een 2p-orbitaal één knoopvlak door de kern. Een orbitaal met hoofdkwantumgetal $n$ heeft in totaal $n-1$ knopen, net als toestand $n$ van het deeltje in een doos. Elke extra knoop betekent een sterker gekromde golffunctie, dus een grotere kinetische energie in vergelijking~\eqref{eq:Schrodinger}. Meer knopen geeft daarom een hogere energie, net zoals een boventoon van een snaar meer energie vraagt dan de grondtoon. Dezelfde logica keert terug bij rotatie en vibratie: meer structuur in de golffunctie betekent meer energie.
 
 \subsection{Het uitsluitingsprincipe van Pauli}
 
@@ -827,7 +822,8 @@ In waterstof hangt de energie enkel af van $n$: 2s en 2p liggen even hoog. In ee
 E \approx -\SI{13.6}{\electronvolt}\,\frac{Z_\text{eff}^2}{n^2}.
 \label{eq:zeff}
 \end{equation}
-Hoe sterk een elektron afgeschermd wordt, hangt af van zijn orbitaal. Een $s$-elektron heeft een kleine kans om heel dicht bij de kern te komen, binnen de wolk van de binnenste elektronen. Daar voelt het bijna de volle kernlading. Men zegt dat het $s$-orbitaal \emph{penetreert}. Een $p$-elektron komt minder dicht, een $d$-elektron nog minder. Daardoor ligt in elke schil het $s$-orbitaal het laagst, dan $p$, dan $d$ (figuur~\ref{fig:orbitaalniveaus}). In natrium ligt het 3p-orbitaal \SI{2.1}{\electronvolt} boven het 3s-orbitaal, terwijl ze in waterstof even hoog liggen: een elektron dat van 3p naar 3s terugvalt, geeft het gele licht van de natriumlamp. Het effect is zo sterk dat het 3d-orbitaal boven het 4s-orbitaal komt te liggen.
+Hoe sterk een elektron afgeschermd wordt, hangt af van zijn orbitaal. Alle elektronen van dezelfde schil liggen gemiddeld op ongeveer dezelfde afstand van de kern, maar ze verschillen in hoe vaak ze ook \emph{dichtbij} komen. Een $s$-elektron heeft een kleine maar reële kans om zich heel dicht bij de kern te bevinden, dus \emph{binnen} de wolk van de binnenste elektronen. Op die momenten schermt niets het af en voelt het bijna de volle kernlading. Een $p$-elektron dringt minder diep binnen, omdat zijn orbitaal een knoopvlak door de kern heeft, en een $d$-elektron nog minder. Hoe dieper een elektron binnendringt, hoe sterker het gemiddeld aangetrokken wordt en hoe lager zijn energie. Daarom ligt in elke schil het $s$-orbitaal het laagst, dan $p$, dan $d$ (figuur~\ref{fig:orbitaalniveaus}).
+
 
 \begin{figure}[htb]
     \centering
@@ -882,7 +878,7 @@ Z_\text{eff}(\text{Na}) = 3\sqrt{\frac{5.14}{13.6}} = 1.8 .
 \end{casusuitgewerkt}
 
 \begin{toepassing}{Argon als beschermgas}
-Bij het lassen van staal en aluminium wordt het smeltbad afgeschermd met een stroom argon (\SI{0.93}{\percent} van de lucht, gewonnen bij de luchtscheiding die ook de stikstof voor de ammoniakfabriek levert). Argon heeft, net als neon, een volle buitenste schil ($[\text{Ne}]\,3s^2\,3p^6$) en een hoge ionisatie-energie (\SI{1521}{\kilo\joule\per\mole}): het reageert zelfs met gesmolten metaal niet, en houdt de zuurstof en het water uit de lucht weg die het metaal zouden oxideren. Om dezelfde reden vult men gloeilampen en dubbele beglazing met argon.
+Bij het lassen van staal en aluminium wordt het smeltbad afgeschermd met een stroom argon. Argon heeft, net als neon, een volle buitenste schil ($[\text{Ne}]\,3s^2\,3p^6$) en een hoge ionisatie-energie (\SI{1521}{\kilo\joule\per\mole}): het reageert zelfs met gesmolten metaal niet, en houdt de zuurstof en het water uit de lucht weg die het metaal zouden oxideren. Om dezelfde reden vult men gloeilampen met argon.
 \end{toepassing}
 
 \section{Chemische bindingen}
