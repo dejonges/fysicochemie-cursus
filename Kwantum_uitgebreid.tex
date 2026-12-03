@@ -583,19 +583,15 @@ Is er ook een potentiële energie $V$, dan is $E_\mathrm{kin} = E - V$, met $E$ 
 \end{equation}
 met $\hbar=h/2\pi$, $m$ de massa van het deeltje, $V(x)$ de potentiële energie en $E$ de totale energie.
 
-\paragraph{Wat de vergelijking zegt.}
-De eerste term is de kinetische energie, en die hangt af van de \emph{kromming} van $\psi$. Waar $E - V$ groot is, beweegt het deeltje snel: de golf is daar sterk gekromd, met een korte golflengte. Waar $E - V$ klein is, is de golf vlakker. En waar $V > E$, een gebied dat klassiek verboden is, kromt de golf de andere kant op: ze trilt niet meer, maar sterft exponentieel uit. Het deeltje dringt dus een klein stukje door in een gebied waar het klassiek niet mag komen. Is zo'n gebied dun genoeg, dan kan het er zelfs doorheen: het \emph{tunneleffect}, waarop de rastertunnelmicroscoop en het geheugen in een usb-stick berusten.
+De eerste term is de kinetische energie, en die hangt af van de \emph{kromming} van $\psi$ (het is de tweede afgeleide). Indien $E - V$ groot is, beweegt het deeltje snel: de golf is daar sterk gekromd, met een korte golflengte. Indien $E - V$ klein is, is de golf vlakker. En als $V > E$, een gebied dat klassiek verboden is, kromt de golf de andere kant op: ze trilt niet meer, maar sterft exponentieel uit. Het deeltje dringt dus een klein stukje door in een gebied waar het klassiek niet mag komen. Is zo'n gebied dun genoeg, dan kan het er zelfs doorheen: het \emph{tunneleffect}, waarop de rastertunnelmicroscoop en het geheugen in een usb-stick berusten.
 
-De Schr\"odingervergelijking speelt dezelfde rol als de wetten van Newton in de klassieke mechanica. Ze levert echter geen baan of exacte positie, maar de golffuncties die voor het systeem mogelijk zijn, en de bijbehorende energieën.
-
-\paragraph{Welke oplossingen zijn toegelaten?}
-Niet elke wiskundige oplossing van~\eqref{eq:Schrodinger} beschrijft een fysische toestand. Een aanvaardbare golffunctie moet aan drie voorwaarden voldoen:
+De Schr\"odingervergelijking speelt dezelfde rol als de wetten van Newton in de klassieke mechanica. Ze levert echter geen baan of exacte positie, maar de golffuncties die voor het systeem mogelijk zijn, en de bijbehorende energieën. Niet elke wiskundige oplossing van~\eqref{eq:Schrodinger} beschrijft een fysische toestand. Een aanvaardbare golffunctie moet aan drie voorwaarden voldoen:
 \begin{itemize}
 \item \textbf{Eindig}: $\psi$ mag nergens oneindig worden, want dan zou $|\psi|^2$ een oneindige kans per volume geven op die plaats, wat fysisch onmogelijk is.
 \item \textbf{Continu}: $\psi$ mag geen sprongen maken, en bij een eindige potentiaal ook haar eerste afgeleide niet. De vergelijking bevat een tweede afgeleide, en die bestaat enkel als $\psi$ vloeiend verloopt.
 \item \textbf{Normeerbaar}: de totale kans~\eqref{eq:normering} moet gelijk aan één kunnen worden gemaakt. Voor een gebonden deeltje moet $\psi$ daarom naar nul gaan op grote afstand.
 \end{itemize}
-Juist deze voorwaarden laten voor een opgesloten deeltje slechts bepaalde golffuncties toe, en dus slechts bepaalde energieën. De kwantisatie is geen extra postulaat meer zoals bij Bohr; ze volgt uit de vergelijking zelf. Dat maken we in de volgende paragraaf concreet.
+Juist deze voorwaarden laten voor een opgesloten deeltje slechts bepaalde golffuncties toe, en dus slechts bepaalde energieën. De kwantisatie is geen extra postulaat meer zoals bij Bohr; ze volgt uit de vergelijking zelf (\S\ref{sec:discrete-energieniveaus}).
 
 Ook de stabiliteit van het atoom volgt nu. Een toestand met welbepaalde energie heeft een kansverdeling $|\psi|^2$ die niet verandert in de tijd: er beweegt geen lading heen en weer, en er wordt dus niets uitgestraald. De laagste toegelaten oplossing is de grondtoestand. Een toestand waarin het elektron in de kern stort, is geen aanvaardbare oplossing: hij zou een oneindig sterk gekromde golffunctie vereisen, met een oneindige kinetische energie.
 
@@ -610,9 +606,9 @@ Een gitaarsnaar die aan beide uiteinden vastzit, kan enkel trillen in patronen m
 \qquad\text{of}\qquad
 \frac{\dd^2\psi}{\dd x^2} = -k^2\psi, \quad k=\frac{\sqrt{2mE}}{\hbar}.
 \]
-Welke functie geeft na twee keer afleiden zichzelf terug, met een minteken? Een sinus en een cosinus. De algemene oplossing is dus $\psi(x)=A\sin(kx)+B\cos(kx)$.
+De oplossing van deze differentiaal moet een functie zijn die zichzelf teruggeeft maar met een minteken. We kennen deze eigenschap bij een sinus en een cosinus functie. De algemene oplossing is dus $\psi(x)=A\sin(kx)+B\cos(kx)$.
 
-\emph{Stap 2: de randvoorwaarden.} Buiten de doos is $\psi = 0$, want het deeltje kan er niet zijn. Omdat $\psi$ continu moet zijn, moet ze ook aan de wanden nul zijn: $\psi(0)=0$ en $\psi(L)=0$. De eerste voorwaarde geeft $B=0$, want $\cos 0 = 1$. De tweede geeft $A\sin(kL)=0$. Met $A=0$ zou er geen deeltje zijn, dus moet $\sin(kL)=0$:
+\emph{Stap 2: de randvoorwaarden.} Buiten de doos is $\psi = 0$, want het deeltje kan er niet zijn. Omdat $\psi$ continu moet zijn, moet ze ook aan de wanden nul zijn: $\psi(0)=0$ en $\psi(L)=0$. De eerste voorwaarde geeft $B=0$, want $\cos 0 = 1$. De tweede geeft $A\sin(kL)=0$. Met $A=0$ zou er geen deeltje zijn, dus moet $\sin(kL)=0$. Dit verkrijgen we als:
 \[
 kL = n\pi, \qquad n=1,2,3,\ldots
 \]
@@ -631,10 +627,12 @@ E_n = \frac{n^2h^2}{8mL^2}, \qquad n=1,2,3,\ldots
 \psi_n(x) = \sqrt{\frac{2}{L}}\,\sin\frac{n\pi x}{L}.
 \]
 
-De kwantisatie volgt hier uitsluitend uit de randvoorwaarden; er is geen extra postulaat nodig zoals bij Bohr. Figuur~\ref{fig:deeltje-doos} toont de eerste vier oplossingen. Drie eigenschappen komen in elk kwantumsysteem terug:
+De kwantisatie volgt hier uitsluitend uit de randvoorwaarden; er is geen extra postulaat nodig zoals bij Bohr. Figuur~\ref{fig:deeltje-doos} toont de eerste vier oplossingen. 
+
+Drie eigenschappen komen in elk kwantumsysteem terug:
 \begin{itemize}
-\item De laagste energie is \emph{niet nul}: $E_1 = h^2/(8mL^2)$. Een opgesloten deeltje kan nooit volledig stilliggen. Deze \emph{nulpuntsenergie} vinden we terug bij de trillende molecule (\S\ref{sec:vibratie}).
-\item Hogere toestanden hebben meer \emph{knopen}, punten waar $\psi = 0$: toestand $n$ heeft er $n-1$. Meer knopen betekent een sterker gekromde golf, dus een hogere kinetische energie.
+\item De laagste energie is \emph{niet nul}: $E_1 = h^2/(8mL^2)$. Een opgesloten deeltje kan nooit volledig stilliggen. Deze \emph{nulpuntsenergie} vinden we ook terug bij een trillende molecule (\S\ref{sec:vibratie}).
+\item Hogere toestanden hebben meer \emph{knopen}, punten waar $\psi = 0$: toestand $n$ heeft er $n-1$. Meer knopen betekent een sterker gekromde golf, dus een hogere kinetische energie. Daarnaast betekent een knoop ook dat de kans op die plek gelijk is aan nul en dus een verboden plek is.
 \item De niveaus liggen verder uit elkaar naarmate de doos kleiner of het deeltje lichter is ($E_n \propto 1/mL^2$). Daarom is kwantisatie belangrijk voor elektronen in atomen en verwaarloosbaar voor een knikker in een doos.
 \end{itemize}
 
@@ -645,7 +643,6 @@ De kwantisatie volgt hier uitsluitend uit de randvoorwaarden; er is geen extra p
     \label{fig:deeltje-doos}
 \end{figure}
 
-\paragraph{Een doos in drie dimensies.}
 Zit het deeltje opgesloten in een kubus met ribbe $L$, dan moet de golf in elk van de drie richtingen aan de wanden nul worden. Elke richting krijgt zo een eigen kwantumgetal, en de energieën tellen op:
 \begin{equation}
 E = \frac{h^2}{8mL^2}\left(n_x^2 + n_y^2 + n_z^2\right), \qquad n_x, n_y, n_z = 1, 2, 3, \ldots
@@ -664,7 +661,18 @@ Een klassiek deeltje dat heen en weer botst, zou even vaak op elke plaats zijn, 
 \[
 E_1 = \frac{(6.626\times10^{-34})^2}{8(9.109\times10^{-31})(1.0\times10^{-9})^2} = \SI{6.0e-20}{\joule} = \SI{0.38}{\electronvolt},
 \]
-en de sprong van $n=1$ naar $n=2$ is $3E_1 = \SI{1.1}{\electronvolt}$, een foton van \SI{1.1}{\micro\metre}. Een knikker van \SI{1}{\gram} in een doos van \SI{10}{\centi\metre} heeft daarentegen $E_1 = \SI{5.5e-63}{\joule}$: onmeetbaar klein.
+
+Hier is de volledige tekst, klaar om te plakken in de plaats van de oorspronkelijke passage:
+
+De energie van een deeltje in een doos neemt toe met het kwadraat van het kwantumgetal: $E_n = n^2 h^2/(8mL^2) = n^2E_1$. Het tweede niveau ligt dus op $E_2 = 4E_1$: met $n=2$ past er een volledige golflengte in de doos in plaats van een halve, zodat de golflengte half zo groot is, de impuls dubbel zo groot en de energie vier keer zo groot.
+
+De sprong van $n=1$ naar $n=2$ kost daarom $E_2 - E_1 = 3E_1 = \SI{1.1}{\electronvolt}$. Valt het elektron terug, dan zendt het een foton uit met precies die energie, dus met golflengte $\lambda = hc/\Delta E \approx \SI{1.1}{\micro\metre}$: nabij-infrarood, net buiten wat ons oog ziet. Dat is de grootteorde van echte overgangen in moleculen en halfgeleiders. De kwantisatie is dus niet alleen meetbaar, ze bepaalt welke kleur licht een stof opneemt of uitzendt.
+
+Een knikker van \SI{1}{\gram} in een doos van \SI{10}{\centi\metre} heeft daarentegen
+\[
+E_1 = \frac{h^2}{8mL^2} = \frac{(\SI{6.63e-34}{\joule\second})^2}{8\,(\SI{1e-3}{\kilogram})(\SI{0.10}{\metre})^2} = \SI{5.5e-63}{\joule}.
+\]
+Dat is onmeetbaar klein. Rolt de knikker aan een trage \SI{1}{\centi\metre\per\second}, dan is zijn kinetische energie \SI{5e-8}{\joule}, wat overeenkomt met $n \approx \num{e27}$. Opeenvolgende niveaus liggen dan zo dicht bij elkaar dat de energie praktisch continu lijkt. Het verschil zit in de factor $1/(mL^2)$: een elektron is \num{e27} keer lichter dan een knikker en zit in een doos die \num{e8} keer kleiner is. Daarom merk je kwantisatie bij elektronen in atomen en moleculen, en nooit bij voorwerpen uit het dagelijks leven.
 \end{voorbeeld}
 
 \section{Het atoom: orbitalen, kwantumgetallen en het periodiek systeem}
