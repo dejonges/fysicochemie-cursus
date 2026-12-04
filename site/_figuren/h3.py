@@ -338,3 +338,178 @@ def vrije_expansie():
     ax.set_xlim(0.0, 9.3)
     ax.set_ylim(-0.3, 3.8)
     return kader(fig)
+
+
+# ================================================================ HERWERKING 4/12: H2 ALS GEREEDSCHAP
+def kwanta_verdelen():
+    """Drie oscillatoren (energieladders uit H2) delen drie kwanta: alle 10 microtoestanden."""
+    import matplotlib.pyplot as plt
+    from itertools import product
+    fig, ax = figuur(8.2, 3.5)
+    schema(fig, ax)
+    toestanden = [v for v in product(range(4), repeat=3) if sum(v) == 3]
+    groepen = [("3 + 0 + 0", sorted([v for v in toestanden if max(v) == 3], reverse=True), K.rood),
+               ("2 + 1 + 0", sorted([v for v in toestanden if max(v) == 2], reverse=True), K.accent),
+               ("1 + 1 + 1", [v for v in toestanden if max(v) == 1], K.blauw)]
+    dx_osc, dx_mt, dy = 0.30, 1.15, 0.36
+    x = 0.0
+    for titel, lijst, k in groepen:
+        x0 = x
+        for v in lijst:
+            for i, niveau in enumerate(v):
+                xc = x + i * dx_osc
+                for n in range(4):
+                    ax.plot([xc - 0.085, xc + 0.085], [n * dy, n * dy], color=K.zacht, lw=1.0)
+                ax.add_patch(plt.Circle((xc, niveau * dy), 0.065, fc=k, ec="none", zorder=3))
+            x += dx_mt
+        if x0 == 0.0:
+            for i, t in enumerate("abc"):
+                label(ax, i * dx_osc, -0.12, t, K.zacht, ha="center", va="top", fontsize=9)
+        xm = (x0 + x - dx_mt + 2 * dx_osc) / 2
+        n = len(lijst)
+        label(ax, xm, 4 * dy, titel, k, ha="center", va="bottom", fontsize=11)
+        label(ax, xm, -0.42, f"{n} {'manier' if n == 1 else 'manieren'}", k, ha="center", va="top",
+              fontsize=10.5)
+        x += 0.35
+    # schaal van de ladder
+    label(ax, -0.25, 0, "$v=0$", K.zacht, ha="right", va="center", fontsize=9.5)
+    label(ax, -0.25, 3 * dy, "$v=3$", K.zacht, ha="right", va="center", fontsize=9.5)
+    pijl(ax, (-0.42, 0.25 * dy), (-0.42, 2.75 * dy), K.zacht, lw=1.0)
+    label(ax, x / 2 - 0.4, -0.95, r"samen: $\Omega(N{=}3,\,q{=}3) = 10$ microtoestanden", K.tekst,
+          ha="center", va="top", fontsize=11.5)
+    ax.set_xlim(-1.0, x - 0.2)
+    ax.set_ylim(-1.4, 1.85)
+    return kader(fig)
+
+
+def helling_temperatuur():
+    """(a) ln Omega van elk blok tegen het aantal kwanta, met de helling bij de start.
+    (b) De helling hangt enkel af van de energie per oscillator: dat is de temperatuur."""
+    from math import lgamma
+    import matplotlib.pyplot as plt
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(8.6, 3.9))
+    fig.get_layout_engine().set(w_pad=0.18, h_pad=0.18, wspace=0.08)
+
+    def lnO(N, q):
+        return lgamma(q + N) - lgamma(q + 1) - lgamma(N)
+
+    qq = np.arange(0, 101)
+    for N, qs, k, naam in [(300, 90, K.rood, "A (300 osc.)"), (200, 10, K.blauw, "B (200 osc.)")]:
+        y = np.array([lnO(N, q) for q in qq])
+        a1.plot(qq, y, color=k)
+        h = np.log(1 + N / qs)
+        y0 = lnO(N, qs)
+        xs = np.array([qs - 14, qs + 14])
+        a1.plot(xs, y0 + h * (xs - qs), color=k, lw=1.3, ls=(0, (4, 2)))
+        a1.plot(qs, y0, "o", color=k, ms=7, zorder=5)
+        if N == 300:
+            label(a1, qs - 2, y0 + 16, f"A, start: helling {h:.2f}", k, ha="right", fontsize=10.5)
+            label(a1, 55, lnO(N, 55) + 10, naam, k, ha="right", fontsize=10.5)
+        else:
+            label(a1, qs + 4, y0 - 8, f"B, start: helling {h:.2f}", k, va="top", fontsize=10.5)
+            label(a1, 62, lnO(N, 62) - 12, naam, k, ha="left", va="top", fontsize=10.5)
+    a1.set_xlim(0, 100)
+    a1.set_ylim(0, 260)
+    a1.set_xlabel("aantal kwanta $q$ in het blok")
+    a1.set_ylabel(r"$\ln\Omega$")
+    label(a1, 3, 245, "(a)", K.tekst, fontsize=12, va="top")
+
+    e = np.linspace(0.02, 1.0, 300)
+    a2.plot(e, np.log(1 + 1 / e), color=K.accent)
+    for qn, k, t, ha, dx, dy in [(10 / 200, K.blauw, "B, start (koud)", "left", 0.04, 0.0),
+                                 (90 / 300, K.rood, "A, start (heet)", "left", 0.04, 0.25),
+                                 (0.2, K.accent, "evenwicht: 60 / 300 = 40 / 200", "left", 0.04, 0.55)]:
+        y = np.log(1 + 1 / qn)
+        a2.plot(qn, y, "o", color=k, ms=7, zorder=5)
+        label(a2, qn + dx, y + dy, t, k, ha=ha, va="center", fontsize=10.5)
+    a2.set_xlim(0, 1.0)
+    a2.set_ylim(0, 4.2)
+    a2.set_xlabel("energie per oscillator $q/N$ (kwanta)")
+    a2.set_ylabel(r"helling $\mathrm{d}\ln\Omega/\mathrm{d}q = \varepsilon/k_\mathrm{B}T$")
+    label(a2, 0.97, 3.95, "(b)", K.tekst, fontsize=12, va="top", ha="right")
+    label(a2, 0.97, 0.35, "hoe meer energie per oscillator,\nhoe vlakker: hoe hoger $T$", K.zacht,
+          ha="right", fontsize=10)
+    return kader(fig)
+
+
+def carnot_TS():
+    """Carnot-kringloop van de warmtepomp in een T-S-diagram: de oppervlaktes zijn Q_c, W en Q_h."""
+    import matplotlib.pyplot as plt
+    fig, ax = figuur(6.8, 4.6)
+    Tc, Th, S1, S2 = 278, 308, 1.0, 2.0
+    ax.add_patch(plt.Rectangle((S1, 0), S2 - S1, Tc, fc=K.vlak_blauw, ec="none", zorder=0))
+    ax.add_patch(plt.Rectangle((S1, Tc), S2 - S1, Th - Tc, fc=K.paars, alpha=0.35, ec="none", zorder=0))
+    ax.plot([S1, S2, S2, S1, S1], [Tc, Tc, Th, Th, Tc], color=K.tekst, lw=2.2)
+    for (x0, y0), (x1, y1) in [((S1 + 0.35, Tc), (S1 + 0.65, Tc)), ((S2, Tc + 8), (S2, Tc + 22)),
+                               ((S2 - 0.35, Th), (S2 - 0.65, Th)), ((S1, Th - 8), (S1, Th - 22))]:
+        pijl(ax, (x0, y0), (x1, y1), K.tekst, lw=2)
+    label(ax, 1.5, Tc - 6, "1 → 2  verdampen bij $T_\\mathrm{c}$ = 278 K", K.blauw, ha="center", va="top",
+          fontsize=10.5)
+    label(ax, 1.5, Th + 6, "3 → 4  condenseren bij $T_\\mathrm{h}$ = 308 K", K.rood, ha="center",
+          va="bottom", fontsize=10.5)
+    label(ax, S2 + 0.04, (Tc + Th) / 2, "2 → 3  compressie\n($S$ constant)", K.tekst, va="center",
+          fontsize=10)
+    label(ax, S1 - 0.04, (Tc + Th) / 2, "4 → 1  expansie\n($S$ constant)", K.tekst, va="center",
+          ha="right", fontsize=10)
+    for x, y, t in [(S1, Tc, "1"), (S2, Tc, "2"), (S2, Th, "3"), (S1, Th, "4")]:
+        ax.plot(x, y, "o", color=K.tekst, ms=5, zorder=5)
+    label(ax, 1.5, 140, "$Q_\\mathrm{c} = T_\\mathrm{c}\\,\\Delta S$\nuit de buitenlucht", K.blauw,
+          ha="center", va="center", fontsize=11.5)
+    label(ax, 2.62, 230, "$W$ = oppervlakte binnen\nde kringloop\n$= (T_\\mathrm{h}-T_\\mathrm{c})\\,\\Delta S$",
+          K.paars, ha="center", va="center", fontsize=10.5)
+    pijl(ax, (2.45, 262), (1.75, Tc + 15), K.paars, lw=1.3)
+    label(ax, 0.5, 150, "$Q_\\mathrm{h} = Q_\\mathrm{c} + W$\n$= T_\\mathrm{h}\\,\\Delta S$\n(blauw + paars)",
+          K.rood, ha="center", va="center", fontsize=10.5)
+    ax.annotate("", xy=(S1, 25), xytext=(S2, 25),
+                arrowprops=dict(arrowstyle="<->", color=K.zacht, lw=1.2))
+    label(ax, 1.5, 32, "$\\Delta S$", K.zacht, ha="center", va="bottom", fontsize=11)
+    ax.set_xlim(0.0, 3.2)
+    ax.set_ylim(0, 345)
+    ax.set_xticks([])
+    ax.set_xlabel("entropie van het koelmiddel $S$")
+    ax.set_ylabel("temperatuur $T$ (K)")
+    return kader(fig)
+
+
+def entropie_bewegingen():
+    """Standaardentropie van Ar, N2 en CO2 opgesplitst in translatie, rotatie en vibratie (298 K, 1 bar)."""
+    fig, ax = figuur(7.0, 3.6)
+    h, kB, NA, R, T, p, c = 6.62607e-34, 1.380649e-23, 6.02214e23, 8.314462, 298.15, 1e5, 2.99792e10
+
+    def S_trans(M):
+        m = M / 1000 / NA
+        L = h / np.sqrt(2 * np.pi * m * kB * T)
+        return R * (np.log(kB * T / p / L ** 3) + 2.5)
+
+    def S_rot(theta, sigma):
+        return R * (np.log(T / (sigma * theta)) + 1)
+
+    def S_vib(nu):
+        x = h * c * nu / (kB * T)
+        return R * (x / np.expm1(x) - np.log(1 - np.exp(-x)))
+
+    data = [  # naam, trans, rot, vib, gemeten (NIST)
+        ("Ar", S_trans(39.948), 0.0, 0.0, 154.8),
+        ("N$_2$", S_trans(28.014), S_rot(2.88, 2), S_vib(2330), 191.6),
+        ("CO$_2$", S_trans(44.01), S_rot(0.561, 2), 2 * S_vib(667) + S_vib(1333) + S_vib(2349), 213.8),
+    ]
+    for i, (naam, st, sr, sv, gem) in enumerate(data):
+        y = len(data) - 1 - i
+        ax.barh(y, st, color=K.accent, height=0.55)
+        ax.barh(y, sr, left=st, color=K.oker, height=0.55)
+        ax.barh(y, sv, left=st + sr, color=K.rood, height=0.55)
+        label(ax, st / 2, y, f"{st:.0f}", K.achtergrond, ha="center", va="center", fontsize=11)
+        if sr > 0:
+            label(ax, st + sr / 2, y, f"{sr:.0f}", K.achtergrond, ha="center", va="center", fontsize=11)
+        tot = st + sr + sv
+        extra = f"  (+{sv:.0f} vibratie)" if sv > 0.5 else ""
+        label(ax, tot + 3, y, f"{tot:.1f}{extra}\ngemeten: {gem}", K.tekst, va="center", fontsize=10)
+    ax.set_yticks(range(len(data)))
+    ax.set_yticklabels([d[0] for d in data][::-1])
+    ax.set_xlim(0, 300)
+    ax.set_ylim(-0.6, 3.2)
+    ax.set_xlabel(r"$S_m^\circ$ bij 298 K en 1 bar (J mol$^{-1}$ K$^{-1}$)")
+    for x, t, k in [(5, "translatie", K.accent), (95, "rotatie", K.oker), (165, "vibratie", K.rood)]:
+        ax.barh(2.85, 12, left=x, color=k, height=0.22)
+        label(ax, x + 16, 2.85, t, k, va="center", fontsize=10.5)
+    return kader(fig)

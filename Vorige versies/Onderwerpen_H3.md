@@ -63,3 +63,23 @@ Ontbrekend: 0
 | nieuw | T* ammoniaksynthese = 465 K (link met H1 en H6) | §3.6.2 |
 | verdieping | smelten van ijs bij -10, +10 °C en T_fus | §3.6.3 |
 | verdieping | chemische potentiaal: analogietabel, waarom materie naar lage mu stroomt (dG = (mu_b - mu_a) dn) | §3.7 |
+
+## Herwerking 4/12: H1 en H2 als basis (vorige versie: Spontaniteit_2026-12-04_voor_herwerking.tex)
+
+Niets geschrapt; alle onderwerpen van de vorige versie staan er nog.
+
+| status | onderwerp | waar |
+|---|---|---|
+| verdieping | inleiding vertrekt van de energiebalans van H1 (Q_h = Q_c + W laat ook W = 0 toe) en de open vragen op het einde van H1 | §3.1 |
+| verdieping | casus koffie overgenomen uit H1; link waarschijnlijkheid met dubbelspleet (H2) | §3.2 |
+| nieuw | translatieniveaus (deeltje in een doos, H2) als echte betekenis van de rekencellen bij expansie | §3.2.3 |
+| nieuw | kwanta over oscillatoren (Einstein-vaste stof, ladder harmonische oscillator H2): klein voorbeeld 3 kwanta / 3 oscillatoren, telformule met bolletjes en streepjes, figuur kwanta_verdelen | §3.2.4 |
+| nieuw | temperatuur uit het tellen: 1/T = dS/dU, helling ln(1+N/q), controle met gemiddelde oscillator-energie uit H2 (Boltzmann/Planck), figuur helling_temperatuur | §3.2.5 |
+| verdieping | casus twee blokken: hellingen 1.47 en 3.04, T_A/T_B = 2.1 | §3.2 casus uitgewerkt |
+| verdieping | Clausius volgt uit 1/T = dS/dU (analogie bibliotheek/markt geschrapt); drie opmerkingen (warmte, T, reversibel) | §3.3.2 |
+| verplaatst | Carnot/COP naar eigen sectie met casus "hoeveel stroom" | §3.4 |
+| nieuw | Carnot-kringloop in T-S-diagram (isentroop), figuur carnot_TS; afwijkingen echte warmtepomp | §3.4.2 |
+| nieuw | exergieverlies = T0 S_gen; gasketel vernietigt ~0.9 kWh exergie per kWh gas | §3.5 |
+| nieuw | waarom C_p naar 0 bij 0 K (bevroren bewegingen, H2) | §3.6 |
+| nieuw | entropie van een gas per beweging (thermische golflengte, Theta_rot, vibratie), N2 191.5 berekend vs 191.6 gemeten; figuur entropie_bewegingen (Ar, N2, CO2) | §3.6.1 |
+| opgekuist | label eq:boltzmann (H2) en eq:boltzmann-entropie (H3) gescheiden; k_B overal k_\mathrm{B}; geen "Volgende vraag"-bruggen meer | hele hoofdstuk |

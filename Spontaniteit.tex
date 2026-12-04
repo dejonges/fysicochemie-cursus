@@ -6,6 +6,8 @@
 \section{Waarom spontaniteit? De warmtepomp}
 \label{sec:energie-en-richting}
 
+In hoofdstuk~\ref{ch:energie} leerden we energiebalansen opstellen, voor een compressor, een reactor en een condensor. Met de eerste hoofdwet en de enthalpie weet je hoeveel energie waar naartoe gaat. Dat hoofdstuk eindigde met twee vragen die de eerste hoofdwet niet kan beantwoorden: waarom koelt een kop koffie af tot kamertemperatuur, maar warmt lauwe koffie zichzelf nooit op? En waarom heeft de condensor van de ammoniakfabriek een koelmachine nodig die zelf energie verbruikt? In dit hoofdstuk beantwoorden we die vragen aan de hand van een toestel dat je van thuis kent: de warmtepomp.
+
 Nieuwe woningen krijgen steeds vaker geen gasaansluiting meer, en de warmtepomp vervangt de gasketel. Zo'n toestel haalt warmte uit de buitenlucht, ook als het buiten maar \SI{5}{\celsius} is, en pompt die naar een woning van \SI{20}{\celsius} (figuur~\ref{fig:warmtepomp}). Een koelmiddel verdampt in de buitenunit bij een temperatuur onder die van de buitenlucht en neemt daarbij warmte op. Een compressor perst de damp samen, waardoor ze heter wordt dan het water van de vloerverwarming (hoofdstuk~\ref{ch:energie}, \S\ref{sec:compressor}). In de condensor geeft de damp haar warmte af en condenseert ze. Via een ventiel gaat de vloeistof terug naar buiten. Een koelkast, een airco en de koelmachine van de ammoniakfabriek werken precies zo.
 
 \begin{figure}[htb]
@@ -15,28 +17,28 @@ Nieuwe woningen krijgen steeds vaker geen gasaansluiting meer, en de warmtepomp 
     \label{fig:warmtepomp}
 \end{figure}
 
-De eerste hoofdwet zegt enkel dat de energie klopt: $Q_\mathrm{h} = Q_\mathrm{c} + W$. Ze zegt niet waarom je de compressor nodig hebt. Waarom stroomt de warmte niet vanzelf van de buitenlucht naar binnen, zodat $W = 0$ volstaat? Dat soort vragen is het onderwerp van dit hoofdstuk:
+Stel de energiebalans op zoals in hoofdstuk~\ref{ch:energie}. Het koelmiddel doorloopt een kringloop en komt telkens terug in dezelfde toestand, dus over een volledige cyclus is $\Delta U = 0$ voor het koelmiddel. Wat binnenkomt, moet er ook weer uit: $Q_\mathrm{h} = Q_\mathrm{c} + W$. Die balans zou evengoed kloppen met $W = 0$: dan zou de warmte gewoon van de buitenlucht naar de woning stromen, zonder compressor. Waarom kan dat niet? Dat soort vragen is het onderwerp van dit hoofdstuk:
 \begin{itemize}
 \item Waarom stroomt warmte vanzelf van warm naar koud, en nooit omgekeerd (\S\ref{sec:waarschijnlijkheid-entropie})?
-\item Hoeveel elektriciteit heeft een warmtepomp minstens nodig per kilowattuur warmte, en waar hangt dat van af (\S\ref{sec:tweedehoofdwet})?
+\item Hoeveel elektriciteit heeft een warmtepomp minstens nodig per kilowattuur warmte, en waar hangt dat van af (\S\ref{sec:carnot})?
 \item Is het dan beter om met een warmtepomp te verwarmen dan met een gasketel, die bijna alle energie van het gas als warmte afgeeft (\S\ref{sec:exergie})?
 \item Bij welke temperatuur kookt het koelmiddel, en hoe kies je er een (\S\ref{sec:gibbs})?
 \end{itemize}
-Het antwoord vraagt een nieuwe grootheid, de \emph{entropie}. In hoofdstuk~\ref{ch:kwantum} zagen we dat energie over gekwantiseerde toestanden verdeeld wordt. Entropie telt op hoeveel manieren dat kan. Met de entropie volgt ook de grootheid die voor ingenieurs en chemici het belangrijkst is: de Gibbs-vrije energie, die zegt welke processen en reacties vanzelf verlopen. Net als in de vorige hoofdstukken start elke sectie met een probleem en werkt ze dat op het einde uit.
+Het antwoord vraagt een nieuwe grootheid: de \emph{entropie}. Daarvoor gebruiken we het gereedschap van hoofdstuk~\ref{ch:kwantum}. Energie zit in kwanta, verdeeld over gekwantiseerde niveaus van translatie, rotatie en vibratie, en hoe ze zich bij een gegeven temperatuur over die niveaus verdeelt, zegt de Boltzmannverdeling. Entropie telt op hoeveel manieren zo'n verdeling kan. Daaruit volgt ook de grootheid die voor ingenieurs en chemici het belangrijkst is: de Gibbs-vrije energie. Ze brengt de enthalpie uit de energiebalans van hoofdstuk~\ref{ch:energie} en de entropie uit het tellen van toestanden samen in \'e\'en criterium, dat zegt welke processen en reacties vanzelf verlopen.
 
 \section{Spontaniteit en de statistische oorsprong van entropie}
 
 \begin{casus}{waarom stroomt warmte enkel van warm naar koud?}
-Zet een warme kop koffie in een koude kamer en ze koelt af tot kamertemperatuur. Nooit warmt lauwe koffie zichzelf op door warmte uit de kamer te halen, hoewel de energie in beide richtingen behouden blijft. Waarom niet? Geen enkele kracht duwt de energie van warm naar koud.
+Hoofdstuk~\ref{ch:energie} eindigde met een kop koffie. Ze koelt af tot kamertemperatuur, maar lauwe koffie warmt zichzelf nooit op door warmte uit de kamer te halen, hoewel de energie in beide richtingen behouden blijft. Waarom niet? Geen enkele kracht duwt de energie van warm naar koud. Voor de warmtepomp is het dezelfde vraag: waarom lekt de warmte vanzelf van de woning naar buiten, en nooit van buiten naar binnen?
 
-\emph{Schat eerst zelf:} denk aan de energiekwanta van hoofdstuk~\ref{ch:kwantum}. Als je een handvol kwanta willekeurig verdeelt over de moleculen van twee voorwerpen, waar komen ze dan vooral terecht?
+\emph{Schat eerst zelf:} in hoofdstuk~\ref{ch:kwantum} zagen we dat een trillend atoom energie opneemt in kwanta $h\nu$. Verdeel je een handvol kwanta willekeurig over de atomen van twee voorwerpen, komen ze dan vooral terecht bij het voorwerp dat er al veel heeft, of raken ze gelijk gespreid per atoom?
 \end{casus}
 
 Hete koffie die afkoelt, parfum dat zich door een kamer verspreidt, melk die zich mengt met koffie, een ijsblokje dat smelt in een warm drankje: het zijn heel verschillende processen, gedreven door warmteoverdracht, diffusie of een faseovergang. Toch hebben ze \'e\'en ding gemeen: ze verlopen vanzelf in \'e\'en richting, en nooit in de omgekeerde. Lauwe koffie warmt zichzelf nooit op, een mengsel ontmengt nooit vanzelf, en een glas water vormt nooit spontaan een ijsblokje op kamertemperatuur.
 
 \subsection{Spontane processen: energie is niet het criterium}
 
-Het ligt voor de hand om te denken dat een proces vanzelf verloopt omdat de energie daalt, zoals een bal die van een helling rolt. De eerste hoofdwet laat echter geen onderscheid toe. Stroomt \SI{1}{\kilo\joule} warmte van de koffie naar de kamer, dan verliest de koffie \SI{1}{\kilo\joule} en wint de kamer \SI{1}{\kilo\joule}. Stroomt dezelfde \SI{1}{\kilo\joule} omgekeerd, dan klopt de energiebalans evengoed. De eerste hoofdwet verbiedt geen van beide richtingen.
+Het ligt voor de hand om te denken dat een proces vanzelf verloopt omdat de energie daalt, zoals een bal die van een helling rolt. De energiebalans van hoofdstuk~\ref{ch:energie} laat echter geen onderscheid toe. Stroomt \SI{1}{\kilo\joule} warmte van de koffie naar de kamer, dan verliest de koffie \SI{1}{\kilo\joule} en wint de kamer \SI{1}{\kilo\joule}. Stroomt dezelfde \SI{1}{\kilo\joule} omgekeerd, dan klopt de energiebalans evengoed. De eerste hoofdwet verbiedt geen van beide richtingen.
 
 Twee proeven tonen dat een daling van de energie ook geen voorwaarde is.
 
@@ -74,16 +76,16 @@ De gelijkmatige verdeling is het waarschijnlijkst (6 kansen op 16), maar ``alles
     \label{fig:microtoestanden}
 \end{figure}
 
-Dat verklaart de proef van Joule. Geen kracht duwt het gas naar het lege vat. De moleculen bewegen willekeurig, en daardoor belandt het systeem in de macrotoestand met de meeste microtoestanden, gewoon omdat die overweldigend waarschijnlijker is. De terugweg is niet verboden, maar zo onwaarschijnlijk dat hij in de praktijk nooit voorkomt.
+Dat verklaart de proef van Joule. Geen kracht duwt het gas naar het lege vat. De moleculen bewegen willekeurig, en daardoor belandt het systeem in de macrotoestand met de meeste microtoestanden, gewoon omdat die overweldigend waarschijnlijker is. De terugweg is niet verboden, maar zo onwaarschijnlijk dat hij in de praktijk nooit voorkomt. Het is dezelfde soort voorspelling als bij de dubbelspleet in hoofdstuk~\ref{ch:kwantum} (\S\ref{sec:golffunctie}): over \'e\'en molecule zeggen we niets, wel hoe vaak elke uitkomst voorkomt, en bij zoveel moleculen wordt die kans een zekerheid.
 
 \subsection{De formule van Boltzmann}
 
 Ludwig Boltzmann gaf in 1877 een naam aan dit getal: hij verbond het aantal microtoestanden $\Omega$ van een macrotoestand met de \emph{entropie} $S$,
 \begin{equation}
-\boxed{S = k_B \ln \Omega}
-\label{eq:boltzmann}
+\boxed{S = k_\mathrm{B} \ln \Omega}
+\label{eq:boltzmann-entropie}
 \end{equation}
-met de constante van Boltzmann $k_B = R/N_A = \SI{1.381e-23}{\joule\per\kelvin}$. De formule staat op zijn grafsteen in Wenen.
+met $k_\mathrm{B} = R/N_A$ de constante van Boltzmann uit hoofdstuk~\ref{ch:energie}. De formule staat op zijn grafsteen in Wenen. Verwar ze niet met de Boltzmannverdeling~\eqref{eq:boltzmann} uit hoofdstuk~\ref{ch:kwantum}: die zegt hoe de moleculen over de energieniveaus verdeeld zijn, deze formule telt op hoeveel manieren een macrotoestand kan bestaan. In \S\ref{sec:temperatuur-tellen} zien we dat beide nauw samenhangen.
 
 \paragraph{Waarom een logaritme?} Waarom niet gewoon $S \propto \Omega$? Het antwoord volgt uit een eigenschap die we van entropie verwachten: ze moet \emph{extensief} zijn, zoals volume of massa. Voeg je twee identieke, onafhankelijke systemen samen, dan moet de entropie verdubbelen: $S_\text{tot} = S_A + S_B$. We volgen de redenering in drie stappen.
 \begin{enumerate}
@@ -91,7 +93,7 @@ met de constante van Boltzmann $k_B = R/N_A = \SI{1.381e-23}{\joule\per\kelvin}$
 \item \emph{Entropie moet optellen.} Met $S \propto \Omega$ zou het samenvoegen van twee identieke systemen de entropie niet verdubbelen maar kwadrateren. Hebben A en B elk $\Omega = 10^3$ microtoestanden, dan heeft het geheel er $10^6$: niet twee keer, maar duizend keer zoveel.
 \item \emph{De logaritme zet een product om in een som.} We hebben een functie nodig met $f(\Omega_A\Omega_B) = f(\Omega_A) + f(\Omega_B)$. Dat is precies de eigenschap van de logaritme, en ze is de enige functie die eraan voldoet. In het voorbeeld: $\ln(10^6) = 6\ln 10 = 2 \times (3\ln 10) = 2\ln(10^3)$. De logaritme van het geheel is wel precies het dubbele van die van elk deel.
 \end{enumerate}
-De logaritme blijft bovendien stijgen met $\Omega$: een macrotoestand met meer microtoestanden heeft een hogere entropie. De constante $k_B$ is enkel een schaalfactor, zo gekozen dat de statistische entropie dezelfde waarde en eenheid (\si{\joule\per\kelvin}) heeft als de klassieke entropie die Clausius al eerder uit warmtemetingen had afgeleid (\S\ref{sec:tweedehoofdwet}).
+De logaritme blijft bovendien stijgen met $\Omega$: een macrotoestand met meer microtoestanden heeft een hogere entropie. De constante $k_\mathrm{B}$ is enkel een schaalfactor, zo gekozen dat de statistische entropie dezelfde waarde en eenheid (\si{\joule\per\kelvin}) heeft als de klassieke entropie die Clausius al eerder uit warmtemetingen had afgeleid (\S\ref{sec:tweedehoofdwet}).
 
 Entropie is dus een maat voor het aantal manieren waarop een macrotoestand kan worden gerealiseerd. Mengen, warmte die van warm naar koud stroomt, een gas dat expandeert: telkens gaat het systeem naar een toestand met meer microtoestanden, dus met een hogere entropie. We maken dat nu kwantitatief voor twee situaties die je als ingenieur steeds tegenkomt: een gas dat uitzet, en twee stoffen die mengen.
 
@@ -102,7 +104,7 @@ We berekenen hoeveel de entropie stijgt wanneer een ideaal gas bij constante tem
 \item \emph{Tel de plaatsen voor \'e\'en molecule.} Verdeel het volume, louter als rekenhulp, in kleine cellen met volume $v_0$. Een molecule heeft dan $V/v_0$ mogelijke plaatsen (figuur~\ref{fig:expansie-cellen}).
 \item \emph{Tel de schikkingen voor $N$ moleculen.} In een ideaal gas be\"invloeden de moleculen elkaar niet, dus elke molecule kiest onafhankelijk. Net als bij de dobbelstenen vermenigvuldigen de mogelijkheden: $\Omega \propto (V/v_0)^N$.
 \item \emph{Neem de verhouding.} Bij constante temperatuur verandert de verdeling van de energie niet, enkel het aantal plaatsen. Dus $\Omega_2/\Omega_1 = (V_2/V_1)^N$; de willekeurige celgrootte $v_0$ valt weg.
-\item \emph{Pas Boltzmann toe.} $\Delta S = k_B\ln\Omega_2 - k_B\ln\Omega_1 = k_B\ln(\Omega_2/\Omega_1) = Nk_B\ln(V_2/V_1)$. Met $N = nN_A$ en $k_BN_A = R$:
+\item \emph{Pas Boltzmann toe.} $\Delta S = k_\mathrm{B}\ln\Omega_2 - k_\mathrm{B}\ln\Omega_1 = k_\mathrm{B}\ln(\Omega_2/\Omega_1) = Nk_\mathrm{B}\ln(V_2/V_1)$. Met $N = nN_A$ en $k_\mathrm{B}N_A = R$:
 \end{enumerate}
 \begin{equation}
 \boxed{\Delta S = nR\ln\frac{V_2}{V_1} \qquad \text{(isotherme expansie van een ideaal gas)}}
@@ -124,7 +126,7 @@ We berekenen hoeveel de entropie stijgt wanneer een ideaal gas bij constante tem
 Een klein getal, maar achter die \SI{5.76}{\joule\per\kelvin} zit een gigantische toename van het aantal microtoestanden: $\Omega_2/\Omega_1 = 2^{6\times10^{23}}$. De logaritme maakt er een hanteerbaar getal van.
 \end{voorbeeld}
 
-Merk op dat in deze afleiding nergens warmte of arbeid voorkomt: het resultaat volgt enkel uit tellen. In \S\ref{sec:tweedehoofdwet} zullen we dezelfde formule terugvinden langs een heel andere weg, uit een warmtemeting.
+Merk op dat in deze afleiding nergens warmte of arbeid voorkomt: het resultaat volgt enkel uit tellen. In \S\ref{sec:tweedehoofdwet} zullen we dezelfde formule terugvinden langs een heel andere weg, uit een warmtemeting. De rekencellen zijn bovendien meer dan een rekenhulp. In hoofdstuk~\ref{ch:kwantum} zagen we dat de translatieniveaus van een molecule in een vat afhangen van de afmeting van het vat, $E \propto 1/L^2$ (\S\ref{sec:translatie}). In een groter vat liggen ze dichter bij elkaar, zodat er onder $k_\mathrm{B}T$ meer niveaus liggen, evenredig met het volume. Wat we als plaatsen telden, zijn in werkelijkheid kwantumtoestanden.
 
 \subsubsection{Entropieverandering bij mengen}
 
@@ -141,7 +143,7 @@ manieren. Voor een klein rooster met 8 moleculen A en 8 moleculen B is dat al $1
 \]
 waarbij de termen $-N + N_A + N_B$ wegvallen.
 \item \emph{Schrijf in molfracties.} Splits $N\ln N = N_A\ln N + N_B\ln N$ en groepeer: $\ln\Omega = -N_A\ln(N_A/N) - N_B\ln(N_B/N) = -N_A\ln x_A - N_B\ln x_B$.
-\item \emph{Pas Boltzmann toe en reken per mol.} Met $\Delta S = k_B\ln\Omega$, $N_i = n_iN_A$ en $k_BN_A = R$ volgt, gedeeld door het totale aantal mol:
+\item \emph{Pas Boltzmann toe en reken per mol.} Met $\Delta S = k_\mathrm{B}\ln\Omega$, $N_i = n_iN_A$ en $k_\mathrm{B}N_A = R$ volgt, gedeeld door het totale aantal mol:
 \end{enumerate}
 \begin{equation}
 \boxed{\Delta S_{\text{meng}} = -R\bigl(x_A\ln x_A + x_B\ln x_B\bigr) > 0 .}
@@ -166,38 +168,89 @@ Echte lucht bevat \SI{79}{\percent} \ce{N2} en \SI{21}{\percent} \ce{O2} (argon 
 Omgekeerd verloopt het scheiden van lucht nooit vanzelf: het kost arbeid. Hoeveel minstens, zie je in oefening~\ref{oef:meng-scheiden}: het komt neer op $T\Delta S_\text{meng} \approx (298)(4.27) = \SI{1.3}{\kilo\joule}$ per mol lucht. Een echte luchtscheidingsinstallatie, die de stikstof voor de ammoniakfabriek levert, verbruikt vijf tot tien keer meer. Waar die extra arbeid verloren gaat, is een vraag voor de scheidingstechnologie.
 \end{voorbeeld}
 
+\subsection{Energie verdelen: kwanta over oscillatoren}
+\label{sec:kwanta-verdelen}
+
+Bij expansie en mengen telden we plaatsen. Warmte gaat echter over energie: we moeten tellen op hoeveel manieren een hoeveelheid energie over de atomen van een voorwerp verdeeld kan worden. Daarvoor gebruiken we het eenvoudigste model van een vaste stof, dat Einstein in 1907 voorstelde. Elk atoom in het kristal trilt rond zijn plaats in het rooster, als een harmonische oscillator (\S\ref{sec:vibratie}). Uit hoofdstuk~\ref{ch:kwantum} weten we dat zo'n oscillator enkel energieniveaus heeft op gelijke afstand $\varepsilon = h\nu$ (figuur~\ref{fig:harmonische-oscillator}). Boven de grondtoestand bevat elke oscillator dus een geheel aantal kwanta, en de energie van het hele blok, gemeten vanaf de grondtoestand, is $U = q\varepsilon$, met $q$ het totale aantal kwanta. Een atoom trilt in drie richtingen, en telt dus eigenlijk als drie oscillatoren; voor de redenering verandert dat niets.
+
+Een macrotoestand is hier: $N$ oscillatoren met samen $q$ kwanta. Een microtoestand zegt hoeveel kwanta elke oscillator afzonderlijk heeft. We tellen in drie stappen.
+\begin{enumerate}
+\item \emph{Een klein voorbeeld.} Drie oscillatoren a, b en c delen drie kwanta (figuur~\ref{fig:kwanta-verdelen}). E\'en oscillator kan ze alle drie hebben: dat kan op 3 manieren (a, b of c). E\'en oscillator kan er twee hebben en een andere \'e\'en: $3 \times 2 = 6$ manieren. Of elke oscillator heeft er \'e\'en: 1 manier. Samen zijn er $\Omega = 10$ microtoestanden.
+\item \emph{Een manier om te tellen.} Schrijf de kwanta als bolletjes en scheid de oscillatoren met streepjes: $\bullet\bullet|\bullet|$ betekent dat a twee kwanta heeft, b \'e\'en en c geen. Voor $N$ oscillatoren heb je $N-1$ streepjes nodig. Elke microtoestand is zo een rij van $q$ bolletjes en $N-1$ streepjes, en elke zulke rij is een microtoestand. Het aantal rijen is het aantal manieren om te kiezen welke $q$ van de $q + N - 1$ posities een bolletje krijgen:
+\begin{equation}
+\Omega(N,q) = \frac{(q+N-1)!}{q!\,(N-1)!} .
+\label{eq:omega-einstein}
+\end{equation}
+Controle: voor $N = 3$ en $q = 3$ is dat $5!/(3!\,2!) = 10$.
+\item \emph{Het aantal groeit enorm snel.} Een blok van 300 oscillatoren met 90 kwanta heeft al $\Omega \approx 10^{90}$ microtoestanden. Voor een echt voorwerp, met $10^{23}$ atomen, is het getal onvoorstelbaar groot; alleen de logaritme, dus de entropie, blijft hanteerbaar.
+\end{enumerate}
+
+\begin{figure}[htb]
+    \centering
+    \includegraphics[width=0.95\linewidth]{Figuren/kwanta_verdelen}
+    \caption{Drie oscillatoren a, b en c, elk met de energieladder van de harmonische oscillator (hoofdstuk~\ref{ch:kwantum}), delen drie kwanta. Het bolletje toont in welk niveau elke oscillator zit. Er zijn tien microtoestanden, in drie soorten.}
+    \label{fig:kwanta-verdelen}
+\end{figure}
+
+\subsection{Temperatuur uit het tellen}
+\label{sec:temperatuur-tellen}
+
+Breng nu twee blokken in contact: A met $N_A$ en B met $N_B$ oscillatoren van dezelfde soort, dus met dezelfde $\varepsilon$, en samen $q$ kwanta. Aan het grensvlak springen voortdurend kwanta over, zonder voorkeur voor een richting: elke microtoestand van het geheel is even waarschijnlijk. Voor een verdeling met $q_A$ kwanta in A en $q_B = q - q_A$ in B is het aantal microtoestanden van het geheel het product $\Omega_A(q_A)\,\Omega_B(q_B)$, zoals bij de dobbelstenen. We volgen wat er gebeurt in drie stappen.
+
+\emph{Stap 1: wanneer stopt de warmtestroom?} Per saldo stromen de kwanta naar de verdeling met de meeste microtoestanden, dus naar het maximum van $\ln\Omega_A + \ln\Omega_B$. Verschuif \'e\'en kwantum van A naar B. Dan daalt $\ln\Omega_A$ met de helling $\dd\ln\Omega_A/\dd q_A$, en stijgt $\ln\Omega_B$ met de helling $\dd\ln\Omega_B/\dd q_B$ (figuur~\ref{fig:helling-temperatuur}a). Het geheel wint microtoestanden zolang de helling van B groter is dan die van A. Dat gaat door tot beide hellingen gelijk zijn; daar ligt het maximum, de evenwichtstoestand:
+\[
+\frac{\dd\ln\Omega_A}{\dd q_A} = \frac{\dd\ln\Omega_B}{\dd q_B} \qquad \text{(evenwicht)}.
+\]
+
+\emph{Stap 2: dat is de temperatuur.} Twee voorwerpen in thermisch contact zijn in evenwicht als ze dezelfde temperatuur hebben; zo werkt een thermometer (hoofdstuk~\ref{ch:energie}). De helling die in evenwicht aan beide kanten gelijk wordt, is dus een maat voor de temperatuur. Met $S = k_\mathrm{B}\ln\Omega$ en $U = q\varepsilon$ is $\dd\ln\Omega/\dd q = (\varepsilon/k_\mathrm{B})\,\dd S/\dd U$. De kant met de kleinste helling geeft kwanta af, en moet dus de warmste kant zijn. Daarom is de temperatuur het omgekeerde van de helling:
+\begin{equation}
+\boxed{\frac{1}{T} = \left(\frac{\partial S}{\partial U}\right)_V}
+\label{eq:T-uit-S}
+\end{equation}
+Het volume blijft constant, zodat de energie enkel als warmte binnenkomt. Een koud voorwerp heeft weinig kwanta per oscillator: \'e\'en extra kwantum zet er relatief veel nieuwe verdelingen open, de helling is steil en $T$ is laag. Een warm voorwerp heeft er al veel; \'e\'en kwantum meer verandert weinig, de helling is vlak en $T$ is hoog.
+
+\emph{Stap 3: is dit dezelfde temperatuur als die van de thermometer?} Voor grote $q$ en $N$ geeft de benadering van Stirling, net als bij het mengen, $\ln\Omega \approx (q+N)\ln(q+N) - q\ln q - N\ln N$. Afleiden naar $q$ geeft
+\[
+\frac{\dd\ln\Omega}{\dd q} = \ln(q+N) + 1 - \ln q - 1 = \ln\left(1 + \frac{N}{q}\right).
+\]
+De helling hangt dus enkel af van het aantal kwanta per oscillator, $q/N$ (figuur~\ref{fig:helling-temperatuur}b): twee blokken zijn in evenwicht als elke oscillator gemiddeld evenveel energie heeft. Stel de helling nu gelijk aan $\varepsilon/k_\mathrm{B}T$, volgens vergelijking~\eqref{eq:T-uit-S}, en los op naar de gemiddelde energie per oscillator:
+\[
+\ln\left(1 + \frac{N}{q}\right) = \frac{\varepsilon}{k_\mathrm{B}T}
+\qquad\Longrightarrow\qquad
+\frac{U}{N} = \frac{q\,\varepsilon}{N} = \frac{\varepsilon}{\mathrm{e}^{\varepsilon/k_\mathrm{B}T} - 1}.
+\]
+Dit is precies de gemiddelde energie van een oscillator die we in hoofdstuk~\ref{ch:kwantum} uit de Boltzmannverdeling haalden (\S\ref{sec:warmtecapaciteit-kwantum}, stap 3), en die Planck al voor de stralingsmodi vond (vergelijking~\eqref{eq:planck-modus}). Het tellen van microtoestanden en de Boltzmannverdeling geven dus hetzelfde resultaat. De temperatuur uit vergelijking~\eqref{eq:T-uit-S} is dus dezelfde $T$ als in de Boltzmannfactor $\mathrm{e}^{-\Delta E/k_\mathrm{B}T}$, en dezelfde als die van de thermometer.
+
+\begin{figure}[htb]
+    \centering
+    \includegraphics[width=\linewidth]{Figuren/helling_temperatuur}
+    \caption{(a) $\ln\Omega$ van blok A (300 oscillatoren) en blok B (200 oscillatoren) in functie van het aantal kwanta. De streepjeslijnen zijn de hellingen bij de start van de casus: A met 90 kwanta, B met 10. (b) De helling hangt enkel af van de energie per oscillator en is gelijk aan $\varepsilon/k_\mathrm{B}T$. Het koude blok B heeft de steilste helling; in evenwicht hebben beide blokken dezelfde helling, dus dezelfde temperatuur.}
+    \label{fig:helling-temperatuur}
+\end{figure}
+
 \begin{figure}[htb]
     \centering
     \includegraphics[width=0.75\linewidth]{Figuren/twee_blokken}
-    \caption{Twee blokken in thermisch contact delen 100 energiekwanta. Blok A heeft 300 trillende atomen (oscillatoren), blok B 200. Voor elke verdeling is $\Omega_\text{totaal} = \Omega_A\Omega_B$ uitgezet (logaritmische schaal). Start A met 90 kwanta (heet), dan zijn er $10^8$ keer meer microtoestanden wanneer de energie zich herverdeelt tot evenveel energie per oscillator.}
+    \caption{Twee blokken in thermisch contact delen 100 energiekwanta. Blok A heeft 300 oscillatoren, blok B 200. Voor elke verdeling is $\Omega_\text{totaal} = \Omega_A\Omega_B$ uitgezet (logaritmische schaal). Start A met 90 kwanta (heet), dan zijn er $10^8$ keer meer microtoestanden wanneer de energie zich herverdeelt tot evenveel energie per oscillator.}
     \label{fig:twee-blokken}
 \end{figure}
 
 \begin{casusuitgewerkt}{waarom stroomt warmte enkel van warm naar koud?}
-Bekijk twee kleine blokken die energiekwanta uitwisselen (figuur~\ref{fig:twee-blokken}). Een blok met $N$ trillende atomen en $q$ kwanta kan die kwanta op
-\[
-\Omega(N,q) = \frac{(q+N-1)!}{q!\,(N-1)!}
-\]
-manieren verdelen (het aantal manieren om $q$ gelijke ballen over $N$ dozen te verdelen). Samen is $\Omega_\text{totaal} = \Omega_A\Omega_B$.
+Bekijk twee kleine blokken die energiekwanta uitwisselen: blok A met 300 oscillatoren, blok B met 200, samen 100 kwanta. Het aantal microtoestanden van elk blok volgt uit vergelijking~\eqref{eq:omega-einstein}, en voor het geheel is $\Omega_\text{totaal} = \Omega_A\Omega_B$ (figuur~\ref{fig:twee-blokken}).
 
-\emph{Stap 1: de begintoestand.} Blok A (300 atomen) heeft 90 van de 100 kwanta, blok B (200 atomen) slechts 10. Per atoom heeft A dus zes keer meer energie: A is heet, B is koud. Er zijn $10^{106.6}$ microtoestanden.
+\emph{Stap 1: de begintoestand.} Blok A heeft 90 kwanta, blok B slechts 10. Per oscillator is dat 0.30 tegenover 0.05 kwanta. Er zijn $10^{106.6}$ microtoestanden.
 
-\emph{Stap 2: de evenwichtstoestand.} Het maximum ligt bij 60 kwanta in A en 40 in B: evenveel energie per atoom, dus dezelfde temperatuur. Daar zijn er $10^{114.8}$ microtoestanden, $10^8$ keer meer.
+\emph{Stap 2: welk blok is het warmst?} De hellingen zijn $\ln(1 + 300/90) = 1.47$ voor A en $\ln(1 + 200/10) = 3.04$ voor B. Blok B heeft de steilste helling, dus de laagste temperatuur: met $\varepsilon/k_\mathrm{B}T$ gelijk aan de helling is $T_A/T_B = 3.04/1.47 = 2.1$. Gaat \'e\'en kwantum van A naar B, dan stijgt $\ln\Omega_\text{totaal}$ met ongeveer $3.04 - 1.47 = 1.57$: het aantal microtoestanden wordt $\mathrm{e}^{1.57} \approx 5$ keer groter. De omgekeerde stap maakt het vijf keer kleiner.
 
-\emph{Stap 3: het besluit.} Botsingen verdelen de kwanta voortdurend opnieuw, zonder voorkeur. Het systeem belandt daardoor bijna zeker in de verdeling met de meeste microtoestanden. Warmte stroomt van warm naar koud, niet omdat een kracht haar duwt, maar omdat er overweldigend veel meer manieren zijn om de energie gelijkmatig te verdelen. Met 100 kwanta is de terugweg naar 90 kwanta in A al honderd miljoen keer minder waarschijnlijk; voor een kop koffie met $10^{25}$ moleculen is hij onmogelijk. Hetzelfde geldt voor de buitenlucht en de woning: de warmte gaat vanzelf naar buiten, nooit naar binnen.
+\emph{Stap 3: de evenwichtstoestand.} Het maximum ligt bij 60 kwanta in A en 40 in B: 0.20 kwanta per oscillator aan beide kanten, en beide hellingen gelijk aan $\ln 6 = 1.79$. Daar zijn er $10^{114.8}$ microtoestanden, $10^8$ keer meer dan bij de start.
 
-\emph{Volgende vraag.} Een warmtepomp dwingt de warmte toch de ``verkeerde'' kant op. Hoe reken je uit hoeveel arbeid dat minstens kost, zonder microtoestanden te tellen?
+\emph{Besluit.} De kwanta springen voortdurend over, zonder voorkeur. Het systeem belandt daardoor bijna zeker in de verdeling met de meeste microtoestanden, en dat is de verdeling met dezelfde temperatuur aan beide kanten. Warmte stroomt van warm naar koud, niet omdat een kracht haar duwt, maar omdat er overweldigend veel meer manieren zijn om de energie gelijkmatig te verdelen. Met 100 kwanta is de terugweg naar 90 kwanta in A al honderd miljoen keer minder waarschijnlijk; voor een kop koffie met $10^{25}$ moleculen is hij onmogelijk. Hetzelfde geldt voor de woning en de buitenlucht: de warmte lekt vanzelf naar buiten, nooit naar binnen.
 \end{casusuitgewerkt}
 
-\section{De tweede hoofdwet en de klassieke formulering van entropie}
+\section{De tweede hoofdwet en entropie uit warmte}
 \label{sec:tweedehoofdwet}
 
-\begin{casus}{hoeveel stroom vraagt een warmtepomp?}
-Een warmtepomp levert \SI{10}{\kilo\watt} warmte aan een vloerverwarming van \SI{35}{\celsius}, terwijl het buiten \SI{5}{\celsius} is. Hoeveel elektrisch vermogen heeft de compressor daar minstens voor nodig? En hoeveel als de woning radiatoren van \SI{55}{\celsius} heeft?
-
-\emph{Schat eerst zelf:} moet de compressor evenveel arbeid leveren als de warmte die binnenkomt, meer, of veel minder? Waarom zou de afgiftetemperatuur ertoe doen?
-\end{casus}
-
+Microtoestanden tellen lukt voor een ideaal gas of een kristal van oscillatoren, maar niet voor de stoom in een turbine of het koelmiddel in een warmtepomp. Deze sectie vertaalt het tellen naar wat een ingenieur w\'el meet: warmte en temperatuur. Met dat gereedschap rekenen we daarna de warmtepomp door (\S\ref{sec:carnot}).
 
 \subsection{De tweede hoofdwet van de thermodynamica}
 
@@ -220,19 +273,20 @@ Het woord ``universum'' klinkt groots, maar betekent hier gewoon: het systeem sa
 
 \subsection{De Clausius-definitie: entropie uit warmte}
 
-Microtoestanden tellen lukt voor een ideaal gas of een eenvoudig model, maar niet voor de stoom in een turbine of het koelmiddel in een warmtepomp. Voor de ingenieur is een tweede, gelijkwaardige definitie veel bruikbaarder. Clausius vond al in 1865, nog v\'o\'or Boltzmann, dat je de entropieverandering kan \emph{meten} via de warmte die een systeem reversibel opneemt:
+De brug ligt al klaar in vergelijking~\eqref{eq:T-uit-S}. Bij constant volume verandert de entropie met $\dd S = \dd U/T$. Er wordt dan geen volumearbeid verricht, zodat de eerste hoofdwet $\dd U = \delta Q$ geeft: de toename van de interne energie is de opgenomen warmte. Dus is $\dd S = \delta Q/T$. Rudolf Clausius vond die betrekking al in 1865, nog v\'o\'or Boltzmann, uit de analyse van warmtemachines, en ze geldt algemeen voor elke reversibele verandering:
 \begin{equation}
 \boxed{\dd S = \frac{\delta Q_{\text{rev}}}{T}}
 \label{eq:clausius}
 \end{equation}
-
-\paragraph{Waarom warmte gedeeld door temperatuur?} Twee vaststellingen maken die vorm aannemelijk.
+Drie opmerkingen maken duidelijk wat er staat.
 \begin{enumerate}
-\item \emph{Warmte verhoogt het aantal microtoestanden.} Voeg je energie toe aan een systeem, dan zijn er meer kwanta om over de moleculen te verdelen, en dus meer manieren om dat te doen. Arbeid die reversibel een zuiger verplaatst, doet dat niet: ze verandert enkel het volume of de positie, op een ordelijke manier. Daarom staat in de teller warmte, geen arbeid.
-\item \emph{Dezelfde warmte doet meer bij lage temperatuur.} Een koud systeem heeft weinig energie, verdeeld over weinig kwanta. Wat extra energie zet daar relatief veel nieuwe verdelingen open. Een warm systeem bevat al veel energie; dezelfde portie verandert er relatief weinig. Vergelijk het met niezen: in een stille bibliotheek valt het op, op een drukke markt niemand. Daarom staat $T$ in de noemer.
+\item \emph{Waarom warmte, en geen arbeid?} Warmte voegt kwanta toe aan de bewegingen van de moleculen, en verhoogt zo het aantal manieren om de energie te verdelen. Arbeid die reversibel een zuiger verplaatst, doet dat niet: ze verandert enkel het volume, op een ordelijke manier.
+\item \emph{Waarom delen door $T$?} Dat is geen keuze, maar de helling van figuur~\ref{fig:helling-temperatuur}: in een koud systeem zet dezelfde joule veel meer nieuwe microtoestanden open dan in een warm systeem.
+\item \emph{Waarom reversibel?} In de formule staat de temperatuur van het systeem zelf. Die is enkel goed bepaald als de warmte over een oneindig klein temperatuurverschil stroomt, zo langzaam dat het systeem op elk ogenblik in evenwicht is: de reversibele weg uit hoofdstuk~\ref{ch:energie}, waar we korrel per korrel zand van de zuiger namen.
 \end{enumerate}
+We leidden de formule af bij constant volume. Dat ze ook geldt als het volume verandert, toont de tweede toets hieronder.
 
-\paragraph{Toets 1: warmte van warm naar koud.} Laat \SI{1000}{\joule} warmte stromen van koffie van \SI{80}{\celsius} naar een kamer van \SI{20}{\celsius} (figuur~\ref{fig:warmtestroom-entropie}). Beide zijn zo groot dat hun temperatuur nauwelijks verandert. De koffie verliest $1000/353 = \SI{2.83}{\joule\per\kelvin}$ entropie, de kamer wint $1000/293 = \SI{3.41}{\joule\per\kelvin}$. Samen is $\Delta S_\text{univ} = \SI{+0.58}{\joule\per\kelvin}$: het proces verloopt vanzelf. De omgekeerde richting zou $\SI{-0.58}{\joule\per\kelvin}$ geven, en is dus onmogelijk. De definitie van Clausius levert zo precies de uitspraak van Clausius op, en de tweeblokkenproef van de casus in getallen.
+\paragraph{Toets 1: warmte van warm naar koud.} Laat \SI{1000}{\joule} warmte stromen van koffie van \SI{80}{\celsius} naar een kamer van \SI{20}{\celsius} (figuur~\ref{fig:warmtestroom-entropie}). Beide zijn zo groot dat hun temperatuur nauwelijks verandert. De koffie verliest $1000/353 = \SI{2.83}{\joule\per\kelvin}$ entropie, de kamer wint $1000/293 = \SI{3.41}{\joule\per\kelvin}$. Samen is $\Delta S_\text{univ} = \SI{+0.58}{\joule\per\kelvin}$: het proces verloopt vanzelf. De omgekeerde richting zou $\SI{-0.58}{\joule\per\kelvin}$ geven, en is dus onmogelijk. De definitie van Clausius levert zo precies de uitspraak van Clausius op, en het resultaat van de twee blokken (\S\ref{sec:temperatuur-tellen}) in getallen.
 
 \begin{figure}[htb]
     \centering
@@ -349,12 +403,20 @@ Sterk negatief: drie mol gas, met veel bewegingsvrijheid, worden twee mol vloeis
     \label{fig:entropiebalans-water}
 \end{figure}
 
-Hetzelfde principe verklaart een koelkast of warmtepomp: ze maakt een ruimte kouder (lagere entropie), maar verbruikt daarvoor arbeid en dumpt meer warmte, met meer entropie, in de keuken. Hoeveel arbeid minstens nodig is, volgt uit precies zo'n balans.
+Hetzelfde principe verklaart een koelkast of warmtepomp: ze maakt een ruimte kouder (lagere entropie), maar verbruikt daarvoor arbeid en dumpt meer warmte, met meer entropie, in de keuken. Hoeveel arbeid minstens nodig is, volgt uit precies zo'n balans (\S\ref{sec:carnot}).
 
-\subsection{Warmtemachines, koelmachines en warmtepompen}
+\section{Warmtepompen, koelmachines en warmtemachines}
 \label{sec:carnot}
 
-Met de entropie kunnen we nu de grens berekenen voor elk toestel dat warmte en arbeid omzet. Bekijk een warmtepomp die in stationaire werking per cyclus warmte $Q_\mathrm{c}$ opneemt bij de lage temperatuur $T_\mathrm{c}$, arbeid $W$ ontvangt en warmte $Q_\mathrm{h} = Q_\mathrm{c} + W$ afgeeft bij de hoge temperatuur $T_\mathrm{h}$ (figuur~\ref{fig:warmtepomp}). Het koelmiddel doorloopt een kringloop en keert telkens terug naar dezelfde toestand: zijn entropie verandert over een cyclus niet. Enkel de twee warmtereservoirs veranderen van entropie: de buitenlucht verliest $Q_\mathrm{c}/T_\mathrm{c}$, de woning wint $Q_\mathrm{h}/T_\mathrm{h}$. De tweede hoofdwet eist
+\begin{casus}{hoeveel stroom vraagt een warmtepomp?}
+Een warmtepomp levert \SI{10}{\kilo\watt} warmte aan een vloerverwarming van \SI{35}{\celsius}, terwijl het buiten \SI{5}{\celsius} is. Hoeveel elektrisch vermogen heeft de compressor daar minstens voor nodig? En hoeveel als de woning radiatoren van \SI{55}{\celsius} heeft?
+
+\emph{Schat eerst zelf:} moet de compressor evenveel arbeid leveren als de warmte die binnenkomt, meer, of veel minder? Waarom zou de afgiftetemperatuur ertoe doen?
+\end{casus}
+
+\subsection{De grens uit de entropiebalans}
+
+Met de entropie kunnen we nu de grens berekenen voor elk toestel dat warmte en arbeid omzet. Bekijk een warmtepomp die in stationaire werking per cyclus warmte $Q_\mathrm{c}$ opneemt bij de lage temperatuur $T_\mathrm{c}$, arbeid $W$ ontvangt en warmte $Q_\mathrm{h} = Q_\mathrm{c} + W$ afgeeft bij de hoge temperatuur $T_\mathrm{h}$ (figuur~\ref{fig:warmtepomp}). Het koelmiddel doorloopt een kringloop en keert telkens terug naar dezelfde toestand: net als zijn interne energie verandert zijn entropie over een cyclus niet. Enkel de twee warmtereservoirs veranderen van entropie: de buitenlucht verliest $Q_\mathrm{c}/T_\mathrm{c}$, de woning wint $Q_\mathrm{h}/T_\mathrm{h}$. De tweede hoofdwet eist
 \[
 \Delta S_\text{univ} = \frac{Q_\mathrm{h}}{T_\mathrm{h}} - \frac{Q_\mathrm{c}}{T_\mathrm{c}} \geq 0
 \quad\Longrightarrow\quad
@@ -365,14 +427,38 @@ De woning moet dus minstens zoveel entropie ontvangen als de buitenlucht verlies
 \boxed{\;\mathrm{COP}_\text{warmtepomp} = \frac{Q_\mathrm{h}}{W} \leq \frac{T_\mathrm{h}}{T_\mathrm{h} - T_\mathrm{c}}\;}
 \label{eq:cop-warmtepomp}
 \end{equation}
-Het gelijkheidsteken geldt voor een reversibele kringloop, de \emph{Carnot-kringloop}. Op dezelfde manier vind je de grenzen voor de twee andere toestellen:
+Dit is het antwoord op de vraag uit het begin van het hoofdstuk. Met $W = 0$ zou de buitenlucht entropie verliezen en zou de woning er minder bijkrijgen: $\Delta S_\text{univ} < 0$, en dat is onmogelijk. De compressor levert de arbeid die nodig is om genoeg entropie in de woning te dumpen.
+
+\subsection{De Carnot-kringloop}
+
+Het gelijkheidsteken in vergelijking~\eqref{eq:cop-warmtepomp} geldt enkel als nergens entropie geproduceerd wordt. Welke kringloop haalt dat? Sadi Carnot beschreef hem in 1824. Hij bestaat uit vier reversibele stappen, die je het best volgt in een diagram met de temperatuur van het koelmiddel tegen zijn entropie (figuur~\ref{fig:carnot-TS}).
+\begin{enumerate}
+\item[1 $\to$ 2] \emph{Verdampen bij $T_\mathrm{c}$.} Het koelmiddel neemt reversibel warmte op uit de buitenlucht, bij constante temperatuur. Volgens Clausius stijgt zijn entropie met $\Delta S = Q_\mathrm{c}/T_\mathrm{c}$, dus $Q_\mathrm{c} = T_\mathrm{c}\,\Delta S$: de oppervlakte onder de onderste lijn.
+\item[2 $\to$ 3] \emph{Compressie.} De compressor perst de damp samen, zonder warmte-uitwisseling en zonder wrijving. Dan is $\delta Q_\text{rev} = 0$ en dus $\dd S = 0$: een verticale lijn. De temperatuur stijgt tot $T_\mathrm{h}$, zoals in de compressor van hoofdstuk~\ref{ch:energie} (\S\ref{sec:compressor}). Een reversibel adiabatisch proces heet daarom ook \emph{isentroop}.
+\item[3 $\to$ 4] \emph{Condenseren bij $T_\mathrm{h}$.} Het koelmiddel geeft $Q_\mathrm{h} = T_\mathrm{h}\,\Delta S$ af aan de vloerverwarming: de oppervlakte onder de bovenste lijn.
+\item[4 $\to$ 1] \emph{Expansie.} Ook reversibel en adiabatisch: $S$ blijft constant en de temperatuur daalt terug tot $T_\mathrm{c}$.
+\end{enumerate}
+In het $T$-$S$-diagram is $\int T\,\dd S$ de opgenomen warmte, net zoals in het $pV$-diagram van hoofdstuk~\ref{ch:energie} $\int p\,\dd V$ de arbeid was. De kringloop is een rechthoek, en de arbeid is de oppervlakte binnenin: $W = Q_\mathrm{h} - Q_\mathrm{c} = (T_\mathrm{h} - T_\mathrm{c})\,\Delta S$. Dan is $\mathrm{COP} = Q_\mathrm{h}/W = T_\mathrm{h}/(T_\mathrm{h} - T_\mathrm{c})$: precies de grens. Op schaal getekend zie je meteen waarom een warmtepomp zo zuinig kan zijn: de strook arbeid bovenaan is smal tegenover de grote oppervlakte warmte die gratis uit de buitenlucht komt.
+
+\begin{figure}[htb]
+    \centering
+    \includegraphics[width=0.75\linewidth]{Figuren/carnot_TS}
+    \caption{De Carnot-kringloop van een warmtepomp in een $T$-$S$-diagram, op schaal voor $T_\mathrm{c} = \SI{278}{\kelvin}$ en $T_\mathrm{h} = \SI{308}{\kelvin}$. De oppervlakte onder een lijn is de warmte die het koelmiddel opneemt of afgeeft; de oppervlakte binnen de kringloop is de arbeid. Compressie en expansie zijn verticale lijnen: reversibel en zonder warmte-uitwisseling blijft de entropie constant.}
+    \label{fig:carnot-TS}
+\end{figure}
+
+Een echte warmtepomp wijkt op drie punten af. De warmte stroomt over een eindig temperatuurverschil: het koelmiddel verdampt bij ongeveer \SI{-5}{\celsius} om warmte te kunnen opnemen uit lucht van \SI{5}{\celsius}, en condenseert bij ongeveer \SI{40}{\celsius} om water van \SI{35}{\celsius} te verwarmen. Het ventiel laat de vloeistof gewoon ontspannen, zonder er arbeid uit te halen. En de compressor heeft wrijving. Elk van die stappen produceert entropie, en daarom halen echte toestellen 40 tot \SI{50}{\percent} van de Carnotwaarde (figuur~\ref{fig:cop}).
+
+\subsection{Koelmachines en warmtemachines}
+
+Op dezelfde manier vind je de grenzen voor de twee andere toestellen:
 \begin{equation}
 \mathrm{COP}_\text{koelmachine} = \frac{Q_\mathrm{c}}{W} \leq \frac{T_\mathrm{c}}{T_\mathrm{h} - T_\mathrm{c}},
 \qquad
 \eta_\text{warmtemachine} = \frac{W}{Q_\mathrm{h}} \leq 1 - \frac{T_\mathrm{c}}{T_\mathrm{h}}.
 \label{eq:carnot}
 \end{equation}
-Een koelmachine is dezelfde kringloop, maar het nuttige effect is de warmte die aan de koude kant wordt weggehaald. Een warmtemachine (stoomturbine, automotor) loopt de kringloop in omgekeerde zin: ze neemt warmte op bij hoge temperatuur en levert arbeid, maar moet altijd een deel van de warmte, met haar entropie, kwijt aan de koude omgeving. Alle drie de grenzen hangen enkel af van de temperaturen, niet van het koelmiddel of de constructie. Hoe kleiner het temperatuurverschil dat een warmtepomp moet overbruggen, hoe minder arbeid ze nodig heeft (figuur~\ref{fig:cop}).
+Een koelmachine is dezelfde kringloop, maar het nuttige effect is de warmte die aan de koude kant wordt weggehaald. Een warmtemachine (stoomturbine, automotor) loopt de kringloop in omgekeerde zin, met de wijzers van de klok mee in figuur~\ref{fig:carnot-TS}: ze neemt warmte op bij hoge temperatuur en levert arbeid, maar moet altijd een deel van de warmte, met haar entropie, kwijt aan de koude omgeving. Alle drie de grenzen hangen enkel af van de temperaturen, niet van het koelmiddel of de constructie. Hoe kleiner het temperatuurverschil dat een warmtepomp moet overbruggen, hoe minder arbeid ze nodig heeft (figuur~\ref{fig:cop}).
 
 \begin{figure}[htb]
     \centering
@@ -396,7 +482,6 @@ In theorie volstaat dus minder dan een tiende van de warmte als elektriciteit. H
 \]
 Dat is de vraag uit hoofdstuk~\ref{ch:energie}: waarom de condensor een koelmachine nodig heeft die zelf energie verbruikt. Warmte gaat niet vanzelf van \SI{-10}{\celsius} naar \SI{30}{\celsius}; daarvoor is minstens \SI{2.3}{\mega\watt} arbeid nodig, in de praktijk het dubbele.
 
-\emph{Volgende vraag.} Een gasketel zet \SI{95}{\percent} van de energie van het gas om in warmte, een warmtepomp levert vier keer meer warmte dan ze aan stroom verbruikt. Maar stroom wordt zelf vaak uit gas gemaakt. Wat is dan de beste manier om met een kubieke meter gas een huis te verwarmen?
 \end{casusuitgewerkt}
 
 \section{Exergie: de kwaliteit van energie}
@@ -407,7 +492,6 @@ Met \SI{1}{\kilo\watt\hour} aardgas levert een condenserende gasketel ongeveer \
 
 \emph{Schat eerst zelf:} de gasketel verspilt bijna niets. Hoe kan een omweg via een elektriciteitscentrale dan beter zijn?
 \end{casus}
-
 
 De eerste hoofdwet telt energie, de tweede zegt hoeveel ervan bruikbaar is. Hoeveel arbeid kan je maximaal halen uit warmte $Q$ die beschikbaar is bij temperatuur $T$, als de omgeving op $T_0$ staat? We stellen de balansen op voor een machine die die warmte opneemt, arbeid $W$ levert en de rest, $Q_0$, aan de omgeving afgeeft.
 \begin{enumerate}
@@ -421,8 +505,11 @@ W_{\max} = Q\left(1-\frac{T_0}{T}\right).
 \end{equation}
 Dat is het rendement van Carnot uit \S\ref{sec:carnot}. Het bruikbare deel heet de \emph{exergie} van de warmte, de factor $1 - T_0/T$ de \emph{Carnotfactor}. Figuur~\ref{fig:carnotfactor} toont hoe snel de waarde van warmte daalt met haar temperatuur. Een rivier van \SI{15}{\celsius} bevat enorm veel energie, maar verwarmt geen huis van \SI{20}{\celsius}; daarvoor heb je een warmtepomp nodig, en die verbruikt arbeid. Elektriciteit en arbeid zijn daarentegen zuivere exergie: ze kunnen volledig in elke andere vorm worden omgezet.
 
-Energie gaat nooit verloren, exergie wel: elke irreversibiliteit (wrijving, warmte over een groot temperatuurverschil, menging) vernietigt exergie. Daarom gebruikt men hoogwaardige warmte eerst voor stoom of arbeid, en restwarmte van \SI{80}{\celsius} in een warmtenet. Een warmtewisselaar met een klein temperatuurverschil vernietigt minder exergie, maar vraagt een groter oppervlak: een klassieke ontwerpafweging.
-
+Energie gaat nooit verloren, exergie wel: elke irreversibiliteit (wrijving, warmte over een groot temperatuurverschil, menging) vernietigt exergie. Hoeveel, volgt uit dezelfde balansen. Produceert het proces zelf een entropie $S_\text{gen}$, dan moet de machine die ook nog naar de omgeving afvoeren: $Q_0 = T_0\,(Q/T + S_\text{gen})$. De arbeid wordt dan $W = Q(1 - T_0/T) - T_0S_\text{gen}$. Elke joule per kelvin geproduceerde entropie kost dus $T_0$ joule arbeid:
+\begin{equation}
+W_\text{verloren} = T_0\,S_\text{gen}.
+\label{eq:exergieverlies}
+\end{equation} Daarom gebruikt men hoogwaardige warmte eerst voor stoom of arbeid, en restwarmte van \SI{80}{\celsius} in een warmtenet. Een warmtewisselaar met een klein temperatuurverschil vernietigt minder exergie, maar vraagt een groter oppervlak: een klassieke ontwerpafweging.
 
 \begin{figure}[htb]
     \centering
@@ -434,13 +521,11 @@ Energie gaat nooit verloren, exergie wel: elke irreversibiliteit (wrijving, warm
 \begin{casusuitgewerkt}{gasketel of warmtepomp?}
 \emph{Stap 1: de twee routes.} De gasketel levert \SI{0.95}{\kilo\watt\hour} warmte. Via de centrale en een warmtepomp met COP 4 komt er $0.55 \times 4 = \SI{2.2}{\kilo\watt\hour}$ warmte in huis, meer dan het dubbele, ook al gaat in de centrale \SI{45}{\percent} van de energie als restwarmte verloren.
 
-\emph{Stap 2: waarom kan dat?} Kijk naar de exergie. Verbrandingsgassen van zo'n \SI{1500}{\celsius} hebben een Carnotfactor $1 - 278/1773 = 0.84$: bijna alle energie is bruikbaar als arbeid. Water van \SI{35}{\celsius} heeft bij een buitentemperatuur van \SI{5}{\celsius} slechts $1 - 278/308 = 0.10$. De gasketel zet dus hoogwaardige energie om in laagwaardige warmte, en vernietigt daarbij bijna alle exergie, ook al gaat er geen energie verloren. De warmtepomp doet het omgekeerde: ze gebruikt een beetje hoogwaardige energie (elektriciteit, zuivere exergie) om veel laagwaardige warmte uit de buitenlucht op te waarderen.
+\emph{Stap 2: waarom kan dat?} Kijk naar de exergie. Verbrandingsgassen van zo'n \SI{1500}{\celsius} hebben een Carnotfactor $1 - 278/1773 = 0.84$: bijna alle energie is bruikbaar als arbeid. Water van \SI{35}{\celsius} heeft bij een buitentemperatuur van \SI{5}{\celsius} slechts $1 - 278/308 = 0.10$. Aardgas zelf is bijna zuivere exergie: in een brandstofcel of een ideale centrale kan je de verbrandingsenergie bijna volledig in arbeid omzetten. De \SI{0.95}{\kilo\watt\hour} warmte van \SI{35}{\celsius} heeft nog maar een exergie van $0.95 \times 0.10 = \SI{0.09}{\kilo\watt\hour}$. De gasketel zet dus hoogwaardige energie om in laagwaardige warmte, en vernietigt daarbij ongeveer \SI{0.9}{\kilo\watt\hour} exergie per kilowattuur gas, ook al gaat er bijna geen energie verloren. De warmtepomp doet het omgekeerde: ze gebruikt een beetje hoogwaardige energie (elektriciteit, zuivere exergie) om veel laagwaardige warmte uit de buitenlucht op te waarderen.
 
 \emph{Besluit.} Energie gaat nooit verloren, maar haar kwaliteit wel. Wie energie zuinig wil gebruiken, moet de temperatuur van de warmte afstemmen op haar toepassing: hoge temperatuur voor arbeid en processen, lage temperatuur voor verwarming.
 
-\emph{Volgende vraag.} In de buitenunit moet het koelmiddel verdampen bij ongeveer \SI{-5}{\celsius}, onder de temperatuur van de buitenlucht. Waarom kookt de ene stof bij \SI{-42}{\celsius} en de andere bij \SI{100}{\celsius}, en hoe voorspel je dat?
 \end{casusuitgewerkt}
-
 
 \section{De derde hoofdwet van de thermodynamica}
 \label{sec:derde-hoofdwet}
@@ -453,15 +538,53 @@ Om de entropie van een reactie te berekenen zoals in het voorbeeld van de waterb
 De entropie van een perfect kristal van een zuivere stof nadert nul als $T \to \SI{0}{\kelvin}$.
 \end{definitie}
 
-Met Boltzmann is dat onmiddellijk duidelijk: in een perfect kristal bij \SI{0}{\kelvin} zit elk atoom op zijn vaste plaats in de laagste energietoestand. Er is precies \'e\'en microtoestand, dus $S = k_B\ln 1 = 0$.
+Met Boltzmann is dat onmiddellijk duidelijk. In een perfect kristal bij \SI{0}{\kelvin} zit elk atoom op zijn vaste plaats, en zit elke beweging in haar grondtoestand: in de taal van de twee blokken zijn er geen kwanta meer om te verdelen. Er is precies \'e\'en microtoestand, dus $S = k_\mathrm{B}\ln 1 = 0$.
 
 \paragraph{Absolute entropie meten.} Daarmee bestaat er voor entropie een \emph{absolute} schaal. Om de entropie van een stof bij \SI{298}{\kelvin} te kennen, meet men in een calorimeter haar warmtecapaciteit van enkele kelvin tot kamertemperatuur, en telt men alle stukken op, zoals in het voorbeeld van ijs tot stoom:
 \[
 S_m(T) = \int_0^{T}\frac{C_p}{T}\,\dd T + \sum \frac{\Delta H_\text{trans}}{T_\text{trans}} .
 \]
-Het allerlaatste stukje, onder de laagste meettemperatuur, wordt geschat met de wet van Debye, $C_p \propto T^3$. De waarde bij \SI{298.15}{\kelvin} en \SI{1}{\bar} heet de \emph{standaardmolaire entropie} $S_m^\circ$ (tabel~\ref{tab:standaardentropie}). Let op: ook een element heeft bij kamertemperatuur een positieve $S_m^\circ$, door translatie, rotatie en vibratie van zijn moleculen (\S~\ref{sec:moleculaire-beweging}), terwijl zijn $\Delta_fH^\circ$ per afspraak nul is.
+Het allerlaatste stukje, onder de laagste meettemperatuur, wordt geschat met de wet van Debye, $C_p \propto T^3$. Dat $C_p$ bij lage temperatuur naar nul gaat, is het bevriezen van bewegingen uit hoofdstuk~\ref{ch:kwantum} (\S\ref{sec:warmtecapaciteit-kwantum}): wordt $k_\mathrm{B}T$ veel kleiner dan de stap naar het eerste aangeslagen niveau, dan kan een beweging geen energie meer opnemen. Daardoor blijft de integraal eindig, ook al staat $T$ in de noemer. De waarde bij \SI{298.15}{\kelvin} en \SI{1}{\bar} heet de \emph{standaardmolaire entropie} $S_m^\circ$ (tabel~\ref{tab:standaardentropie}). Let op: ook een element heeft bij kamertemperatuur een positieve $S_m^\circ$, terwijl zijn $\Delta_fH^\circ$ per afspraak nul is. Waar die entropie vandaan komt, zien we zo meteen.
 
 Niet elke stof is bij \SI{0}{\kelvin} een perfect kristal. In vast koolstofmonoxide kan elke molecule als CO of als OC in het rooster liggen, omdat beide uiteinden bijna even groot zijn. Met twee keuzes per molecule blijft er bij \SI{0}{\kelvin} een \emph{restentropie} $R\ln 2 = \SI{5.8}{\joule\per\mole\per\kelvin}$ over; gemeten wordt \SI{4.6}{\joule\per\mole\per\kelvin}, omdat de ori\"entaties niet helemaal willekeurig zijn. Een mooie bevestiging dat de entropie van Clausius en die van Boltzmann dezelfde grootheid zijn.
+
+\subsection{Waar zit de entropie van een gas?}
+\label{sec:entropie-gas}
+
+Een tabel met standaardentropie\"en lijkt een lijst losse meetwaarden, maar met hoofdstuk~\ref{ch:kwantum} kan je ze begrijpen, en zelfs berekenen. Entropie telt toestanden, en voor een gas kan je die per soort beweging tellen. Translatie, rotatie en vibratie zijn onafhankelijk van elkaar: hun aantallen toestanden vermenigvuldigen, dus hun entropie\"en tellen op, net als bij de twee blokken. Een vuistregel helpt: heeft een molecule voor een beweging ongeveer $\Omega_1$ bereikbare toestanden, dat zijn toestanden met een energie onder ongeveer $k_\mathrm{B}T$, dan draagt die beweging ongeveer $R\ln\Omega_1$ bij, plus een kleine constante die uit het nauwkeurig tellen volgt. We werken dat uit voor stikstof bij \SI{298}{\kelvin} en \SI{1}{\bar}.
+
+\paragraph{Translatie.} Een molecule in een vat is een deeltje in een doos (\S\ref{sec:translatie}). Per richting liggen er ongeveer $L/\Lambda$ niveaus onder $k_\mathrm{B}T$, met
+\[
+\Lambda = \frac{h}{\sqrt{2\pi m k_\mathrm{B}T}}
+\]
+de \emph{thermische golflengte}: op een factor anderhalf na de De Broglie-golflengte (\S\ref{sec:materiegolf}) van een molecule die met de thermische snelheid beweegt. In drie richtingen zijn dat er $(L/\Lambda)^3 = V/\Lambda^3$. De $N$ moleculen delen hetzelfde vat, en per molecule blijft $V/(N\Lambda^3)$ over. Voor \ce{N2} is $\Lambda = \SI{1.9e-11}{\metre}$, veel kleiner dan de ruimte per molecule, $V/N = k_\mathrm{B}T/p = \SI{4.1e-26}{\cubic\metre}$. Dat geeft zo'n zes miljoen translatietoestanden per molecule, en
+\[
+S_\text{trans} = R\left[\ln\frac{V}{N\Lambda^3} + \frac52\right] = (8.314)(15.59 + 2.50) = \SI{150.4}{\joule\per\mole\per\kelvin}.
+\]
+
+\paragraph{Rotatie.} De rotatieniveaus liggen bij $E_J = J(J+1)\,\hbar^2/2I$ (vergelijking~\eqref{eq:rotatie}). Schrijf je de stapgrootte als een temperatuur, $\Theta_\text{rot} = \hbar^2/(2Ik_\mathrm{B})$, dan is dat \SI{2.88}{\kelvin} voor \ce{N2}. Onder $k_\mathrm{B}T$ liggen dan ongeveer $T/\Theta_\text{rot}$ toestanden (de ontaarding $2J+1$ inbegrepen). Een symmetrische molecule zoals \ce{N2} ziet er na een halve draai precies hetzelfde uit; daardoor telt maar de helft van die toestanden als verschillend. Er blijven $298/(2 \times 2.88) = 52$ over, en
+\[
+S_\text{rot} = R\left[\ln 52 + 1\right] = \SI{41.1}{\joule\per\mole\per\kelvin}.
+\]
+
+\paragraph{Vibratie.} De trilling van \ce{N2} is bij kamertemperatuur bevroren (\S\ref{sec:boltzmannverdeling}): vrijwel alle moleculen zitten in $v = 0$, er is maar \'e\'en bereikbare toestand, en $R\ln 1 = 0$.
+
+Samen geeft dat $S_m^\circ = 150.4 + 41.1 + 0.0 = \SI{191.5}{\joule\per\mole\per\kelvin}$, tegenover \SI{191.6}{\joule\per\mole\per\kelvin} gemeten met de calorimeter. Warmte meten van bijna \SI{0}{\kelvin} tot kamertemperatuur en kwantumtoestanden tellen geven dus dezelfde entropie. Figuur~\ref{fig:entropie-bewegingen} toont hetzelfde voor argon en CO$_2$, en leert vier dingen.
+\begin{itemize}
+\item \emph{Translatie domineert.} Ze levert zo'n \SI{150}{\joule\per\mole\per\kelvin}, voor elk gas. Daarom heeft een gas zoveel meer entropie dan een vloeistof of een vaste stof, en wordt de entropie van een reactie vooral bepaald door het aantal mol gas dat ontstaat of verdwijnt.
+\item \emph{Zwaardere moleculen hebben meer entropie.} Een grotere massa geeft een kleinere $\Lambda$ en dus meer translatietoestanden: argon (\SI{155}{\joule\per\mole\per\kelvin}) heeft meer dan helium (\SI{126}{\joule\per\mole\per\kelvin}).
+\item \emph{De druk telt mee.} Halveer je de druk, dan verdubbelt $V/N$, en stijgt de entropie met $R\ln 2$: precies de isotherme expansie van vergelijking~\eqref{eq:dS-expansie}. Daarom geldt $S_m^\circ$ enkel bij \SI{1}{\bar}; in hoofdstuk~\ref{ch:niet-reagerend} komt die drukafhankelijkheid terug in de chemische potentiaal.
+\item \emph{CO$_2$ heeft meer dan \ce{N2}.} Het is zwaarder (\SI{+6}{\joule\per\mole\per\kelvin} translatie), het draait trager door zijn groter traagheidsmoment (\SI{+14}{\joule\per\mole\per\kelvin} rotatie), en zijn zachte buiging bij \SI{667}{\per\centi\metre} is al een beetje aangeslagen (\SI{+3}{\joule\per\mole\per\kelvin}). Het is dezelfde buiging die in hoofdstuk~\ref{ch:kwantum} de grotere warmtecapaciteit van CO$_2$ verklaarde.
+\end{itemize}
+
+\begin{figure}[htb]
+    \centering
+    \includegraphics[width=0.85\linewidth]{Figuren/entropie_bewegingen}
+    \caption{Standaardmolaire entropie bij \SI{298}{\kelvin} en \SI{1}{\bar}, berekend per soort beweging uit de energieniveaus van hoofdstuk~\ref{ch:kwantum}, tegenover de gemeten waarde (NIST Chemistry WebBook). Argon heeft enkel translatie; bij \ce{N2} komt rotatie erbij; bij CO$_2$ ook een kleine bijdrage van de buigtrilling.}
+    \label{fig:entropie-bewegingen}
+\end{figure}
+
+\subsection{Reactie-entropie}
 
 \begin{table}[htb]
 \centering
@@ -490,7 +613,7 @@ Voor \ce{N2(g) + 3 H2(g) <=> 2 NH3(g)} geeft tabel~\ref{tab:standaardentropie}:
 \[
 \Delta_r S^\circ = 2(192.8) - [191.6 + 3(130.7)] = 385.6 - 583.7 = \SI{-198.1}{\joule\per\mole\per\kelvin}.
 \]
-Sterk negatief: vier mol gas worden er twee, met veel minder bewegingsvrijheid. Een vuistregel die je hier ziet: de entropieverandering van een reactie wordt bijna volledig bepaald door de verandering van het aantal mol gas. Elke mol gas die verdwijnt, kost ongeveer \SI{100}{\joule\per\kelvin}. In de volgende sectie zien we wat dat betekent voor de temperatuur waarbij de ammoniakreactor kan werken.
+Sterk negatief: vier mol gas worden er twee, met veel minder bewegingsvrijheid. Dat is wat figuur~\ref{fig:entropie-bewegingen} voorspelt: de entropieverandering van een reactie wordt vooral bepaald door de verandering van het aantal mol gas. Elke mol gas die verdwijnt, neemt haar translatie- en rotatie-entropie mee; omdat de overblijvende moleculen zwaarder zijn en trager draaien, kost dat netto ongeveer \SI{100}{\joule\per\kelvin} per mol gas. In de volgende sectie zien we wat dat betekent voor de temperatuur waarbij de ammoniakreactor kan werken.
 \end{voorbeeld}
 
 \section{De Gibbs-vrije energie en het thermodynamisch evenwicht}
@@ -502,12 +625,11 @@ Moderne warmtepompen gebruiken propaan (R290) als koelmiddel. Bij \SI{1}{\bar} i
 \emph{Schat eerst zelf:} verdampen kost enthalpie, maar levert entropie op. Bij lage temperatuur wint de enthalpie, bij hoge de entropie. Waar ligt het kantelpunt?
 \end{casus}
 
-
 \subsection{De ingenieursvisie: het systeem en zijn omgeving}
 
-Bij de tweede hoofdwet moesten we telkens de entropie van het universum berekenen: het systeem plus de omgeving. Voor de natuur bestaat er geen grens tussen beide, maar voor een ingenieur wel. Hij kent zijn reactor, kolom of warmtewisselaar goed: de samenstelling, de temperatuur, de druk. Van de omgeving weet hij veel minder: waar gaat de warmte precies heen, en wat gebeurt er daar mee?
+Bij de tweede hoofdwet moesten we telkens de entropie van het universum berekenen: het systeem plus de omgeving. Voor de natuur bestaat er geen grens tussen beide, maar voor een ingenieur wel. De reactor, kolom of warmtewisselaar ken je goed: de samenstelling, de temperatuur, de druk. Van de omgeving weet je veel minder: waar gaat de warmte precies heen, en wat gebeurt er daar mee?
 
-Daar zit een praktisch probleem. De richting van een proces wordt bepaald door een grootheid van het hele universum, terwijl de ingenieur enkel het systeem kent. De vraag is dus of er een grootheid bestaat die je volledig uit eigenschappen van het \emph{systeem} kan berekenen, maar die toch zegt in welke richting het proces loopt. Josiah Willard Gibbs toonde in 1876 dat dat kan, voor het geval dat in de chemie en procestechniek bijna altijd geldt: constante temperatuur en constante druk.
+Daar zit een praktisch probleem. De richting van een proces wordt bepaald door een grootheid van het hele universum, terwijl je als ingenieur enkel het systeem kent. De vraag is dus of er een grootheid bestaat die je volledig uit eigenschappen van het \emph{systeem} kan berekenen, maar die toch zegt in welke richting het proces loopt. Josiah Willard Gibbs toonde in 1876 dat dat kan, voor het geval dat in de chemie en procestechniek bijna altijd geldt: constante temperatuur en constante druk.
 
 \subsection{De Gibbs-vrije energie}
 
@@ -529,7 +651,7 @@ We vertrekken van de tweede hoofdwet en werken de omgeving weg, in vier stappen.
 \dd S_\text{univ} = \dd S + \dd S_\text{omg} \geq 0,
 \]
 met $\dd S$ de entropieverandering van het systeem.
-\item \emph{Druk de omgeving uit in het systeem.} Bij constante druk is de warmte die het systeem opneemt gelijk aan $\dd H$ (hoofdstuk~\ref{ch:energie}). De omgeving ontvangt dus $-\dd H$. Ze is een groot reservoir op temperatuur $T$, zodat $\dd S_\text{omg} = -\dd H/T$, zoals bij de lokale entropieafname.
+\item \emph{Druk de omgeving uit in het systeem.} Bij constante druk is de warmte die het systeem opneemt gelijk aan $\dd H$: dat was de reden om in hoofdstuk~\ref{ch:energie} de enthalpie in te voeren (\S\ref{sec:enthalpie}). De omgeving ontvangt dus $-\dd H$. Ze is een groot reservoir op temperatuur $T$, zodat $\dd S_\text{omg} = -\dd H/T$, zoals bij de lokale entropieafname.
 \item \emph{Vul in.} $\dd S - \dd H/T \geq 0$. Nu staan er enkel nog eigenschappen van het systeem.
 \item \emph{Vermenigvuldig met $-T$.} Omdat $T > 0$ keert het ongelijkheidsteken om: $\dd H - T\,\dd S \leq 0$. Bij constante temperatuur is $\dd H - T\,\dd S$ precies $\dd(H - TS) = \dd G$, dus
 \[
@@ -631,7 +753,6 @@ Gemeten: \SI{-42}{\celsius}. Bij \SI{1}{\bar} kookt propaan dus ruim onder de bu
 De verdampingsentropie van \SI{82}{\joule\per\mole\per\kelvin} is geen toeval: bijna alle vloeistoffen winnen bij verdampen ongeveer evenveel microtoestanden (regel van Trouton, hoofdstuk~\ref{ch:intermoleculair}). Een koelmiddel kies je dus vooral via zijn verdampingsenthalpie, dus via de sterkte van de krachten tussen zijn moleculen.
 \end{casusuitgewerkt}
 
-
 \section{De chemische potentiaal}
 \label{sec:chemische-potentiaal}
 
@@ -668,8 +789,8 @@ Hoe $\mu$ verandert met de temperatuur, de druk en de samenstelling van een meng
 
 Met de begrippen uit dit hoofdstuk kan je de vragen uit het begin beantwoorden:
 \begin{itemize}
-\item \emph{Waarom warmte niet vanzelf naar binnen stroomt} (\S\ref{sec:waarschijnlijkheid-entropie}): een gelijkmatige verdeling van de energie heeft overweldigend veel meer microtoestanden. De entropie, $S = k_B\ln\Omega$, meet dat aantal, en de tweede hoofdwet zegt dat ze in totaal nooit daalt.
-\item \emph{Hoeveel stroom} (\S\ref{sec:tweedehoofdwet}): uit de entropiebalans volgt $\mathrm{COP} \leq T_\mathrm{h}/(T_\mathrm{h} - T_\mathrm{c})$. Voor vloerverwarming bij \SI{5}{\celsius} buiten is dat 10, in de praktijk ongeveer 4. Dezelfde redenering geeft de minimale arbeid voor de koelmachine van de ammoniakfabriek: \SI{2.3}{\mega\watt}.
+\item \emph{Waarom warmte niet vanzelf naar binnen stroomt} (\S\ref{sec:waarschijnlijkheid-entropie}): een gelijkmatige verdeling van de energiekwanta heeft overweldigend veel meer microtoestanden. De entropie, $S = k_\mathrm{B}\ln\Omega$, meet dat aantal, de temperatuur is de helling $1/T = \partial S/\partial U$, en warmte stroomt naar de kant met de steilste helling. De tweede hoofdwet zegt dat de entropie in totaal nooit daalt.
+\item \emph{Hoeveel stroom} (\S\ref{sec:carnot}): uit de entropiebalans volgt $\mathrm{COP} \leq T_\mathrm{h}/(T_\mathrm{h} - T_\mathrm{c})$. Voor vloerverwarming bij \SI{5}{\celsius} buiten is dat 10, in de praktijk ongeveer 4. Dezelfde redenering geeft de minimale arbeid voor de koelmachine van de ammoniakfabriek: \SI{2.3}{\mega\watt}.
 \item \emph{Gasketel of warmtepomp} (\S\ref{sec:exergie}): niet de hoeveelheid energie telt, maar haar kwaliteit. Gas verbranden voor water van \SI{35}{\celsius} vernietigt bijna alle exergie; via elektriciteit en een warmtepomp komt er twee keer meer warmte in huis.
 \item \emph{Het koelmiddel} (\S\ref{sec:gibbs}): de stof kookt waar $\Delta G_\text{vap} = 0$, dus bij $T_b = \Delta H_\text{vap}/\Delta S_\text{vap}$. Hetzelfde criterium, $\Delta G < 0$, bepaalt of een reactie vanzelf verloopt.
 \end{itemize}
