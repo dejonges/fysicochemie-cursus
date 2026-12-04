@@ -458,7 +458,7 @@ def mo_stikstof():
     fig, ax = figuur(7.0, 5.6)
     schema(fig, ax)
     ax.set_aspect("auto")
-    xa, xb, xm = (0.0, 1.1), (4.9, 6.0), (2.35, 3.65)
+    xa, xb, xm = (0.0, 1.3), (6.0, 7.3), (2.45, 3.75)
     y2s, y2p = -2.2, 0.6
     mo = [("σ2s", -2.9, 1, K.accent), ("σ*2s", -1.5, 1, K.rood), ("π2p", -0.1, 2, K.accent),
           ("σ2p", 0.35, 1, K.accent), ("π*2p", 1.5, 2, K.rood), ("σ*2p", 2.4, 1, K.rood)]
@@ -1359,4 +1359,83 @@ def doos_continuum():
     aw.spines["bottom"].set_visible(False)
     aw.set_ylabel("energie (eV)")
     aw.set_title("(b) waterstof: $E_n \\propto -1/n^2$", fontsize=11.5, color=K.tekst)
+    return kader(fig)
+
+
+def mo_n2_o2():
+    """MO-diagrammen (valentie) van N2 en O2 naast elkaar, met HOMO en LUMO; volgorde sigma2p/pi2p wisselt."""
+    fig, axs = plt.subplots(1, 2, figsize=(9.4, 5.6))
+    fig.get_layout_engine().set(w_pad=0.25)
+
+    def niveau(ax, x0, x1, y, n, k):
+        if n == 1:
+            ax.plot([x0, x1], [y, y], color=k, lw=2.4, solid_capstyle="butt")
+            return [(x0 + x1) / 2]
+        w = (x1 - x0 - 0.15) / 2
+        ax.plot([x0, x0 + w], [y, y], color=k, lw=2.4, solid_capstyle="butt")
+        ax.plot([x1 - w, x1], [y, y], color=k, lw=2.4, solid_capstyle="butt")
+        return [x0 + w / 2, x1 - w / 2]
+
+    def pijltjes(ax, xm_, y, n):
+        for i in range(n):
+            dx = -0.09 if n == 2 and i == 0 else (0.09 if n == 2 else 0.0)
+            omhoog = (i == 0)
+            y0, y1 = (y - 0.22, y + 0.22) if omhoog else (y + 0.22, y - 0.22)
+            ax.annotate("", xy=(xm_ + dx, y1), xytext=(xm_ + dx, y0),
+                        arrowprops=dict(arrowstyle="-|>", color=K.blauw, lw=1.4, mutation_scale=9,
+                                        shrinkA=0, shrinkB=0))
+
+    gevallen = [
+        ("N$_2$ (10 valentie-elektronen)", 3, 1,
+         [("σ2s", -2.9, 1, 2), ("σ*2s", -1.5, 1, 2), ("π2p", -0.25, 2, 4), ("σ2p", 0.45, 1, 2),
+          ("π*2p", 1.5, 2, 0), ("σ*2p", 2.4, 1, 0)], "σ2p", "π*2p", "bindingsorde = (8 − 2)/2 = 3"),
+        ("O$_2$ (12 valentie-elektronen)", 4, 2,
+         [("σ2s", -3.1, 1, 2), ("σ*2s", -1.7, 1, 2), ("σ2p", -0.55, 1, 2), ("π2p", 0.25, 2, 4),
+          ("π*2p", 1.5, 2, 2), ("σ*2p", 2.4, 1, 0)], "π*2p", "σ*2p", "bindingsorde = (8 − 4)/2 = 2"),
+    ]
+    xa, xb, xm = (0.0, 1.3), (6.0, 7.3), (2.45, 3.75)
+    for ax, (titel, n2p, _, mos, homo, lumo, orde) in zip(axs, gevallen):
+        schema(fig, ax)
+        ax.set_aspect("auto")
+        y2s, y2p = -2.2, 0.6
+        for xs in (xa, xb):
+            c0 = niveau(ax, *xs, y2s, 1, K.tekst)
+            pijltjes(ax, c0[0], y2s, 2)
+            w = (xs[1] - xs[0]) / 3
+            vul = [2, 1, 1] if n2p == 4 else [1, 1, 1]
+            for j in range(3):
+                xx = (xs[0] + j * w + 0.04, xs[0] + (j + 1) * w - 0.04)
+                ax.plot(xx, [y2p, y2p], color=K.tekst, lw=2.4, solid_capstyle="butt")
+                pijltjes(ax, (xx[0] + xx[1]) / 2, y2p, vul[j])
+            label(ax, (xs[0] + xs[1]) / 2, y2s - 0.45, "2$s$", K.zacht, ha="center", va="top", fontsize=10)
+            label(ax, (xs[0] + xs[1]) / 2, y2p - 0.42, "2$p$", K.zacht, ha="center", va="top", fontsize=10)
+        for naam, y, n, e in mos:
+            k = K.rood if "*" in naam else K.accent
+            xs = niveau(ax, *xm, y, n, k)
+            if n == 1:
+                pijltjes(ax, xs[0], y, e)
+            elif e == 2 and naam == "π*2p":
+                for x in xs:
+                    pijltjes(ax, x, y, 1)
+            else:
+                for x in xs:
+                    pijltjes(ax, x, y, e // 2)
+            tekst = naam
+            if naam == homo:
+                tekst += "  ← HOMO"
+            if naam == lumo:
+                tekst += "  ← LUMO"
+            label(ax, xm[1] + 0.12, y, tekst, K.paars if naam in (homo, lumo) else k, va="center",
+                  fontsize=10.5, zorder=5,
+                  bbox=dict(boxstyle="square,pad=0.15", fc=K.achtergrond, ec="none"))
+            ys_at = y2s if "2s" in naam else y2p
+            ax.plot([xa[1], xm[0]], [ys_at, y], color=K.zacht, lw=0.8, ls=(0, (3, 3)))
+            ax.plot([xb[0], xm[1]], [ys_at, y], color=K.zacht, lw=0.8, ls=(0, (3, 3)))
+        ax.set_title(titel, fontsize=12, color=K.tekst)
+        label(ax, 3.65, -3.95, orde, K.paars, ha="center", fontsize=11,
+              bbox=dict(boxstyle="round,pad=0.35", fc=K.vlak_paars, ec="none"))
+        ax.set_xlim(-0.5, 7.6)
+        ax.set_ylim(-4.4, 3.0)
+    pijl(axs[0], (-0.35, -3.4), (-0.35, 2.7), K.as_, lw=1.2)
+    label(axs[0], -0.48, -0.3, "energie", K.tekst, rotation=90, ha="right", va="center", fontsize=10.5)
     return kader(fig)
