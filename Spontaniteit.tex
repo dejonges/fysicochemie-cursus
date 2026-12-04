@@ -6,13 +6,13 @@
 \section{Waarom spontaniteit? De warmtepomp}
 \label{sec:energie-en-richting}
 
-In hoofdstuk~\ref{ch:energie} leerden we energiebalansen opstellen, voor een compressor, een reactor en een condensor. Met de eerste hoofdwet en de enthalpie weet je hoeveel energie waar naartoe gaat. Dat hoofdstuk eindigde met twee vragen die de eerste hoofdwet niet kan beantwoorden: waarom koelt een kop koffie af tot kamertemperatuur, maar warmt lauwe koffie zichzelf nooit op? En waarom heeft de condensor van de ammoniakfabriek een koelmachine nodig die zelf energie verbruikt? In dit hoofdstuk beantwoorden we die vragen aan de hand van een toestel dat je van thuis kent: de warmtepomp.
+In hoofdstuk~\ref{ch:energie} leerden we energiebalansen opstellen, voor een compressor, een reactor en een condensor. Met de eerste hoofdwet en de enthalpie weet je hoeveel energie waar naartoe gaat. Dat hoofdstuk eindigde met twee vragen die de eerste hoofdwet niet kan beantwoorden: waarom koelt een kop koffie af tot kamertemperatuur, maar warmt lauwe koffie zichzelf nooit op? En waarom heeft de condensor van de ammoniakfabriek een koelmachine nodig die zelf energie verbruikt? In dit hoofdstuk beantwoorden we die vragen aan de hand van een warmtepomp.
 
 Nieuwe woningen krijgen steeds vaker geen gasaansluiting meer, en de warmtepomp vervangt de gasketel. Zo'n toestel haalt warmte uit de buitenlucht, ook als het buiten maar \SI{5}{\celsius} is, en pompt die naar een woning van \SI{20}{\celsius} (figuur~\ref{fig:warmtepomp}). Een koelmiddel verdampt in de buitenunit bij een temperatuur onder die van de buitenlucht en neemt daarbij warmte op. Een compressor perst de damp samen, waardoor ze heter wordt dan het water van de vloerverwarming (hoofdstuk~\ref{ch:energie}, \S\ref{sec:compressor}). In de condensor geeft de damp haar warmte af en condenseert ze. Via een ventiel gaat de vloeistof terug naar buiten. Een koelkast, een airco en de koelmachine van de ammoniakfabriek werken precies zo.
 
 \begin{figure}[htb]
     \centering
-    \includegraphics[width=0.85\linewidth]{Figuren/warmtepomp_schema}
+    \includegraphics[width=0.80\linewidth]{Figuren/warmtepomp_schema}
     \caption{Kringloop van een lucht-waterwarmtepomp. Het koelmiddel neemt warmte $Q_\mathrm{c}$ op uit de koude buitenlucht, de compressor voegt arbeid $W$ toe, en de condensor geeft $Q_\mathrm{h} = Q_\mathrm{c} + W$ af aan de vloerverwarming.}
     \label{fig:warmtepomp}
 \end{figure}
@@ -24,25 +24,21 @@ Stel de energiebalans op zoals in hoofdstuk~\ref{ch:energie}. Het koelmiddel doo
 \item Is het dan beter om met een warmtepomp te verwarmen dan met een gasketel, die bijna alle energie van het gas als warmte afgeeft (\S\ref{sec:exergie})?
 \item Bij welke temperatuur kookt het koelmiddel, en hoe kies je er een (\S\ref{sec:gibbs})?
 \end{itemize}
-Het antwoord vraagt een nieuwe grootheid: de \emph{entropie}. Daarvoor gebruiken we het gereedschap van hoofdstuk~\ref{ch:kwantum}. Energie zit in kwanta, verdeeld over gekwantiseerde niveaus van translatie, rotatie en vibratie, en hoe ze zich bij een gegeven temperatuur over die niveaus verdeelt, zegt de Boltzmannverdeling. Entropie telt op hoeveel manieren zo'n verdeling kan. Daaruit volgt ook de grootheid die voor ingenieurs en chemici het belangrijkst is: de Gibbs-vrije energie. Ze brengt de enthalpie uit de energiebalans van hoofdstuk~\ref{ch:energie} en de entropie uit het tellen van toestanden samen in \'e\'en criterium, dat zegt welke processen en reacties vanzelf verlopen.
+Het antwoord vraagt een nieuwe grootheid: de \emph{entropie}. Daarvoor gebruiken we het gereedschap van hoofdstuk~\ref{ch:kwantum}. Energie zit in kwanta, verdeeld over gekwantiseerde niveaus van translatie, rotatie en vibratie, en hoe ze zich bij een gegeven temperatuur over die niveaus verdeelt, zegt de Boltzmannverdeling. Entropie telt op hoeveel manieren zo'n verdeling kan. Daaruit volgt ook de grootheid die voor chemische ingenieurs het belangrijkst is: de Gibbs-vrije energie. Ze brengt de enthalpie uit de energiebalans van hoofdstuk~\ref{ch:energie} en de entropie uit het tellen van toestanden samen in \'e\'en criterium, dat zegt welke processen en reacties vanzelf verlopen.
 
 \section{Spontaniteit en de statistische oorsprong van entropie}
 
 \begin{casus}{waarom stroomt warmte enkel van warm naar koud?}
 Hoofdstuk~\ref{ch:energie} eindigde met een kop koffie. Ze koelt af tot kamertemperatuur, maar lauwe koffie warmt zichzelf nooit op door warmte uit de kamer te halen, hoewel de energie in beide richtingen behouden blijft. Waarom niet? Geen enkele kracht duwt de energie van warm naar koud. Voor de warmtepomp is het dezelfde vraag: waarom lekt de warmte vanzelf van de woning naar buiten, en nooit van buiten naar binnen?
-
-\emph{Schat eerst zelf:} in hoofdstuk~\ref{ch:kwantum} zagen we dat een trillend atoom energie opneemt in kwanta $h\nu$. Verdeel je een handvol kwanta willekeurig over de atomen van twee voorwerpen, komen ze dan vooral terecht bij het voorwerp dat er al veel heeft, of raken ze gelijk gespreid per atoom?
 \end{casus}
 
 Hete koffie die afkoelt, parfum dat zich door een kamer verspreidt, melk die zich mengt met koffie, een ijsblokje dat smelt in een warm drankje: het zijn heel verschillende processen, gedreven door warmteoverdracht, diffusie of een faseovergang. Toch hebben ze \'e\'en ding gemeen: ze verlopen vanzelf in \'e\'en richting, en nooit in de omgekeerde. Lauwe koffie warmt zichzelf nooit op, een mengsel ontmengt nooit vanzelf, en een glas water vormt nooit spontaan een ijsblokje op kamertemperatuur.
 
 \subsection{Spontane processen: energie is niet het criterium}
 
-Het ligt voor de hand om te denken dat een proces vanzelf verloopt omdat de energie daalt, zoals een bal die van een helling rolt. De energiebalans van hoofdstuk~\ref{ch:energie} laat echter geen onderscheid toe. Stroomt \SI{1}{\kilo\joule} warmte van de koffie naar de kamer, dan verliest de koffie \SI{1}{\kilo\joule} en wint de kamer \SI{1}{\kilo\joule}. Stroomt dezelfde \SI{1}{\kilo\joule} omgekeerd, dan klopt de energiebalans evengoed. De eerste hoofdwet verbiedt geen van beide richtingen.
+Het ligt voor de hand om te denken dat een proces vanzelf verloopt omdat de energie daalt, zoals een bal die van een helling rolt. De energiebalans van hoofdstuk~\ref{ch:energie} laat echter geen onderscheid toe. Stroomt \SI{1}{\kilo\joule} warmte van de koffie naar de kamer, dan verliest de koffie \SI{1}{\kilo\joule} en wint de kamer \SI{1}{\kilo\joule}. Stroomt dezelfde \SI{1}{\kilo\joule} omgekeerd, dan klopt de energiebalans evengoed. De eerste hoofdwet verbiedt geen van beide richtingen. Twee proeven tonen dat een daling van de energie ook geen voorwaarde is.
 
-Twee proeven tonen dat een daling van de energie ook geen voorwaarde is.
-
-\paragraph{De vrije expansie van Joule.} Joule plaatste in 1845 twee koperen vaten, verbonden door een kraan, in een waterbad (figuur~\ref{fig:vrije-expansie}). Het ene vat bevatte lucht onder \SI{22}{\bar}, het andere was luchtledig. Hij opende de kraan: de lucht verspreidde zich over beide vaten, en hij mat de temperatuur van het bad. Die veranderde niet. Het gas verrichtte geen arbeid (het expandeerde in het vacu\"um, tegen geen enkele tegendruk), en het wisselde geen warmte uit met het bad, dus $\Delta U = 0$. Toch verloopt de expansie vanzelf, en nooit kruipt het gas vanzelf terug in \'e\'en vat.
+Joule plaatste in 1845 twee koperen vaten, verbonden door een kraan, in een waterbad (figuur~\ref{fig:vrije-expansie}). Het ene vat bevatte lucht onder \SI{22}{\bar}, het andere was luchtledig. Hij opende de kraan: de lucht verspreidde zich over beide vaten, en hij mat de temperatuur van het bad. Die veranderde niet. Het gas verrichtte geen arbeid (het expandeerde in het vacu\"um, tegen geen enkele tegendruk), en het wisselde geen warmte uit met het bad, dus $\Delta U = 0$. Toch verloopt de expansie vanzelf, en nooit kruipt het gas vanzelf terug in \'e\'en vat.
 
 \begin{figure}[htb]
     \centering
@@ -51,7 +47,7 @@ Twee proeven tonen dat een daling van de energie ook geen voorwaarde is.
     \label{fig:vrije-expansie}
 \end{figure}
 
-\paragraph{Endotherme processen die vanzelf verlopen.} Een ijsblokje in een glas limonade smelt en neemt daarbij warmte op: de enthalpie van het water stijgt. Ammoniumnitraat lost vanzelf op in water, terwijl de oplossing zo sterk afkoelt dat men er koude kompressen mee maakt. De energie van het systeem stijgt hier, en toch verloopt het proces vanzelf.
+Een ijsblokje in een glas limonade smelt en neemt daarbij warmte op: de enthalpie van het water stijgt. Ammoniumnitraat lost vanzelf op in water, terwijl de oplossing zo sterk afkoelt dat men er koude kompressen mee maakt. De energie van het systeem stijgt hier, en toch verloopt het proces vanzelf.
 
 Er is dus een tweede principe nodig, naast het behoud van energie, om de richting van een proces te voorspellen. De sleutel ligt in een vaststelling die alle voorbeelden gemeen hebben: het systeem evolueert telkens naar een toestand die op moleculair niveau veel \emph{waarschijnlijker} is dan de begintoestand. Om dat te begrijpen, moeten we leren tellen.
 
@@ -65,7 +61,8 @@ Neem opnieuw het vat van Joule, maar nu met slechts vier moleculen, die we a, b,
 \item alle vier links: 1 microtoestand (abcd);
 \item drie links: 4 microtoestanden (abc, abd, acd, bcd);
 \item twee links: 6 microtoestanden (ab, ac, ad, bc, bd, cd);
-\item \'e\'en links: 4, en geen enkele links: 1.
+\item \'e\'en links: 4, 
+\item geen enkele links: 1.
 \end{itemize}
 De gelijkmatige verdeling is het waarschijnlijkst (6 kansen op 16), maar ``alles links'' is met 1 kans op 16 nog heel goed mogelijk (figuur~\ref{fig:microtoestanden}, links). Met duizend moleculen ligt dat helemaal anders. Het aantal microtoestanden met $n$ moleculen links is dan $1000!/(n!\,(1000-n)!)$, en de verdeling wordt een smalle piek rond de helft (figuur~\ref{fig:microtoestanden}, rechts). De kans dat alle moleculen links zitten, is $2^{-1000} \approx 10^{-301}$. Een mol gas bevat $6\times10^{23}$ moleculen: de kans op een merkbare afwijking van de gelijkmatige verdeling is daar zo klein dat je ze in de hele levensduur van het heelal nooit zou zien.
 
@@ -87,7 +84,7 @@ Ludwig Boltzmann gaf in 1877 een naam aan dit getal: hij verbond het aantal micr
 \end{equation}
 met $k_\mathrm{B} = R/N_A$ de constante van Boltzmann uit hoofdstuk~\ref{ch:energie}. De formule staat op zijn grafsteen in Wenen. Verwar ze niet met de Boltzmannverdeling~\eqref{eq:boltzmann} uit hoofdstuk~\ref{ch:kwantum}: die zegt hoe de moleculen over de energieniveaus verdeeld zijn, deze formule telt op hoeveel manieren een macrotoestand kan bestaan. In \S\ref{sec:temperatuur-tellen} zien we dat beide nauw samenhangen.
 
-\paragraph{Waarom een logaritme?} Waarom niet gewoon $S \propto \Omega$? Het antwoord volgt uit een eigenschap die we van entropie verwachten: ze moet \emph{extensief} zijn, zoals volume of massa. Voeg je twee identieke, onafhankelijke systemen samen, dan moet de entropie verdubbelen: $S_\text{tot} = S_A + S_B$. We volgen de redenering in drie stappen.
+Op het eerste zicht is het bizar dat niet gewoon $S \propto \Omega$. Dit komt omdat entropie een extensieve grootheid is, zoals volume of massa. Bij samenvoegen twee identieke, onafhankelijke systemen, moet de entropie verdubbelen: $S_\text{tot} = S_A + S_B$. We volgen de redenering in drie stappen.
 \begin{enumerate}
 \item \emph{Microtoestanden vermenigvuldigen.} Voor elk van de $\Omega_A$ microtoestanden van systeem A kan systeem B zich in elk van zijn $\Omega_B$ microtoestanden bevinden. Het totale aantal combinaties is dus het \emph{product} $\Omega_\text{tot} = \Omega_A\,\Omega_B$. Zo hebben twee dobbelstenen niet $6 + 6 = 12$, maar $6 \times 6 = 36$ mogelijke uitkomsten.
 \item \emph{Entropie moet optellen.} Met $S \propto \Omega$ zou het samenvoegen van twee identieke systemen de entropie niet verdubbelen maar kwadrateren. Hebben A en B elk $\Omega = 10^3$ microtoestanden, dan heeft het geheel er $10^6$: niet twee keer, maar duizend keer zoveel.
