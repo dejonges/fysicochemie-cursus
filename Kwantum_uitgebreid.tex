@@ -1243,15 +1243,33 @@ De vibratie van \ce{N2} ($\tilde\nu = \SI{2330}{\per\centi\metre}$) heeft $\Delt
 \subsection{Warmtecapaciteit}
 \label{sec:warmtecapaciteit-kwantum}
 
-In hoofdstuk~\ref{ch:energie} leidden we met de kinetische gastheorie af dat een eenatomig ideaal gas een interne energie $\tfrac32 RT$ per mol heeft, en dus $C_{V,\mathrm{m}} = \tfrac32 R$. Voor moleculen is de gemeten warmtecapaciteit groter, en ze verschilt van gas tot gas. Met de energieniveaus en de Boltzmannverdeling kunnen we nu verklaren waarom.
+Hoeveel energie moet je in een mol gas stoppen om het één kelvin warmer te maken? Bij constant volume levert het gas geen arbeid, en gaat alle toegevoerde warmte naar de interne energie: $C_{V,\mathrm{m}} = \dd U_\mathrm{m}/\dd T$ (hoofdstuk~\ref{ch:energie}). In een ideaal gas trekken de moleculen elkaar niet aan, dus $U_\mathrm{m}$ is niets anders dan de energie van de beweging van de moleculen: translatie, rotatie en vibratie. De vraag wordt dan: hoeveel energie zit er gemiddeld in elk van die bewegingen bij temperatuur $T$, en hoe snel groeit dat met $T$? Met de energieniveaus en de Boltzmannverdeling kunnen we dat nu uitrekenen.
 
-\paragraph{Translatie en rotatie: de equipartitiestelling.} Liggen de niveaus van een beweging veel dichter dan $k_\mathrm{B}T$, dan gedraagt die beweging zich klassiek. Voor zo'n beweging geldt de equipartitiestelling (\S\ref{sec:straling}): elke onafhankelijke manier waarop een molecule kinetische energie kan hebben, krijgt gemiddeld $\tfrac12 k_\mathrm{B}T$, of $\tfrac12 RT$ per mol. Een molecule transleert in drie richtingen; dat geeft $\tfrac32 RT$, het resultaat van de kinetische gastheorie. Een lineaire molecule kan bovendien rond twee assen loodrecht op de binding draaien. Rond de bindingsas zelf telt niet mee: het traagheidsmoment is daar zo klein, want de massa zit bijna volledig in de kernen op de as, dat de rotatieniveaus~\eqref{eq:rotatie} er ver boven $k_\mathrm{B}T$ liggen. Translatie en rotatie samen geven dus $U_\mathrm{m} = \tfrac52 RT$ en
+\paragraph{Translatie: $\tfrac12 k_\mathrm{B}T$ per richting.} De translatieniveaus liggen zo dicht bij elkaar ($\Delta E/k_\mathrm{B}T \approx 10^{-19}$, \S\ref{sec:translatie}) dat we de snelheid als een continue grootheid mogen behandelen. De kinetische energie van een molecule bestaat uit drie onafhankelijke termen, één per richting:
+\[
+E_\mathrm{kin} = \tfrac12 m v_x^2 + \tfrac12 m v_y^2 + \tfrac12 m v_z^2 .
+\]
+Hoeveel energie zit gemiddeld in één zo'n term? De Boltzmannverdeling~\eqref{eq:boltzmann} zegt dat de kans op een snelheid $v_x$ evenredig is met $\exp(-\tfrac12 m v_x^2/k_\mathrm{B}T)$. Dat is een Gausscurve rond $v_x = 0$: even veel moleculen bewegen naar links als naar rechts, en snelle moleculen zijn zeldzaam. Voor een Gausscurve van de vorm $\mathrm{e}^{-a v^2}$ is het gemiddelde kwadraat $\langle v^2\rangle = 1/(2a)$. Hier is $a = m/(2k_\mathrm{B}T)$, dus $\langle v_x^2\rangle = k_\mathrm{B}T/m$ en
+\[
+\left\langle \tfrac12 m v_x^2 \right\rangle = \tfrac12 k_\mathrm{B}T .
+\]
+De massa valt weg: een zware en een lichte molecule hebben gemiddeld evenveel energie per richting; de lichte beweegt gewoon sneller. Hetzelfde geldt voor $v_y$ en $v_z$. Per mol is de translatie-energie dus
+\[
+U_\mathrm{m,trans} = 3 \times \tfrac12 RT = \tfrac32 RT ,
+\]
+in overeenstemming met de kinetische gastheorie, die via de druk op de wand $\tfrac12 M\langle v^2\rangle = \tfrac32 RT$ vond (vergelijking~\eqref{eq:vrms}). Voor een eenatomig gas, zoals helium of argon, is dat de volledige interne energie: een atoom kan niet merkbaar draaien en heeft geen binding om te trillen. Dan is
+\[
+C_{V,\mathrm{m}} = \frac{\dd U_\mathrm{m}}{\dd T} = \tfrac32 R = \SI{12.5}{\joule\per\mole\per\kelvin},
+\]
+en $C_{p,\mathrm{m}} = C_{V,\mathrm{m}} + R = \tfrac52 R = \SI{20.8}{\joule\per\mole\per\kelvin}$. Dat is precies wat men meet, voor alle edelgassen en bij elke temperatuur.
+
+\paragraph{Rotatie en de equipartitiestelling.} De redenering hing enkel af van één ding: de energie is een kwadratische term ($\tfrac12 m v_x^2$) en de niveaus liggen dicht genoeg om klassiek te rekenen. Elke andere term van die vorm krijgt dus ook gemiddeld $\tfrac12 k_\mathrm{B}T$. Dat is de \emph{equipartitiestelling}, die we al bij de stralingsmodi tegenkwamen (\S\ref{sec:straling}). De rotatie-energie van een lineaire molecule is $\tfrac12 I\omega_a^2 + \tfrac12 I\omega_b^2$, voor de twee assen loodrecht op de binding. Rond de bindingsas zelf telt niet mee: de massa zit daar bijna volledig in de kernen op de as, het traagheidsmoment is zo klein dat de rotatieniveaus~\eqref{eq:rotatie} ver boven $k_\mathrm{B}T$ liggen, en die rotatie is bevroren. De rotatieniveaus rond de twee andere assen liggen bij kamertemperatuur wel ruim onder $k_\mathrm{B}T$ (voorbeeld HCl, \S\ref{sec:rotatie}). Twee kwadratische termen geven samen $RT$ per mol. Translatie en rotatie samen geven dus $U_\mathrm{m} = \tfrac32 RT + RT = \tfrac52 RT$ en
 \[
 C_{V,\mathrm{m}} = \tfrac52 R = \SI{20.8}{\joule\per\mole\per\kelvin}
 \]
 voor elke lineaire molecule waarvan de trillingen bevroren zijn. Voor CO is de gemeten waarde \SI{20.8}{\joule\per\mole\per\kelvin}.
 
-\paragraph{Vibratie.} Een trilling heeft kinetische én potentiële energie en kan klassiek tot $RT$ per mol bijdragen. Maar haar niveaus liggen bij kamertemperatuur meestal ver boven $k_\mathrm{B}T$, en dan levert ze bijna niets. Hoeveel precies, volgt uit de Boltzmannverdeling, in vier stappen. We schrijven $x = h\nu/k_\mathrm{B}T$.
+\paragraph{Vibratie.} Een trilling heeft twee kwadratische termen, de kinetische energie $\tfrac12\mu v^2$ en de potentiële energie $\tfrac12 kx^2$, en kan klassiek dus tot $2\times\tfrac12 RT = RT$ per mol bijdragen. Maar haar niveaus liggen bij kamertemperatuur meestal ver boven $k_\mathrm{B}T$, en dan levert ze bijna niets. Hoeveel precies, volgt uit de Boltzmannverdeling, in vier stappen. We schrijven $x = h\nu/k_\mathrm{B}T$.
 
 \emph{Stap 1: de bezetting.} De niveaus liggen bij $E_v = v\,h\nu$ boven de grondtoestand. Volgens~\eqref{eq:boltzmann} is de fractie moleculen in niveau $v$ evenredig met $\mathrm{e}^{-vx}$.
 
