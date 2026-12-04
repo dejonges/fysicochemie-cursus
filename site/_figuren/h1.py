@@ -1281,3 +1281,120 @@ def compressie_drie_trappen():
     a2.set_ylabel("druk $p$ (bar)")
     a2.set_title("(b) arbeid: drie trappen volgen de isotherm beter", fontsize=11.5, color=K.tekst)
     return kader(fig)
+
+
+# ------------------------------------------------ Maxwell-Boltzmannverdeling
+def _f_v(v, T, M):
+    a = M / (2 * R * T)
+    return 4 * np.pi * (a / np.pi) ** 1.5 * v**2 * np.exp(-a * v**2)
+
+
+def maxwell_vx():
+    """Verdeling van één snelheidscomponent v_x (Gausscurve) voor N2 bij 298 K en 1000 K."""
+    fig, ax = figuur(6.4, 3.9)
+    M = 0.028
+    vx = np.linspace(-2000, 2000, 801)
+    for T, kl, xl, yl in [(298, K.blauw, -300, 1.25), (1000, K.rood, -520, 0.68)]:
+        a = M / (2 * R * T)
+        f = np.sqrt(a / np.pi) * np.exp(-a * vx**2)
+        ax.plot(vx, f * 1e3, color=kl, lw=2.4)
+        s = np.sqrt(R * T / M)  # wortel van <v_x^2>
+        fs = np.sqrt(a / np.pi) * np.exp(-0.5) * 1e3
+        ax.annotate("", xy=(s, fs), xytext=(-s, fs), arrowprops=dict(arrowstyle="<->", color=kl, lw=1.1))
+        label(ax, xl, yl, f"{T} K", kl, fontsize=11.5, ha="right")
+        label(ax, s + 50, fs + 0.04, f"$\\pm\\sqrt{{\\langle v_x^2\\rangle}}$ = ±{s:.0f} m/s", kl, fontsize=9.5,
+              va="bottom")
+    ax.axvline(0, color=K.zacht, lw=0.8, ls=":")
+    label(ax, -1950, 1.40, "naar links", K.zacht, fontsize=10)
+    label(ax, 1950, 1.40, "naar rechts", K.zacht, fontsize=10, ha="right")
+    ax.set_xlim(-2000, 2000)
+    ax.set_ylim(0, 1.55)
+    ax.set_xlabel("snelheidscomponent $v_x$ (m/s)")
+    ax.set_ylabel("$f(v_x)$ (10$^{-3}$ s/m)")
+    return kader(fig)
+
+
+def maxwell_snelheidsruimte():
+    """(a) Snelheidsruimte: alle moleculen met snelheid v liggen in een schil met straal v.
+    (b) Opbouw van f(v): v^2-factor (stijgt) maal Boltzmannfactor (daalt), N2 bij 298 K."""
+    from matplotlib.patches import Circle, Wedge
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(9.0, 4.2), gridspec_kw=dict(width_ratios=[0.85, 1.15]))
+    a1.set_axis_off(); a1.set_aspect("equal")
+    rng = np.random.default_rng(3)
+    pts = rng.normal(0, 1.0, size=(260, 2))
+    a1.plot(pts[:, 0], pts[:, 1], "o", color=K.zacht, ms=2.6, alpha=0.7, zorder=2)
+    r, dr = 1.6, 0.35
+    a1.add_patch(Wedge((0, 0), r + dr, 0, 360, width=dr, facecolor=K.vlak_oker, edgecolor=K.oker, lw=1.4, zorder=1))
+    a1.add_patch(Circle((0, 0), 0.35, facecolor=K.vlak_blauw, edgecolor=K.blauw, lw=1.2, zorder=1))
+    pijl(a1, (-3.3, 0), (3.3, 0), K.as_, lw=1.0)
+    pijl(a1, (0, -3.3), (0, 3.3), K.as_, lw=1.0)
+    label(a1, 3.3, -0.35, "$v_x$", K.tekst, fontsize=11.5, ha="right", va="top")
+    label(a1, 0.15, 3.2, "$v_y$", K.tekst, fontsize=11.5)
+    pijl(a1, (0, 0), (r * np.cos(0.75), r * np.sin(0.75)), K.oker, lw=1.6)
+    label(a1, 0.35, 0.95, "$v$", K.oker, fontsize=12)
+    label(a1, 2.05, 1.75, "schil met straal $v$\n(in 3D: $4\\pi v^2\\,\\mathrm{d}v$)", K.oker, fontsize=10)
+    label(a1, -3.2, -2.75, "bijna stil:\nklein bolletje", K.blauw, fontsize=10)
+    pijl(a1, (-2.1, -2.0), (-0.3, -0.3), K.blauw, lw=1.0)
+    a1.set_xlim(-3.4, 3.6)
+    a1.set_ylim(-3.4, 3.4)
+    a1.set_title("(a) elke stip = één molecule", fontsize=11.5, color=K.tekst)
+
+    M, T = 0.028, 298
+    a = M / (2 * R * T)
+    v = np.linspace(0, 1400, 500)
+    vp = np.sqrt(2 * R * T / M)
+    g1 = (v / vp) ** 2
+    g2 = np.exp(-a * v**2)
+    f = _f_v(v, T, M)
+    a2.plot(v, g1, color=K.oker, lw=2.0, ls="--")
+    a2.plot(v, g2, color=K.blauw, lw=2.0, ls="--")
+    a2b = a2.twinx()
+    a2b.plot(v, f * 1e3, color=K.accent, lw=2.6)
+    a2b.set_ylim(0, 2.6)
+    a2b.set_ylabel("$f(v)$ (10$^{-3}$ s/m)", color=K.accent)
+    a2b.tick_params(axis="y", colors=K.accent)
+    a2b.grid(False)
+    label(a2, 900, 3.0, "$v^2$: meer richtingen", K.oker, fontsize=10.5)
+    label(a2, 600, 0.22, "$\\mathrm{e}^{-Mv^2/2RT}$: Boltzmannfactor", K.blauw, fontsize=10.5)
+    label(a2, 560, 3.05, "product $f(v)$", K.accent, fontsize=11)
+    a2.set_xlim(0, 1400)
+    a2.set_ylim(0, 4)
+    a2.set_xlabel("snelheid $v$ (m/s)")
+    a2.set_ylabel("factor (relatief)")
+    a2.set_title("(b) N$_2$ bij 298 K", fontsize=11.5, color=K.tekst)
+    return kader(fig)
+
+
+def maxwell_snelheden():
+    """(a) f(v) van N2 bij 298 K met v_p, v_gem, v_rms. (b) Effect van T en M (zelfde assen)."""
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(9.4, 4.0), sharey=True)
+    v = np.linspace(0, 3000, 900)
+    M, T = 0.028, 298
+    f = _f_v(v, T, M)
+    a1.plot(v, f * 1e3, color=K.accent, lw=2.4)
+    snel = [("$v_p$", np.sqrt(2 * R * T / M), K.groen),
+            ("$\\bar v$", np.sqrt(8 * R * T / (np.pi * M)), K.oker),
+            ("$v_\\mathrm{rms}$", np.sqrt(3 * R * T / M), K.rood)]
+    for i, (n, vv, kl) in enumerate(snel):
+        fv = _f_v(vv, T, M) * 1e3
+        a1.plot([vv, vv], [0, fv], color=kl, lw=1.4, ls=":")
+        label(a1, 700, 1.9 - 0.25 * i, f"{n} = {vv:.0f} m/s", kl, fontsize=10.5)
+    a1.fill_between(v[v >= 1000], 0, f[v >= 1000] * 1e3, color=K.vlak_rood, lw=0)
+    label(a1, 1000, 0.45, "sneller dan 1000 m/s:\n1 % van de moleculen", K.rood, fontsize=9.5)
+    pijl(a1, (1090, 0.33), (1050, 0.06), K.rood, lw=1.0)
+    a1.set_xlim(0, 1500)
+    a1.set_ylim(0, 2.3)
+    a1.set_xlabel("snelheid $v$ (m/s)")
+    a1.set_ylabel("$f(v)$ (10$^{-3}$ s/m)")
+    a1.set_title("(a) N$_2$ bij 298 K", fontsize=11.5, color=K.tekst)
+
+    for (naam, M_, T_, kl, xy) in [("N$_2$, 298 K", 0.028, 298, K.accent, (520, 2.0)),
+                                    ("N$_2$, 1000 K", 0.028, 1000, K.rood, (1050, 0.98)),
+                                    ("He, 298 K", 0.004, 298, K.paars, (1900, 0.6))]:
+        a2.plot(v, _f_v(v, T_, M_) * 1e3, color=kl, lw=2.4)
+        label(a2, xy[0], xy[1], naam, kl, fontsize=10.5)
+    a2.axvline(1000, color=K.zacht, lw=0.9, ls=":")
+    a2.set_xlim(0, 3000)
+    a2.set_xlabel("snelheid $v$ (m/s)")
+    a2.set_title("(b) warmer of lichter: breder", fontsize=11.5, color=K.tekst)
+    return kader(fig)

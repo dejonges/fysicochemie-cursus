@@ -187,6 +187,31 @@ def twee_blokken():
     return kader(fig)
 
 
+def warmte_porties():
+    """Aantal microtoestanden van twee voorwerpen die 100 energieporties delen (zonder kwantumtaal)."""
+    from math import comb, log10
+    fig, ax = figuur(6.8, 4.4)
+    NA, NB, q = 300, 200, 100
+    qa = np.arange(q + 1)
+    lg = np.array([log10(comb(int(a) + NA - 1, int(a))) + log10(comb(q - int(a) + NB - 1, q - int(a))) for a in qa])
+    ax.fill_between(qa, lg, lg.min() - 5, color=K.vlak_accent, lw=0)
+    ax.plot(qa, lg, color=K.accent)
+    m = int(qa[np.argmax(lg)])
+    ax.plot(m, lg.max(), "o", color=K.accent, ms=8, zorder=5)
+    label(ax, m, lg.max() + 1.2, f"meest waarschijnlijk: {m} porties in A\n(evenveel energie per deeltje)",
+          K.accent, ha="center", va="bottom", fontsize=10.5)
+    ax.plot(90, lg[90], "o", color=K.rood, ms=8, zorder=5)
+    label(ax, 88, lg[90] - 1.5, "start: A heet\n(90 porties)", K.rood, ha="right", va="top", fontsize=10.5)
+    pijl(ax, (89, lg[90] + 0.8), (66, lg[66] + 0.6), K.rood, lw=1.4, connectionstyle="arc3,rad=0.25")
+    label(ax, 79, lg[78] + 2.2, r"$\times 10^{8}$", K.rood, ha="center", fontsize=11)
+    ax.set_xlim(0, 100)
+    ax.set_ylim(lg[0] - 3, lg.max() + 7)
+    ax.set_xlabel("aantal energieporties in voorwerp A (van de 100)")
+    ax.set_ylabel(r"$\log_{10}\,\Omega_\mathrm{totaal}$")
+    label(ax, 50, lg[0] - 1.5, "voorwerp A: 300 deeltjes, voorwerp B: 200", K.zacht, ha="center", fontsize=10.5)
+    return kader(fig)
+
+
 def cop_warmtepomp():
     """Maximale COP (Carnot) van een warmtepomp tegenover de afgiftetemperatuur."""
     fig, ax = figuur(6.8, 4.4)
