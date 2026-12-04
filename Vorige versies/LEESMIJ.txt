@@ -18,3 +18,8 @@ Onderwerpen_H3.md                 : lijst van alle onderwerpen uit die versie en
 - Spontaniteit_2026-11-28_voor_verdieping.tex: H3 zoals online op 28/11, voor de verdieping naar het niveau van H2 (met Stijns originele H3 als referentie).
 - Kwantum_2026-12-02_voor_herwerking.tex: H2 zoals in Overleaf op 2/12, voor de verwerking van Stijns opmerkingen bij de analyse (opsplitsing 2.2, quantum dots, kwantumgetallen met eigen casus, afleidingen rotatie/vibratie/Boltzmann, activeringsenergie geschrapt).
 - Spontaniteit_2026-12-04_voor_herwerking.tex: H3 zoals in Overleaf op 4/12, voor de herwerking met H1 en H2 als basis (temperatuur uit het tellen, Carnot in T-S-diagram, entropie van een gas per beweging).
+
+Nieuwe volgorde (4/12/2026): Energie - Spontaniteit - Niet-reagerend evenwicht - Reagerend evenwicht - Kinetica - Elektrochemie - Kwantum - Intermoleculair.
+- Grensvlakken_geschrapt_2026-12-04.tex en Oefeningen_H8_Grensvlakken_geschrapt_2026-12-04.tex: het geschrapte hoofdstuk Grensvlakken (adsorptie komt in Inleiding tot procestechnologie, heterogene katalyse in Kinetica).
+- Energie_2026-12-04_voor_nieuwe_volgorde.tex: H1 voor de toevoeging van de Maxwell-Boltzmannverdeling.
+- Spontaniteit_2026-12-04_voor_nieuwe_volgorde.tex: H3 voor het inkorten van 'kwanta verdelen' en 'temperatuur uit het tellen' (nu zonder kwantumhoofdstuk ervoor).

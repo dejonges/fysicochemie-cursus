@@ -58,7 +58,7 @@ De snelheid is onafhankelijk van de concentratie. Integratie levert:
 [A](t) = [A]_0 - k\,t.
 \label{eq:nulde-orde}
 \end{equation}
-De concentratie neemt lineair af met de tijd. De halfwaardetijd bedraagt $t_{1/2} = [A]_0/(2k)$. Nulde-orde gedrag treedt op bij oppervlaktereacties met een verzadigd oppervlak (\S~\ref{sec:langmuir-isotherm-kinetiek}) of enzymreacties bij verzadiging (\S~\ref{sec:michaelis-menten}).
+De concentratie neemt lineair af met de tijd. De halfwaardetijd bedraagt $t_{1/2} = [A]_0/(2k)$. Nulde-orde gedrag treedt op bij oppervlaktereacties met een verzadigd oppervlak (\S~\ref{sec:adsorptie-kinetiek}) of enzymreacties bij verzadiging (\S~\ref{sec:michaelis-menten}).
 
 \subsection{Eerste-orde reacties}
 
@@ -223,7 +223,7 @@ De vergelijking van Arrhenius is empirisch. Voor gasreacties kunnen we haar begr
 
 \subsection{Snelheden, botsingen en vrije weglengte}
 
-De moleculen in een gas hebben niet allemaal dezelfde snelheid. De verdeling volgt uit de Boltzmannfactor (hoofdstuk~\ref{ch:kwantum}, \S~\ref{sec:boltzmannverdeling}) toegepast op de kinetische energie $\tfrac12 mv^2$; ze heet de \emph{Maxwell--Boltzmannverdeling}:
+De moleculen in een gas hebben niet allemaal dezelfde snelheid. Zoals we in hoofdstuk~\ref{ch:energie} zagen (\S~\ref{sec:maxwell-boltzmann}), volgt die verdeling uit de Boltzmannfactor toegepast op de kinetische energie $\tfrac12 mv^2$; ze heet de \emph{Maxwell--Boltzmannverdeling}:
 \begin{equation}
 f(v) = 4\pi\left(\frac{M}{2\pi RT}\right)^{3/2} v^2\,\exp\!\left(-\frac{Mv^2}{2RT}\right),
 \qquad
@@ -261,7 +261,7 @@ Elke molecule botst zeven miljard keer per seconde, en legt tussen twee botsinge
 \begin{toepassing}{Vacuüm, poriën en isotopen: drie praktische haakjes}
 \begin{itemize}
 \item \textbf{Vacuümtechniek.} De vrije weglengte is omgekeerd evenredig met de druk. Bij \SI{e-6}{\milli\bar} (\SI{e-4}{\pascal}), typisch voor een coatingkamer of elektronenmicroscoop, is $\lambda \approx \SI{70}{\metre}$: moleculen botsen enkel nog tegen de wanden. Men spreekt van \emph{moleculaire stroming}, en de pompsnelheid wordt dan bepaald door de opening en niet meer door de viscositeit van het gas.
-\item \textbf{Knudsendiffusie.} Is de vrije weglengte groter dan de poriediameter $d_p$ (het \emph{Knudsengetal} $\mathrm{Kn} = \lambda/d_p > 1$), dan botsen moleculen vaker met de wand dan met elkaar. In de poriën van \SI{10}{\nano\metre} van de katalysatorkorrel uit hoofdstuk~\ref{ch:grensvlakken} is dat al zo bij \SI{1}{\bar}. De diffusieco\"effici\"ent hangt dan af van $\bar v$ en de poriegrootte, niet van de druk.
+\item \textbf{Knudsendiffusie.} Is de vrije weglengte groter dan de poriediameter $d_p$ (het \emph{Knudsengetal} $\mathrm{Kn} = \lambda/d_p > 1$), dan botsen moleculen vaker met de wand dan met elkaar. In de poriën van \SI{10}{\nano\metre} van een katalysatorkorrel is dat al zo bij \SI{1}{\bar}. De diffusieco\"effici\"ent hangt dan af van $\bar v$ en de poriegrootte, niet van de druk.
 \item \textbf{Effusie.} Door een gaatje dat kleiner is dan $\lambda$ ontsnappen moleculen met een snelheid evenredig met $\bar v \propto 1/\sqrt{M}$: de wet van Graham uit hoofdstuk~\ref{ch:energie}.
 \end{itemize}
 \end{toepassing}
@@ -515,7 +515,7 @@ Steady state voor $ES$ en de massabalans $[E]_0 = [E] + [ES]$ geven de \emph{Mic
 \boxed{\;r = \frac{r_{\max}\,[S]}{K_M + [S]}\;}
 \qquad\text{met}\quad r_{\max} = k_2[E]_0, \quad K_M = \frac{k_{-1} + k_2}{k_1}.
 \end{equation}
-$K_M$ is de substraatconcentratie waarbij $r = r_{\max}/2$. Bij $[S] \ll K_M$ is de reactie eerste orde, bij $[S] \gg K_M$ nulde orde: alle enzymen zijn bezet. De vergelijking heeft exact de vorm van de Langmuir-isotherme (vergelijking~\eqref{eq:langmuir-isotherm}); in beide gevallen verzadigt een eindig aantal bindingsplaatsen. Een voorbeeld: met $K_M = \SI{2.0}{\milli\mole\per\litre}$ geeft $[S] = K_M$ de helft van $r_{\max}$, en tien keer meer substraat slechts \SI{91}{\percent} van $r_{\max}$.
+$K_M$ is de substraatconcentratie waarbij $r = r_{\max}/2$. Bij $[S] \ll K_M$ is de reactie eerste orde, bij $[S] \gg K_M$ nulde orde: alle enzymen zijn bezet. De vergelijking heeft exact de vorm van de Langmuir-isotherme, $\theta_A = K_Ap_A/(1+K_Ap_A)$; in beide gevallen verzadigt een eindig aantal bindingsplaatsen. Een voorbeeld: met $K_M = \SI{2.0}{\milli\mole\per\litre}$ geeft $[S] = K_M$ de helft van $r_{\max}$, en tien keer meer substraat slechts \SI{91}{\percent} van $r_{\max}$.
 
 \subsubsection{Diffusielimitatie}
 \label{sec:diffusielimitatie}
@@ -568,7 +568,7 @@ Met $D \approx \SI{1e-5}{\metre\squared\per\second}$ (gas in poriën) is $t_\tex
 \label{sec:adsorptie-kinetiek}
 \label{sec:langmuir-hinshelwood}
 
-Adsorptie (fysisorptie en chemisorptie, de Langmuir-isotherme, BET) kwam aan bod in hoofdstuk~\ref{ch:grensvlakken} (\S~\ref{sec:fysisorptie-chemisorptie} tot \S~\ref{sec:bet}). Chemisorptie verzwakt de bindingen van het reagens en verlaagt zo de barri\`ere van de oppervlaktereactie. Moeten \emph{beide} reactanten adsorberen en is de oppervlaktereactie snelheidsbepalend, dan is $r = k\,\theta_A\theta_B$. Met de competitieve Langmuir-isotherme (vergelijking~\eqref{eq:langmuir-competitief}) volgt de \emph{Langmuir--Hinshelwood}-snelheidswet:
+Adsorptie (fysisorptie en chemisorptie, de Langmuir-isotherme) ken je uit het vak Inleiding tot procestechnologie. Chemisorptie verzwakt de bindingen van het reagens en verlaagt zo de barri\`ere van de oppervlaktereactie. Moeten \emph{beide} reactanten adsorberen en is de oppervlaktereactie snelheidsbepalend, dan is $r = k\,\theta_A\theta_B$. Concurreren $A$ en $B$ om dezelfde plaatsen, dan is volgens de competitieve Langmuir-isotherme $\theta_A = K_Ap_A/(1+K_Ap_A+K_Bp_B)$, en analoog voor $\theta_B$. Daaruit volgt de \emph{Langmuir--Hinshelwood}-snelheidswet:
 \begin{equation}
 r = \frac{k\,K_A\,K_B\,p_A\,p_B}{(1 + K_A\,p_A + K_B\,p_B)^2}.
 \label{eq:langmuir-hinshelwood}

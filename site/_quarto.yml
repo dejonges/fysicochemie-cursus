@@ -23,14 +23,13 @@ book:
       - text: "Hoofdstukken"
         menu:
           - energie.qmd
-          - kwantum.qmd
           - spontaniteit.qmd
-          - intermoleculair.qmd
           - niet-reagerend-evenwicht.qmd
           - reagerend-evenwicht.qmd
-          - elektrochemie.qmd
-          - grensvlakken.qmd
           - kinetica.qmd
+          - elektrochemie.qmd
+          - kwantum.qmd
+          - intermoleculair.qmd
           - tabellen.qmd
     right:
       - text: "PDF"
@@ -42,14 +41,13 @@ book:
   chapters:
     - index.qmd
     - energie.qmd
-    - kwantum.qmd
     - spontaniteit.qmd
-    - intermoleculair.qmd
     - niet-reagerend-evenwicht.qmd
     - reagerend-evenwicht.qmd
-    - elektrochemie.qmd
-    - grensvlakken.qmd
     - kinetica.qmd
+    - elektrochemie.qmd
+    - kwantum.qmd
+    - intermoleculair.qmd
   appendices:
     - tabellen.qmd
   page-footer:

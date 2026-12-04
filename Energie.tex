@@ -197,7 +197,7 @@ Vergelijken we dit met $pV = nRT$, dan volgt met $Nm = nM$ (molaire massa $M$):
 \boxed{v_\mathrm{rms} = \sqrt{\langle v^2\rangle} = \sqrt{\frac{3RT}{M}}}
 \label{eq:vrms}
 \end{equation}
-De wortel uit het gemiddelde kwadraat heet de \emph{rms-snelheid} (root mean square). Ze is iets groter dan de gemiddelde snelheid $\bar v = \sqrt{8RT/\pi M}$, die we in hoofdstuk~\ref{ch:kinetiek} gebruiken voor botsingen tussen moleculen: $\bar v = 0.92\,v_\mathrm{rms}$. Voor de druk en de energie is $v_\mathrm{rms}$ de juiste grootheid, omdat beide met $v^2$ gaan. De temperatuur is dus een rechtstreekse maat voor de gemiddelde kinetische energie van de moleculen: $\tfrac{3}{2}RT$ per mol, of $\tfrac{3}{2}k_\mathrm{B}T$ per molecule. $k_\mathrm{B}$ is de Boltzmann constante en is gelijk aan $R/N_A$ (\SI{1.380e-23}{\joule\per\kelvin}). Voor een \'e\'enatomig ideaal gas is dat meteen de volledige interne energie, $U_\mathrm{m} = \tfrac{3}{2}RT$, zodat $C_{V,\mathrm{m}} = \tfrac{3}{2}R$ (zie \S~\ref{sec:warmtecapaciteiten}).
+De wortel uit het gemiddelde kwadraat heet de \emph{rms-snelheid} (root mean square). Ze is iets groter dan de gemiddelde snelheid $\bar v$, zoals we in \S\ref{sec:maxwell-boltzmann} zullen zien. Voor de druk en de energie is $v_\mathrm{rms}$ de juiste grootheid, omdat beide met $v^2$ gaan. De temperatuur is dus een rechtstreekse maat voor de gemiddelde kinetische energie van de moleculen: $\tfrac{3}{2}RT$ per mol, of $\tfrac{3}{2}k_\mathrm{B}T$ per molecule. $k_\mathrm{B}$ is de Boltzmann constante en is gelijk aan $R/N_A$ (\SI{1.380e-23}{\joule\per\kelvin}). Voor een \'e\'enatomig ideaal gas is dat meteen de volledige interne energie, $U_\mathrm{m} = \tfrac{3}{2}RT$, zodat $C_{V,\mathrm{m}} = \tfrac{3}{2}R$ (zie \S~\ref{sec:warmtecapaciteiten}).
 
 \begin{voorbeeld}{Hoe snel bewegen luchtmoleculen?}
 Voor stikstof bij \SI{25}{\celsius} ($M = \SI{0.028}{\kilo\gram\per\mole}$):
@@ -218,6 +218,125 @@ Wanneer een gas door een zeer klein gaatje ontsnapt (\emph{effusie}), is de snel
 \item Een heliumballon loopt sneller leeg dan een luchtballon: helium ontsnapt $\sqrt{29/4}\approx 2.7$ keer sneller door de microporiën van het rubber.
 \item Bij de verrijking van uranium wordt het verschil tussen \ce{^{235}UF6} en \ce{^{238}UF6} benut. De verhouding van de effusiesnelheden is slechts $\sqrt{352.0/349.0} = 1.0043$. Daarom waren duizenden diffusietrappen achter elkaar nodig; vandaag gebruikt men gascentrifuges.
 \item Lekdetectie in vacu\"umsystemen gebeurt met helium: het lichte, snelle heliumatoom vindt zelfs de kleinste lekken.
+\end{itemize}
+\end{toepassing}
+
+\subsection{De snelheidsverdeling van Maxwell en Boltzmann}
+\label{sec:maxwell-boltzmann}
+
+Voor de druk en de temperatuur hadden we enkel het gemiddelde $\langle v^2\rangle$ nodig. Maar niet alle moleculen zijn even snel. Bij elke botsing wint de ene molecule snelheid en verliest de andere, zodat er op elk ogenblik trage, gemiddelde en zeer snelle moleculen door elkaar vliegen. Voor veel vragen is net die spreiding belangrijk. Waarom koelt een kop koffie af door verdamping, terwijl het water ver onder zijn kookpunt is? Waarom ontsnapt waterstof uit de atmosfeer en stikstof niet? En waarom gaat een reactie zoveel sneller als je het mengsel maar een beetje opwarmt? Telkens maken de snelste moleculen het verschil, ook al zijn ze met weinig.
+
+James Clerk Maxwell leidde in 1860 af hoe de snelheden verdeeld zijn, met een verrassend korte redenering. Ludwig Boltzmann toonde later dat erachter een veel algemenere wet zit. We volgen de redenering in vier stappen.
+
+\paragraph{Stap 1: \'e\'en richting.} We beginnen met \'e\'en snelheidscomponent, $v_x$. Noem $f(v_x)\,\dd v_x$ de fractie van de moleculen met een $v_x$ tussen $v_x$ en $v_x + \dd v_x$. De functie $f$ is een \emph{kansdichtheid}: de oppervlakte onder de curve tussen twee snelheden geeft de fractie moleculen in dat interval, en de totale oppervlakte is 1. Maxwell maakte twee aannames, van dezelfde soort als in de kinetische gastheorie:
+\begin{enumerate}
+\item \emph{Geen richting is bevoordeeld.} De kans op een bepaalde snelheidsvector hangt enkel af van zijn lengte, dus van $v^2 = v_x^2 + v_y^2 + v_z^2$, en niet van de richting. In het bijzonder is $f(v_x) = f(-v_x)$: even veel moleculen bewegen naar links als naar rechts.
+\item \emph{De drie componenten zijn onafhankelijk.} Weten hoe snel een molecule in de $x$-richting beweegt, zegt niets over haar $v_y$ of $v_z$. De kans op een combinatie $(v_x, v_y, v_z)$ is dan het product $f(v_x)\,f(v_y)\,f(v_z)$, zoals de kans op twee keer zes met twee dobbelstenen het product is van twee keer $1/6$.
+\end{enumerate}
+Samen zeggen ze dat $f(v_x)\,f(v_y)\,f(v_z)$ enkel mag afhangen van de som $v_x^2 + v_y^2 + v_z^2$. We zoeken dus een functie die van een \emph{som} een \emph{product} maakt. Dat is precies wat de exponenti\"ele functie doet: $\mathrm{e}^{a+b+c} = \mathrm{e}^a\,\mathrm{e}^b\,\mathrm{e}^c$, en ze is de enige functie met die eigenschap. Dus moet
+\[
+f(v_x) = A\,\exp\!\left(-b\,v_x^2\right),
+\]
+met twee constanten $A$ en $b$. De constante $b$ moet positief zijn: anders zouden oneindig snelle moleculen het meest voorkomen. Deze functie is een \emph{Gausscurve} (figuur~\ref{fig:maxwell-vx}): de meest voorkomende waarde van $v_x$ is nul, de curve is symmetrisch, en hoe groter $|v_x|$, hoe zeldzamer.
+
+\paragraph{Stap 2: de breedte volgt uit de temperatuur.} De constante $A$ zorgt er enkel voor dat de totale oppervlakte 1 is. De constante $b$ bepaalt hoe breed de curve is, en die breedte kennen we al. Voor een Gausscurve $\mathrm{e}^{-bv_x^2}$ is het gemiddelde kwadraat $\langle v_x^2\rangle = 1/(2b)$: hoe kleiner $b$, hoe breder de curve. Uit de kinetische gastheorie weten we dat $\tfrac12 m\langle v^2\rangle = \tfrac32 k_\mathrm{B}T$, en omdat de drie richtingen gelijkwaardig zijn, is $\langle v_x^2\rangle = \tfrac13\langle v^2\rangle = k_\mathrm{B}T/m$. Dus is $b = m/(2k_\mathrm{B}T)$, en met de juiste $A$ wordt de verdeling
+\begin{equation}
+f(v_x) = \sqrt{\frac{m}{2\pi k_\mathrm{B}T}}\;\exp\!\left(-\frac{\tfrac12 m v_x^2}{k_\mathrm{B}T}\right).
+\label{eq:maxwell-vx}
+\end{equation}
+Bij een hogere temperatuur wordt de curve breder en lager; de oppervlakte blijft 1 (figuur~\ref{fig:maxwell-vx}).
+
+\begin{figure}[htb]
+    \centering
+    \includegraphics[width=0.7\linewidth]{Figuren/maxwell_vx}
+    \caption{Verdeling van de snelheidscomponent $v_x$ van \ce{N2} bij \SI{298}{\kelvin} en \SI{1000}{\kelvin}. Even veel moleculen bewegen naar links als naar rechts. De pijlen tonen de breedte $\pm\sqrt{\langle v_x^2\rangle} = \pm\sqrt{k_\mathrm{B}T/m}$: bij de hogere temperatuur is de curve breder en lager, met dezelfde oppervlakte.}
+    \label{fig:maxwell-vx}
+\end{figure}
+
+\paragraph{Stap 3: de Boltzmannfactor.} Kijk nu naar wat er in de exponent staat: $\tfrac12 m v_x^2$ is de kinetische energie $E_x$ van de beweging in de $x$-richting. De verdeling zegt dus dat de kans op een toestand met energie $E_x$ exponentieel daalt met $E_x/k_\mathrm{B}T$. De grootheid $k_\mathrm{B}T$, per mol $RT$, is de typische energie die moleculen bij botsingen uitwisselen: \SI{2.48}{\kilo\joule\per\mole} bij \SI{298}{\kelvin}. Een energie van enkele keren $k_\mathrm{B}T$ komt vaak voor. Een energie van twintig keer $k_\mathrm{B}T$ is al $\mathrm{e}^{-20} \approx 2\times10^{-9}$ keer minder waarschijnlijk dan een energie nul.
+
+Boltzmann toonde dat dit niet enkel voor kinetische energie geldt, maar voor elke vorm van energie. In thermisch evenwicht bij temperatuur $T$ is de kans dat een molecule zich in een bepaalde toestand met energie $E$ bevindt
+\begin{equation}
+\boxed{\text{kans} \propto \exp\!\left(-\frac{E}{k_\mathrm{B}T}\right)}
+\qquad\text{of per mol}\qquad
+\exp\!\left(-\frac{E_\mathrm{m}}{RT}\right).
+\label{eq:boltzmannfactor}
+\end{equation}
+Die exponenti\"ele factor heet de \emph{Boltzmannfactor}. Het voorbeeld hieronder toont hem voor potenti\"ele energie, in de atmosfeer.
+
+\begin{voorbeeld}{Dezelfde factor in de atmosfeer}
+Hoe hoger je klimt, hoe ijler de lucht. Hoe snel de druk daalt, volgt uit een krachtenbalans en de ideale gaswet (figuur~\ref{fig:luchtkolom-energie}a). We nemen aan dat de temperatuur overal dezelfde is.
+
+\emph{Krachtenbalans.} Een dun laagje lucht met oppervlak $A$ en dikte $\dd h$ wordt van onder geduwd door de druk $p(h)$, van boven door $p(h+\dd h)$, en heeft een gewicht $\rho g A\,\dd h$. In evenwicht is $\dd p/\dd h = -\rho g$: de druk op een hoogte is het gewicht van de lucht erboven.
+
+\emph{Ideale gaswet.} De dichtheid hangt zelf af van de druk: $\rho = nM/V = pM/RT$. Invullen en integreren van $h = 0$ (druk $p_0$) tot $h$ geeft
+\[
+\frac{\dd p}{p} = -\frac{Mg}{RT}\,\dd h
+\qquad\Longrightarrow\qquad
+p(h) = p_0 \exp\!\left(-\frac{Mgh}{RT}\right).
+\]
+Met $M = \SI{0.029}{\kilo\gram\per\mole}$ en $T \approx \SI{273}{\kelvin}$ daalt de druk met een factor $\mathrm{e}$ per $RT/Mg = \SI{8.0}{\kilo\metre}$. Op de Mont Blanc (\SI{4808}{\metre}) is de druk ongeveer \SI{0.55}{\bar}, op de Everest \SI{0.33}{\bar} (figuur~\ref{fig:luchtkolom-energie}b).
+
+\emph{Betekenis.} Bij dezelfde temperatuur is de druk evenredig met het aantal moleculen per volume, en $Mgh$ is de potenti\"ele energie van een mol moleculen op hoogte $h$. Er staat dus: het aantal moleculen op een hoogte daalt als $\exp(-E_\mathrm{pot,m}/RT)$. Dat is de Boltzmannfactor~\eqref{eq:boltzmannfactor}, nu voor potenti\"ele in plaats van kinetische energie. De zwaartekracht trekt de moleculen naar beneden, de thermische beweging verspreidt ze omhoog, en het evenwicht tussen beide is deze exponenti\"ele verdeling.
+\end{voorbeeld}
+
+\begin{figure}[htb]
+    \centering
+    \includegraphics[width=0.9\linewidth]{Figuren/luchtkolom}
+    \caption{(a) Krachtenbalans op een laagje lucht: het drukverschil tussen onder- en bovenkant draagt het gewicht van het laagje. (b) De druk daalt exponentieel met de hoogte (\SI{273}{\kelvin}), met een factor $\mathrm{e}$ per \SI{8}{\kilo\metre}: de Boltzmannfactor voor potenti\"ele energie.}
+    \label{fig:luchtkolom-energie}
+\end{figure}
+
+\paragraph{Stap 4: van snelheidscomponenten naar snelheid.} Meestal wil je niet weten hoe snel een molecule in de $x$-richting beweegt, maar hoe snel ze beweegt, in welke richting ook: de grootte $v$ van de snelheid. Daarvoor zijn twee factoren nodig.
+\begin{enumerate}
+\item \emph{De kans op \'e\'en bepaalde snelheidsvector.} Dat is het product van drie Gausscurven~\eqref{eq:maxwell-vx}. De exponenten tellen op tot $\tfrac12 m(v_x^2+v_y^2+v_z^2) = \tfrac12 mv^2$, de volledige kinetische energie, zodat die kans evenredig is met $\exp(-\tfrac12 mv^2/k_\mathrm{B}T)$. Ze is het grootst voor een molecule die stilstaat.
+\item \emph{Het aantal snelheidsvectoren met lengte $v$.} Teken elke molecule als een punt met co\"ordinaten $(v_x, v_y, v_z)$, in een ``snelheidsruimte'' (figuur~\ref{fig:maxwell-snelheidsruimte}a). Alle moleculen met een snelheid tussen $v$ en $v + \dd v$ liggen dan in een bolschil met straal $v$ en dikte $\dd v$, met volume $4\pi v^2\,\dd v$. Er is maar \'e\'en manier om stil te staan, maar er zijn veel richtingen om snel te bewegen, en hoe groter $v$, hoe groter de schil.
+\end{enumerate}
+Het product van beide factoren is de \emph{Maxwell--Boltzmannverdeling} van de snelheid. Met $m/k_\mathrm{B} = M/R$ schrijven we ze per mol:
+\begin{equation}
+\boxed{f(v) = 4\pi\left(\frac{M}{2\pi RT}\right)^{3/2} v^2\,\exp\!\left(-\frac{Mv^2}{2RT}\right)}
+\label{eq:maxwell-verdeling}
+\end{equation}
+De twee factoren werken tegen elkaar in (figuur~\ref{fig:maxwell-snelheidsruimte}b). Bij lage snelheid wint $v^2$: bijna stilstaan is zeldzaam, omdat er zo weinig manieren voor zijn. Bij hoge snelheid wint de Boltzmannfactor: zeer snelle moleculen zijn zeldzaam omdat ze zoveel energie vragen. Daartussen ligt een maximum, gevolgd door een lange staart naar hoge snelheden.
+
+\begin{figure}[htb]
+    \centering
+    \includegraphics[width=\linewidth]{Figuren/maxwell_snelheidsruimte}
+    \caption{(a) Snelheidsruimte, hier in twee dimensies getekend: elke stip is de snelheidsvector van \'e\'en molecule. De stippen zijn het dichtst rond de oorsprong, maar het kleine bolletje bij $v \approx 0$ bevat er weinig. De schil met straal $v$ is veel groter en bevat er meer. (b) De factor $v^2$ (stijgt) maal de Boltzmannfactor (daalt) geeft de verdeling $f(v)$ van \ce{N2} bij \SI{298}{\kelvin} (rechteras).}
+    \label{fig:maxwell-snelheidsruimte}
+\end{figure}
+
+\paragraph{Drie snelheden.} Uit de verdeling volgen drie karakteristieke snelheden (figuur~\ref{fig:maxwell-snelheden}a).
+\begin{itemize}
+\item De \emph{meest waarschijnlijke snelheid} $v_p$ ligt in het maximum. Stel de afgeleide van $v^2\mathrm{e}^{-av^2}$ (met $a = M/2RT$) gelijk aan nul: $(2v - 2av^3)\,\mathrm{e}^{-av^2} = 0$, dus $v^2 = 1/a$ en $v_p = \sqrt{2RT/M}$.
+\item De \emph{gemiddelde snelheid} is $\bar v = \int_0^\infty v\,f(v)\,\dd v = \sqrt{8RT/\pi M}$. Dit is de snelheid die telt voor het aantal botsingen tussen moleculen (hoofdstuk~\ref{ch:kinetiek}).
+\item De \emph{rms-snelheid} $v_\mathrm{rms} = \sqrt{3RT/M}$ uit vergelijking~\eqref{eq:vrms}. De verdeling is zo opgebouwd dat ze die waarde teruggeeft.
+\end{itemize}
+Ze verhouden zich als $1 : 1.128 : 1.225$. Omdat de staart naar rechts uitloopt, ligt het gemiddelde rechts van het maximum. Voor stikstof bij \SI{298}{\kelvin} zijn ze 421, 475 en \SI{515}{\metre\per\second}.
+
+Alle drie schalen ze met $\sqrt{T/M}$. Een hogere temperatuur of een lichtere molecule schuift de verdeling naar rechts en maakt ze breder en lager, want de oppervlakte blijft 1 (figuur~\ref{fig:maxwell-snelheden}b). Helium bij kamertemperatuur is gemiddeld sneller dan stikstof bij \SI{1000}{\kelvin}.
+
+\begin{figure}[htb]
+    \centering
+    \includegraphics[width=\linewidth]{Figuren/maxwell_snelheden}
+    \caption{(a) Maxwell--Boltzmannverdeling van \ce{N2} bij \SI{298}{\kelvin}, met de meest waarschijnlijke snelheid $v_p$, de gemiddelde snelheid $\bar v$ en de rms-snelheid $v_\mathrm{rms}$. Slechts \SI{1}{\percent} van de moleculen is sneller dan \SI{1000}{\metre\per\second}. (b) Hetzelfde gas bij \SI{1000}{\kelvin} en helium bij \SI{298}{\kelvin}, op dezelfde assen.}
+    \label{fig:maxwell-snelheden}
+\end{figure}
+
+\begin{voorbeeld}{Hoeveel moleculen zijn sneller dan \SI{1000}{\metre\per\second}?}
+De fractie moleculen sneller dan een snelheid $u$ is de oppervlakte onder $f(v)$ rechts van $u$. Die integraal heeft geen eenvoudige formule, maar je berekent ze makkelijk numeriek, bijvoorbeeld in Excel: reken $f(v)$ uit in stapjes van \SI{10}{\metre\per\second} van 0 tot $u$, tel $f(v)\,\Delta v$ op, en trek de som af van 1.
+\begin{itemize}
+\item \ce{N2} bij \SI{298}{\kelvin}: \SI{1.0}{\percent} van de moleculen is sneller dan \SI{1000}{\metre\per\second}.
+\item \ce{N2} bij \SI{1000}{\kelvin}: \SI{34}{\percent}.
+\item He bij \SI{298}{\kelvin}: \SI{66}{\percent}.
+\end{itemize}
+Van 298 naar \SI{1000}{\kelvin} stijgt $v_\mathrm{rms}$ met een factor $\sqrt{1000/298} = 1.8$, maar het aantal moleculen boven \SI{1000}{\metre\per\second} met een factor 34. De staart van de verdeling reageert veel sterker op de temperatuur dan het gemiddelde, omdat de Boltzmannfactor exponentieel is.
+\end{voorbeeld}
+
+\begin{toepassing}{Het werk van de snelste moleculen}
+\begin{itemize}
+\item \emph{Verdampingskoeling.} Moleculen in een vloeistof trekken elkaar aan. Enkel moleculen uit de staart van de verdeling hebben genoeg energie om aan het oppervlak los te komen. Ze nemen meer dan de gemiddelde energie mee, zodat de achterblijvende vloeistof afkoelt. Zo koelt zweet je huid, een kop koffie zonder deksel en het water in een koeltoren.
+\item \emph{Reactiesnelheid.} Een reactie gebeurt enkel bij botsingen met genoeg energie om bindingen te herschikken, typisch 50 tot \SI{100}{\kilo\joule\per\mole}, twintig tot veertig keer $RT$. Warm je een mengsel op van 300 naar \SI{310}{\kelvin}, dan stijgt de gemiddelde energie met amper \SI{3}{\percent}. De Boltzmannfactor voor \SI{50}{\kilo\joule\per\mole} stijgt echter met een factor $\exp\!\left[\frac{50\,000}{8.314}\left(\frac{1}{300}-\frac{1}{310}\right)\right] = 1.9$: het aantal moleculen met genoeg energie verdubbelt bijna. Dat is de oorsprong van de vuistregel dat een reactie per \SI{10}{\celsius} ongeveer twee keer sneller gaat, en de reden waarom voedsel in de koelkast langer goed blijft. In hoofdstuk~\ref{ch:kinetiek} maken we dat kwantitatief met de vergelijking van Arrhenius.
 \end{itemize}
 \end{toepassing}
 
@@ -599,7 +718,7 @@ Een compressor verdubbelt de druk van het synthesegas, van \SI{25}{\bar} naar \S
 
 Warmte en arbeid zijn twee manieren waarop energie de systeemgrens oversteekt. Wanneer je een gas verwarmt, neemt het energie op; wanneer het uitzet en een zuiger wegduwt, geeft het energie af. Hoewel de twee mechanismen heel verschillend zijn, gaat het telkens om energie. Dat roept de vraag op: hoe beschrijf je de energie \emph{in} het systeem, los van de manier waarop ze binnenkwam?
 
-\paragraph{Interne energie.} Daarvoor voeren we een nieuwe grootheid in, de \emph{interne energie} $U$. Ze omvat alle energie die op moleculaire schaal in het systeem zit: de translatie-energie van de moleculen die door elkaar vliegen, hun rotatie- en vibratie-energie, de potenti\"ele energie van de krachten tussen de moleculen, en de energie in de chemische bindingen. De kinetische en potenti\"ele energie van het systeem als geheel tellen niet mee: een gasfles in een rijdende vrachtwagen heeft dezelfde interne energie als een fles die stilstaat. Wat $U$ precies is op moleculair niveau, en waarom de energie in sommige vormen wel en in andere niet kan worden opgeslagen, zien we in hoofdstuk~\ref{ch:kwantum}.
+\paragraph{Interne energie.} Daarvoor voeren we een nieuwe grootheid in, de \emph{interne energie} $U$. Ze omvat alle energie die op moleculaire schaal in het systeem zit: de translatie-energie van de moleculen die door elkaar vliegen, hun rotatie- en vibratie-energie, de potenti\"ele energie van de krachten tussen de moleculen, en de energie in de chemische bindingen. De kinetische en potenti\"ele energie van het systeem als geheel tellen niet mee: een gasfles in een rijdende vrachtwagen heeft dezelfde interne energie als een fles die stilstaat. 
 
 Het belangrijkste kenmerk van $U$ is dat ze een \emph{toestandsfunctie} is. Breng je een systeem van toestand 1 naar toestand 2, dan is $\Delta U = U_2 - U_1$, welke combinatie van warmte en arbeid je daarvoor ook gebruikt. Dat is geen definitie maar een experimenteel feit.
 
@@ -1268,7 +1387,7 @@ Een vuistregel uit de procesveiligheid: bij $\Delta T_\mathrm{ad}$ kleiner dan o
 
 De eerste hoofdwet is een boekhouding: ze vertelt je hoeveel energie waar naartoe gaat, maar niet wat er \emph{kan} gebeuren. Een hete kop koffie koelt af tot kamertemperatuur; nooit warmt lauwe koffie spontaan op door warmte uit de kamer te halen. Beide processen respecteren de eerste hoofdwet, want in beide gevallen blijft de energie behouden. Toch gebeurt maar \'e\'en van de twee.
 
-Hetzelfde zie je in de ammoniakfabriek. De eerste hoofdwet vertelde ons hoe warm een katalysatorbed wordt per procent gevormde ammoniak, maar niet waarom de omzetting rond \SI{530}{\celsius} stopt (figuur~\ref{fig:ammoniak-bedden}). Ze verklaarde hoeveel warmte de condensor moet afvoeren, maar niet waarom je daarvoor een koelmachine nodig hebt die zelf energie verbruikt. Om de \emph{richting} van een proces te voorspellen, en de grens van wat haalbaar is, is een tweede grootheid nodig: de entropie. Haar moleculaire oorsprong (hoofdstuk~\ref{ch:kwantum}) en haar gevolgen (hoofdstuk~\ref{ch:spontaniteit}) zijn het onderwerp van de volgende twee hoofdstukken; het evenwicht van de ammoniaksynthese zelf komt terug in hoofdstuk~\ref{ch:reagerend}.
+Hetzelfde zie je in de ammoniakfabriek. De eerste hoofdwet vertelde ons hoe warm een katalysatorbed wordt per procent gevormde ammoniak, maar niet waarom de omzetting rond \SI{530}{\celsius} stopt (figuur~\ref{fig:ammoniak-bedden}). Ze verklaarde hoeveel warmte de condensor moet afvoeren, maar niet waarom je daarvoor een koelmachine nodig hebt die zelf energie verbruikt. Om de \emph{richting} van een proces te voorspellen, en de grens van wat haalbaar is, is een tweede grootheid nodig: de entropie. Haar moleculaire oorsprong en haar gevolgen zijn het onderwerp van hoofdstuk~\ref{ch:spontaniteit}; het evenwicht van de ammoniaksynthese zelf komt terug in hoofdstuk~\ref{ch:reagerend}.
 
 \section{De fabriek opnieuw bekeken}
 
