@@ -445,49 +445,6 @@ Dat is de vraag uit hoofdstuk~\ref{ch:energie}: waarom de condensor een koelmach
 
 \end{casusuitgewerkt}
 
-\section{Exergie: de kwaliteit van energie}
-\label{sec:exergie}
-
-\begin{casus}{gasketel of warmtepomp?}
-Met \SI{1}{\kilo\watt\hour} aardgas levert een condenserende gasketel ongeveer \SI{0.95}{\kilo\watt\hour} warmte. Een moderne gascentrale maakt uit dezelfde \SI{1}{\kilo\watt\hour} gas ongeveer \SI{0.55}{\kilo\watt\hour} elektriciteit. Welke route geeft het meeste warmte in huis? En waarom is het ``zonde'' om gas te verbranden voor water van \SI{35}{\celsius}?
-
-\emph{Schat eerst zelf:} de gasketel verspilt bijna niets. Hoe kan een omweg via een elektriciteitscentrale dan beter zijn?
-\end{casus}
-
-De eerste hoofdwet telt energie, de tweede zegt hoeveel ervan bruikbaar is. Hoeveel arbeid kan je maximaal halen uit warmte $Q$ die beschikbaar is bij temperatuur $T$, als de omgeving op $T_0$ staat? We stellen de balansen op voor een machine die die warmte opneemt, arbeid $W$ levert en de rest, $Q_0$, aan de omgeving afgeeft.
-\begin{enumerate}
-\item \emph{Energiebalans.} Over een kringloop verandert de machine zelf niet, dus $W = Q - Q_0$.
-\item \emph{Entropiebalans.} De warme bron verliest $Q/T$ aan entropie, de omgeving wint $Q_0/T_0$. De tweede hoofdwet eist $Q_0/T_0 - Q/T \geq 0$, dus $Q_0 \geq Q\,T_0/T$: de machine \emph{moet} een minimum aan warmte kwijt, om de entropie die met $Q$ binnenkwam af te voeren.
-\item \emph{Combineer.} $W = Q - Q_0 \leq Q - Q\,T_0/T$, of
-\end{enumerate}
-\begin{equation}
-W_{\max} = Q\left(1-\frac{T_0}{T}\right).
-\label{eq:exergie-warmte}
-\end{equation}
-Dat is het rendement van Carnot uit \S\ref{sec:carnot}. Het bruikbare deel heet de \emph{exergie} van de warmte, de factor $1 - T_0/T$ de \emph{Carnotfactor}. Figuur~\ref{fig:carnotfactor} toont hoe snel de waarde van warmte daalt met haar temperatuur. Een rivier van \SI{15}{\celsius} bevat enorm veel energie, maar verwarmt geen huis van \SI{20}{\celsius}; daarvoor heb je een warmtepomp nodig, en die verbruikt arbeid. Elektriciteit en arbeid zijn daarentegen zuivere exergie: ze kunnen volledig in elke andere vorm worden omgezet.
-
-Energie gaat nooit verloren, exergie wel: elke irreversibiliteit (wrijving, warmte over een groot temperatuurverschil, menging) vernietigt exergie. Hoeveel, volgt uit dezelfde balansen. Produceert het proces zelf een entropie $S_\text{gen}$, dan moet de machine die ook nog naar de omgeving afvoeren: $Q_0 = T_0\,(Q/T + S_\text{gen})$. De arbeid wordt dan $W = Q(1 - T_0/T) - T_0S_\text{gen}$. Elke joule per kelvin geproduceerde entropie kost dus $T_0$ joule arbeid:
-\begin{equation}
-W_\text{verloren} = T_0\,S_\text{gen}.
-\label{eq:exergieverlies}
-\end{equation} Daarom gebruikt men hoogwaardige warmte eerst voor stoom of arbeid, en restwarmte van \SI{80}{\celsius} in een warmtenet. Een warmtewisselaar met een klein temperatuurverschil vernietigt minder exergie, maar vraagt een groter oppervlak: een klassieke ontwerpafweging.
-
-\begin{figure}[htb]
-    \centering
-    \includegraphics[width=0.7\linewidth]{Figuren/carnotfactor}
-    \caption{Maximaal bruikbaar deel van warmte (de Carnotfactor $1 - T_0/T$) in functie van de temperatuur waarbij ze beschikbaar is, voor een omgeving van \SI{20}{\celsius}. Stoom van \SI{400}{\celsius} is voor meer dan de helft omzetbaar in arbeid, restwarmte van \SI{80}{\celsius} voor minder dan een vijfde.}
-    \label{fig:carnotfactor}
-\end{figure}
-
-\begin{casusuitgewerkt}{gasketel of warmtepomp?}
-\emph{Stap 1: de twee routes.} De gasketel levert \SI{0.95}{\kilo\watt\hour} warmte. Via de centrale en een warmtepomp met COP 4 komt er $0.55 \times 4 = \SI{2.2}{\kilo\watt\hour}$ warmte in huis, meer dan het dubbele, ook al gaat in de centrale \SI{45}{\percent} van de energie als restwarmte verloren.
-
-\emph{Stap 2: waarom kan dat?} Kijk naar de exergie. Verbrandingsgassen van zo'n \SI{1500}{\celsius} hebben een Carnotfactor $1 - 278/1773 = 0.84$: bijna alle energie is bruikbaar als arbeid. Water van \SI{35}{\celsius} heeft bij een buitentemperatuur van \SI{5}{\celsius} slechts $1 - 278/308 = 0.10$. Aardgas zelf is bijna zuivere exergie: in een brandstofcel of een ideale centrale kan je de verbrandingsenergie bijna volledig in arbeid omzetten. De \SI{0.95}{\kilo\watt\hour} warmte van \SI{35}{\celsius} heeft nog maar een exergie van $0.95 \times 0.10 = \SI{0.09}{\kilo\watt\hour}$. De gasketel zet dus hoogwaardige energie om in laagwaardige warmte, en vernietigt daarbij ongeveer \SI{0.9}{\kilo\watt\hour} exergie per kilowattuur gas, ook al gaat er bijna geen energie verloren. De warmtepomp doet het omgekeerde: ze gebruikt een beetje hoogwaardige energie (elektriciteit, zuivere exergie) om veel laagwaardige warmte uit de buitenlucht op te waarderen.
-
-\emph{Besluit.} Energie gaat nooit verloren, maar haar kwaliteit wel. Wie energie zuinig wil gebruiken, moet de temperatuur van de warmte afstemmen op haar toepassing: hoge temperatuur voor arbeid en processen, lage temperatuur voor verwarming.
-
-\end{casusuitgewerkt}
-
 \section{De derde hoofdwet van de thermodynamica}
 \label{sec:derde-hoofdwet}
 
@@ -501,37 +458,20 @@ De entropie van een perfect kristal van een zuivere stof nadert nul als $T \to \
 
 Met Boltzmann is dat onmiddellijk duidelijk. In een perfect kristal bij \SI{0}{\kelvin} zit elk atoom op zijn vaste plaats, en zit elke beweging in haar grondtoestand: er is geen energie meer om over de moleculen te verdelen. Er is precies \'e\'en microtoestand, dus $S = k_\mathrm{B}\ln 1 = 0$.
 
-\paragraph{Absolute entropie meten.} Daarmee bestaat er voor entropie een \emph{absolute} schaal. Om de entropie van een stof bij \SI{298}{\kelvin} te kennen, meet men in een calorimeter haar warmtecapaciteit van enkele kelvin tot kamertemperatuur, en telt men alle stukken op, zoals in het voorbeeld van ijs tot stoom:
-\[
-S_m(T) = \int_0^{T}\frac{C_p}{T}\,\dd T + \sum \frac{\Delta H_\text{trans}}{T_\text{trans}} .
-\]
-Het allerlaatste stukje, onder de laagste meettemperatuur, wordt geschat met de wet van Debye, $C_p \propto T^3$. Bij zeer lage temperatuur kunnen de atomen bijna geen energie meer opnemen, zodat $C_p$ naar nul gaat. Daardoor blijft de integraal eindig, ook al staat $T$ in de noemer. De waarde bij \SI{298.15}{\kelvin} en \SI{1}{\bar} heet de \emph{standaardmolaire entropie} $S_m^\circ$ (tabel~\ref{tab:standaardentropie}). Let op: ook een element heeft bij kamertemperatuur een positieve $S_m^\circ$, terwijl zijn $\Delta_fH^\circ$ per afspraak nul is. Waar die entropie vandaan komt, zien we zo meteen.
-
-Niet elke stof is bij \SI{0}{\kelvin} een perfect kristal. In vast koolstofmonoxide kan elke molecule als CO of als OC in het rooster liggen, omdat beide uiteinden bijna even groot zijn. Met twee keuzes per molecule blijft er bij \SI{0}{\kelvin} een \emph{restentropie} $R\ln 2 = \SI{5.8}{\joule\per\mole\per\kelvin}$ over; gemeten wordt \SI{4.6}{\joule\per\mole\per\kelvin}, omdat de ori\"entaties niet helemaal willekeurig zijn. Een mooie bevestiging dat de entropie van Clausius en die van Boltzmann dezelfde grootheid zijn.
-
-\subsection{Waar zit de entropie van een gas?}
-\label{sec:entropie-gas}
-
-Een tabel met standaardentropie\"en lijkt een lijst losse meetwaarden, maar je kan ze begrijpen met hetzelfde tellen als bij expansie en mengen. Een gasmolecule kan op drie manieren bewegen: ze vliegt door het vat (\emph{translatie}), ze draait rond haar zwaartepunt (\emph{rotatie}), en haar atomen trillen ten opzichte van elkaar (\emph{vibratie}). Die drie bewegingen zijn onafhankelijk van elkaar. Hun aantallen microtoestanden vermenigvuldigen dus, en hun entropie\"en tellen op, net zoals bij twee onafhankelijke systemen in de formule van Boltzmann. Hoe je elke bijdrage precies telt, valt buiten dit hoofdstuk. Figuur~\ref{fig:entropie-bewegingen} toont het resultaat voor argon, stikstof en CO$_2$. Voor stikstof geeft de telling $S_m^\circ = 150.4 + 41.1 + 0.0 = \SI{191.5}{\joule\per\mole\per\kelvin}$ voor translatie, rotatie en vibratie samen, tegenover \SI{191.6}{\joule\per\mole\per\kelvin} gemeten met de calorimeter. Warmte meten van bijna \SI{0}{\kelvin} tot kamertemperatuur en microtoestanden tellen geven dus dezelfde entropie. De figuur leert vier dingen.
-\begin{itemize}
-\item \emph{Translatie domineert.} Ze levert zo'n \SI{150}{\joule\per\mole\per\kelvin}, voor elk gas: elke molecule heeft in een gas enorm veel plaats om te bewegen. Daarom heeft een gas zoveel meer entropie dan een vloeistof of een vaste stof, en wordt de entropie van een reactie vooral bepaald door het aantal mol gas dat ontstaat of verdwijnt.
-\item \emph{De druk telt mee.} Halveer je de druk, dan heeft elke molecule twee keer zoveel volume, en stijgt de entropie met $R\ln 2$: precies de isotherme expansie van vergelijking~\eqref{eq:dS-expansie}. Daarom geldt $S_m^\circ$ enkel bij \SI{1}{\bar}; in hoofdstuk~\ref{ch:niet-reagerend} komt die drukafhankelijkheid terug in de chemische potentiaal.
-\item \emph{Draaien levert entropie op.} Argon is een los atoom en heeft enkel translatie. Een \ce{N2}-molecule kan ook draaien, en elke manier waarop ze dat kan doen, is een extra mogelijkheid om energie op te nemen: rotatie voegt \SI{41}{\joule\per\mole\per\kelvin} toe.
-\item \emph{Een stijve binding trilt niet mee.} De binding in \ce{N2} is zo stijf dat de trilling bij kamertemperatuur vrijwel geen energie opneemt, en dus niets bijdraagt. CO$_2$ is zwaarder (\SI{+6}{\joule\per\mole\per\kelvin} translatie) en draait trager door zijn lange vorm (\SI{+14}{\joule\per\mole\per\kelvin} rotatie), en zijn zachte buigtrilling neemt al een beetje energie op (\SI{+3}{\joule\per\mole\per\kelvin}). Dezelfde buigtrilling geeft CO$_2$ een grotere warmtecapaciteit dan \ce{N2}.
-\end{itemize}
-
-\begin{figure}[htb]
-    \centering
-    \includegraphics[width=0.85\linewidth]{Figuren/entropie_bewegingen}
-    \caption{Standaardmolaire entropie bij \SI{298}{\kelvin} en \SI{1}{\bar}, berekend per soort beweging, tegenover de gemeten waarde (NIST Chemistry WebBook). Argon heeft enkel translatie; bij \ce{N2} komt rotatie erbij; bij CO$_2$ ook een kleine bijdrage van de buigtrilling.}
-    \label{fig:entropie-bewegingen}
-\end{figure}
+Daarmee bestaat er voor entropie een \emph{absolute} schaal. Om de entropie van een stof bij \SI{298}{\kelvin} te kennen, meet men in een calorimeter haar warmtecapaciteit van enkele kelvin tot kamertemperatuur, en telt men alle stukken op.
 
 \subsection{Reactie-entropie}
 
+De reactie-entropie volgt, net als de reactie-enthalpie met de wet van Hess, uit
+\begin{equation}
+\boxed{\Delta_r S^\circ = \sum_i \nu_i\,S_{m,i}^\circ}
+\label{eq:reactie-entropie}
+\end{equation}
+met $\nu_i$ positief voor producten en negatief voor reagentia.
+
 \begin{table}[htb]
 \centering
-\caption{Standaardmolaire entropie $S_m^\circ$ (\SI{298.15}{\kelvin}, \SI{1}{\bar}) voor de stoffen van de ammoniaksynthese. Bron: NIST Chemistry WebBook, NIST Standard Reference Database 69.}
+\caption{Standaardmolaire entropie $S_m^\circ$ (\SI{298.15}{\kelvin}, \SI{1}{\bar}) voor de stoffen van de ammoniaksynthese.}
 \label{tab:standaardentropie}
 \begin{tabular}{lc}
 \toprule
@@ -544,19 +484,11 @@ $\mathrm{NH_3(g)}$ & 192.8 \\
 \end{tabular}
 \end{table}
 
-De reactie-entropie volgt, net als de reactie-enthalpie met de wet van Hess, uit
-\begin{equation}
-\boxed{\Delta_r S^\circ = \sum_i \nu_i\,S_{m,i}^\circ}
-\label{eq:reactie-entropie}
-\end{equation}
-met $\nu_i$ positief voor producten en negatief voor reagentia.
-
 \begin{voorbeeld}{Reactie-entropie van de ammoniaksynthese}
 Voor \ce{N2(g) + 3 H2(g) <=> 2 NH3(g)} geeft tabel~\ref{tab:standaardentropie}:
 \[
 \Delta_r S^\circ = 2(192.8) - [191.6 + 3(130.7)] = 385.6 - 583.7 = \SI{-198.1}{\joule\per\mole\per\kelvin}.
 \]
-Sterk negatief: vier mol gas worden er twee, met veel minder bewegingsvrijheid. Dat is wat figuur~\ref{fig:entropie-bewegingen} voorspelt: de entropieverandering van een reactie wordt vooral bepaald door de verandering van het aantal mol gas. Elke mol gas die verdwijnt, neemt haar translatie- en rotatie-entropie mee; omdat de overblijvende moleculen zwaarder zijn en trager draaien, kost dat netto ongeveer \SI{100}{\joule\per\kelvin} per mol gas. In de volgende sectie zien we wat dat betekent voor de temperatuur waarbij de ammoniakreactor kan werken.
 \end{voorbeeld}
 
 \section{De Gibbs-vrije energie en het thermodynamisch evenwicht}
@@ -565,14 +497,13 @@ Sterk negatief: vier mol gas worden er twee, met veel minder bewegingsvrijheid. 
 \begin{casus}{bij welke temperatuur kookt het koelmiddel?}
 Moderne warmtepompen gebruiken propaan (R290) als koelmiddel. Bij \SI{1}{\bar} is de verdampingsenthalpie van propaan \SI{19.0}{\kilo\joule\per\mole} en de verdampingsentropie \SI{82}{\joule\per\mole\per\kelvin}. Bij welke temperatuur kookt het? En is dat geschikt om warmte op te nemen uit buitenlucht van \SI{5}{\celsius}?
 
-\emph{Schat eerst zelf:} verdampen kost enthalpie, maar levert entropie op. Bij lage temperatuur wint de enthalpie, bij hoge de entropie. Waar ligt het kantelpunt?
 \end{casus}
 
 \subsection{De ingenieursvisie: het systeem en zijn omgeving}
 
-Bij de tweede hoofdwet moesten we telkens de entropie van het universum berekenen: het systeem plus de omgeving. Voor de natuur bestaat er geen grens tussen beide, maar voor een ingenieur wel. De reactor, kolom of warmtewisselaar ken je goed: de samenstelling, de temperatuur, de druk. Van de omgeving weet je veel minder: waar gaat de warmte precies heen, en wat gebeurt er daar mee?
+Bij de tweede hoofdwet moeten we telkens de entropie van het universum berekenen: het systeem plus de omgeving. Voor de natuur bestaat er geen grens tussen beide, maar voor een ingenieur wel. De reactor, kolom of warmtewisselaar ken je goed: de samenstelling, de temperatuur, de druk. Van de omgeving weet je veel minder: waar gaat de warmte precies heen, en wat gebeurt er daar mee?
 
-Daar zit een praktisch probleem. De richting van een proces wordt bepaald door een grootheid van het hele universum, terwijl je als ingenieur enkel het systeem kent. De vraag is dus of er een grootheid bestaat die je volledig uit eigenschappen van het \emph{systeem} kan berekenen, maar die toch zegt in welke richting het proces loopt. Josiah Willard Gibbs toonde in 1876 dat dat kan, voor het geval dat in de chemie en procestechniek bijna altijd geldt: constante temperatuur en constante druk.
+Daar zit een praktisch probleem. De richting van een proces wordt bepaald door een grootheid van het hele universum, terwijl je als ingenieur enkel het systeem kent. De vraag is dus of er een grootheid bestaat die je volledig uit eigenschappen van het \emph{systeem} kan berekenen, maar die toch zegt in welke richting het proces loopt. Josiah Willard Gibbs toonde in 1876 dat dat kan, voor een omstandigheid die in chemische processen bijna altijd geldt: constante temperatuur en constante druk.
 
 \subsection{De Gibbs-vrije energie}
 
@@ -705,13 +636,13 @@ Tot nu toe bekeken we een systeem als geheel. Processen bevatten echter zelden \
 \begin{center}
 \begin{tabular}{lll}
 \toprule
-wat stroomt & drijvende kracht & evenwicht als \\
+\textbf{wat stroomt} & \textbf{drijvende kracht} & \textbf{evenwicht als} \\
 \midrule
 water in een rivier & hoogteverschil & gelijke hoogte \\
 elektrische lading & spanningsverschil & gelijke potentiaal \\
 warmte & temperatuurverschil & gelijke $T$ \\
 een fluïdum & drukverschil & gelijke $p$ \\
-materie (diffusie, faseovergang, reactie) & verschil in chemische potentiaal & gelijke $\mu$ \\
+materie (faseovergang, reactie) & verschil in chemische potentiaal & gelijke $\mu$ \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -722,9 +653,9 @@ materie (diffusie, faseovergang, reactie) & verschil in chemische potentiaal & g
 \end{equation}
 In woorden: met hoeveel stijgt de Gibbs-vrije energie van het systeem als je een kleine hoeveelheid van component $i$ toevoegt, bij constante temperatuur, druk en hoeveelheden van de andere componenten? Voor een zuivere stof is dat gewoon de molaire Gibbs-vrije energie, $\mu = G_m$.
 
-\paragraph{Waarom stroomt materie naar lage $\mu$?} Stel dat \SI{1}{\milli\mole} van component $i$ overgaat van fase $\alpha$ naar fase $\beta$, bijvoorbeeld van vloeistof naar damp. De Gibbs-vrije energie van fase $\alpha$ daalt met $\mu_i^\alpha \times \SI{1}{\milli\mole}$, die van fase $\beta$ stijgt met $\mu_i^\beta \times \SI{1}{\milli\mole}$. Samen is $\dd G = (\mu_i^\beta - \mu_i^\alpha)\,\dd n_i$. Volgens het criterium $\dd G < 0$ gebeurt dat enkel vanzelf als $\mu_i^\beta < \mu_i^\alpha$. Een component verplaatst zich dus spontaan van hoge naar lage chemische potentiaal, net zoals warmte van hoge naar lage temperatuur.
+Stel dat \SI{1}{\milli\mole} van component $i$ overgaat van fase $\alpha$ naar fase $\beta$, bijvoorbeeld van vloeistof naar damp. De Gibbs-vrije energie van fase $\alpha$ daalt met $\mu_i^\alpha \times \SI{1}{\milli\mole}$, die van fase $\beta$ stijgt met $\mu_i^\beta \times \SI{1}{\milli\mole}$. Samen is $\dd G = (\mu_i^\beta - \mu_i^\alpha)\,\dd n_i$. Volgens het criterium $\dd G < 0$ gebeurt dat enkel vanzelf als $\mu_i^\beta < \mu_i^\alpha$. Een component verplaatst zich dus spontaan van hoge naar lage chemische potentiaal, net zoals warmte van hoge naar lage temperatuur.
 
-\paragraph{Het criterium voor evenwicht.} De overgang stopt wanneer $\mu_i^\alpha = \mu_i^\beta$: dan levert een verschuiving geen daling van $G$ meer op. In evenwicht is de chemische potentiaal van elke component overal gelijk. Water in een gesloten vat is in evenwicht met zijn damp als $\mu^\text{vloeistof} = \mu^\text{damp}$; een opgeloste stof diffundeert tot $\mu$ overal gelijk is; een reactie loopt tot de chemische potentialen van reagentia en producten, gewogen met hun stoichiometrische co\"effici\"enten, in balans zijn.
+De overgang stopt wanneer $\mu_i^\alpha = \mu_i^\beta$: dan levert een verschuiving geen daling van $G$ meer op. In evenwicht is de chemische potentiaal van elke component overal gelijk. Water in een gesloten vat is in evenwicht met zijn damp als $\mu^\text{vloeistof} = \mu^\text{damp}$; een opgeloste stof diffundeert tot $\mu$ overal gelijk is; een reactie loopt tot de chemische potentialen van reagentia en producten, gewogen met hun stoichiometrische co\"effici\"enten, in balans zijn.
 
 Hoe $\mu$ verandert met de temperatuur, de druk en de samenstelling van een mengsel, waarom het smeltpunt en het kookpunt precies de punten zijn waar twee fasen dezelfde $\mu$ hebben, en hoe je zo dampdrukken, oplosbaarheden en evenwichtsconstanten berekent, volgt in hoofdstuk~\ref{ch:niet-reagerend} (fase-evenwichten en mengsels) en hoofdstuk~\ref{ch:reagerend} (chemische evenwichten).
 
