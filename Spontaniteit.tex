@@ -289,14 +289,19 @@ Warm je een stof op zonder dat ze van fase verandert, dan stijgt de temperatuur 
 \qquad\text{(constante $C_p$)}.
 \label{eq:dS-opwarming}
 \end{equation}
-Waar de enthalpie lineair stijgt met de temperatuur, $\Delta H = nC_p\,\Delta T$, stijgt de entropie logaritmisch: elke volgende joule wordt bij een hogere temperatuur toegevoegd en levert dus minder entropie op. Bij constant volume geldt dezelfde formule met $C_V$. Over een traject met faseovergangen tel je de stukken gewoon op: opwarmen met vergelijking~\eqref{eq:dS-opwarming}, faseovergangen met vergelijking~\eqref{eq:entropie_fase} (figuur~\ref{fig:entropie-opwarming}).
+Waar de enthalpie lineair stijgt met de temperatuur, $\Delta H = nC_p\,\Delta T$, stijgt de entropie logaritmisch: elke volgende joule wordt bij een hogere temperatuur toegevoegd en levert dus minder entropie op. Bij constant volume geldt dezelfde formule met $C_V$.
+
+Figuur~\ref{fig:entropie-opwarming-n2} toont het verschil voor \SI{1}{\mole} stikstofgas, opgewarmd van 100 tot \SI{1000}{\kelvin} bij \SI{1}{\bar}, met $C_p = \SI{29.1}{\joule\per\mole\per\kelvin}$ (bij hoge temperatuur stijgt $C_p$ in werkelijkheid een beetje, zie hoofdstuk~\ref{ch:energie}). Elke stap van \SI{100}{\kelvin} vraagt dezelfde warmte, $29.1 \times 100 = \SI{2.9}{\kilo\joule\per\mole}$: de enthalpie stijgt in rechte lijn, in totaal met \SI{26.2}{\kilo\joule\per\mole}. De entropie stijgt bij de eerste stap, van 100 naar \SI{200}{\kelvin}, met $29.1\ln 2 = \SI{20.2}{\joule\per\mole\per\kelvin}$, maar bij de laatste stap, van 900 naar \SI{1000}{\kelvin}, nog maar met $29.1\ln(10/9) = \SI{3.1}{\joule\per\mole\per\kelvin}$. In totaal is $\Delta S = 29.1\ln 10 = \SI{67.0}{\joule\per\mole\per\kelvin}$. Wat telt, is de \emph{verhouding} $T_2/T_1$, niet het verschil: van 100 naar \SI{200}{\kelvin} levert evenveel entropie als van 500 naar \SI{1000}{\kelvin}.
 
 \begin{figure}[htb]
     \centering
-    \includegraphics[width=0.75\linewidth]{Figuren/entropie_opwarming_water}
-    \caption{Entropie van \SI{1}{\mole} water bij \SI{1}{\bar}, van ijs bij \SI{-10}{\celsius} tot stoom bij \SI{120}{\celsius}. Elke opwarmfase volgt vergelijking~\eqref{eq:dS-opwarming}; bij smelten en verdampen springt de entropie verticaal omhoog. De sprong bij verdampen is vijf keer groter dan die bij smelten: een gas heeft veel meer microtoestanden dan een vloeistof.}
-    \label{fig:entropie-opwarming}
+    \includegraphics[width=\linewidth]{Figuren/entropie_opwarming_n2}
+    \caption{Opwarmen van \SI{1}{\mole} \ce{N2} van 100 tot \SI{1000}{\kelvin} bij \SI{1}{\bar} ($C_p = \SI{29.1}{\joule\per\mole\per\kelvin}$). (a) De enthalpie stijgt lineair: elke \SI{100}{\kelvin} kost \SI{2.9}{\kilo\joule\per\mole}. (b) De entropie stijgt logaritmisch: de eerste \SI{100}{\kelvin} levert \SI{20.2}{\joule\per\mole\per\kelvin}, de laatste nog maar \SI{3.1}{\joule\per\mole\per\kelvin}.}
+    \label{fig:entropie-opwarming-n2}
 \end{figure}
+
+Over een traject met faseovergangen tel je de stukken gewoon op: opwarmen met vergelijking~\eqref{eq:dS-opwarming}, faseovergangen met vergelijking~\eqref{eq:entropie_fase}. Het voorbeeld hieronder doet dat voor water.
+
 
 \begin{voorbeeld}{Van ijs bij $-10\,^\circ$C tot stoom bij $120\,^\circ$C}
 We berekenen de entropieverandering wanneer \SI{1}{\mole} water bij \SI{1}{\bar} wordt opgewarmd van ijs bij \SI{263.15}{\kelvin} tot stoom bij \SI{393.15}{\kelvin}. Gegevens: $C_p$ = 38.0 (ijs), 75.3 (water) en 33.6 (stoom) \si{\joule\per\mole\per\kelvin}; $\Delta H_\text{fus} = \SI{6.01}{\kilo\joule\per\mole}$ bij \SI{273.15}{\kelvin}; $\Delta H_\text{vap} = \SI{40.7}{\kilo\joule\per\mole}$ bij \SI{373.15}{\kelvin}. Het traject bestaat uit vijf stappen.
@@ -311,7 +316,14 @@ We berekenen de entropieverandering wanneer \SI{1}{\mole} water bij \SI{1}{\bar}
 
 \textbf{5. Stoom opwarmen} van 373.15 naar \SI{393.15}{\kelvin}: $\Delta S_5 = 33.6\ln(393.15/373.15) = (33.6)(0.0522) = \SI{1.75}{\joule\per\mole\per\kelvin}$.
 
-\textbf{Totaal:} $\Delta S = 1.42 + 22.00 + 23.49 + 109.07 + 1.75 = \SI{157.7}{\joule\per\mole\per\kelvin}$.
+\textbf{Totaal:} $\Delta S = 1.42 + 22.00 + 23.49 + 109.07 + 1.75 = \SI{157.7}{\joule\per\mole\per\kelvin}$. Figuur~\ref{fig:entropie-opwarming} zet de vijf stappen uit.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\linewidth]{Figuren/entropie_opwarming_water}
+    \caption{Entropie van \SI{1}{\mole} water bij \SI{1}{\bar}, van ijs bij \SI{-10}{\celsius} tot stoom bij \SI{120}{\celsius}. Elke opwarmfase volgt vergelijking~\eqref{eq:dS-opwarming}; omdat de temperatuur in kelvin telkens maar weinig verandert (vloeibaar water: van 273 naar \SI{373}{\kelvin}), lijken die stukken bijna recht. Bij smelten en verdampen springt de entropie verticaal omhoog. De sprong bij verdampen is vijf keer groter dan die bij smelten: een gas heeft veel meer microtoestanden dan een vloeistof.}
+    \label{fig:entropie-opwarming}
+\end{figure}
 
 Verdampen alleen levert bijna 70\,\% van het totaal. Het opwarmen van vloeibaar water over \SI{100}{\kelvin} kost veel meer warmte (\SI{7.5}{\kilo\joule}) dan het smelten (\SI{6.0}{\kilo\joule}), maar levert ongeveer evenveel entropie, omdat die warmte bij hogere temperatuur wordt opgenomen.
 \end{voorbeeld}

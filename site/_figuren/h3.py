@@ -1,5 +1,6 @@
 """Figuren hoofdstuk 3 – Spontaniteit."""
 import numpy as np
+import matplotlib.pyplot as plt
 
 from huisstijl import K, figuur, kader, label, pijl, schema, achter  # noqa: F401
 
@@ -29,6 +30,35 @@ def entropie_opwarming_water():
     ax.set_ylim(0, 175)
     ax.set_xlabel("temperatuur (°C)")
     ax.set_ylabel("$S - S$(−10 °C) (J mol$^{-1}$ K$^{-1}$)")
+    return kader(fig)
+
+
+def entropie_opwarming_n2():
+    """Opwarmen van 1 mol N2 (ideaal gas, Cp constant) van 100 K tot 1000 K:
+    (a) enthalpie stijgt lineair, (b) entropie logaritmisch; telkens stappen van 100 K."""
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(9.0, 3.9))
+    Cp, T1 = 29.1, 100.0
+    T = np.linspace(T1, 1000, 400)
+    H = Cp * (T - T1) / 1000
+    S = Cp * np.log(T / T1)
+    a1.plot(T, H, color=K.rood, lw=2.6)
+    a2.plot(T, S, color=K.accent, lw=2.6)
+    for Ta, Tb in [(100, 200), (900, 1000)]:
+        for ax, f, k, fmt in [(a1, lambda t: Cp * (t - T1) / 1000, K.rood, "+{:.1f} kJ/mol"),
+                              (a2, lambda t: Cp * np.log(t / T1), K.accent, "+{:.1f} J/(mol K)")]:
+            ya, yb = f(Ta), f(Tb)
+            ax.plot([Ta, Tb, Tb], [ya, ya, yb], color=K.oker, lw=1.6)
+            ax.text(Tb + 15 if Ta < 500 else Ta - 15, (ya + yb) / 2, fmt.format(yb - ya), color=K.oker,
+                    fontsize=10, va="center", ha="left" if Ta < 500 else "right")
+    a1.set_title("(a) enthalpie: lineair", fontsize=11.5, color=K.tekst)
+    a2.set_title("(b) entropie: logaritmisch", fontsize=11.5, color=K.tekst)
+    a1.set_ylabel("$\\Delta H$ (kJ/mol)")
+    a2.set_ylabel("$\\Delta S$ (J mol$^{-1}$ K$^{-1}$)")
+    for ax in (a1, a2):
+        ax.set_xlim(0, 1050)
+        ax.set_ylim(0, None)
+        ax.set_xlabel("temperatuur $T$ (K)")
+    label(a2, 560, 20, "elke 100 K: zelfde warmte,\nmaar minder entropie", K.oker, fontsize=10)
     return kader(fig)
 
 
