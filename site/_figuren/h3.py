@@ -198,12 +198,12 @@ def warmte_porties():
     ax.plot(qa, lg, color=K.accent)
     m = int(qa[np.argmax(lg)])
     ax.plot(m, lg.max(), "o", color=K.accent, ms=8, zorder=5)
-    label(ax, m, lg.max() + 1.2, f"meest waarschijnlijk: {m} porties in A\n(evenveel energie per deeltje)",
+    label(ax, m, lg.max() + 1.2, f"meest waarschijnlijk: {m} in A, {q - m} in B\n({m / NA:.2f} porties per deeltje aan beide kanten)",
           K.accent, ha="center", va="bottom", fontsize=10.5)
     ax.plot(90, lg[90], "o", color=K.rood, ms=8, zorder=5)
-    label(ax, 88, lg[90] - 1.5, "start: A heet\n(90 porties)", K.rood, ha="right", va="top", fontsize=10.5)
-    pijl(ax, (89, lg[90] + 0.8), (66, lg[66] + 0.6), K.rood, lw=1.4, connectionstyle="arc3,rad=0.25")
-    label(ax, 79, lg[78] + 2.2, r"$\times 10^{8}$", K.rood, ha="center", fontsize=11)
+    label(ax, 88, lg[90] - 1.5, "start: 90 in A, 10 in B\n(A heet: 0.30 tegen 0.05\nporties per deeltje)", K.rood, ha="right", va="top", fontsize=10.5)
+    pijl(ax, (89, lg[90] + 0.8), (m + 1.5, lg.max() + 0.2), K.rood, lw=1.4, connectionstyle="arc3,rad=0.25")
+    label(ax, 80, lg[80] + 2.6, f"$\\times\\,{10**(lg.max()-lg[90])/1e8:.1f}\\cdot 10^{{8}}$", K.rood, ha="center", fontsize=11)
     ax.set_xlim(0, 100)
     ax.set_ylim(lg[0] - 3, lg.max() + 7)
     ax.set_xlabel("aantal energieporties in voorwerp A (van de 100)")
