@@ -21,7 +21,6 @@ Stel de energiebalans op zoals in hoofdstuk~\ref{ch:energie}. Het koelmiddel doo
 \begin{itemize}
 \item Waarom stroomt warmte vanzelf van warm naar koud, en nooit omgekeerd (\S\ref{sec:waarschijnlijkheid-entropie})?
 \item Hoeveel elektriciteit heeft een warmtepomp minstens nodig per kilowattuur warmte, en waar hangt dat van af (\S\ref{sec:carnot})?
-\item Is het dan beter om met een warmtepomp te verwarmen dan met een gasketel, die bijna alle energie van het gas als warmte afgeeft (\S\ref{sec:exergie})?
 \item Bij welke temperatuur kookt het koelmiddel, en hoe kies je er een (\S\ref{sec:gibbs})?
 \end{itemize}
 Het antwoord vraagt een nieuwe grootheid: de \emph{entropie}. Ze telt op hoeveel manieren de moleculen van een systeem hun plaats en hun energie kunnen verdelen. Daaruit volgt ook de grootheid die voor chemische ingenieurs het belangrijkst is: de Gibbs-vrije energie. Ze brengt de enthalpie uit de energiebalans van hoofdstuk~\ref{ch:energie} en de entropie uit het tellen van toestanden samen in \'e\'en criterium, dat zegt welke processen en reacties vanzelf verlopen.
@@ -665,7 +664,6 @@ Met de begrippen uit dit hoofdstuk kan je de vragen uit het begin beantwoorden:
 \begin{itemize}
 \item \emph{Waarom warmte niet vanzelf naar binnen stroomt} (\S\ref{sec:warmte-verdelen}): een gelijkmatige verdeling van de energie heeft overweldigend veel meer microtoestanden. De entropie, $S = k_\mathrm{B}\ln\Omega$, meet dat aantal. Met $\dd S = \delta Q/T$ wint de koude kant meer entropie dan de warme kant verliest, zodat de totale entropie stijgt. De tweede hoofdwet zegt dat ze in totaal nooit daalt.
 \item \emph{Hoeveel stroom} (\S\ref{sec:carnot}): uit de entropiebalans volgt $\mathrm{COP} \leq T_\mathrm{h}/(T_\mathrm{h} - T_\mathrm{c})$. Voor vloerverwarming bij \SI{5}{\celsius} buiten is dat 10, in de praktijk ongeveer 4. Dezelfde redenering geeft de minimale arbeid voor de koelmachine van de ammoniakfabriek: \SI{2.3}{\mega\watt}.
-\item \emph{Gasketel of warmtepomp} (\S\ref{sec:exergie}): niet de hoeveelheid energie telt, maar haar kwaliteit. Gas verbranden voor water van \SI{35}{\celsius} vernietigt bijna alle exergie; via elektriciteit en een warmtepomp komt er twee keer meer warmte in huis.
 \item \emph{Het koelmiddel} (\S\ref{sec:gibbs}): de stof kookt waar $\Delta G_\text{vap} = 0$, dus bij $T_b = \Delta H_\text{vap}/\Delta S_\text{vap}$. Hetzelfde criterium, $\Delta G < 0$, bepaalt of een reactie vanzelf verloopt.
 \end{itemize}
 Het criterium $\Delta G \leq 0$, of in een mengsel gelijke chemische potentialen, is de rode draad van de volgende hoofdstukken: fase-evenwichten en mengsels (hoofdstuk~\ref{ch:niet-reagerend}), chemische evenwichten (hoofdstuk~\ref{ch:reagerend}) en elektrochemie (hoofdstuk~\ref{ch:elektrochemie}).
