@@ -1,0 +1,597 @@
+%==============================================================================
+\chapter{Thermodynamisch evenwicht van niet-reagerende systemen}
+\label{ch:niet-reagerend}
+%==============================================================================
+
+\section{Van zuivere stoffen naar mengsels}
+
+In hoofdstuk~\ref{ch:spontaniteit} zagen we dat materie stroomt van hoge naar lage chemische potentiaal, en dat evenwicht gelijke $\mu$ betekent. In hoofdstuk~\ref{ch:intermoleculair} zagen we waar de energie\"en vandaan komen. Hier brengen we beide samen voor \emph{fase-evenwichten}: wanneer smelt, kookt of mengt iets? We beginnen bij de zuivere stof, gaan dan naar mengsels en damp-vloeistofevenwicht, en eindigen bij de thermodynamische basis van scheidingsprocessen. Reacties volgen in hoofdstuk~\ref{ch:reagerend}.
+
+\subsection{Fasen en fase-evenwicht}
+\label{sec:fasen-evenwicht}
+
+Water komt voor als ijs, vloeistof of damp; koolstof als diamant of grafiet; \ce{CO2} als gas, vloeistof, vaste stof of superkritisch flu\"idum. Welke \emph{fase} stabiel is, hangt af van de strijd tussen intermoleculaire aantrekking (die de moleculen bijeenhoudt) en thermische beweging (die ze uit elkaar drijft). Een faseovergang gebeurt precies waar beide fasen dezelfde chemische potentiaal hebben.
+
+\subsection{De chemische potentiaal als functie van druk en temperatuur}
+\label{sec:mu-p-T}
+
+Voor een zuivere stof is $\mu = G_m$. Delen we $\dd G = V\,\dd p - S\,\dd T$ (vergelijking~\eqref{eq:fundG}) door $n$, dan volgt
+\begin{equation}
+\boxed{\;\dd{\mu} = V_m\,\dd{p} - S_m\,\dd{T}\;}
+\label{eq:dmu-fundamenteel}
+\end{equation}
+Bij constante druk daalt $\mu$ met de temperatuur, met helling $-S_m$. Omdat $S_m(\text{gas}) > {}$ $S_m(\text{vloeistof}) > {}$ $S_m(\text{vast})$, daalt de lijn van het gas het steilst. Daardoor wordt bij opwarmen achtereenvolgens de vaste stof, de vloeistof en het gas de fase met de laagste $\mu$ (figuur~\ref{fig:mu-T}). Het smeltpunt en het kookpunt zijn de snijpunten.
+
+\begin{figure}[htb]
+    \centering
+    \includegraphics[width=0.7\linewidth]{Figuren/mu_temperatuur}
+    \caption{Chemische potentiaal van vaste stof, vloeistof en gas van water bij \SI{1}{\bar} (schematisch op schaal, met $S_m$ = 41, 70 en \SI{189}{\joule\per\mole\per\kelvin}). De stabiele fase is telkens de laagste lijn (dik). De snijpunten zijn het smeltpunt en het kookpunt.}
+    \label{fig:mu-T}
+\end{figure}
+
+Bij constante temperatuur stijgt $\mu$ met de druk, met helling $V_m$. Voor vloeistoffen en vaste stoffen is dat effect klein, voor gassen groot. Voor een ideaal gas ($V_m = RT/p$) geeft integratie vanaf de standaarddruk $p^\circ = \SI{1}{\bar}$:
+\begin{equation}
+\mu(T,p) = \mu^\circ(T) + RT \ln\frac{p}{p^\circ}.
+\label{eq:mu-ideaalgas}
+\end{equation}
+
+\subsection{Fugaciteit: een veralgemening van de druk}
+\label{sec:fugaciteit}
+\label{sec:fugaciteitscoefficient}
+
+Bij tientallen of honderden bar is een gas niet meer ideaal. Om de eenvoudige logaritmische vorm te behouden, vervangen we de druk door een effectieve druk, de \emph{fugaciteit} $f = \phi\,p$:
+\begin{equation}
+\mu = \mu^\circ + RT \ln\frac{f}{p^\circ} = \mu^\circ + RT \ln\frac{p}{p^\circ} + RT\ln\phi .
+\end{equation}
+De \emph{fugaciteitsco\"effici\"ent} $\phi$ meet de afwijking van ideaal gedrag ($\phi = 1$ voor een ideaal gas), net zoals de compressibiliteitsfactor $Z$ in hoofdstuk~\ref{ch:energie}. In de praktijk berekent men $\phi$ met een kubische toestandsvergelijking (Soave--Redlich--Kwong, Peng--Robinson).
+
+\subsection{Activiteit: \'e\'en vorm voor elke fase}
+\label{sec:activiteit}
+
+In een ideaal gasmengsel draagt elke component bij met zijn partiële druk $p_i = y_ip$ (Dalton), zodat $\mu_i = \mu_i^\circ + RT\ln(p_i/p^\circ)$. Hetzelfde idee werkt voor elke fase.
+
+\begin{definitie}{Chemische potentiaal via de activiteit}
+Voor elke component $i$, in elke fase en bij elke samenstelling, geldt
+\begin{equation}
+\boxed{\mu_i = \mu_i^\circ + RT\ln a_i}
+\label{eq:mu-activiteit}
+\end{equation}
+met $a_i$ de \emph{activiteit}: de dimensieloze ``effectieve concentratie'' die deze vergelijking exact maakt.
+\end{definitie}
+
+Voor een vloeistofmengsel schrijft men $a_i = \gamma_i x_i$, met $\gamma_i$ de \emph{activiteitsco\"effici\"ent}:
+\begin{itemize}
+\item $\gamma_i = 1$: ideaal gedrag, $a_i = x_i$ (voor een ideaal gas $a_i = p_i/p^\circ$);
+\item $\gamma_i < 1$: de component voelt zich goed in het mengsel (sterkere aantrekking dan in zuivere toestand);
+\item $\gamma_i > 1$: de component ``ontwijkt'' het mengsel;
+\item een zuivere vloeistof of vaste stof in haar standaardtoestand heeft per afspraak $a_i = 1$.
+\end{itemize}
+Ethanol--water wijkt bijvoorbeeld zo sterk af van ideaal gedrag (waterstofbruggen) dat het een azeotroop vormt. Een kolomontwerp met $\gamma_i = 1$ zou daar volledig verkeerd uitkomen. Modellen voor $\gamma_i$ volgen in \S~\ref{sec:activiteitsmodellen}; in hoofdstuk~\ref{ch:reagerend} volstaan meestal $a_i \approx p_i/p^\circ$ en $a_i \approx 1$.
+
+\subsection{Fase-evenwicht tussen twee fasen}
+\label{sec:fase-evenwicht-voorwaarde}
+
+Voor elke component geldt in evenwicht $\mu_i^{(\alpha)} = \mu_i^{(\beta)}$: tussen vast en vloeibaar, vloeistof en damp, twee vloeistoffen of twee kristalvormen. Bijna elk fase-evenwicht in de procestechnologie is een uitwerking van deze ene voorwaarde.
+
+
+\subsection{De fasenregel van Gibbs}
+\label{sec:fasenregel}
+
+Hoeveel variabelen mag je vrij kiezen voor een systeem in evenwicht? Voor een zuivere stof die kookt, ligt de temperatuur vast zodra je de druk kiest: water kookt bij \SI{1}{atm} altijd bij \SI{100}{\celsius}. Voor een mengsel dat kookt, mag je ook nog de samenstelling kiezen. De \emph{fasenregel van Gibbs} telt dit precies:
+\begin{equation}
+\boxed{F = C - P + 2}
+\label{eq:fasenregel}
+\end{equation}
+met $F$ het aantal \emph{vrijheidsgraden} (intensieve variabelen die je vrij kunt kiezen), $C$ het aantal componenten en $P$ het aantal fasen. De regel volgt uit een eenvoudige telling: elke fase heeft $T$, $p$ en $C-1$ onafhankelijke molfracties; elke component levert per extra fase \'e\'en evenwichtsvoorwaarde $\mu_i^{(\alpha)} = \mu_i^{(\beta)}$, en ook $T$ en $p$ zijn overal gelijk.
+\begin{itemize}
+\item Zuiver water, vloeistof + damp: $F = 1 - 2 + 2 = 1$. Kies $p$, dan ligt $T$ vast (de dampdruklijn).
+\item Zuiver water op het tripelpunt: $F = 1 - 3 + 2 = 0$. Er is maar \'e\'en punt.
+\item Benzeen--tolueen, vloeistof + damp: $F = 2 - 2 + 2 = 2$. Kies $p$ en $x$, dan liggen $T$ en $y$ vast. Dat is precies wat een VLE-diagram toont.
+\end{itemize}
+
+\section{Fase-evenwicht van zuivere stoffen: Clapeyron, Antoine en het fasediagram}
+
+\subsection{De vergelijking van Clapeyron}
+\label{sec:clapeyron}
+
+Langs een evenwichtslijn blijven beide fasen in evenwicht, dus $\dd{\mu^{(\alpha)}} = \dd{\mu^{(\beta)}}$. Met $\dd{\mu} = V_m\,\dd{p} - S_m\,\dd{T}$ (vergelijking~\eqref{eq:dmu-fundamenteel}) voor elke fase en $\Delta S_{\text{trans}} = \Delta H_{\text{trans}}/T$ (hoofdstuk~\ref{ch:spontaniteit}) volgt de \emph{vergelijking van Clapeyron}:
+\begin{equation}
+\boxed{\;\frac{\dd{p}}{\dd{T}} = \frac{\Delta S_m}{\Delta V_m} = \frac{\Delta H_{\text{trans}}}{T\,\Delta V_m}\;}
+\label{eq:clapeyron}
+\end{equation}
+Ze geldt voor elke faseovergang en geeft de helling van elke lijn in het fasediagram.
+
+\begin{voorbeeld}{De smeltlijn van water}
+IJs is minder dicht dan water, dus bij smelten is $\Delta V_m \approx \SI{-1.6e-6}{\metre\cubed\per\mole}$, met $\Delta H_{\text{fus}} = \SI{6.0}{\kilo\joule\per\mole}$:
+\[
+\frac{\dd{p}}{\dd{T}} = \frac{\SI{6000}{\joule\per\mole}}{(\SI{273.15}{\kelvin})(\SI{-1.6e-6}{\metre\cubed\per\mole})} \approx \SI{-140}{\bar\per\kelvin}.
+\]
+De helling is negatief: druk verlaagt het smeltpunt, maar je hebt \SI{140}{\bar} nodig voor \SI{1}{\kelvin}. Een schaatser haalt dat nauwelijks; de gladheid van ijs komt vooral van een dunne, vloeistofachtige oppervlaktelaag.
+\end{voorbeeld}
+
+\subsection{De vergelijking van Clausius--Clapeyron}
+\label{sec:clausius-clapeyron}
+
+Voor verdamping vereenvoudigt Clapeyron sterk: het dampvolume is veel groter dan het vloeistofvolume ($\Delta V_m \approx V_m^{(g)}$) en de damp is ongeveer ideaal ($V_m^{(g)} = RT/p$). Dan is $\dd{\ln p}/\dd{T} = \Delta H_{\text{vap}}/RT^2$, en met constante $\Delta H_{\text{vap}}$:
+\begin{equation}
+\boxed{\;\ln\frac{p_2}{p_1} = -\frac{\Delta H_{\text{vap}}}{R}\left(\frac{1}{T_2} - \frac{1}{T_1}\right)\;}
+\label{eq:clausius-clapeyron-int}
+\end{equation}
+Een grafiek van $\ln p$ tegen $1/T$ is dus een rechte met helling $-\Delta H_{\text{vap}}/R$. Figuur~\ref{fig:dampdruk} toont hoe steil de dampdruk stijgt: elke \SI{20}{\kelvin} ongeveer een verdubbeling of meer.
+
+\begin{figure}[htb]
+    \centering
+    \includegraphics[width=0.7\linewidth]{Figuren/dampdruk}
+    \caption{Dampdruk van vijf vloeistoffen. Waar een curve de lijn van \SI{1}{atm} snijdt, ligt het normale kookpunt. Benzeen en ethanol kruisen elkaar: bij kamertemperatuur is benzeen vluchtiger, boven ongeveer \SI{70}{\celsius} ethanol. Berekend met Antoine-constanten (bron: NIST WebBook; Dortmund Data Bank).}
+    \label{fig:dampdruk}
+\end{figure}
+
+\begin{voorbeeld}{Dampdruk van water bij \SI{50}{\celsius}}
+Uit het kookpunt ($p_1 = \SI{1.013}{\bar}$ bij \SI{373.15}{\kelvin}) en $\Delta H_{\text{vap}} = \SI{40.7}{\kilo\joule\per\mole}$:
+\[
+\ln\frac{p_2}{\SI{1.013}{\bar}} = -\frac{40700}{8.314}\left(\frac{1}{323.15} - \frac{1}{373.15}\right) = -3.42
+\quad\Rightarrow\quad p_2 \approx \SI{36}{\milli\bar},
+\]
+dicht bij de gemeten \SI{35.6}{\milli\bar}.
+\end{voorbeeld}
+
+\subsection{De Antoine-vergelijking}
+\label{sec:antoine}
+
+Omdat $\Delta H_{\text{vap}}$ met de temperatuur verandert, gebruiken ingenieurs de empirische \emph{Antoine-vergelijking}:
+\begin{equation}
+\boxed{\;\log_{10} p^* = A - \frac{B}{T + C}\;}
+\label{eq:antoine}
+\end{equation}
+De constanten $A$, $B$, $C$ staan in elke databank (NIST WebBook, Aspen Plus) en in de tabellenset.
+
+\begin{voorbeeld}{Ethanol bij \SI{20}{\celsius}: controleer eerst de eenheden}
+NIST geeft voor ethanol $A = 5.24677$, $B = 1598.673$, $C = -46.424$, met $p$ in bar en $T$ in kelvin. Andere bronnen gebruiken mmHg en \si{\celsius}, met totaal andere getallen. Controleer daarom eerst een bekend punt: bij $T = \SI{351.4}{\kelvin}$ geeft de formule \SI{1.013}{\bar}, het kookpunt van ethanol. Klopt. Dan bij \SI{293.15}{\kelvin}:
+\[
+\log_{10}p^* = 5.24677 - \frac{1598.673}{293.15 - 46.424} = -1.233
+\quad\Rightarrow\quad p^* = \SI{58.5}{\milli\bar}
+\]
+(gemeten: \SI{59.5}{\milli\bar}).
+\end{voorbeeld}
+
+\subsection{Het fasediagram van een zuivere stof}
+\label{sec:fasediagram}
+
+De evenwichtslijnen samen vormen het \emph{fasediagram}: voor elke $(p, T)$ zie je welke fase stabiel is (figuur~\ref{fig:fasediagram}).
+
+\begin{figure}[htb]
+    \centering
+    \includegraphics[width=0.7\linewidth]{Figuren/fasediagram}
+    \caption{Fasediagram van water, met een logaritmische drukas. De dampdruklijn loopt van het tripelpunt tot het kritisch punt; de smeltlijn heeft een lichte \emph{negatieve} helling (hier overdreven getekend), zodat ijs bij hogere druk smelt. Bij \SI{1}{atm} kookt water bij \SI{100}{\celsius}.}
+    \label{fig:fasediagram}
+\end{figure}
+
+\subsubsection{Het tripelpunt}
+\label{sec:tripelpunt}
+
+In het \emph{tripelpunt} bestaan drie fasen samen. Voor water: \SI{0.01}{\celsius} en \SI{611}{\pascal}. Onder die druk sublimeert ijs rechtstreeks: daarop berust vriesdrogen (koffie, vaccins).
+
+\subsubsection{Het kritische punt}
+\label{sec:kritisch-punt}
+
+In het \emph{kritische punt} eindigt de dampdruklijn: vloeistof en damp worden ononderscheidbaar. Boven $T_c$ kan je een gas niet meer vloeibaar maken door samendrukken. Voor water: $T_c = \SI{374}{\celsius}$, $p_c = \SI{221}{\bar}$.
+
+\subsubsection{Superkritische flu\"ida}
+\label{sec:superkritisch}
+
+Boven het kritische punt heeft een \emph{superkritisch flu\"idum} de dichtheid (en het oplosvermogen) van een vloeistof, maar diffundeert het als een gas. Superkritisch $\mathrm{CO_2}$ ($T_c = \SI{31}{\celsius}$, $p_c = \SI{74}{\bar}$) decaffe\"ineert koffie en extraheert hop, zonder resten van organisch solvent.
+
+\section{Thermodynamica van mengsels en de wet van Raoult}
+
+\subsection{Thermodynamica van mengsels}
+\label{sec:thermodynamica-mengsels}
+
+Ingenieurs werken bijna altijd met mengsels. In hoofdstuk~\ref{ch:spontaniteit} (\S~\ref{sec:waarschijnlijkheid-entropie}) zagen we dat mengen spontaan is door de toename van het aantal microtoestanden. Voor een \emph{ideaal} mengsel, waarin alle interacties even sterk zijn ($\Delta H_{\text{meng}} = 0$), geldt:
+\begin{equation}
+\Delta S_{\text{meng}} = -R \sum_i n_i \ln x_i > 0,
+\qquad
+\Delta G_{\text{meng}} = RT \sum_i n_i \ln x_i < 0.
+\end{equation}
+
+\begin{voorbeeld}{Minimale arbeid om lucht te scheiden}
+Voor lucht ($x_{\mathrm{N_2}} = 0.79$, $x_{\mathrm{O_2}} = 0.21$) bij \SI{298}{\kelvin}:
+\[
+\Delta G_{\text{meng}} = RT(0.79\ln 0.79 + 0.21\ln 0.21) = \SI{-1.17}{\kilo\joule\per\mole}.
+\]
+Scheiden kost dus minstens \SI{1.17}{\kilo\joule} per mol lucht. Een cryogene luchtscheider haalt een rendement van 15 tot \SI{25}{\percent} van dat minimum.
+\end{voorbeeld}
+
+\subsubsection{Niet-ideale mengsels}
+\label{sec:niet-ideale-mengsels}
+
+Zijn de A--B-interacties zwakker dan de A--A- en B--B-interacties, dan is $\Delta H_{\text{meng}} > 0$ (hoofdstuk~\ref{ch:intermoleculair}, \S~\ref{sec:hildebrand}). In $\Delta G_{\text{meng}} = \Delta H_{\text{meng}} - T\Delta S_{\text{meng}}$ wordt het entropievoordeel dan deels of helemaal tenietgedaan. Figuur~\ref{fig:mengen-G} toont wat er gebeurt: bij een sterk endotherme menging krijgt de curve twee minima. Een mengsel tussen die minima valt spontaan uiteen in twee fasen (water en olie, \S~\ref{sec:lle}).
+
+\begin{figure}[htb]
+    \centering
+    \includegraphics[width=0.7\linewidth]{Figuren/mengen_G}
+    \caption{Gibbs-energie van mengen voor een binair mengsel met $\Delta H_{\text{meng}} = \chi RT\,x_A x_B$ (regelmatige oplossing). Voor $\chi > 2$ ontstaan twee minima: mengsels tussen de twee punten op de gemeenschappelijke raaklijn splitsen in twee vloeistoffasen.}
+    \label{fig:mengen-G}
+\end{figure}
+
+\subsection{De chemische potentiaal in een mengsel}
+\label{sec:mu-mengsel}
+
+Afleiden van $G = \sum_i n_i \mu_i^* + RT \sum_i n_i \ln x_i$ naar $n_i$ geeft de chemische potentiaal in een ideaal mengsel:
+\begin{equation}
+\boxed{\;\mu_i = \mu_i^* + RT \ln x_i\;}
+\label{eq:mu-mengsel-ideaal}
+\end{equation}
+Verdunnen verlaagt $\mu_i$: een component in een mengsel ``ontsnapt'' minder graag dan als zuivere stof.
+
+\subsection{De wet van Raoult}
+\label{sec:raoult}
+
+Stel $\mu_i$ in de vloeistof (vergelijking~\eqref{eq:mu-mengsel-ideaal}) gelijk aan $\mu_i$ in de ideale damp, en je vindt de \emph{wet van Raoult}:
+\begin{equation}
+\boxed{\;p_i = x_i\,p_i^*\;}
+\label{eq:raoult}
+\end{equation}
+De parti\"ele dampdruk is evenredig met de molfractie in de vloeistof; $p_i^*$ volgt uit Antoine. Voor een binair mengsel geeft Dalton de \emph{bubbelpuntsdruk} en de dampsamenstelling:
+\begin{equation}
+P = x_A p_A^* + x_B p_B^*, \qquad y_i = \frac{x_i p_i^*}{P}.
+\end{equation}
+
+\begin{voorbeeld}{Benzeen--tolueen bij \SI{90}{\celsius}}
+Met $x_A = 0.40$ benzeen, $p_A^* = \SI{1.35}{\bar}$ en $p_B^* = \SI{0.54}{\bar}$:
+\[
+P = 0.40 \cdot 1.35 + 0.60 \cdot 0.54 = \SI{0.864}{\bar}, \qquad y_A = \frac{0.40 \cdot 1.35}{0.864} = 0.625.
+\]
+De damp bevat \SI{62.5}{\percent} benzeen, de vloeistof maar \SI{40}{\percent}. Dat verschil is de basis van destillatie.
+\end{voorbeeld}
+
+\subsection{Relatieve vluchtigheid}
+\label{sec:relatieve-vluchtigheid}
+
+Hoe makkelijk twee componenten door destillatie te scheiden zijn, vat de \emph{relatieve vluchtigheid} samen:
+\begin{equation}
+\boxed{\;\alpha_{AB} = \frac{y_A/x_A}{y_B/x_B} = \frac{p_A^*}{p_B^*}\;}
+\end{equation}
+(de tweede gelijkheid voor ideale mengsels). Bij $\alpha \approx 1$ is destillatie praktisch onmogelijk, bij $\alpha \approx 2$ eenvoudig, en bij $\alpha \geq 5$ zeer eenvoudig. Voor benzeen--tolueen bij \SI{90}{\celsius} is $\alpha = 1.35/0.54 = 2.5$: een klassiek, goed scheidbaar mengsel.
+
+\section{Het damp-vloeistofdiagram: hefboomwet en azeotropen}
+
+\subsection{Zelf een VLE-diagram opstellen}
+\label{sec:vle-diagram}
+
+Een damp-vloeistofdiagram (VLE-diagram) toont voor een binair mengsel welke vloeistof met welke damp in evenwicht is. Voor een ideaal mengsel kun je het volledig zelf opstellen met twee ingredi\"enten: de wet van Raoult en de dampdrukken van de zuivere componenten (Antoine, \S~\ref{sec:antoine}). Er zijn drie gangbare voorstellingen.
+
+\subsubsection{Het $P$--$x$--$y$-diagram (constante temperatuur)}
+
+Kies de temperatuur, bereken $p_A^*$ en $p_B^*$, en doorloop $x_A$ van 0 tot 1:
+\begin{enumerate}
+\item bubbelpuntdruk: $P = x_A p_A^* + (1 - x_A) p_B^*$;
+\item dampsamenstelling: $y_A = x_A p_A^*/P$;
+\item zet $P$ uit tegen $x_A$ (de \emph{bubbelpuntlijn}, een rechte) en tegen $y_A$ (de \emph{dauwpuntlijn}, gekromd).
+\end{enumerate}
+Boven de bubbelpuntlijn is het mengsel volledig vloeibaar, onder de dauwpuntlijn volledig damp. Daartussen liggen vloeistof en damp naast elkaar (figuur~\ref{fig:vle-diagram}). Een horizontale lijn in dat gebied verbindt een vloeistof met de damp waarmee ze in evenwicht is: een \emph{bindlijn}.
+
+\begin{figure}[htb]
+    \centering
+    \includegraphics[width=0.75\linewidth]{Figuren/pxy_benzeen_tolueen}
+    \caption{$P$--$x$--$y$-diagram van benzeen (A) en tolueen (B) bij \SI{90}{\celsius}, berekend met de wet van Raoult en de Antoinevergelijking. De bindlijn bij $P \approx \SI{0.87}{\bar}$ verbindt vloeistof met $x_A = 0.40$ en damp met $y_A = 0.63$; het punt $z_A = 0.50$ hoort bij het voorbeeld van de hefboomwet (\S~\ref{sec:hefboomwet}).}
+    \label{fig:vle-diagram}
+\end{figure}
+
+\subsubsection{Het $T$--$x$--$y$-diagram (constante druk)}
+
+In een destillatiekolom ligt de druk vast en varieert de temperatuur. Het $T$--$x$--$y$-diagram is daarom het meest gebruikte. Het opstellen vraagt \'e\'en extra stap, omdat $p^*$ afhangt van de onbekende temperatuur:
+\begin{enumerate}
+\item kies $x_A$;
+\item zoek de temperatuur waarbij $x_A p_A^*(T) + (1 - x_A) p_B^*(T) = P$. Dat is een vergelijking in \'e\'en onbekende, op te lossen met \emph{Doelzoeken} in Excel of door een paar temperaturen te proberen;
+\item bereken $y_A = x_A p_A^*(T)/P$;
+\item herhaal voor andere $x_A$ en zet $T$ uit tegen $x_A$ en $y_A$.
+\end{enumerate}
+De bubbelpuntlijn ligt nu \emph{onder}: een vloeistof begint te koken wanneer je ze opwarmt tot op die lijn. De dauwpuntlijn ligt erboven (figuur~\ref{fig:txy}).
+
+\begin{voorbeeld}{Kookpunt van een benzeen--tolueenmengsel bij 1 atm}
+Gevraagd: de kooktemperatuur en de eerste damp van een vloeistof met $x_A = 0.40$ bij $P = \SI{1.013}{\bar}$. Antoine (\si{mmHg}, \si{\celsius}): benzeen $A = 6.90565$, $B = 1211.033$, $C = 220.790$; tolueen $A = 6.95464$, $B = 1344.800$, $C = 219.482$.
+
+Probeer \SI{95}{\celsius}: $p_A^* = \SI{1.569}{\bar}$, $p_B^* = \SI{0.636}{\bar}$, en $0.40(1.569) + 0.60(0.636) = \SI{1.009}{\bar}$: net te laag. Bij \SI{95.1}{\celsius} klopt de som. Daar is $y_A = 0.40 \times 1.575/1.013 = 0.62$.
+
+De eerste damp bevat dus 62\,\% benzeen, tegenover 40\,\% in de vloeistof. Condenseer je die damp en laat je hem opnieuw koken, dan wordt hij nog rijker. Dat is het principe van een destillatiekolom: elke schotel is een nieuwe stap tussen de bubbelpunt- en de dauwpuntlijn.
+\end{voorbeeld}
+
+\subsubsection{Het $x$--$y$-diagram}
+
+Zet je voor elk punt $y_A$ uit tegen $x_A$, dan krijg je de \emph{evenwichtslijn} van het $x$--$y$-diagram (figuur~\ref{fig:txy}, rechts). Hoe verder die lijn boven de diagonaal $y = x$ ligt, hoe gemakkelijker de scheiding. Voor een ideaal mengsel met constante relatieve vluchtigheid $\alpha$ geldt
+\begin{equation}
+y_A = \frac{\alpha\,x_A}{1 + (\alpha - 1)\,x_A}.
+\label{eq:xy-alpha}
+\end{equation}
+Dit diagram is het vertrekpunt van de grafische methode van McCabe--Thiele, waarmee je in de cursus Scheidingstechnologie het aantal schotels van een destillatiekolom bepaalt.
+
+\begin{figure}[htb]
+    \centering
+    \includegraphics[width=\linewidth]{Figuren/txy_benzeen_tolueen}
+    \caption{Links: $T$--$x$--$y$-diagram van benzeen--tolueen bij \SI{1}{atm}. Rechts: het bijbehorende $x$--$y$-diagram. Beide berekend met Raoult en Antoine; zuiver benzeen kookt bij \SI{80.1}{\celsius}, zuiver tolueen bij \SI{110.6}{\celsius}.}
+    \label{fig:txy}
+\end{figure}
+
+\subsection{De hefboomwet (lever rule)}
+\label{sec:hefboomwet}
+
+Wanneer een mengsel zich in het tweefasengebied bevindt, geldt een massabalans die de verhouding van vloeistof en damp vastlegt. Beschouw een totaal aantal mol $n_{\text{tot}}$ met globale molfractie $z_A$, dat splitst in een vloeistoffase ($n_L$, molfractie $x_A$) en een dampfase ($n_V$, molfractie $y_A$). De massabalans voor component $A$ luidt:
+\[
+n_{\text{tot}} z_A = n_L x_A + n_V y_A.
+\]
+Met $n_{\text{tot}} = n_L + n_V$ volgt na herschikking de \emph{hefboomwet}:
+\begin{equation}
+\boxed{\;\frac{n_L}{n_V} = \frac{y_A - z_A}{z_A - x_A}\;}
+\label{eq:hefboomwet}
+\end{equation}
+De verhouding van vloeistof- en damphasen wordt dus bepaald door de afstand van het globale punt tot de bubbelpunt- en dauwpuntcurve, analoog aan een hefboom rond een steunpunt.
+
+\begin{voorbeeld}{Toepassing van de hefboomwet}
+Voor het benzeen--tolueenmengsel bij \SI{90}{\celsius} en $P = \SI{0.864}{\bar}$ geldt $x_A = 0.40$ en $y_A = 0.625$ (uit het eerdere voorbeeld). Een globale samenstelling $z_A = 0.50$ geeft:
+\[
+\frac{n_L}{n_V} = \frac{0.625 - 0.50}{0.50 - 0.40} = \frac{0.125}{0.10} = 1.25.
+\]
+Van elke mol mengsel bevindt zich dus $n_L = 0.56$ mol in de vloeistoffase en $n_V = 0.44$ mol in de dampfase. Deze eenvoudige berekening vormt het vertrekpunt van het ontwerp van een destillatiekolom.
+\end{voorbeeld}
+
+\subsection{Azeotropen}
+\label{sec:azeotropen}
+
+Re\"ele mengsels wijken af van Raoult. Is de afwijking groot genoeg, dan krijgt de $P$--$x$-curve een maximum of minimum. Daar zijn vloeistof en damp even samengesteld: een \emph{azeotroop} (figuur~\ref{fig:azeotroop}). Destillatie raakt daar niet voorbij.
+
+\begin{figure}[htb]
+    \centering
+    \includegraphics[width=\linewidth]{Figuren/azeotroop}
+    \caption{$P$--$x$--$y$-diagrammen bij constante temperatuur voor een mengsel met positieve (links) en negatieve (rechts) afwijking van Raoult (Margules, $A = \pm 1.4$). In het extremum raken bubbelpunt- en dauwpuntlijn elkaar: de azeotroop. De stippellijn is de wet van Raoult.}
+    \label{fig:azeotroop}
+\end{figure}
+
+\begin{itemize}
+\item \textbf{Positieve afwijking} (A--B-interacties zwakker): dampdruk boven Raoult, dus een \emph{minimaal kokende} azeotroop. Ethanol--water kookt bij \SI{78.2}{\celsius} en $x_{\text{eth}} = 0.894$ (\SI{95.6}{\percent} in massa), net onder zuiver ethanol (\SI{78.4}{\celsius}). Daarom haal je met gewone destillatie geen zuiverdere ethanol.
+\item \textbf{Negatieve afwijking} (A--B-interacties sterker): dampdruk onder Raoult, dus een \emph{maximaal kokende} azeotroop. Aceton--chloroform kookt bij \SI{64.5}{\celsius}, boven beide zuivere stoffen, door een waterstofbrug tussen \ce{C=O} en \ce{Cl3C-H} (hoofdstuk~\ref{ch:intermoleculair}, \S~\ref{sec:waterstofbruggen}). Zoutzuur--water kookt constant bij \SI{110}{\celsius} en \SI{20}{\percent} HCl.
+\end{itemize}
+
+\section{Re\"ele mengsels: activiteit en activiteitsco\"effici\"entmodellen}
+
+\subsection{Re\"ele mengsels en activiteit}
+\label{sec:activiteit-mengsel}
+
+Voor re\"ele mengsels vervangen we de molfractie door de activiteit (\S~\ref{sec:activiteit}), met de \emph{activiteitsco\"effici\"ent} $\gamma_i$ als correctiefactor:
+\begin{equation}
+\mu_i = \mu_i^* + RT \ln a_i, \qquad
+\boxed{\;a_i = \gamma_i\,x_i\;}
+\label{eq:activiteit-mengsel}
+\end{equation}
+Raoult wordt dan $p_i = \gamma_i x_i p_i^*$ (gemodificeerde Raoult). Bij $\gamma_i > 1$ ontsnapt de component makkelijker dan ideaal (positieve afwijking), bij $\gamma_i < 1$ wordt hij beter vastgehouden (negatieve afwijking). Voor de zuivere stof ($x_i \to 1$) gaat $\gamma_i$ altijd naar 1.
+
+\subsubsection{De wet van Henry}
+\label{sec:henry}
+
+Een sterk verdunde component is volledig omringd door oplosmiddel. Zijn ``ontsnappingsneiging'' hangt dan af van de interactie met dat oplosmiddel, niet met zijn eigen soort, en $\gamma_i$ wordt constant ($\gamma_i^\infty$). Dat geeft de \emph{wet van Henry}:
+\begin{equation}
+\boxed{\;p_i = x_i\,H_i\;}
+\label{eq:henry}
+\end{equation}
+met $H_i = \gamma_i^\infty p_i^*$ een eigenschap van het paar opgeloste stof--oplosmiddel. In dezelfde oplossing volgt het oplosmiddel dus Raoult en de opgeloste stof Henry (figuur~\ref{fig:raoult-henry}). Henry beschrijft vooral de oplosbaarheid van gassen ($\mathrm{O_2}$, $\mathrm{CO_2}$, $\mathrm{N_2}$) in water.
+
+\begin{figure}[htb]
+    \centering
+    \includegraphics[width=0.7\linewidth]{Figuren/raoult_henry}
+    \caption{Parti\"ele dampdruk van een component met positieve afwijking van Raoult. Bij hoge molfractie (bijna zuiver) volgt de curve de wet van Raoult; in sterke verdunning volgt ze de wet van Henry, met een andere helling $H_i$. Daartussen is een activiteitsco\"effici\"entmodel nodig.}
+    \label{fig:raoult-henry}
+\end{figure}
+
+\begin{voorbeeld}{Waarom een fles spuitwater bruist}
+Voor $\mathrm{CO_2}$ in water bij \SI{25}{\celsius} is $H \approx \SI{1640}{\bar}$. Onder \SI{3}{\bar} $\mathrm{CO_2}$ in de fles is $x_{\mathrm{CO_2}} = 3/1640 = 1.8\times10^{-3}$. Na openen is $p_{\mathrm{CO_2}} \approx \SI{4e-4}{\bar}$ en zakt het evenwicht naar $2.4\times10^{-7}$: \num{7500} keer minder. Het overtollige gas komt vrij als bellen.
+\end{voorbeeld}
+
+\paragraph{Let op de eenheden.}
+Tabellen geven vaak de oplosbaarheid $k_\mathrm{H} = c_i/p_i$ in \si{\mole\per\litre\per\bar}. Voor verdunde waterige oplossingen (\SI{55.5}{\mole} water per liter) is $H_i\,(\si{\bar}) \approx 55.5/k_\mathrm{H}$. Een verwisseling geeft al snel een factor $10^4$ fout.
+
+\paragraph{Temperatuur.}
+Gassen lossen bijna altijd \emph{slechter} op bij hogere temperatuur: oplossen is exotherm (Le Chatelier). Zoals bij Clausius--Clapeyron is $\ln k_\mathrm{H}$ ongeveer lineair in $1/T$.
+
+\begin{toepassing}{Zuurstof in water: van vissenkom tot stoomketel}
+Voor zuurstof in water bij \SI{25}{\celsius} is $k_\mathrm{H} = \SI{1.3e-3}{\mole\per\litre\per\bar}$. Met \SI{0.21}{\bar} zuurstof in lucht geeft dat $c_{\ce{O2}} = \SI{2.7e-4}{\mole\per\litre} \approx \SI{8.7}{\milli\gram\per\litre}$. Bij \SI{5}{\celsius} is dat ongeveer \SI{13}{\milli\gram\per\litre}, bij \SI{35}{\celsius} nog \SI{7.3}{\milli\gram\per\litre}. Vissen hebben minstens \SIrange{4}{5}{\milli\gram\per\litre} nodig: in een warme zomernacht wordt het kritiek, en waterzuiveringen blazen daarom lucht in.
+
+Een stoomketel wil net \emph{geen} zuurstof, omdat die het staal corrodeert (hoofdstuk~\ref{ch:elektrochemie}). In een \emph{ontgasser} wordt het voedingswater met stoom tot het kookpunt verwarmd; de stoom voert de vrijgekomen zuurstof af tot onder \SI{10}{\micro\gram\per\litre}.
+\end{toepassing}
+
+\subsection{Modellen voor activiteitsco\"effici\"enten}
+\label{sec:activiteitsmodellen}
+
+Om $\gamma_i$ te berekenen gebruikt men modellen met enkele parameters, gefit op metingen. Het eenvoudigste is \emph{Margules met \'e\'en parameter}:
+\begin{equation}
+\ln \gamma_A = A\, x_B^2, \qquad \ln \gamma_B = A\, x_A^2.
+\end{equation}
+$A > 0$ geeft positieve en $A < 0$ negatieve afwijking; bij oneindige verdunning is $\gamma^\infty = e^A$ (figuur~\ref{fig:margules}). Voor aceton--chloroform bij \SI{35}{\celsius} is $A = -0.84$, zodat bij $x = 0.5$: $\gamma = e^{-0.21} = 0.81$.
+
+\begin{figure}[htb]
+    \centering
+    \includegraphics[width=0.7\linewidth]{Figuren/margules}
+    \caption{Activiteitsco\"effici\"enten volgens Margules (\'e\'en parameter). Elke component nadert $\gamma = 1$ als hij bijna zuiver is, en wijkt het sterkst af bij oneindige verdunning. Deze $\gamma$'s leveren de azeotropen van figuur~\ref{fig:azeotroop}.}
+    \label{fig:margules}
+\end{figure}
+
+Re\"ele mengsels zijn vaak asymmetrisch. Daarvoor bestaan modellen met twee of drie parameters (tabel~\ref{tab:gamma-modellen}). Je hoeft hun formules niet te kennen: processimulators zoals Aspen Plus bevatten ze, samen met parameters uit databanken. Belangrijk is wel te weten wat elk model kan.
+
+\begin{table}[htb]
+\centering
+\small
+\begin{tabular}{lcl}
+\toprule
+Model & Parameters & Geschikt voor \\
+\midrule
+Margules (1 of 2) & 1--2 & snelle schatting, onderwijs \\
+Van Laar & 2 & eenvoudige niet-ideale mengsels \\
+Wilson & 2 & volledig mengbare mengsels; \emph{geen} LLE \\
+NRTL & 3 & algemeen: VLE \'en LLE \\
+UNIQUAC & 2 & zoals NRTL, houdt rekening met molecuulgrootte \\
+\bottomrule
+\end{tabular}
+\caption{Activiteitsco\"effici\"entmodellen voor vloeistofmengsels. In de procesindustrie zijn Wilson en NRTL het meest gebruikt.}
+\label{tab:gamma-modellen}
+\end{table}
+
+\section{Vloeistof-vloeistof- en vast-vloeistofevenwicht}
+
+\subsection{Vloeistof-vloeistofevenwicht (LLE)}
+\label{sec:lle}
+
+Is $\Delta H_{\text{meng}}$ sterk positief (zeer verschillende Hildebrand-parameters, hoofdstuk~\ref{ch:intermoleculair}), dan krijgt $\Delta G_{\text{meng}}$ twee minima en splitst het mengsel in twee vloeistoffasen (figuur~\ref{fig:mengen-G}): water--olie, water--fenol, polymeer--oplosmiddel. Dat \emph{vloeistof-vloeistofevenwicht} is de basis van extractie, nuttig voor componenten die moeilijk te destilleren zijn.
+
+\subsubsection{De Nernst-verdelingswet}
+\label{sec:nernst}
+
+Een component die verdeeld raakt over twee onmengbare fasen heeft in beide dezelfde $\mu$. In verdunde oplossing geeft dat een constante verhouding, de \emph{verdelingswet van Nernst}:
+\begin{equation}
+\boxed{\;K_D = \frac{c_i^{(\alpha)}}{c_i^{(\beta)}}\;}
+\label{eq:nernst-verdeling}
+\end{equation}
+
+\begin{voorbeeld}{Extractie van jodium}
+Jodium verdeelt zich tussen $\mathrm{CCl_4}$ en water met $K_D \approx 86$. Extraheer je \SI{1}{\litre} waterige oplossing (\SI{0.1}{\mole\per\litre}) met \SI{0.5}{\litre} $\mathrm{CCl_4}$, dan blijft in het water
+\[
+c_{\text{water}} = 0.1 \cdot \frac{V_w}{V_w + K_D V_o} = 0.1 \cdot \frac{1}{1 + 86 \cdot 0.5} = \SI{0.0023}{\mole\per\litre}.
+\]
+E\'en stap verwijdert dus \SI{97.7}{\percent} van het jodium.
+\end{voorbeeld}
+
+\subsubsection{Ternaire diagrammen}
+\label{sec:ternair}
+
+Bij vloeistof-vloeistofextractie zijn er minstens drie componenten: de \emph{drager} (bv.\ water), de \emph{opgeloste stof} die je wilt winnen (bv.\ aceton) en het \emph{extractiemiddel} (bv.\ methylisobutylketon, MIBK). Hun evenwicht stel je voor in een \emph{ternair diagram}: een gelijkzijdige driehoek (figuur~\ref{fig:ternair}).
+\begin{itemize}
+\item Elke hoek is een zuivere component; elke zijde een binair mengsel.
+\item Een punt binnen de driehoek is een mengsel van alle drie. De massafractie van een component lees je af als de afstand tot de zijde tegenover zijn hoek: op die zijde is ze 0, in de hoek 1. De drie fracties tellen altijd op tot 1.
+\item De \emph{binodale curve} begrenst het gebied waarin het mengsel in twee vloeistoffasen uiteenvalt. Binnen dat gebied verbinden \emph{bindlijnen} de twee fasen die met elkaar in evenwicht zijn: het \emph{raffinaat} (waterrijk, links) en het \emph{extract} (MIBK-rijk, rechts).
+\item Waar de bindlijnen krimpen tot een punt, worden beide fasen identiek: het \emph{plooipunt}.
+\end{itemize}
+
+Het belangrijkste rekeninstrument is opnieuw de hefboomwet. Meng je twee stromen F en S, dan ligt het mengpunt M op de rechte FS, en de verhouding van de hoeveelheden is omgekeerd evenredig met de afstanden: $m_\mathrm{F}/m_\mathrm{S} = \overline{\mathrm{MS}}/\overline{\mathrm{MF}}$. Valt M in het tweefasengebied, dan splitst het mengsel langs de bindlijn door M in raffinaat R en extract E.
+
+\begin{figure}[htb]
+    \centering
+    \includegraphics[width=0.72\linewidth]{Figuren/ternair}
+    \caption{Ternair diagram water--aceton--MIBK bij \SI{25}{\celsius} (massafracties, benaderende waarden). Binnen de binodale curve vormen zich twee vloeistoffasen, verbonden door bindlijnen. Het voorbeeld: voeding F (30\,\% aceton in water) wordt gemengd met evenveel zuiver MIBK (S) tot M, dat splitst in raffinaat R en extract E.}
+    \label{fig:ternair}
+\end{figure}
+
+\begin{voorbeeld}{Aceton uit water extraheren met MIBK}
+\SI{100}{\kilo\gram} water met \SI{30}{\percent} aceton wordt gemengd met \SI{100}{\kilo\gram} zuiver MIBK.
+
+\textbf{Mengpunt.} Het mengsel van \SI{200}{\kilo\gram} bevat 30 kg aceton, 70 kg water en 100 kg MIBK: M = (15\,\% aceton, 35\,\% water, 50\,\% MIBK). Dat ligt in het midden van de rechte FS, en binnen de binodale curve.
+
+\textbf{Bindlijn.} De bindlijn door M (figuur~\ref{fig:ternair}) geeft het raffinaat R = (13\,\% aceton, 84\,\% water, 3\,\% MIBK) en het extract E = (16\,\% aceton, 4\,\% water, 80\,\% MIBK).
+
+\textbf{Hefboomwet.} Met een acetonbalans: $200 \times 0.15 = 0.130\,m_\mathrm{R} + 0.163\,m_\mathrm{E}$ en $m_\mathrm{R} + m_\mathrm{E} = 200$, dus $m_\mathrm{E} = \SI{121}{\kilo\gram}$ en $m_\mathrm{R} = \SI{79}{\kilo\gram}$.
+
+Het extract bevat $121 \times 0.163 = \SI{19.7}{\kilo\gram}$ aceton: twee derde van de aceton is in \'e\'en stap overgegaan naar het MIBK. Het raffinaat bevat nog \SI{10}{\kilo\gram} aceton. Met een tweede extractiestap op het raffinaat, of een tegenstroomkolom, haal je bijna alles. Hoeveel stappen nodig zijn, leer je in de cursus Scheidingstechnologie.
+\end{voorbeeld}
+
+\subsection{Vast-vloeistofevenwicht (SLE)}
+\label{sec:sle}
+
+Het evenwicht tussen een vaste stof en een vloeistof speelt een centrale rol bij kristallisatie, legeringen en zuiveringsprocessen. Net als bij VLE wordt het SLE bepaald door de gelijkheid van de chemische potentialen, maar de rol van beide fasen is gewijzigd.
+
+\subsubsection{Eutectische diagrammen}
+\label{sec:eutecticum}
+
+Voor een binair systeem $A$--$B$ met beperkte vaste-mengbaarheid vertoont het fasediagram een \emph{eutecticum}. Het \emph{eutectisch punt} is de combinatie van samenstelling en temperatuur waarbij vloeistof, vaste stof $A$ en vaste stof $B$ (of twee vaste oplossingen) gelijktijdig co\"existeren. Bij afkoelen van een vloeistof met eutectische samenstelling stollen beide componenten simultaan bij een vaste temperatuur, analoog aan een zuivere stof.
+
+Voor mengsels met een andere samenstelling begint de stolling bij een hogere temperatuur, waarbij eerst de ene component als vaste fase uitkristalliseert. De resterende vloeistof verandert in samenstelling langs de \emph{liquidus}-curve naarmate de temperatuur daalt, tot het eutectisch punt wordt bereikt.
+
+\begin{figure}[htb]
+    \centering
+    \includegraphics[width=0.7\linewidth]{Figuren/eutecticum}
+    \caption{Vereenvoudigd eutectisch diagram van lood--tin (de beperkte vaste oplosbaarheid aan beide kanten is weggelaten). De liquiduslijnen dalen vanuit de smeltpunten van lood (\SI{327}{\celsius}) en tin (\SI{232}{\celsius}) tot het eutecticum bij \num{61.9}~massaprocent tin en \SI{183}{\celsius}.}
+    \label{fig:eutecticum}
+\end{figure}
+
+Typische voorbeelden:
+\begin{itemize}
+\item Lood--tin (Pb--Sn) met eutecticum bij \num{61.9}~massaprocent tin ($x_{\text{Sn}} = 0.74$) en $T = \SI{183}{\celsius}$: de basis van klassiek soldeertin. Omdat lood giftig is, gebruikt men vandaag tin--zilver--koperlegeringen die rond \SI{217}{\celsius} smelten.
+\item Koper--zilver (Cu--Ag) met eutecticum bij \num{71.9}~massaprocent zilver en $T = \SI{779}{\celsius}$ (zilversoldeer).
+\item Natriumchloride--water ($\mathrm{NaCl}$--$\mathrm{H_2O}$) met eutecticum bij \SI{-21}{\celsius}, gebruikt als koudemiddel.
+\end{itemize}
+
+\subsubsection{Vriespuntsverlaging}
+\label{sec:vriespuntsverlaging}
+
+Voor een verdunde oplossing kan de verlaging van het vriespunt van het oplosmiddel direct uit de chemische potentiaal worden afgeleid. Voor een ideale verdunde oplossing geldt:
+\begin{equation}
+\Delta T_f = K_f \cdot m,
+\end{equation}
+waarin $K_f$ de cryoscopische constante (voor water $K_f = \SI{1.86}{\kelvin\kilogram\per\mole}$) en $m$ de molaliteit van de opgeloste stof is. Deze colligatieve eigenschap behoort, samen met dampdrukverlaging, kookpuntsverhoging en osmotische druk, tot de vier eigenschappen die hierna worden samengevat.
+
+\subsection{Colligatieve eigenschappen}
+\label{sec:colligatief}
+
+De aanwezigheid van een opgeloste component be\"invloedt het fase-evenwicht van het oplosmiddel op vier verwante manieren. Deze \emph{colligatieve eigenschappen} zijn allen een gevolg van de daling van de chemische potentiaal van het oplosmiddel door menging (vergelijking~\eqref{eq:mu-mengsel-ideaal}): zij hangen daardoor enkel af van het \emph{aantal} opgeloste deeltjes, niet van hun chemische aard.
+
+\begin{enumerate}
+\item \textbf{Dampdrukverlaging} (Raoult): $p = x_{\text{oplm}}\,p^*_{\text{oplm}}$.
+\item \textbf{Kookpuntsverhoging}: $\Delta T_b = K_b \cdot m$ (voor water: $K_b = \SI{0.512}{\kelvin\kilogram\per\mole}$).
+\item \textbf{Vriespuntsverlaging}: $\Delta T_f = -K_f \cdot m$ (\S~\ref{sec:vriespuntsverlaging}).
+\item \textbf{Osmotische druk}: $\Pi = c R T$ (vergelijking van Van 't Hoff).
+\end{enumerate}
+
+\begin{voorbeeld}{Osmotische druk van een fysiologische zoutoplossing}
+Een fysiologische zoutoplossing bevat \SI{9}{\gram\per\litre} NaCl. Met $M_{\mathrm{NaCl}} = \SI{58.4}{\gram\per\mole}$ volgt $c \approx 2 \cdot \SI{0.154}{\mole\per\litre} = \SI{0.308}{\mole\per\litre}$ (factor 2 wegens dissociatie in $\mathrm{Na^+}$ en $\mathrm{Cl^-}$). Bij \SI{310}{\kelvin} (lichaamstemperatuur) bedraagt de osmotische druk:
+\[
+\Pi = (\SI{308}{\mole\per\metre\cubed})(\SI{8.314}{\joule\per\mole\per\kelvin})(\SI{310}{\kelvin}) \approx \SI{7.9e5}{\pascal} = \SI{7.9}{\bar}.
+\]
+Vandaar dat bloedcellen in zuiver water zwellen en barsten (hemolyse).
+\end{voorbeeld}
+
+\section{Scheidingsprocessen: een thermodynamisch perspectief}
+\label{sec:scheidingsprocessen}
+
+De voorbije secties hebben aangetoond dat damp-vloeistofevenwicht, vloeistof-vloeistofevenwicht en vast-vloeistofevenwicht allen voortvloeien uit dezelfde thermodynamische voorwaarde: de gelijkheid van chemische potentialen tussen fasen. Voor de ingenieur vormt dit de theoretische basis van vrijwel alle scheidingsprocessen --- en het sluit rechtstreeks aan bij de industri\"ele toepassingen die reeds in hoofdstuk~\ref{ch:intermoleculair} werden opgesomd.
+
+\begin{itemize}
+\item \textbf{Destillatie} berust op het verschil in samenstelling tussen vloeistof en damp bij VLE.
+\item \textbf{Vloeistof-vloeistofextractie} berust op de verdeling van een component tussen twee onmengbare vloeistoffasen (Nernst, \S~\ref{sec:nernst}).
+\item \textbf{Kristallisatie} berust op SLE en het uitkristalliseren van een component bij afkoeling.
+\item \textbf{Absorptie} en \textbf{desorptie} berusten op de oplosbaarheid van gassen in vloeistoffen (Henry, \S~\ref{sec:henry}).
+\item \textbf{Droging} berust op de evenwichtsdampdruk boven een vaste stof of vloeistof (Clausius--Clapeyron, Antoine).
+\item \textbf{Omgekeerde osmose} berust op het overwinnen van de osmotische druk door uitwendige arbeid.
+\end{itemize}
+
+In alle gevallen geldt: de thermodynamica bepaalt de maximale haalbare scheiding. De procestechnologie bepaalt hoe dicht een werkelijk proces deze grens kan benaderen. Deze voorbeelden zullen in een vervolgcursus Scheidingstechnologie uitgebreid aan bod komen.
+
+\section{Samenvatting en reflectie}
+
+\begin{samenvatting}{Fase-evenwicht in niet-reagerende systemen}
+\begin{itemize}
+\item Evenwichtsvoorwaarde: voor elke component is de chemische potentiaal gelijk in alle fasen. De fasenregel $F = C - P + 2$ telt de vrije variabelen.
+\item Zuivere stof: Clapeyron $\dd p/\dd T = \Delta H/(T\Delta V)$; voor verdampen Clausius--Clapeyron en in de praktijk Antoine. Het $p$--$T$-fasediagram toont tripelpunt en kritisch punt.
+\item Ideale mengsels: wet van Raoult $p_i = x_i p_i^*$. Bubbelpunt $P = \sum x_i p_i^*$, dampsamenstelling $y_i = x_i p_i^*/P$, relatieve vluchtigheid $\alpha = p_A^*/p_B^*$.
+\item VLE-diagrammen ($P$--$x$--$y$, $T$--$x$--$y$, $x$--$y$) stel je zelf op met Raoult en Antoine. De hefboomwet geeft de verhouding vloeistof/damp.
+\item Re\"ele mengsels: $a_i = \gamma_i x_i$; positieve en negatieve afwijkingen kunnen leiden tot azeotropen.
+\item Verdunde opgeloste stoffen en gassen: wet van Henry $p_i = x_i H_i$. Let op de eenheden; gassen lossen slechter op bij hogere temperatuur.
+\item Vloeistof-vloeistofevenwicht: verdelingswet van Nernst; ternaire diagrammen met binodale curve, bindlijnen en hefboomwet.
+\item Vast-vloeistof: eutectische diagrammen en colligatieve eigenschappen (vriespuntsdaling, kookpuntsverhoging, osmotische druk).
+\end{itemize}
+\end{samenvatting}
+
+\begin{reflectie}{Fase-evenwicht in niet-reagerende systemen}
+\begin{enumerate}
+\item Waarom kookt water in de bergen bij een lagere temperatuur, en waarom duurt het daar langer om een ei te koken?
+\item Waarom is de bubbelpuntlijn in een $P$--$x$--$y$-diagram van een ideaal mengsel een rechte, en de dauwpuntlijn niet?
+\item Wat gebeurt er met de samenstelling van de vloeistof die achterblijft in een ketel waarin je een benzeen--tolueenmengsel laat koken?
+\item Waarom kun je door gewone destillatie geen ethanol zuiverder dan 95.6\,\% maken?
+\item Waarom geldt voor het oplosmiddel de wet van Raoult en voor de opgeloste stof de wet van Henry, in dezelfde oplossing?
+\item Waarom bruist een fles spuitwater meer als ze warm is?
+\item Hoe lees je in een ternair diagram af hoeveel aceton er in het extract zit, en waarom moet het mengpunt binnen de binodale curve liggen om te kunnen extraheren?
+\end{enumerate}
+\end{reflectie}
+
+Fase-evenwicht en chemisch evenwicht berusten op hetzelfde criterium: de Gibbs-energie is minimaal, of anders gezegd, de chemische potentialen zijn in evenwicht. In hoofdstuk~\ref{ch:reagerend} passen we dit criterium toe op systemen waarin de componenten ook met elkaar reageren.
+
+
+
+\newpage
+\section{Oefeningen}
+
+\input{Oefeningen_H5}

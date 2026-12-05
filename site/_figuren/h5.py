@@ -1,7 +1,7 @@
 """Figuren hoofdstuk 5 – Niet-reagerend evenwicht (fasediagrammen)."""
 import numpy as np
 
-from huisstijl import K, figuur, kader, label, pijl  # noqa: F401
+from huisstijl import K, achter, figuur, kader, label, pijl, schema  # noqa: F401
 
 # Antoine (log10 p/mmHg, T in °C), NIST/Yaws, geldig ca. 0-150 °C
 _ANTOINE = {"benzeen": (6.90565, 1211.033, 220.790), "tolueen": (6.95464, 1344.800, 219.482)}
@@ -113,7 +113,7 @@ def txy_benzeen_tolueen():
     ax2.plot(x, y, color=K.accent, lw=2.4)
     ax2.plot([0, 1], [0, 1], color=K.zacht, lw=1, ls=(0, (3, 3)))
     label(ax2, 0.55, 0.42, "diagonaal $y = x$", K.zacht, fontsize=10)
-    label(ax2, 0.12, 0.62, "evenwichtslijn", K.accent, fontsize=11)
+    label(ax2, 0.08, 0.72, "evenwichtslijn", K.accent, fontsize=11)
     ax2.set_xlim(0, 1)
     ax2.set_ylim(0, 1)
     ax2.set_aspect("equal")
@@ -374,4 +374,312 @@ def margules():
     ax.set_ylim(0, 4.3)
     ax.set_xlabel("molfractie $x_A$")
     ax.set_ylabel("activiteitscoëfficiënt $\\gamma$")
+    return kader(fig)
+
+
+# =================================================================== bio-ethanol (nieuwe H3)
+# Van Laar voor ethanol (1) - water (2), ln-vorm, gefit op VLE bij 1 atm (Gmehling/DECHEMA-orde)
+_VL12, _VL21 = 1.6798, 0.9227
+_ANT_EW = {"ethanol": _ANTOINE_MEER["ethanol"], "water": _ANTOINE_MEER["water"]}
+
+
+def _p_ew(stof, T):
+    A, B, C = _ANT_EW[stof]
+    return 10 ** (A - B / (T + C)) * 1.01325 / 760  # bar, T in °C
+
+
+def _gamma_ew(x):
+    x = np.asarray(x, dtype=float)
+    x2 = 1 - x
+    n = _VL12 * x + _VL21 * x2
+    return np.exp(_VL12 * (_VL21 * x2 / n) ** 2), np.exp(_VL21 * (_VL12 * x / n) ** 2)
+
+
+def _T_ew(x, P=1.01325, ideaal=False):
+    lo, hi = 50.0, 110.0
+    for _ in range(60):
+        T = (lo + hi) / 2
+        g1, g2 = (1.0, 1.0) if ideaal else _gamma_ew(x)
+        if x * g1 * _p_ew("ethanol", T) + (1 - x) * g2 * _p_ew("water", T) > P:
+            hi = T
+        else:
+            lo = T
+    return T
+
+
+def bioethanol_schema():
+    """Vereenvoudigde bio-ethanolfabriek: gisting, biercolonne, rectificatie, drogen."""
+    import matplotlib.pyplot as plt
+    fig, ax = figuur(9.6, 4.4)
+    schema(fig, ax)
+
+    def blok(x, y, w, h, tekst, k, fs=10.5):
+        ax.add_patch(plt.Rectangle((x, y), w, h, fc=K.achtergrond, ec=k, lw=1.8, zorder=2))
+        label(ax, x + w / 2, y + h / 2, tekst, k, ha="center", va="center", fontsize=fs, zorder=3)
+
+    def kolom(x, y, w, h, tekst, k):
+        ax.add_patch(plt.Rectangle((x, y), w, h, fc=K.achtergrond, ec=k, lw=1.8, zorder=2))
+        for yy in np.linspace(y + 0.3, y + h - 0.3, 6):
+            ax.plot([x + 0.08, x + w - 0.08], [yy, yy], color=k, lw=0.8, zorder=3)
+        label(ax, x + w / 2, y + h + 0.12, tekst, k, ha="center", va="bottom", fontsize=10.5)
+
+    blok(0.0, 0.9, 1.7, 1.5, "gisting\n32 °C\nsuiker → ethanol\n+ CO$_2$", K.groen, fs=10)
+    kolom(2.6, 0.4, 0.8, 2.6, "biercolonne", K.blauw)
+    kolom(4.6, 0.4, 0.8, 2.6, "rectificatie", K.paars)
+    blok(6.6, 1.15, 1.3, 1.0, "drogen", K.oker)
+    k = K.zacht
+    # gisting -> biercolonne (beslag)
+    ax.plot([1.7, 2.6], [1.65, 1.65], color=k, lw=2)
+    pijl(ax, (2.3, 1.65), (2.55, 1.65), k, lw=2)
+    label(ax, 2.15, 1.75, "beslag\n10 vol%", K.tekst, ha="center", va="bottom", fontsize=9.5)
+    # CO2-afgas
+    pijl(ax, (0.85, 2.4), (0.85, 3.25), K.groen, lw=2)
+    label(ax, 0.95, 3.05, "CO$_2$ + wat\nethanoldamp", K.groen, va="center", fontsize=9.5)
+    # biercolonne top -> rectificatie
+    ax.plot([3.4, 4.6], [2.6, 2.6], color=k, lw=2)
+    pijl(ax, (4.3, 2.6), (4.55, 2.6), k, lw=2)
+    label(ax, 4.0, 2.7, "damp\n≈ 50 vol%", K.tekst, ha="center", va="bottom", fontsize=9.5)
+    # spoeling
+    pijl(ax, (3.0, 0.4), (3.0, -0.1), k, lw=2)
+    label(ax, 3.1, -0.05, "spoeling (water,\ngist, vezels)", K.zacht, va="center", fontsize=9.5)
+    # rectificatie top -> drogen
+    ax.plot([5.4, 6.6], [1.65, 1.65], color=k, lw=2)
+    pijl(ax, (6.3, 1.65), (6.55, 1.65), k, lw=2)
+    label(ax, 6.0, 1.75, "95.6 m%\n(azeotroop)", K.paars, ha="center", va="bottom", fontsize=9.5)
+    pijl(ax, (5.0, 0.4), (5.0, -0.1), k, lw=2)
+    label(ax, 5.1, -0.05, "water", K.zacht, va="center", fontsize=9.5)
+    # product
+    pijl(ax, (7.9, 1.65), (8.6, 1.65), K.oker, lw=2.6)
+    label(ax, 8.65, 1.65, "≥ 99.7 m%\nnaar E10", K.oker, va="center", fontsize=10)
+    ax.set_xlim(-0.2, 9.6)
+    ax.set_ylim(-0.4, 3.6)
+    return kader(fig)
+
+
+def ethanol_tank():
+    """Ethanol in de dampruimte van een tank bij 1 atm, met explosiegrenzen."""
+    fig, ax = figuur(6.4, 4.4)
+    T = np.linspace(-10, 40, 300)
+    vol = _p_ew("ethanol", T) / 1.01325 * 100
+    ax.axhspan(3.3, 19, color=K.vlak_rood, lw=0)
+    ax.axhline(3.3, color=K.rood, lw=1, ls=(0, (4, 3)))
+    label(ax, -9, 3.6, "onderste explosiegrens 3.3 vol%", K.rood, fontsize=10, va="bottom")
+    label(ax, -9, 12.5, "explosief mengsel met lucht\n(3.3 tot 19 vol%)", K.rood, fontsize=10.5)
+    ax.plot(T, vol, color=K.groen, lw=2.6)
+    label(ax, 26, 11.5, "verzadigde\nethanoldamp", K.groen, fontsize=10.5, ha="right")
+    Tf = 10.9
+    ax.plot(Tf, 3.3, "o", color=K.tekst, ms=7, zorder=5)
+    label(ax, Tf + 1, 2.4, "11 °C", K.tekst, fontsize=10.5, va="top")
+    ax.plot(20, _p_ew("ethanol", 20) / 1.01325 * 100, "o", color=K.groen, ms=7, zorder=5)
+    label(ax, 19, 6.3, "20 °C: 5.8 vol%", K.groen, fontsize=10.5, ha="right")
+    ax.set_xlim(-10, 40)
+    ax.set_ylim(0, 16)
+    ax.set_xlabel("temperatuur in de tank (°C)")
+    ax.set_ylabel("ethanol in de dampruimte (vol%)")
+    return kader(fig)
+
+
+def clausius_clapeyron():
+    """ln p* tegen 1/T voor water en ethanol: bijna rechte lijnen met helling -ΔH_vap/R."""
+    fig, ax = figuur(6.4, 4.4)
+    Tc = np.linspace(0, 120, 200)
+    inv = 1000 / (Tc + 273.15)
+    for stof, k in [("ethanol", K.groen), ("water", K.blauw)]:
+        ax.plot(inv, np.log(_p_ew(stof, Tc)), color=k, lw=2.6)
+    label(ax, 2.62, np.log(_p_ew("ethanol", 108)) + 0.15, "ethanol", K.groen, fontsize=11.5)
+    label(ax, 2.56, 0.05, "water", K.blauw, fontsize=11.5, va="top")
+    ax.axhline(np.log(1.01325), color=K.zacht, lw=0.9, ls=":")
+    label(ax, 3.62, np.log(1.01325) + 0.1, "1 atm", K.zacht, fontsize=10)
+    # helling aanduiden bij water
+    x1, x2 = 2.8, 3.2
+    y1, y2 = np.log(_p_ew("water", 1000 / x1 - 273.15)), np.log(_p_ew("water", 1000 / x2 - 273.15))
+    ax.plot([x1, x2, x2], [y1, y1, y2], color=K.blauw, lw=1, ls=(0, (3, 2)))
+    label(ax, x2 + 0.03, -1.05, r"helling $= -\Delta H_\mathrm{vap}/R$", K.blauw, fontsize=10.5,
+          va="center")
+    sec = ax.secondary_xaxis("top", functions=(lambda u: 1000 / np.maximum(u, 1e-6) - 273.15,
+                                               lambda t: 1000 / (np.asarray(t) + 273.15)))
+    sec.set_xticks([0, 20, 40, 60, 80, 100, 120])
+    sec.set_xlabel("temperatuur (°C)")
+    ax.set_xlim(2.52, 3.68)
+    ax.set_xlabel(r"$1000/T$ (K$^{-1}$)")
+    ax.set_ylabel(r"$\ln(p^*/\mathrm{bar})$")
+    return kader(fig)
+
+
+def raoult_lijnen():
+    """Partiële drukken en totale druk volgens Raoult, benzeen-tolueen bij 90 °C."""
+    fig, ax = figuur(6.4, 4.4)
+    pA, pB = _psat("benzeen", 90.0), _psat("tolueen", 90.0)
+    x = np.linspace(0, 1, 50)
+    ax.plot(x, x * pA + (1 - x) * pB, color=K.tekst, lw=2.6, label="totale druk $P = p_\\mathrm{benzeen} + p_\\mathrm{tolueen}$")
+    ax.plot(x, x * pA, color=K.rood, lw=2.2, label=r"$p_\mathrm{benzeen} = x\,p^*_\mathrm{benzeen}$")
+    ax.plot(x, (1 - x) * pB, color=K.blauw, lw=2.2, label=r"$p_\mathrm{tolueen} = (1-x)\,p^*_\mathrm{tolueen}$")
+    ax.legend(loc="upper left", fontsize=10)
+    xa = 0.40
+    for v, k in [(xa * pA, K.rood), ((1 - xa) * pB, K.blauw), (xa * pA + (1 - xa) * pB, K.tekst)]:
+        ax.plot(xa, v, "o", color=k, ms=6, zorder=5)
+    ax.axvline(xa, color=K.zacht, lw=0.8, ls=":")
+    label(ax, xa + 0.01, 0.02, "$x$ = 0.40", K.zacht, fontsize=10)
+    ax.set_xlim(0, 1)
+    ax.set_ylim(0, 1.75)
+    ax.set_xlabel("molfractie benzeen in de vloeistof $x$")
+    ax.set_ylabel("druk (bar)")
+    ax.set_title("benzeen–tolueen bij 90 °C", fontsize=12)
+    return kader(fig)
+
+
+def ethanol_water_reeel():
+    """(a) partiële druk ethanol bij 32 °C: werkelijk, Raoult, Henry. (b) γ volgens Van Laar."""
+    fig, (ax, ax2) = figuur(9.6, 4.2, ncols=2)
+    T = 32.0
+    x = np.linspace(0, 1, 300)
+    g1, g2 = _gamma_ew(x)
+    pe = _p_ew("ethanol", T)
+    ax.plot(x, x * g1 * pe * 1000, color=K.groen, lw=2.6, label="werkelijk (Van Laar)")
+    ax.plot(x, x * pe * 1000, color=K.zacht, lw=1.6, ls=(0, (5, 3)), label=r"Raoult: $x\,p^*$")
+    xs = np.linspace(0, 0.25, 50)
+    ax.plot(xs, xs * np.exp(_VL12) * pe * 1000, color=K.rood, lw=1.6, ls=(0, (5, 3)),
+            label=r"Henry: $x\,H$")
+    ax.axvline(0.033, color=K.oker, lw=1, ls=":")
+    label(ax, 0.045, 125, "beslag\n$x$ = 0.033", K.oker, fontsize=10, va="top")
+    ax.legend(loc="lower right", fontsize=9.5)
+    ax.set_xlim(0, 1)
+    ax.set_ylim(0, 130)
+    ax.set_xlabel("molfractie ethanol $x$")
+    ax.set_ylabel("partiële druk ethanol (mbar)")
+    ax.set_title("(a) ethanol boven water, 32 °C", fontsize=12)
+    ax2.plot(x, g1, color=K.groen, lw=2.4)
+    ax2.plot(x, g2, color=K.blauw, lw=2.4)
+    ax2.axhline(1, color=K.zacht, lw=1)
+    label(ax2, 0.12, 3.6, r"$\gamma_\mathrm{ethanol}$", K.groen, fontsize=12)
+    label(ax2, 0.70, 2.25, r"$\gamma_\mathrm{water}$", K.blauw, fontsize=12)
+    label(ax2, 0.98, 0.85, "ideaal", K.zacht, ha="right", fontsize=10, va="top")
+    ax2.set_xlim(0, 1)
+    ax2.set_ylim(0, 5.6)
+    ax2.set_xlabel("molfractie ethanol $x$")
+    ax2.set_ylabel(r"activiteitscoëfficiënt $\gamma$")
+    ax2.set_title("(b) Van Laar", fontsize=12)
+    return kader(fig)
+
+
+def txy_ethanol_water():
+    """T-x-y en x-y van ethanol-water bij 1 atm (Van Laar + Antoine), met Raoult ter vergelijking."""
+    fig, (ax, ax2) = figuur(9.6, 4.6, ncols=2)
+    x = np.linspace(0, 1, 201)
+    T = np.array([_T_ew(xi) for xi in x])
+    g1, _ = _gamma_ew(x)
+    y = x * g1 * _p_ew("ethanol", T) / 1.01325
+    Ti = np.array([_T_ew(xi, ideaal=True) for xi in x])
+    yi = x * _p_ew("ethanol", Ti) / 1.01325
+    ax.fill_between(np.r_[x, y[::-1]], np.r_[T, T[::-1]], color=K.vlak_rood, lw=0)
+    ax.plot(x, Ti, color=K.zacht, lw=1.1, ls=(0, (4, 3)))
+    ax.plot(yi, Ti, color=K.zacht, lw=1.1, ls=(0, (4, 3)))
+    ax.plot(x, T, color=K.blauw, lw=2.4, label="bubbelpuntlijn")
+    ax.plot(y, T, color=K.rood, lw=2.4, label="dauwpuntlijn")
+    ia = int(np.argmin(abs(x - 0.90)))
+    ax.plot(x[ia], T[ia], "o", color=K.tekst, ms=7, zorder=5)
+    label(ax, 0.97, 84.0, "azeotroop\n$x$ ≈ 0.90, 78.2 °C", K.tekst, ha="right", va="bottom", fontsize=10)
+    pijl(ax, (0.92, 83.8), (x[ia], T[ia] + 0.5), K.tekst, lw=1.1)
+    xb = 0.033
+    Tb = _T_ew(xb)
+    yb = xb * _gamma_ew(xb)[0] * _p_ew("ethanol", Tb) / 1.01325
+    ax.plot([xb, yb], [Tb, Tb], color=K.oker, lw=1.6)
+    ax.plot([xb, yb], [Tb, Tb], "o", color=K.oker, ms=6, zorder=5)
+    label(ax, 0.30, 97.0, f"beslag: kookt bij {Tb:.0f} °C,\neerste damp $y$ = {yb:.2f}", K.oker,
+          fontsize=9.5, va="bottom")
+    label(ax, 0.72, 88, "damp", K.tekst, fontsize=11)
+    label(ax, 0.06, 80.5, "vloeistof", K.tekst, fontsize=11)
+    ax.plot([], [], color=K.zacht, lw=1.1, ls=(0, (4, 3)), label="Raoult (ideaal)")
+    ax.legend(loc="upper right", fontsize=9.5)
+    ax.set_xlim(0, 1)
+    ax.set_ylim(76, 101)
+    ax.set_xlabel("molfractie ethanol $x$, $y$")
+    ax.set_ylabel("temperatuur (°C)")
+    ax.set_title("(a) $T$–$x$–$y$ bij 1 atm", fontsize=12)
+    ax2.plot(x, y, color=K.accent, lw=2.4)
+    ax2.plot(x, yi, color=K.zacht, lw=1.1, ls=(0, (4, 3)))
+    ax2.plot([0, 1], [0, 1], color=K.zacht, lw=1)
+    ax2.plot(x[ia], x[ia], "o", color=K.tekst, ms=6, zorder=5)
+    label(ax2, x[ia] - 0.03, x[ia] + 0.02, "azeotroop", K.tekst, ha="right", fontsize=10)
+    label(ax2, 0.08, 0.72, "evenwichtslijn", K.accent, fontsize=11)
+    label(ax2, 0.55, 0.45, "diagonaal $y = x$", K.zacht, fontsize=10)
+    ax2.set_xlim(0, 1)
+    ax2.set_ylim(0, 1)
+    ax2.set_aspect("equal")
+    ax2.set_xlabel("$x$ ethanol (vloeistof)")
+    ax2.set_ylabel("$y$ ethanol (damp)")
+    ax2.set_title("(b) $x$–$y$-diagram", fontsize=12)
+    return kader(fig)
+
+
+def colligatief_mu():
+    """μ(T) van zuiver oplosmiddel en van de oplossing: lager vriespunt, hoger kookpunt."""
+    fig, ax = figuur(6.6, 4.6)
+    T = np.linspace(-1, 11, 300)          # schematische temperatuuras
+    Tm, Tb = 3.0, 8.0
+    Ss, Sl, Sg = 0.25, 0.6, 1.6
+    mu_s = -Ss * (T - Tm)
+    mu_l = -Sl * (T - Tm)
+    mu_g = -Sl * (Tb - Tm) - Sg * (T - Tb)
+    d = 0.55                               # daling door de opgeloste stof: RT ln x
+    ax.plot(T, mu_s, color=K.blauw, lw=2.2)
+    ax.plot(T, mu_g, color=K.rood, lw=2.2)
+    ax.plot(T, mu_l, color=K.accent, lw=1.6, ls=(0, (5, 3)))
+    ax.plot(T, mu_l - d, color=K.accent, lw=2.6)
+    label(ax, -0.8, 0.45, "vaste stof", K.blauw, fontsize=11, va="top")
+    label(ax, 9.3, -6.4, "damp", K.rood, fontsize=11)
+    label(ax, 9.4, -Sl * (9.4 - Tm) - d - 0.25, "oplossing", K.accent, fontsize=11, rotation=np.degrees(np.arctan(-Sl)), rotation_mode="anchor", transform_rotates_text=True, va="top")
+    label(ax, 9.4, -Sl * (9.4 - Tm) + 0.15, "zuiver", K.accent, fontsize=10, rotation=np.degrees(np.arctan(-Sl)), rotation_mode="anchor", transform_rotates_text=True, va="bottom")
+    pijl(ax, (5.5, -Sl * (5.5 - Tm)), (5.5, -Sl * (5.5 - Tm) - d), K.accent, lw=1.4)
+    label(ax, 5.4, -2.3, r"$RT\ln x_\mathrm{opl}$", K.accent, fontsize=10.5, ha="right", va="top")
+    Tm2 = Tm - d / (Sl - Ss)
+    Tb2 = Tb + d / (Sg - Sl)
+    for Tx, k in [(Tm, K.zacht), (Tb, K.zacht)]:
+        ax.axvline(Tx, color=k, lw=0.8, ls=":")
+    for Tx in (Tm2, Tb2):
+        ax.axvline(Tx, color=K.accent, lw=0.8, ls=":")
+    ax.annotate("", xy=(Tm2, -7.6), xytext=(Tm, -7.6),
+                arrowprops=dict(arrowstyle="-|>", color=K.blauw, lw=1.6, shrinkA=0, shrinkB=0))
+    label(ax, (Tm + Tm2) / 2, -7.4, r"$\Delta T_f$", K.blauw, ha="center", va="bottom", fontsize=11)
+    ax.annotate("", xy=(Tb2, -7.6), xytext=(Tb, -7.6),
+                arrowprops=dict(arrowstyle="-|>", color=K.rood, lw=1.6, shrinkA=0, shrinkB=0))
+    label(ax, (Tb + Tb2) / 2, -7.4, r"$\Delta T_b$", K.rood, ha="center", va="bottom", fontsize=11)
+    label(ax, Tm, 2.3, "vriespunt", K.zacht, ha="center", fontsize=10)
+    label(ax, Tb, 2.3, "kookpunt", K.zacht, ha="center", fontsize=10)
+    ax.set_xlim(-1, 11)
+    ax.set_ylim(-8.2, 3.0)
+    ax.set_xticks([])
+    ax.set_yticks([])
+    ax.set_xlabel("temperatuur $T$")
+    ax.set_ylabel(r"chemische potentiaal van het oplosmiddel $\mu$")
+    return kader(fig)
+
+
+def osmose_schema():
+    """Osmose: zuiver water en een oplossing gescheiden door een semipermeabel membraan."""
+    import matplotlib.pyplot as plt
+    fig, ax = figuur(6.6, 4.2)
+    schema(fig, ax)
+    ax.add_patch(plt.Rectangle((0, 0), 2.0, 2.0, fc=K.vlak_blauw, ec="none", zorder=1))
+    ax.add_patch(plt.Rectangle((2.0, 0), 2.0, 3.0, fc=K.vlak_oker, ec="none", zorder=1))
+    ax.plot([0, 0, 4, 4], [3.6, 0, 0, 3.6], color=K.tekst, lw=2, zorder=3)
+    ax.plot([2, 2], [0, 3.6], color=K.paars, lw=2.4, ls=(0, (2, 1.5)), zorder=3)
+    ax.plot([0, 2], [2.0, 2.0], color=K.blauw, lw=1.6, zorder=2)
+    ax.plot([2, 4], [3.0, 3.0], color=K.oker, lw=1.6, zorder=2)
+    rng = np.random.default_rng(3)
+    for _ in range(14):
+        ax.plot(rng.uniform(2.15, 3.85), rng.uniform(0.15, 2.85), "o", color=K.oker, ms=5, zorder=4)
+    label(ax, 1.0, 1.0, "zuiver\nwater", K.blauw, ha="center", va="center", fontsize=11)
+    label(ax, 3.0, 1.2, "oplossing", K.oker, ha="center", va="center", fontsize=11,
+          bbox=achter(fc=K.vlak_oker))
+    label(ax, 2.0, 3.75, "membraan: water wel,\nopgeloste stof niet", K.paars, ha="center", va="bottom",
+          fontsize=10)
+    pijl(ax, (1.45, 0.45), (2.55, 0.45), K.blauw, lw=2.2)
+    label(ax, 1.4, 0.45, "water", K.blauw, ha="right", va="center", fontsize=10)
+    ax.annotate("", xy=(4.35, 3.0), xytext=(4.35, 2.0),
+                arrowprops=dict(arrowstyle="<|-|>", color=K.tekst, lw=1.4, shrinkA=0, shrinkB=0))
+    ax.plot([4.0, 4.5], [2.0, 2.0], color=K.zacht, lw=0.8, ls=":")
+    label(ax, 4.45, 2.5, r"$\Pi = \rho g h$", K.tekst, va="center", fontsize=11.5)
+    ax.set_xlim(-0.3, 5.6)
+    ax.set_ylim(-0.3, 4.5)
     return kader(fig)

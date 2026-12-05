@@ -23,3 +23,7 @@ Nieuwe volgorde (4/12/2026): Energie - Spontaniteit - Niet-reagerend evenwicht -
 - Grensvlakken_geschrapt_2026-12-04.tex en Oefeningen_H8_Grensvlakken_geschrapt_2026-12-04.tex: het geschrapte hoofdstuk Grensvlakken (adsorptie komt in Inleiding tot procestechnologie, heterogene katalyse in Kinetica).
 - Energie_2026-12-04_voor_nieuwe_volgorde.tex: H1 voor de toevoeging van de Maxwell-Boltzmannverdeling.
 - Spontaniteit_2026-12-04_voor_nieuwe_volgorde.tex: H3 voor het inkorten van 'kwanta verdelen' en 'temperatuur uit het tellen' (nu zonder kwantumhoofdstuk ervoor).
+
+Niet-reagerend evenwicht (H3 in de nieuwe volgorde):
+- Niet-reagerend_2026-12-05_voor_herwerking.tex: versie van 5/12 voor de herwerking rond de bio-ethanolfabriek.
+- Onderwerpen_Niet-reagerend.md: lijst van alle onderwerpen uit die versie en waar ze in de nieuwe tekst staan.
