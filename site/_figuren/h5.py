@@ -713,3 +713,91 @@ def mu_druk():
     ax.set_xlabel("druk $p$ (constante temperatuur)")
     ax.set_ylabel(r"chemische potentiaal $\mu$")
     return kader(fig)
+
+
+def fasediagram_schema():
+    """p-T-fasediagram van CO2 op lineaire assen: zones, drie lijnen, tripelpunt, kritisch punt, Clapeyron-helling."""
+    fig, ax = figuur(6.6, 4.8)
+    Tt, pt = 216.6, 5.18       # tripelpunt CO2 (K, bar)
+    Tc, pc = 304.1, 73.8       # kritisch punt
+    K0 = 273.15
+    b = np.log(pc / pt) / (1 / Tt - 1 / Tc)          # Clausius-Clapeyron door beide punten
+    T = np.linspace(Tt, Tc, 200)
+    pv = pt * np.exp(-b * (1 / T - 1 / Tt))
+    Ts = np.linspace(170, Tt, 100)
+    ps = pt * np.exp(-26100 / 8.314 * (1 / Ts - 1 / Tt))  # sublimatie, dH_sub = 26.1 kJ/mol
+    pm = np.linspace(pt, 100, 50)
+    Tm = Tt + (pm - pt) / 50.0                          # smeltlijn: ongeveer 50 bar/K
+    ax.fill_between([Tc - K0, 60], pc, 100, color=K.vlak_rood, lw=0)
+    ax.plot([Tc - K0] * 2, [pc, 100], color=K.rood, lw=0.9, ls=(0, (3, 3)))
+    ax.plot([Tc - K0, 60], [pc, pc], color=K.rood, lw=0.9, ls=(0, (3, 3)))
+    ax.plot(T - K0, pv, color=K.blauw, lw=2.6)
+    ax.plot(Ts - K0, ps, color=K.paars, lw=2.6)
+    ax.plot(Tm - K0, pm, color=K.accent, lw=2.6)
+    ax.plot(Tt - K0, pt, "o", color=K.tekst, ms=8, zorder=5)
+    ax.plot(Tc - K0, pc, "o", color=K.rood, ms=8, zorder=5)
+    label(ax, -53, 0.9, "tripelpunt: −56.6 °C, 5.2 bar", K.tekst, fontsize=10)
+    label(ax, Tc - K0 - 2, pc + 2, "kritisch punt\n31 °C, 73.8 bar", K.rood, fontsize=10, ha="right",
+          va="bottom")
+    label(ax, -92, 55, "vast", K.tekst, fontsize=13)
+    label(ax, -35, 70, "vloeistof", K.tekst, fontsize=13)
+    label(ax, 5, 12, "gas", K.tekst, fontsize=13)
+    label(ax, 46, 88, "superkritisch\nfluïdum", K.rood, fontsize=10.5, ha="center", va="center")
+    label(ax, -52.5, 95, "smeltlijn", K.accent, fontsize=10.5, va="top")
+    label(ax, -99.5, 4.0, "sublimatielijn", K.paars, fontsize=9.5)
+    label(ax, 2, 25, "dampdruklijn", K.blauw, fontsize=10.5)
+    ax.plot(-78.5, 1.013, "o", color=K.paars, ms=5, zorder=5)
+    pijl(ax, (-70, 25), (-77.4, 2.2), K.paars, lw=1.1)
+    label(ax, -71, 25.5, "droog ijs:\n−78.5 °C bij 1 atm", K.paars, fontsize=9.5, va="bottom", ha="center")
+    # Clapeyron: raaklijn in een punt van de dampdruklijn
+    T0 = 263.15
+    p0 = pt * np.exp(-b * (1 / T0 - 1 / Tt))
+    s = p0 * b / T0 ** 2
+    dT = 10
+    ax.plot([T0 - K0, T0 - K0 + dT, T0 - K0 + dT], [p0, p0, p0 + s * dT], color=K.tekst, lw=1.1, ls=(0, (3, 2)))
+    ax.plot([T0 - K0 - 22, T0 - K0 + dT + 8], [p0 - 22 * s, p0 + (dT + 8) * s], color=K.tekst, lw=1.3, zorder=4)
+    label(ax, T0 - K0 + dT / 2, p0 - 1, "d$T$", K.tekst, fontsize=10.5, ha="center", va="top")
+    label(ax, T0 - K0 + dT + 1, p0 + s * dT / 2, "d$p$", K.tekst, fontsize=10.5, va="center")
+    label(ax, -25, 44, "raaklijn: helling d$p$/d$T$\n(Clapeyron)", K.tekst, fontsize=10, ha="center")
+    ax.set_xlim(-100, 60)
+    ax.set_ylim(0, 100)
+    ax.set_xlabel("temperatuur (°C)")
+    ax.set_ylabel("druk (bar)")
+    return kader(fig)
+
+
+def trapjes_ethanol_water():
+    """x-y-diagram ethanol-water met evenwichtstrappen bij totale reflux: trappen krimpen naar de azeotroop."""
+    fig, ax = figuur(6.4, 6.0)
+    x = np.linspace(0, 1, 401)
+    T = np.array([_T_ew(xi) for xi in x])
+    y = x * _gamma_ew(x)[0] * _p_ew("ethanol", T) / 1.01325
+    ax.plot(x, y, color=K.accent, lw=2.4)
+    ax.plot([0, 1], [0, 1], color=K.zacht, lw=1)
+
+    def y_van(xi):
+        Ti = _T_ew(xi)
+        return float(xi * _gamma_ew(xi)[0] * _p_ew("ethanol", Ti) / 1.01325)
+
+    xi = 0.033
+    for n in range(1, 13):
+        yi = y_van(xi)
+        ax.plot([xi, xi, yi], [xi, yi, yi], color=K.oker, lw=1.4)
+        if n <= 4:
+            label(ax, xi + 0.01, (xi + yi) / 2, f"{n}", K.oker, fontsize=10.5, va="center")
+        xi = yi
+    ax.plot(0.033, 0.033, "o", color=K.oker, ms=6, zorder=5)
+    label(ax, 0.05, 0.02, "beslag", K.oker, fontsize=10.5)
+    xa = 0.894
+    ax.plot(xa, xa, "o", color=K.tekst, ms=7, zorder=5)
+    label(ax, xa - 0.02, xa + 0.04, "azeotroop", K.tekst, fontsize=10.5, ha="right")
+    label(ax, 0.40, 0.06, "elke trap = één evenwichtsstap\n(schotel): eerst verdampen,\ndan condenseren",
+          K.oker, fontsize=10)
+    label(ax, 0.62, 0.50, "diagonaal $y = x$", K.zacht, fontsize=10)
+    label(ax, 0.06, 0.66, "evenwichtslijn", K.accent, fontsize=11)
+    ax.set_xlim(0, 1)
+    ax.set_ylim(0, 1)
+    ax.set_aspect("equal")
+    ax.set_xlabel("$x$ ethanol (vloeistof)")
+    ax.set_ylabel("$y$ ethanol (damp)")
+    return kader(fig)
