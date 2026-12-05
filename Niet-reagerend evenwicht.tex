@@ -131,7 +131,7 @@ Hoeveel grootheden mag je dan nog vrij kiezen? Voor zuiver water dat kookt, ligt
 \end{equation}
 met $F$ het aantal \emph{vrijheidsgraden}: de intensieve grootheden die je vrij kan kiezen zonder dat er een fase verdwijnt of bijkomt.
 \begin{itemize}
-\item Zuiver water, vloeistof en damp: $F = 1 - 2 + 2 = 1$. Kies de druk, dan ligt de temperatuur vast: dat is de dampdruklijn.
+\item Zuiver water, vloeistof en damp: $F = 1 - 2 + 2 = 1$. Kies de druk, dan ligt de temperatuur vast: dat is de dampdruklijn (figuur~\ref{fig:fasediagram-schema}).
 \item Zuiver water op het tripelpunt, waar ijs, water en damp samen bestaan: $F = 1 - 3 + 2 = 0$. Dat kan maar bij \'e\'en temperatuur en \'e\'en druk.
 \item Ethanol en water, vloeistof en damp: $F = 2 - 2 + 2 = 2$. Kies de druk en de samenstelling van de vloeistof, dan liggen de temperatuur en de samenstelling van de damp vast. Dat is precies wat een damp-vloeistofdiagram toont (\S\ref{sec:vle-diagram}).
 \end{itemize}
@@ -148,7 +148,16 @@ De fabriek slaat haar ethanol op in tanks van enkele duizenden kubieke meter. Bo
 \subsection{De vergelijking van Clapeyron}
 \label{sec:clapeyron}
 
-Een vloeistof in een gesloten vat verdampt tot de damp een welbepaalde druk bereikt: de \emph{dampdruk} $p^*$. Dan zijn vloeistof en damp in evenwicht. Verhoog je de temperatuur, dan stijgt de dampdruk. Hoe snel, volgt rechtstreeks uit vergelijking~\eqref{eq:dmu-fundamenteel}, in vier stappen.
+Een vloeistof in een gesloten vat verdampt tot de damp een welbepaalde druk bereikt: de \emph{dampdruk} $p^*$. Dan zijn vloeistof en damp in evenwicht. Verhoog je de temperatuur, dan stijgt de dampdruk. Zet je voor elke temperatuur de dampdruk uit in een diagram van druk tegen temperatuur, dan krijg je een lijn: de \emph{dampdruklijn} (figuur~\ref{fig:fasediagram-schema}). Boven die lijn is de druk te hoog om te verdampen en is de vloeistof stabiel, eronder het gas. Op dezelfde manier scheidt de \emph{smeltlijn} de vaste stof van de vloeistof, en de \emph{sublimatielijn} de vaste stof van het gas. Samen vormen ze het \emph{fasediagram}. Elk vlak is een zone waarin \'e\'en fase stabiel is; elke lijn is een reeks toestanden waarin twee fasen naast elkaar bestaan.
+
+\begin{figure}[htb]
+    \centering
+    \includegraphics[width=0.75\linewidth]{Figuren/fasediagram_schema}
+    \caption{Fasediagram van \ce{CO2}, op lineaire assen. De drie evenwichtslijnen scheiden de zones van vaste stof, vloeistof en gas, en komen samen in het tripelpunt. De dampdruklijn houdt op in het kritische punt; daarboven ligt het superkritische gebied. De raaklijn toont de helling $\dd p/\dd T$ die de vergelijking van Clapeyron geeft. Omdat het tripelpunt boven \SI{1}{atm} ligt, sublimeert droog ijs bij gewone druk zonder te smelten.}
+    \label{fig:fasediagram-schema}
+\end{figure}
+
+Hoe steil loopt zo'n lijn? Dat volgt rechtstreeks uit vergelijking~\eqref{eq:dmu-fundamenteel}, in vier stappen.
 \begin{enumerate}
 \item \emph{Op de lijn zijn de potentialen gelijk.} Langs de dampdruklijn zijn vloeistof ($\alpha$) en damp ($\beta$) in evenwicht: $\mu^{(\alpha)}(T,p) = \mu^{(\beta)}(T,p)$, in elk punt van de lijn.
 \item \emph{Dus ook hun veranderingen.} Schuif een klein stukje langs de lijn, met $\dd T$ en de bijbehorende $\dd p$. Opdat beide fasen in evenwicht blijven, moeten hun potentialen evenveel veranderen: $\dd\mu^{(\alpha)} = \dd\mu^{(\beta)}$.
@@ -262,7 +271,7 @@ Die temperatuur heeft een naam: het \emph{vlampunt}, de laagste temperatuur waar
 \subsection{Het fasediagram van een zuivere stof}
 \label{sec:fasediagram}
 
-Zet je de evenwichtslijnen voor smelten, verdampen en sublimeren samen in \'e\'en diagram van druk tegen temperatuur, dan krijg je het \emph{fasediagram} (figuur~\ref{fig:fasediagram}). In elk vlak is \'e\'en fase stabiel ($F = 2$: je kiest $T$ en $p$ vrij). Op elke lijn bestaan twee fasen naast elkaar ($F = 1$). De helling van elke lijn volgt uit Clapeyron: de dampdruklijn stijgt exponentieel, de smeltlijn is bijna verticaal, en voor water licht naar links gekanteld.
+We keren terug naar het fasediagram van figuur~\ref{fig:fasediagram-schema}, nu met de fasenregel en de vergelijking van Clapeyron in de hand. In elk vlak is \'e\'en fase stabiel ($F = 2$: je kiest $T$ en $p$ vrij). Op elke lijn bestaan twee fasen naast elkaar ($F = 1$). De helling van elke lijn volgt uit Clapeyron: de dampdruklijn stijgt exponentieel, de smeltlijn is bijna verticaal. Bij \ce{CO2} helt de smeltlijn naar rechts, omdat de vaste stof dichter is dan de vloeistof; bij water helt ze naar links (figuur~\ref{fig:fasediagram}). Op een logaritmische drukas zie je ook het gebied bij lage druk, waar water sublimeert.
 
 \begin{figure}[htb]
     \centering
@@ -599,7 +608,7 @@ Breng je een mengsel met globale samenstelling $z_A$ in het tweefasengebied, bij
 \boxed{\;\frac{n_L}{n_V} = \frac{y_A - z_A}{z_A - x_A}\;}
 \label{eq:hefboomwet}
 \end{equation}
-Dit is de \emph{hefboomwet}. Op de bindlijn is $y_A - z_A$ de afstand van het globale punt tot de damp, en $z_A - x_A$ de afstand tot de vloeistof. Zoals bij een wip in evenwicht hangt het grootste gewicht het dichtst bij het steunpunt: ligt $z_A$ dicht bij de vloeistof, dan is er veel vloeistof.
+Dit is de \emph{hefboomwet}. Op de bindlijn (figuur~\ref{fig:vle-diagram}) is $y_A - z_A$ de afstand van het globale punt tot de damp, en $z_A - x_A$ de afstand tot de vloeistof. Zoals bij een wip in evenwicht hangt het grootste gewicht het dichtst bij het steunpunt: ligt $z_A$ dicht bij de vloeistof, dan is er veel vloeistof.
 
 \begin{voorbeeld}{Een flash van benzeen en tolueen}
 Een mengsel met $z_A = 0.50$ wordt bij \SI{90}{\celsius} en \SI{0.868}{\bar} in evenwicht gebracht. Uit het voorbeeld van Raoult is dan $x_A = 0.40$ en $y_A = 0.627$ (figuur~\ref{fig:vle-diagram}):
@@ -647,14 +656,22 @@ Azeotropen komen voor in twee soorten (figuur~\ref{fig:azeotroop}).
 \]
 of \SI{46}{\percent} ethanol: \'e\'en verdamping verrijkt van 8 tot \SI{46}{\percent} in massa. Met Raoult had je maar $y = 0.07$ gevonden. Het hydrofobe effect, dat het verlies met het \ce{CO2} vergrootte, maakt de eerste destillatiestap net heel doeltreffend.
 
-\emph{Stap 2: de rectificatie.} Elke volgende schotel herhaalt die stap: de damp van de ene schotel condenseert op de volgende en verdampt opnieuw. In het $x$--$y$-diagram is elke schotel een trapje tussen de evenwichtslijn en de diagonaal. Bij lage $x$ zijn de trapjes groot, maar boven $x = 0.6$ kruipt de evenwichtslijn steeds dichter tegen de diagonaal, en worden de trapjes steeds kleiner. In de azeotroop, bij $x = 0.894$, is $y = x$: de damp heeft dezelfde samenstelling als de vloeistof, en een extra schotel verandert niets meer. In massa is dat
+\emph{Stap 2: de rectificatie.} Elke volgende schotel herhaalt die stap: de damp van de ene schotel condenseert op de volgende en verdampt opnieuw. In het $x$--$y$-diagram is elke schotel een trapje tussen de evenwichtslijn en de diagonaal (figuur~\ref{fig:trapjes}). Bij lage $x$ zijn de trapjes groot, maar boven $x = 0.6$ kruipt de evenwichtslijn steeds dichter tegen de diagonaal, en worden de trapjes steeds kleiner. In de azeotroop, bij $x = 0.894$, is $y = x$: de damp heeft dezelfde samenstelling als de vloeistof, en een extra schotel verandert niets meer. In massa is dat
 \[
 \frac{0.894 \times 46.07}{0.894 \times 46.07 + 0.106 \times 18.02} = 0.956 = \SI{95.6}{\percent}.
 \]
 Dat is een thermodynamische grens, geen technische: ook een oneindig hoge kolom komt er niet voorbij.
 
+
 \emph{Stap 3: hoe dan verder?} Het laatste water haalt men eruit met een stap die niet op damp-vloeistofevenwicht berust. In moderne fabrieken is dat een \emph{moleculaire zeef}: een zeoliet met pori\"en van \SI{0.3}{\nano\metre}, waarin de kleine watermoleculen wel binnendringen en de grotere ethanolmoleculen niet. Een andere oplossing is een hulpstof toevoegen, zoals cyclohexaan, die met het water een nieuw azeotroop vormt dat in twee vloeistoflagen uiteenvalt (\S\ref{sec:lle}).
 \end{casusuitgewerkt}
+
+\begin{figure}[htb]
+    \centering
+    \includegraphics[width=0.65\linewidth]{Figuren/trapjes_ethanol_water}
+    \caption{Evenwichtstrappen voor ethanol--water bij \SI{1}{atm}, vertrekkend van het beslag, zonder producten af te tappen (totale reflux). Elke trap is \'e\'en schotel: verticaal van vloeistof naar de damp in evenwicht, horizontaal naar de vloeistof die ontstaat als die damp condenseert. De eerste trappen zijn groot; naar de azeotroop toe worden ze steeds kleiner en bereiken die nooit.}
+    \label{fig:trapjes}
+\end{figure}
 
 \begin{toepassing}{Jenever en whisky: twee keer distilleren}
 Een stokerij werkt zonder kolom, met een eenvoudige ketel (een \emph{alambiek}). Wat uit de ketel komt, is de damp van \'e\'en verdamping: uit een gegist beslag met \SI{8}{\percent} alcohol krijg je een destillaat van ongeveer \SI{25}{\percent}. Daarom distilleert men twee keer: de tweede keer vertrekt men van dat rijkere destillaat, en komt men op ongeveer \SI{70}{\percent}. Bovendien verandert de samenstelling tijdens het stoken: de vluchtigste stoffen komen eerst. De stoker vangt daarom de eerste fractie (de \emph{voorloop}, met onder meer methanol en aceetaldehyde) en de laatste (de \emph{naloop}, met zwaardere alcoholen) apart op, en houdt enkel het \emph{hart} bij.
