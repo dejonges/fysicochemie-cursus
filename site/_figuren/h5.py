@@ -683,3 +683,33 @@ def osmose_schema():
     ax.set_xlim(-0.3, 5.6)
     ax.set_ylim(-0.3, 4.5)
     return kader(fig)
+
+
+def mu_druk():
+    """μ(p) bij constante T: vaste stof en vloeistof lineair (helling V_m), gas gekromd (RT ln p)."""
+    fig, ax = figuur(6.4, 4.4)
+    p = np.linspace(0.05, 9, 400)
+    RT, Vl, Vs = 1.0, 0.15, 0.06          # schematisch: V_gas >> V_vloeistof > V_vast
+    pv, pm = 2.0, 6.0                     # dampdruk en smeltdruk bij deze temperatuur
+    mu_g = RT * np.log(p / pv)            # gas: gelijk aan vloeistof bij p = pv
+    mu_l = Vl * (p - pv)
+    mu_s = Vl * (pm - pv) + Vs * (p - pm)  # vaste stof: gelijk aan vloeistof bij p = pm
+    stabiel = np.minimum(np.minimum(mu_s, mu_l), mu_g)
+    for mu, k, nm, x, y in [(mu_g, K.rood, "gas", 0.35, -2.9), (mu_l, K.accent, "vloeistof", 7.2, 1.12),
+                            (mu_s, K.blauw, "vaste stof", 7.4, 0.5)]:
+        ax.plot(p, mu, color=k, lw=1.3, ls="--")
+        label(ax, x, y, nm, k, fontsize=11.5)
+    ax.plot(p, stabiel, color=K.tekst, lw=3, alpha=0.85)
+    for px, nm in [(pv, "dampdruk"), (pm, "smeltdruk")]:
+        ax.axvline(px, color=K.zacht, lw=0.8, ls=":")
+        label(ax, px + 0.1, 1.85, nm, K.zacht, fontsize=10.5, va="top")
+    label(ax, 2.4, -2.3, r"helling $V_m = RT/p$:" + "\nsteil bij lage druk,\nvlakker bij hoge druk", K.rood,
+          fontsize=10)
+    label(ax, 3.3, -0.1, r"helling $V_m$" + "\n(klein, constant)", K.accent, fontsize=10, va="top")
+    ax.set_xlim(0, 9)
+    ax.set_ylim(-3.2, 1.95)
+    ax.set_xticks([])
+    ax.set_yticks([])
+    ax.set_xlabel("druk $p$ (constante temperatuur)")
+    ax.set_ylabel(r"chemische potentiaal $\mu$")
+    return kader(fig)
