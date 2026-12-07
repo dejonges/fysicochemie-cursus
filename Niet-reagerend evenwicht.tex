@@ -252,6 +252,13 @@ Antoine geeft \SI{58.5}{\milli\bar}. Gebruik je de verdampingsenthalpie bij het 
 
 \emph{Stap 2: van druk naar volumeprocent.} In een ideaal gasmengsel is de volumefractie gelijk aan de molfractie, en die is gelijk aan de parti\"ele druk gedeeld door de totale druk (Dalton). Is de dampruimte verzadigd, dan bevat ze $58.5/1013 = \SI{5.8}{\percent}$ ethanol: midden in het explosieve gebied (figuur~\ref{fig:ethanol-tank}).
 
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\linewidth]{Figuren/ethanol_tank}
+    \caption{Volumefractie ethanol in een verzadigde dampruimte bij \SI{1}{atm}, berekend met de dampdruk (Antoine). Boven ongeveer \SI{11}{\celsius} komt de damp boven de onderste explosiegrens van \SI{3.3}{\percent}; bij \SI{20}{\celsius} bevat de dampruimte \SI{5.8}{\percent} ethanol. Boven ongeveer \SI{42}{\celsius} komt ze boven de bovenste explosiegrens van \SI{19}{\percent}: dan is het mengsel te rijk.}
+    \label{fig:ethanol-tank}
+\end{figure}
+
 \emph{Stap 3: wanneer is het veilig?} De dampruimte wordt explosief zodra de dampdruk \SI{3.3}{\percent} van \SI{1.013}{\bar} bereikt, of \SI{33.4}{\milli\bar}:
 \[
 \frac{1}{T} = \frac{1}{351.4} - \frac{8.314}{42\,300}\ln\frac{0.0334}{1.013} = 0.002\,846 + 0.000\,671
@@ -260,12 +267,6 @@ Antoine geeft \SI{58.5}{\milli\bar}. Gebruik je de verdampingsenthalpie bij het 
 Die temperatuur heeft een naam: het \emph{vlampunt}, de laagste temperatuur waarbij een vloeistof genoeg damp afgeeft om te ontvlammen. Voor ethanol is het gemeten vlampunt \SI{13}{\celsius}. Op dezelfde manier vind je dat de damp pas boven ongeveer \SI{42}{\celsius} te rijk wordt om te ontploffen (\SI{19}{\percent}). Waarom ontploft een te rijk mengsel niet? Ethanol verbrandt volgens $\ce{C2H5OH + 3 O2 -> 2 CO2 + 3 H2O}$. Lucht bevat \SI{21}{\percent} zuurstof, dus per molecule ethanol is $3/0.21 \approx 14$ moleculen lucht nodig: het stoichiometrische mengsel bevat ongeveer \SI{6.5}{\percent} ethanol. Bij \SI{19}{\percent} ethanol bevat het mengsel nog $0.81 \times \SI{21}{\percent} \approx \SI{17}{\percent}$ zuurstof, minder dan \'e\'en \ce{O2} per ethanol in plaats van drie. Slechts een derde van de ethanol kan verbranden, en de warmte die daarbij vrijkomt, volstaat niet meer om de laag gas ernaast tot ontsteking te brengen: de overtollige ethanol en de stikstof slorpen ze op, en het vlamfront dooft. Veilig is een te rijk mengsel in de praktijk niet: zodra er lucht bijkomt, bij het openen van de tank of bij een lek, verdunt het weer tot in het explosieve gebied. Tussen 11 en \SI{42}{\celsius}, dus bijna het hele jaar, is de dampruimte van een ethanoltank explosief. Daarom vult men ze met stikstof, of gebruikt men tanks met een drijvend dak dat op de vloeistof ligt, zodat er geen dampruimte is. Bij benzine, met een veel hogere dampdruk, is de dampruimte bij gewone temperaturen meestal te rijk om te ontploffen.
 \end{casusuitgewerkt}
 
-\begin{figure}[htb]
-    \centering
-    \includegraphics[width=0.7\linewidth]{Figuren/ethanol_tank}
-    \caption{Volumefractie ethanol in een verzadigde dampruimte bij \SI{1}{atm}, berekend met de dampdruk (Antoine). Boven ongeveer \SI{11}{\celsius} komt de damp boven de onderste explosiegrens van \SI{3.3}{\percent}; bij \SI{20}{\celsius} bevat de dampruimte \SI{5.8}{\percent} ethanol. Boven ongeveer \SI{42}{\celsius} komt ze boven de bovenste explosiegrens van \SI{19}{\percent}: dan is het mengsel te rijk.}
-    \label{fig:ethanol-tank}
-\end{figure}
 
 \subsection{Het fasediagram van een zuivere stof}
 \label{sec:fasediagram}
@@ -297,8 +298,8 @@ Boven het kritische punt spreekt men van een \emph{superkritisch flu\"idum}. Het
 \begin{voorbeeld}{Het koelmiddel van de warmtepomp, de snelkookpan en de bergen}
 In hoofdstuk~\ref{ch:spontaniteit} (\S\ref{sec:gibbs}) vonden we dat propaan bij \SI{1}{\bar} kookt bij \SI{232}{\kelvin}, met $\Delta H_\text{vap} = \SI{19.0}{\kilo\joule\per\mole}$. Bij welke temperatuur kookt het in de buitenunit, bij \SI{4}{\bar}? Clausius--Clapeyron, opgelost naar $T_2$:
 \[
-\frac{1}{T_2} = \frac{1}{T_1} - \frac{R}{\Delta H_\text{vap}}\ln\frac{p_2}{p_1} = \frac{1}{232} - \frac{8.314}{19\,000}\ln 4 = 0.004\,310 - 0.000\,607
-\quad\Rightarrow\quad T_2 = \SI{270}{\kelvin} = \SI{-3}{\celsius}.
+\frac{1}{T_2} = \frac{1}{T_1} - \frac{R}{\Delta H_\text{vap}}\ln\frac{p_2}{p_1} = \frac{1}{232} - \frac{8.314}{19\,000}\ln 4
+\Rightarrow T_2 = \SI{270}{\kelvin} = \SI{-3}{\celsius}.
 \]
 In de condensor, bij \SI{12}{\bar}, vind je zo \SI{310}{\kelvin}, of \SI{37}{\celsius}: warm genoeg om vloerverwarming te voeden. Door de druk te kiezen, kies je waar het koelmiddel kookt en condenseert.
 
@@ -310,8 +311,6 @@ Voor water werkt het net zo. In een snelkookpan bij \SI{2}{\bar} kookt water bij
 
 \begin{casus}{hoeveel energie kost het minstens om ethanol uit het beslag te halen?}
 Het beslag bevat \SI{10}{\percent} ethanol in volume. Per liter is dat \SI{78.9}{\gram} of \SI{1.71}{\mole} ethanol, naast ongeveer \SI{50}{\mole} water: een molfractie $x = 0.033$. Een destillatiekolom die zo'n beslag scheidt, verbruikt 7 tot \SI{10}{\mega\joule} warmte per kilogram ethanol. Ter vergelijking: ethanol levert bij verbranding \SI{29.7}{\mega\joule\per\kilogram}.
-
-\emph{Schat eerst zelf:} hoeveel energie is er minstens nodig om de ethanol en het water van elkaar te scheiden? Een tiende van wat de kolom verbruikt, de helft, of bijna alles?
 \end{casus}
 
 \subsection{Mengen: de chemische potentiaal in een mengsel}
@@ -327,6 +326,13 @@ In hoofdstuk~\ref{ch:spontaniteit} (vergelijking~\eqref{eq:mengentropie}) telden
 \end{equation}
 Omdat elke $\ln x_i$ negatief is, daalt $G$ altijd bij het mengen: een ideaal mengsel mengt vanzelf, in elke verhouding (figuur~\ref{fig:mengen-G}, onderste curve).
 
+\begin{figure}[htb]
+    \centering
+    \includegraphics[width=0.7\linewidth]{Figuren/mengen_G}
+    \caption{Gibbs-vrije energie van mengen voor een binair mengsel. Onderaan het ideale mengsel; de andere curven hebben een mengwarmte $\Delta H_{\text{meng}} = \chi RT\,x_A x_B$ (regelmatige oplossing). Bij sterk endotherm mengen ($\chi > 2$) ontstaan twee minima: mengsels tussen de twee punten op de gemeenschappelijke raaklijn splitsen in twee vloeistoffasen (\S\ref{sec:lle}).}
+    \label{fig:mengen-G}
+\end{figure}
+
 Wat betekent dat voor de chemische potentiaal van elke component? We zoeken $\mu_i = (\partial G/\partial n_i)$, in drie stappen.
 \begin{enumerate}
 \item \emph{Schrijf $G$ van het mengsel uit.} Voor het mengen is $G = \sum_i n_i\mu_i^*$, met $\mu_i^*$ de chemische potentiaal van de zuivere stof (het sterretje betekent ``zuiver''). Na het mengen komt daar $\Delta G_\text{meng}$ bij. Met $nx_i = n_i$:
@@ -336,26 +342,27 @@ G = \sum_i n_i \mu_i^* + RT\sum_i n_i \ln x_i .
 \item \emph{Voeg een beetje van component $i$ toe.} De eerste som stijgt met $\mu_i^*\,\dd n_i$. In de tweede som verandert de term $n_i\ln x_i$ op twee manieren: er komt $\dd n_i$ bij, wat $\ln x_i\,\dd n_i$ oplevert, en alle molfracties verschuiven een beetje. Dat tweede effect valt weg: $\sum_j n_j\,\dd(\ln x_j) = \sum_j n_j\,\dd x_j/x_j = n\sum_j \dd x_j = 0$, omdat de molfracties altijd optellen tot 1.
 \item \emph{Lees de afgeleide af.}
 \end{enumerate}
+
 \begin{equation}
 \boxed{\;\mu_i = \mu_i^* + RT \ln x_i\;}
 \label{eq:mu-mengsel-ideaal}
 \end{equation}
-Dit is de vergelijking die het hele hoofdstuk draagt. Omdat $\ln x_i < 0$, ligt de chemische potentiaal van een component in een mengsel altijd \emph{lager} dan die van de zuivere stof: een component in een mengsel ``ontsnapt'' minder graag. Hoe meer hij verdund is, hoe lager. Wie de component er weer uit wil halen, moet zijn chemische potentiaal terug opkrikken tot die van de zuivere stof, en dat kost arbeid. Dat is de reden waarom scheiden energie kost.
 
-\begin{figure}[htb]
-    \centering
-    \includegraphics[width=0.7\linewidth]{Figuren/mengen_G}
-    \caption{Gibbs-vrije energie van mengen voor een binair mengsel. Onderaan het ideale mengsel; de andere curven hebben een mengwarmte $\Delta H_{\text{meng}} = \chi RT\,x_A x_B$ (regelmatige oplossing). Bij sterk endotherm mengen ($\chi > 2$) ontstaan twee minima: mengsels tussen de twee punten op de gemeenschappelijke raaklijn splitsen in twee vloeistoffasen (\S\ref{sec:lle}).}
-    \label{fig:mengen-G}
-\end{figure}
+Dit is de vergelijking die het hele hoofdstuk draagt. Omdat $\ln x_i < 0$, ligt de chemische potentiaal van een component in een mengsel altijd \emph{lager} dan die van de zuivere stof: een component in een mengsel ``ontsnapt'' minder graag. Hoe meer hij verdund is, hoe lager. Wie de component er weer uit wil halen, moet zijn chemische potentiaal terug opkrikken tot die van de zuivere stof, en dat kost arbeid. Dat is de reden waarom scheiden energie kost.
 
 \subsection{De wet van Raoult}
 \label{sec:raoult}
 
 Welke damp staat in evenwicht met een ideaal vloeibaar mengsel? In evenwicht heeft component $i$ dezelfde chemische potentiaal in de vloeistof en in de damp. We werken dat uit in drie stappen, met een ideale damp.
 \begin{enumerate}
-\item \emph{De zuivere stof.} Zuivere vloeistof $i$ is in evenwicht met haar damp bij de dampdruk $p_i^*$. Met vergelijking~\eqref{eq:mu-ideaalgas} is dus $\mu_i^*(\text{l}) = \mu_i^\circ(\text{g}) + RT\ln(p_i^*/p^\circ)$.
-\item \emph{Het mengsel.} In het mengsel is $\mu_i(\text{l}) = \mu_i^*(\text{l}) + RT\ln x_i$ (vergelijking~\eqref{eq:mu-mengsel-ideaal}), en in de damp, met parti\"ele druk $p_i$, is $\mu_i(\text{g}) = \mu_i^\circ(\text{g}) + RT\ln(p_i/p^\circ)$.
+\item \emph{De zuivere stof.} Zuivere vloeistof $i$ is in evenwicht met haar damp bij de dampdruk $p_i^*$. Met vergelijking~\eqref{eq:mu-ideaalgas} is dus:
+
+\[\mu_i^*(\text{l}) = \mu_i^\circ(\text{g}) + RT\ln(p_i^*/p^\circ)\]
+
+\item \emph{Het mengsel.} In het mengsel is $\mu_i(\text{l}) = \mu_i^*(\text{l}) + RT\ln x_i$ (vergelijking~\eqref{eq:mu-mengsel-ideaal}), en in de damp, met parti\"ele druk $p_i$, is 
+
+\[\mu_i(\text{g}) = \mu_i^\circ(\text{g}) + RT\ln(p_i/p^\circ)\]
+
 \item \emph{Stel beide gelijk} en vervang $\mu_i^*(\text{l})$ door de uitdrukking uit stap 1. De termen $\mu_i^\circ(\text{g})$ vallen weg, en er blijft $\ln(p_i/p^\circ) = \ln(p_i^*/p^\circ) + \ln x_i$, of
 \end{enumerate}
 \begin{equation}
@@ -369,7 +376,7 @@ Voor een binair mengsel van A en B tel je de parti\"ele drukken op tot de totale
 P = x_A p_A^* + x_B p_B^*, \qquad y_i = \frac{x_i p_i^*}{P}.
 \label{eq:bubbelpunt}
 \end{equation}
-Figuur~\ref{fig:raoult-lijnen} toont dat voor benzeen en tolueen: beide parti\"ele drukken zijn rechte lijnen, en dus ook hun som. De druk $P$ waarbij een vloeistof met samenstelling $x$ begint te koken, heet de \emph{bubbelpuntdruk}.
+Figuur~\ref{fig:raoult-lijnen} toont dat voor benzeen en tolueen: beide parti\"ele drukken zijn rechte lijnen, en dus ook hun som. De druk $P$ waarbij een vloeistof met samenstelling $x$ begint te koken, heet de \emph{bubble-pointdruk}.
 
 \begin{figure}[htb]
     \centering
