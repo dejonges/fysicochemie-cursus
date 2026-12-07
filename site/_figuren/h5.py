@@ -317,9 +317,11 @@ def mengen_G():
     ax.plot([x[i], 1 - x[i]], [g[i], g[i]], "o", color=K.rood, ms=6)
     label(ax, 0.5, g[i] - 0.03, "twee fasen", K.rood, ha="center", va="top", fontsize=10.5)
     ax.axhline(0, color=K.as_, lw=0.8)
-    ax.legend(loc="lower center", fontsize=10)
+    label(ax, 0.5, -0.71, r"ideaal ($\Delta H_\mathrm{meng}=0$)", K.accent, ha="center", va="top", fontsize=10.5)
+    label(ax, 0.5, -0.335, "zwak endotherm", K.oker, ha="center", va="top", fontsize=10.5)
+    label(ax, 0.5, 0.01, "sterk endotherm: ontmenging", K.rood, ha="center", va="bottom", fontsize=10.5)
     ax.set_xlim(0, 1)
-    ax.set_ylim(-0.75, 0.12)
+    ax.set_ylim(-0.8, 0.12)
     ax.set_xlabel("molfractie $x_B$")
     ax.set_ylabel(r"$\Delta G_\mathrm{meng}/nRT$")
     return kader(fig)
@@ -457,23 +459,30 @@ def bioethanol_schema():
 
 
 def ethanol_tank():
-    """Ethanol in de dampruimte van een tank bij 1 atm, met explosiegrenzen."""
+    """Ethanol in de dampruimte van een tank bij 1 atm, met beide explosiegrenzen."""
     fig, ax = figuur(6.4, 4.4)
-    T = np.linspace(-10, 40, 300)
+    T = np.linspace(-10, 55, 300)
     vol = _p_ew("ethanol", T) / 1.01325 * 100
     ax.axhspan(3.3, 19, color=K.vlak_rood, lw=0)
-    ax.axhline(3.3, color=K.rood, lw=1, ls=(0, (4, 3)))
+    for g in (3.3, 19):
+        ax.axhline(g, color=K.rood, lw=1, ls=(0, (4, 3)))
     label(ax, -9, 3.6, "onderste explosiegrens 3.3 vol%", K.rood, fontsize=10, va="bottom")
-    label(ax, -9, 12.5, "explosief mengsel met lucht\n(3.3 tot 19 vol%)", K.rood, fontsize=10.5)
+    label(ax, -9, 19.3, "bovenste explosiegrens 19 vol%", K.rood, fontsize=10, va="bottom")
+    label(ax, -9, 11, "explosief mengsel met lucht\n(3.3 tot 19 vol%)", K.rood, fontsize=10.5)
+    label(ax, -9, 28, "te rijk: te weinig zuurstof", K.zacht, fontsize=10.5)
+    label(ax, -9, 1.6, "te arm", K.zacht, fontsize=10.5)
     ax.plot(T, vol, color=K.groen, lw=2.6)
-    label(ax, 26, 11.5, "verzadigde\nethanoldamp", K.groen, fontsize=10.5, ha="right")
+    label(ax, 36, 26, "verzadigde\nethanoldamp", K.groen, fontsize=10.5, ha="right")
     Tf = 10.9
     ax.plot(Tf, 3.3, "o", color=K.tekst, ms=7, zorder=5)
-    label(ax, Tf + 1, 2.4, "11 °C", K.tekst, fontsize=10.5, va="top")
+    label(ax, Tf + 1.2, 2.6, "11 °C", K.tekst, fontsize=10.5, va="top")
+    Tu = 41.5
+    ax.plot(Tu, 19, "o", color=K.tekst, ms=7, zorder=5)
+    label(ax, Tu + 1.2, 18.4, "42 °C", K.tekst, fontsize=10.5, va="top")
     ax.plot(20, _p_ew("ethanol", 20) / 1.01325 * 100, "o", color=K.groen, ms=7, zorder=5)
-    label(ax, 19, 6.3, "20 °C: 5.8 vol%", K.groen, fontsize=10.5, ha="right")
-    ax.set_xlim(-10, 40)
-    ax.set_ylim(0, 16)
+    label(ax, 19, 6.6, "20 °C: 5.8 vol%", K.groen, fontsize=10.5, ha="right")
+    ax.set_xlim(-10, 55)
+    ax.set_ylim(0, 32)
     ax.set_xlabel("temperatuur in de tank (°C)")
     ax.set_ylabel("ethanol in de dampruimte (vol%)")
     return kader(fig)

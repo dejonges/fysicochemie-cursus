@@ -257,13 +257,13 @@ Antoine geeft \SI{58.5}{\milli\bar}. Gebruik je de verdampingsenthalpie bij het 
 \frac{1}{T} = \frac{1}{351.4} - \frac{8.314}{42\,300}\ln\frac{0.0334}{1.013} = 0.002\,846 + 0.000\,671
 \quad\Rightarrow\quad T = \SI{284}{\kelvin} = \SI{11}{\celsius}.
 \]
-Die temperatuur heeft een naam: het \emph{vlampunt}, de laagste temperatuur waarbij een vloeistof genoeg damp afgeeft om te ontvlammen. Voor ethanol is het gemeten vlampunt \SI{13}{\celsius}. Op dezelfde manier vind je dat de damp pas boven ongeveer \SI{42}{\celsius} te rijk wordt om te ontploffen (\SI{19}{\percent}). Tussen 11 en \SI{42}{\celsius}, dus bijna het hele jaar, is de dampruimte van een ethanoltank explosief. Daarom vult men ze met stikstof, of gebruikt men tanks met een drijvend dak dat op de vloeistof ligt, zodat er geen dampruimte is. Bij benzine, met een veel hogere dampdruk, is de dampruimte bij gewone temperaturen meestal te rijk om te ontploffen.
+Die temperatuur heeft een naam: het \emph{vlampunt}, de laagste temperatuur waarbij een vloeistof genoeg damp afgeeft om te ontvlammen. Voor ethanol is het gemeten vlampunt \SI{13}{\celsius}. Op dezelfde manier vind je dat de damp pas boven ongeveer \SI{42}{\celsius} te rijk wordt om te ontploffen (\SI{19}{\percent}). Waarom ontploft een te rijk mengsel niet? Ethanol verbrandt volgens $\ce{C2H5OH + 3 O2 -> 2 CO2 + 3 H2O}$. Lucht bevat \SI{21}{\percent} zuurstof, dus per molecule ethanol is $3/0.21 \approx 14$ moleculen lucht nodig: het stoichiometrische mengsel bevat ongeveer \SI{6.5}{\percent} ethanol. Bij \SI{19}{\percent} ethanol bevat het mengsel nog $0.81 \times \SI{21}{\percent} \approx \SI{17}{\percent}$ zuurstof, minder dan \'e\'en \ce{O2} per ethanol in plaats van drie. Slechts een derde van de ethanol kan verbranden, en de warmte die daarbij vrijkomt, volstaat niet meer om de laag gas ernaast tot ontsteking te brengen: de overtollige ethanol en de stikstof slorpen ze op, en het vlamfront dooft. Veilig is een te rijk mengsel in de praktijk niet: zodra er lucht bijkomt, bij het openen van de tank of bij een lek, verdunt het weer tot in het explosieve gebied. Tussen 11 en \SI{42}{\celsius}, dus bijna het hele jaar, is de dampruimte van een ethanoltank explosief. Daarom vult men ze met stikstof, of gebruikt men tanks met een drijvend dak dat op de vloeistof ligt, zodat er geen dampruimte is. Bij benzine, met een veel hogere dampdruk, is de dampruimte bij gewone temperaturen meestal te rijk om te ontploffen.
 \end{casusuitgewerkt}
 
 \begin{figure}[htb]
     \centering
     \includegraphics[width=0.7\linewidth]{Figuren/ethanol_tank}
-    \caption{Volumefractie ethanol in een verzadigde dampruimte bij \SI{1}{atm}, berekend met de dampdruk (Antoine). Boven ongeveer \SI{11}{\celsius} komt de damp boven de onderste explosiegrens van \SI{3.3}{\percent}; bij \SI{20}{\celsius} bevat de dampruimte \SI{5.8}{\percent} ethanol.}
+    \caption{Volumefractie ethanol in een verzadigde dampruimte bij \SI{1}{atm}, berekend met de dampdruk (Antoine). Boven ongeveer \SI{11}{\celsius} komt de damp boven de onderste explosiegrens van \SI{3.3}{\percent}; bij \SI{20}{\celsius} bevat de dampruimte \SI{5.8}{\percent} ethanol. Boven ongeveer \SI{42}{\celsius} komt ze boven de bovenste explosiegrens van \SI{19}{\percent}: dan is het mengsel te rijk.}
     \label{fig:ethanol-tank}
 \end{figure}
 
@@ -325,7 +325,7 @@ In hoofdstuk~\ref{ch:spontaniteit} (vergelijking~\eqref{eq:mengentropie}) telden
 \Delta G_{\text{meng}} = \Delta H_\text{meng} - T\Delta S_\text{meng} = nRT \sum_i x_i \ln x_i < 0 .
 \label{eq:dG-meng}
 \end{equation}
-Omdat elke $\ln x_i$ negatief is, daalt $G$ altijd bij het mengen: een ideaal mengsel mengt vanzelf, in elke verhouding (figuur~\ref{fig:mengen-G}, bovenste curve).
+Omdat elke $\ln x_i$ negatief is, daalt $G$ altijd bij het mengen: een ideaal mengsel mengt vanzelf, in elke verhouding (figuur~\ref{fig:mengen-G}, onderste curve).
 
 Wat betekent dat voor de chemische potentiaal van elke component? We zoeken $\mu_i = (\partial G/\partial n_i)$, in drie stappen.
 \begin{enumerate}
@@ -345,7 +345,7 @@ Dit is de vergelijking die het hele hoofdstuk draagt. Omdat $\ln x_i < 0$, ligt 
 \begin{figure}[htb]
     \centering
     \includegraphics[width=0.7\linewidth]{Figuren/mengen_G}
-    \caption{Gibbs-vrije energie van mengen voor een binair mengsel. Bovenaan het ideale mengsel; de andere curven hebben een mengwarmte $\Delta H_{\text{meng}} = \chi RT\,x_A x_B$ (regelmatige oplossing). Bij sterk endotherm mengen ($\chi > 2$) ontstaan twee minima: mengsels tussen de twee punten op de gemeenschappelijke raaklijn splitsen in twee vloeistoffasen (\S\ref{sec:lle}).}
+    \caption{Gibbs-vrije energie van mengen voor een binair mengsel. Onderaan het ideale mengsel; de andere curven hebben een mengwarmte $\Delta H_{\text{meng}} = \chi RT\,x_A x_B$ (regelmatige oplossing). Bij sterk endotherm mengen ($\chi > 2$) ontstaan twee minima: mengsels tussen de twee punten op de gemeenschappelijke raaklijn splitsen in twee vloeistoffasen (\S\ref{sec:lle}).}
     \label{fig:mengen-G}
 \end{figure}
 
