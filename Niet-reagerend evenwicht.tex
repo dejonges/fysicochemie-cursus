@@ -156,7 +156,7 @@ Een vloeistof in een gesloten vat verdampt tot de damp een welbepaalde druk bere
     \label{fig:fasediagram-schema}
 \end{figure}
 
-Hoe steil loopt zo'n lijn? Dat volgt rechtstreeks uit vergelijking~\eqref{eq:dmu-fundamenteel}, in vier stappen.
+Hoe steil loopt zo'n lijn? Dat volgt rechtstreeks uit vergelijking~\eqref{eq:dmu-fundamenteel}:
 \begin{enumerate}
 \item \emph{Op de lijn zijn de potentialen gelijk.} Langs de dampdruklijn zijn vloeistof ($\alpha$) en damp ($\beta$) in evenwicht: $\mu^{(\alpha)}(T,p) = \mu^{(\beta)}(T,p)$, in elk punt van de lijn.
 \item \emph{Dus ook hun veranderingen.} Schuif een klein stukje langs de lijn, met $\dd T$ en de bijbehorende $\dd p$. Opdat beide fasen in evenwicht blijven, moeten hun potentialen evenveel veranderen: $\dd\mu^{(\alpha)} = \dd\mu^{(\beta)}$.
@@ -229,7 +229,7 @@ Voor $C = 0$ is dit gewoon Clausius--Clapeyron, met $B = \Delta H_\text{vap}/(R\
 \begin{figure}[htb]
     \centering
     \includegraphics[width=0.7\linewidth]{Figuren/dampdruk}
-    \caption{Dampdruk van vijf vloeistoffen. Waar een curve de lijn van \SI{1}{atm} snijdt, ligt het normale kookpunt. Benzeen en ethanol kruisen elkaar: bij kamertemperatuur is benzeen vluchtiger, boven ongeveer \SI{70}{\celsius} ethanol. Berekend met Antoine-constanten (bron: NIST WebBook; Dortmund Data Bank).}
+    \caption{Dampdruk van vijf vloeistoffen. Waar een curve de lijn van \SI{1}{atm} snijdt, ligt het normale kookpunt. Benzeen en ethanol kruisen elkaar: bij kamertemperatuur is benzeen vluchtiger, boven ongeveer \SI{70}{\celsius} ethanol.}
     \label{fig:dampdruk}
 \end{figure}
 
@@ -252,6 +252,13 @@ Antoine geeft \SI{58.5}{\milli\bar}. Gebruik je de verdampingsenthalpie bij het 
 
 \emph{Stap 2: van druk naar volumeprocent.} In een ideaal gasmengsel is de volumefractie gelijk aan de molfractie, en die is gelijk aan de parti\"ele druk gedeeld door de totale druk (Dalton). Is de dampruimte verzadigd, dan bevat ze $58.5/1013 = \SI{5.8}{\percent}$ ethanol: midden in het explosieve gebied (figuur~\ref{fig:ethanol-tank}).
 
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\linewidth]{Figuren/ethanol_tank}
+    \caption{Volumefractie ethanol in een verzadigde dampruimte bij \SI{1}{atm}, berekend met de dampdruk (Antoine). Boven ongeveer \SI{11}{\celsius} komt de damp boven de onderste explosiegrens van \SI{3.3}{\percent}; bij \SI{20}{\celsius} bevat de dampruimte \SI{5.8}{\percent} ethanol.}
+    \label{fig:ethanol-tank}
+\end{figure}
+
 \emph{Stap 3: wanneer is het veilig?} De dampruimte wordt explosief zodra de dampdruk \SI{3.3}{\percent} van \SI{1.013}{\bar} bereikt, of \SI{33.4}{\milli\bar}:
 \[
 \frac{1}{T} = \frac{1}{351.4} - \frac{8.314}{42\,300}\ln\frac{0.0334}{1.013} = 0.002\,846 + 0.000\,671
@@ -260,17 +267,11 @@ Antoine geeft \SI{58.5}{\milli\bar}. Gebruik je de verdampingsenthalpie bij het 
 Die temperatuur heeft een naam: het \emph{vlampunt}, de laagste temperatuur waarbij een vloeistof genoeg damp afgeeft om te ontvlammen. Voor ethanol is het gemeten vlampunt \SI{13}{\celsius}. Op dezelfde manier vind je dat de damp pas boven ongeveer \SI{42}{\celsius} te rijk wordt om te ontploffen (\SI{19}{\percent}). Tussen 11 en \SI{42}{\celsius}, dus bijna het hele jaar, is de dampruimte van een ethanoltank explosief. Daarom vult men ze met stikstof, of gebruikt men tanks met een drijvend dak dat op de vloeistof ligt, zodat er geen dampruimte is. Bij benzine, met een veel hogere dampdruk, is de dampruimte bij gewone temperaturen meestal te rijk om te ontploffen.
 \end{casusuitgewerkt}
 
-\begin{figure}[htb]
-    \centering
-    \includegraphics[width=0.7\linewidth]{Figuren/ethanol_tank}
-    \caption{Volumefractie ethanol in een verzadigde dampruimte bij \SI{1}{atm}, berekend met de dampdruk (Antoine). Boven ongeveer \SI{11}{\celsius} komt de damp boven de onderste explosiegrens van \SI{3.3}{\percent}; bij \SI{20}{\celsius} bevat de dampruimte \SI{5.8}{\percent} ethanol.}
-    \label{fig:ethanol-tank}
-\end{figure}
-
 \subsection{Het fasediagram van een zuivere stof}
 \label{sec:fasediagram}
 
 We keren terug naar het fasediagram van figuur~\ref{fig:fasediagram-schema}, nu met de fasenregel en de vergelijking van Clapeyron in de hand. In elk vlak is \'e\'en fase stabiel ($F = 2$: je kiest $T$ en $p$ vrij). Op elke lijn bestaan twee fasen naast elkaar ($F = 1$). De helling van elke lijn volgt uit Clapeyron: de dampdruklijn stijgt exponentieel, de smeltlijn is bijna verticaal. Bij \ce{CO2} helt de smeltlijn naar rechts, omdat de vaste stof dichter is dan de vloeistof; bij water helt ze naar links (figuur~\ref{fig:fasediagram}). Op een logaritmische drukas zie je ook het gebied bij lage druk, waar water sublimeert.
+
 
 \begin{figure}[htb]
     \centering
@@ -278,7 +279,6 @@ We keren terug naar het fasediagram van figuur~\ref{fig:fasediagram-schema}, nu 
     \caption{Fasediagram van water, met een logaritmische drukas. De dampdruklijn loopt van het tripelpunt tot het kritisch punt; de smeltlijn heeft een lichte \emph{negatieve} helling (hier overdreven getekend), zodat ijs bij hogere druk smelt. Bij \SI{1}{atm} kookt water bij \SI{100}{\celsius}.}
     \label{fig:fasediagram}
 \end{figure}
-
 \subsubsection{Het tripelpunt}
 \label{sec:tripelpunt}
 
@@ -297,12 +297,11 @@ Boven het kritische punt spreekt men van een \emph{superkritisch flu\"idum}. Het
 \begin{voorbeeld}{Het koelmiddel van de warmtepomp, de snelkookpan en de bergen}
 In hoofdstuk~\ref{ch:spontaniteit} (\S\ref{sec:gibbs}) vonden we dat propaan bij \SI{1}{\bar} kookt bij \SI{232}{\kelvin}, met $\Delta H_\text{vap} = \SI{19.0}{\kilo\joule\per\mole}$. Bij welke temperatuur kookt het in de buitenunit, bij \SI{4}{\bar}? Clausius--Clapeyron, opgelost naar $T_2$:
 \[
-\frac{1}{T_2} = \frac{1}{T_1} - \frac{R}{\Delta H_\text{vap}}\ln\frac{p_2}{p_1} = \frac{1}{232} - \frac{8.314}{19\,000}\ln 4 = 0.004\,310 - 0.000\,607
-\quad\Rightarrow\quad T_2 = \SI{270}{\kelvin} = \SI{-3}{\celsius}.
+\frac{1}{T_2} = \frac{1}{T_1} - \frac{R}{\Delta H_\text{vap}}\ln\frac{p_2}{p_1} = \frac{1}{232} - \frac{8.314}{19\,000}\ln 4 \Rightarrow T_2 = \SI{270}{\kelvin} = \SI{-3}{\celsius}.
 \]
 In de condensor, bij \SI{12}{\bar}, vind je zo \SI{310}{\kelvin}, of \SI{37}{\celsius}: warm genoeg om vloerverwarming te voeden. Door de druk te kiezen, kies je waar het koelmiddel kookt en condenseert.
 
-Voor water werkt het net zo. In een snelkookpan bij \SI{2}{\bar} kookt water bij \SI{121}{\celsius}, en garen groenten veel sneller. Op een hoogte van \SI{4800}{\metre}, waar de luchtdruk ongeveer \SI{0.55}{\bar} is, kookt het al bij \SI{83}{\celsius}, en duurt het eindeloos om een ei hard te koken.
+Voor water werkt het net zo. In een snelkookpan bij \SI{2}{\bar} kookt water bij \SI{121}{\celsius}, en garen groenten veel sneller. Op een hoogte van \SI{4800}{\metre}, waar de luchtdruk ongeveer \SI{0.55}{\bar} is, kookt het al bij \SI{83}{\celsius}, en duurt het heel lang om een ei hard te koken.
 \end{voorbeeld}
 
 \section{Ideale mengsels en de wet van Raoult}
@@ -310,8 +309,6 @@ Voor water werkt het net zo. In een snelkookpan bij \SI{2}{\bar} kookt water bij
 
 \begin{casus}{hoeveel energie kost het minstens om ethanol uit het beslag te halen?}
 Het beslag bevat \SI{10}{\percent} ethanol in volume. Per liter is dat \SI{78.9}{\gram} of \SI{1.71}{\mole} ethanol, naast ongeveer \SI{50}{\mole} water: een molfractie $x = 0.033$. Een destillatiekolom die zo'n beslag scheidt, verbruikt 7 tot \SI{10}{\mega\joule} warmte per kilogram ethanol. Ter vergelijking: ethanol levert bij verbranding \SI{29.7}{\mega\joule\per\kilogram}.
-
-\emph{Schat eerst zelf:} hoeveel energie is er minstens nodig om de ethanol en het water van elkaar te scheiden? Een tiende van wat de kolom verbruikt, de helft, of bijna alles?
 \end{casus}
 
 \subsection{Mengen: de chemische potentiaal in een mengsel}
