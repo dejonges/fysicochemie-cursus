@@ -835,8 +835,8 @@ def destillatie_stappen():
     z = np.linspace(0, 1, 300)
     ax.plot(z, pB + z * (pA - pB), color=K.blauw, lw=2.4)
     ax.plot(z, 1 / (z / pA + (1 - z) / pB), color=K.rood, lw=2.4)
-    label(ax, 0.03, 0.75, "vloeistof\n(kookpuntslijn)", K.blauw, fontsize=10.5, va="bottom")
-    label(ax, 0.30, 0.58, "damp (dauwpuntslijn)", K.rood, fontsize=10.5, va="top")
+    label(ax, 0.03, 0.75, "bubbelpuntlijn\n(vloeistof)", K.blauw, fontsize=10.5, va="bottom")
+    label(ax, 0.30, 0.58, "dauwpuntlijn (damp)", K.rood, fontsize=10.5, va="top")
     x = 0.40
     for n in range(1, 4):
         P = pB + x * (pA - pB)
@@ -852,11 +852,54 @@ def destillatie_stappen():
             label(ax, x - 0.012, P + 0.012, f"{100 * x:.0f} %", K.blauw, fontsize=10, ha="right", va="bottom")
         x = y
     ax.plot(x, pB + x * (pA - pB), "o", color=K.blauw, ms=6, zorder=5)
-    label(ax, 0.02, 1.38, "1, 2, 3: verdampen (damp in evenwicht met de vloeistof)",
+    label(ax, 0.02, 1.38, "1, 2, 3: bindlijn = verdampen (damp in evenwicht met de vloeistof)",
           K.oker, fontsize=10, va="top")
     label(ax, 0.02, 1.32, "stippellijn: de damp volledig condenseren", K.zacht, fontsize=10, va="top")
     ax.set_xlim(0, 1)
     ax.set_ylim(0.5, 1.4)
     ax.set_xlabel("molfractie benzeen ($x$ in vloeistof, $y$ in damp)")
     ax.set_ylabel("druk bij 90 °C (bar)")
+    return kader(fig)
+
+
+def destillatie_ketels():
+    """Drie ketels na elkaar: verdampen, condenseren, opnieuw verdampen (benzeen-tolueen, Raoult)."""
+    import matplotlib.pyplot as plt
+    fig, ax = figuur(9.6, 3.9)
+    schema(fig, ax)
+    pA, pB = 1.36, 0.54
+    xs = [0.40]
+    for _ in range(3):
+        x = xs[-1]
+        xs.append(x * pA / (x * pA + (1 - x) * pB))
+    w, h, niveau = 1.5, 1.6, 0.8
+    x0s = [0.0, 3.0, 6.0]
+    for i, x0 in enumerate(x0s):
+        ax.add_patch(plt.Rectangle((x0, 0), w, niveau, fc=K.vlak_blauw, ec="none", zorder=1))
+        ax.add_patch(plt.Rectangle((x0, 0), w, h, fc="none", ec=K.tekst, lw=1.8, zorder=2))
+        label(ax, x0 + w / 2, niveau / 2, f"vloeistof\n{100 * xs[i]:.0f} % benzeen", K.blauw,
+              ha="center", va="center", fontsize=10)
+        label(ax, x0 + w / 2, niveau + (h - niveau) / 2, f"damp {100 * xs[i + 1]:.0f} %", K.rood,
+              ha="center", va="center", fontsize=10)
+        pijl(ax, (x0 + w / 2, -0.75), (x0 + w / 2, -0.08), K.oker, lw=2.2)
+        label(ax, x0 + w / 2 + 0.1, -0.55, "warmte", K.oker, fontsize=9.5, va="center")
+        # damp rechtsboven naar de koeler in de tussenruimte, condensaat linksboven in de volgende ketel
+        xv = x0 + w - 0.3
+        xc = x0 + w + 0.7
+        xl = x0s[i + 1] + 0.3 if i < 2 else 9.2
+        yin = h if i < 2 else 0.9
+        ax.plot([xv, xv, xc - 0.4], [h, 2.3, 2.3], color=K.rood, lw=2, zorder=1)
+        ax.plot([xc + 0.4, xl, xl], [2.3, 2.3, yin + 0.05], color=K.blauw, lw=2, zorder=1)
+        pijl(ax, (xl, yin + 0.4), (xl, yin + 0.02), K.blauw, lw=2)
+        ax.add_patch(plt.Rectangle((xc - 0.4, 2.05), 0.8, 0.5, fc=K.achtergrond, ec=K.blauw, lw=1.6,
+                                   zorder=3))
+        label(ax, xc, 2.3, "koelen", K.blauw, ha="center", va="center", fontsize=9.5, zorder=4)
+        label(ax, (x0 + w + (x0s[i + 1] if i < 2 else 8.9)) / 2, 0.9, f"stap {i + 1}", K.tekst,
+              ha="center", va="center", fontsize=11)
+    # opvangvat
+    ax.add_patch(plt.Rectangle((8.9, 0), 0.9, 0.5, fc=K.vlak_blauw, ec="none", zorder=1))
+    ax.add_patch(plt.Rectangle((8.9, 0), 0.9, 0.9, fc="none", ec=K.tekst, lw=1.8, zorder=2))
+    label(ax, 9.35, -0.15, f"{100 * xs[3]:.0f} %", K.blauw, ha="center", va="top", fontsize=10.5)
+    ax.set_xlim(-0.2, 10.0)
+    ax.set_ylim(-0.95, 2.8)
     return kader(fig)
