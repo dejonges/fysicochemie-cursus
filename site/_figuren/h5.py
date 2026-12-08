@@ -810,3 +810,37 @@ def trapjes_ethanol_water():
     ax.set_xlabel("$x$ ethanol (vloeistof)")
     ax.set_ylabel("$y$ ethanol (damp)")
     return kader(fig)
+
+
+def destillatie_stappen():
+    """P-x-y benzeen-tolueen bij 90 °C: drie keer verdampen en condenseren, vanuit x = 0.40."""
+    fig, ax = figuur(6.4, 4.8)
+    pA, pB = 1.36, 0.54
+    z = np.linspace(0, 1, 300)
+    ax.plot(z, pB + z * (pA - pB), color=K.blauw, lw=2.4)
+    ax.plot(z, 1 / (z / pA + (1 - z) / pB), color=K.rood, lw=2.4)
+    label(ax, 0.03, 0.75, "vloeistof\n(kookpuntslijn)", K.blauw, fontsize=10.5, va="bottom")
+    label(ax, 0.30, 0.58, "damp (dauwpuntslijn)", K.rood, fontsize=10.5, va="top")
+    x = 0.40
+    for n in range(1, 4):
+        P = pB + x * (pA - pB)
+        y = x * pA / P
+        ax.plot(x, P, "o", color=K.blauw, ms=6, zorder=5)
+        pijl(ax, (x, P), (y, P), K.oker)
+        ax.plot(y, P, "o", color=K.rood, ms=6, zorder=5)
+        P2 = pB + y * (pA - pB)
+        pijl(ax, (y, P), (y, P2), K.zacht, ls=(0, (3, 2)))
+        label(ax, (x + y) / 2, P - 0.012, f"{n}", K.oker, fontsize=11, ha="center", va="top")
+        label(ax, y + 0.012, P - 0.012, f"{100 * y:.0f} %", K.rood, fontsize=10, va="top")
+        if n == 1:
+            label(ax, x - 0.012, P + 0.012, f"{100 * x:.0f} %", K.blauw, fontsize=10, ha="right", va="bottom")
+        x = y
+    ax.plot(x, pB + x * (pA - pB), "o", color=K.blauw, ms=6, zorder=5)
+    label(ax, 0.02, 1.38, "1, 2, 3: verdampen (damp in evenwicht met de vloeistof)",
+          K.oker, fontsize=10, va="top")
+    label(ax, 0.02, 1.32, "stippellijn: de damp volledig condenseren", K.zacht, fontsize=10, va="top")
+    ax.set_xlim(0, 1)
+    ax.set_ylim(0.5, 1.4)
+    ax.set_xlabel("molfractie benzeen ($x$ in vloeistof, $y$ in damp)")
+    ax.set_ylabel("druk bij 90 °C (bar)")
+    return kader(fig)
