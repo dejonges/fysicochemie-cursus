@@ -25,39 +25,55 @@ def _T_bubbel(x, P=1.01325):
 
 # ------------------------------------------------------- fasediagram water
 def fasediagram():
-    """p-T-fasediagram van water (logaritmische drukas, semi-kwantitatief)."""
+    """p-T-fasediagram van water, logaritmische drukas.
+
+    Dampdruklijn: Wagner-Pruss (IAPWS-IF97/IAPWS-95), van tripelpunt tot kritisch punt.
+    Sublimatielijn: IAPWS 2011. Smeltlijn: bewust overdreven negatieve helling.
+    """
+    from matplotlib.ticker import FixedLocator, FixedFormatter
     fig, ax = figuur(6.6, 4.8)
+    K0 = 273.15
     Ttp, ptp = 273.16, 611.657
-    Tc, pc = 647.1, 22.064e6
-    # dampdruklijn: Clausius-Clapeyron door tripelpunt en kritisch punt
-    T = np.linspace(Ttp, Tc, 300)
-    B = np.log(pc / ptp) / (1 / Ttp - 1 / Tc)
-    pv = ptp * np.exp(-B * (1 / T - 1 / Ttp))
-    # sublimatielijn: dHsub = 51.1 kJ/mol
-    Ts = np.linspace(200, Ttp, 100)
-    ps = ptp * np.exp(-51100 / 8.314 * (1 / Ts - 1 / Ttp))
-    # smeltlijn (licht negatieve helling, overdreven voor zichtbaarheid)
+    Tc, pc = 647.096, 22.064e6
+    a = [-7.85951783, 1.84408259, -11.7866497, 22.6807411, -15.9618719, 1.80122502]
+    T = np.linspace(Ttp, Tc, 400)
+    t = 1 - T / Tc
+    pv = pc * np.exp(Tc / T * (a[0] * t + a[1] * t**1.5 + a[2] * t**3 + a[3] * t**3.5
+                                + a[4] * t**4 + a[5] * t**7.5))
+    Ts = np.linspace(190, Ttp, 200)
+    th = Ts / Ttp
+    ps = ptp * np.exp((-21.2144006 * th**0.00333333333 + 27.3203819 * th**1.20666667
+                       - 6.10598130 * th**1.70333333) / th)
     pm = np.logspace(np.log10(ptp), 9, 100)
-    Tm = Ttp - 7.4e-8 * (pm - ptp) * 3
-    ax.semilogy(T - 273.15, pv, color=K.blauw, lw=2.4)
-    ax.semilogy(Ts - 273.15, ps, color=K.paars, lw=2.4)
-    ax.semilogy(Tm - 273.15, pm, color=K.accent, lw=2.4)
-    ax.plot(Ttp - 273.15, ptp, "o", color=K.tekst, ms=7, zorder=5)
-    ax.plot(Tc - 273.15, pc, "o", color=K.rood, ms=7, zorder=5)
-    label(ax, 8, 260, "tripelpunt\n0.01 °C, 611 Pa", K.tekst, fontsize=10.5, va="top")
-    label(ax, Tc - 273.15 - 8, pc * 2.2, "kritisch punt\n374 °C, 221 bar", K.rood, fontsize=10.5, ha="right")
-    ax.axhline(101325, color=K.zacht, lw=1, ls=(0, (3, 3)))
-    label(ax, -70, 1.4e5, "1 atm", K.zacht, fontsize=10)
-    ax.plot(100, 101325, "o", color=K.blauw, ms=5)
-    label(ax, 106, 6e4, "100 °C", K.blauw, fontsize=10)
-    label(ax, -60, 1e6, "vast (ijs)", K.tekst, fontsize=12)
-    label(ax, 120, 2e7, "vloeistof", K.tekst, fontsize=12)
-    label(ax, 180, 3e3, "gas (damp)", K.tekst, fontsize=12)
-    label(ax, 420, 1e8, "superkritisch", K.rood, fontsize=11)
-    ax.set_xlim(-75, 480)
+    Tm = Ttp - 4.0 * np.log10(pm / ptp)          # overdreven: 4 °C per decade druk
+    ax.fill_between([Tc - K0, 500], pc, 1e9, color=K.vlak_rood, lw=0)
+    ax.semilogy(T - K0, pv, color=K.blauw, lw=2.4)
+    ax.semilogy(Ts - K0, ps, color=K.paars, lw=2.4)
+    ax.semilogy(Tm - K0, pm, color=K.accent, lw=2.4)
+    ax.plot(Ttp - K0, ptp, "o", color=K.tekst, ms=7, zorder=5)
+    ax.plot(Tc - K0, pc, "o", color=K.rood, ms=7, zorder=5)
+    label(ax, 10, 380, "tripelpunt\n0.01 °C, 612 Pa", K.tekst, fontsize=10, va="top")
+    label(ax, Tc - K0 - 10, pc * 1.6, "kritisch punt\n374 °C, 221 bar", K.rood, fontsize=10,
+          ha="right", va="bottom")
+    patm = 101325
+    ax.axhline(patm, color=K.zacht, lw=1, ls=(0, (3, 3)))
+    label(ax, 410, patm * 1.3, "1 atm", K.zacht, fontsize=10, va="bottom")
+    ax.plot(100, patm, "o", color=K.blauw, ms=6, zorder=5)
+    label(ax, 103, patm * 0.75, "kookt bij 100 °C", K.blauw, fontsize=10, va="top")
+    label(ax, -88, 1e6, "vast\n(ijs)", K.tekst, fontsize=12.5)
+    label(ax, 110, 3e7, "vloeistof", K.tekst, fontsize=12.5)
+    label(ax, 220, 2e3, "gas (damp)", K.tekst, fontsize=12.5)
+    label(ax, 437, 2.5e8, "superkritisch\nfluïdum", K.rood, fontsize=10.5, ha="center", va="center")
+    label(ax, 250, 2.2e5, "dampdruklijn", K.blauw, fontsize=10.5, rotation=0)
+    label(ax, -12, 2e8, "smeltlijn", K.accent, fontsize=10.5)
+    label(ax, -42, 4, "sublimatielijn", K.paars, fontsize=10)
+    tik = [1, 1e3, 1e6, 1e9]
+    ax.yaxis.set_major_locator(FixedLocator(tik))
+    ax.yaxis.set_major_formatter(FixedFormatter(["1 Pa", "1 kPa", "1 MPa", "1 GPa"]))
+    ax.set_xlim(-90, 500)
     ax.set_ylim(1, 1e9)
     ax.set_xlabel("temperatuur (°C)")
-    ax.set_ylabel("druk (Pa)")
+    ax.set_ylabel("druk")
     return kader(fig)
 
 
