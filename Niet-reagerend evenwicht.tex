@@ -393,20 +393,17 @@ De damp is altijd rijker aan de meest vluchtige component dan de vloeistof. Hoev
 \boxed{\;\alpha_{AB} = \frac{y_A/x_A}{y_B/x_B} = \frac{p_A^*}{p_B^*}\;}
 \label{eq:alpha}
 \end{equation}
-De tweede gelijkheid volgt uit Raoult, en geldt dus voor ideale mengsels. Ze toont dat de verrijking enkel afhangt van de verhouding van de dampdrukken, niet van de samenstelling. Bij $\alpha \approx 1$ is destillatie praktisch onmogelijk, bij $\alpha \approx 2$ eenvoudig, en bij $\alpha \geq 5$ zeer eenvoudig.
+De tweede gelijkheid volgt uit Raoult (\ref{eq:raoult}), en geldt dus voor ideale mengsels. Ze toont dat de verrijking enkel afhangt van de verhouding van de dampdrukken, niet van de samenstelling. Bij $\alpha \approx 1$ is destillatie praktisch onmogelijk, bij $\alpha \approx 2$ eenvoudig, en bij $\alpha \geq 5$ zeer eenvoudig.
 
 \begin{casusuitgewerkt}{hoeveel energie kost het minstens om ethanol uit het beslag te halen?}
-\emph{Stap 1: de minimale arbeid.} Scheiden is het omgekeerde van mengen. Ze verloopt niet vanzelf, en kost minstens zoveel arbeid als $G$ bij het mengen daalde: $W_\text{min} = -\Delta G_\text{meng}$. Per mol mengsel, bij \SI{298}{\kelvin}, met vergelijking~\eqref{eq:dG-meng}:
-\[
-W_\text{min} = -RT\bigl[x\ln x + (1-x)\ln(1-x)\bigr] = (2.48)\bigl[0.033(3.41) + 0.967(0.0336)\bigr] = \SI{0.360}{\kilo\joule\per\mole}.
-\]
+Scheiden is het omgekeerde van mengen. Ze verloopt niet vanzelf, en kost minstens zoveel arbeid als $G$ bij het mengen daalde: $W_\text{min} = -\Delta G_\text{meng}$. Per mol mengsel, bij \SI{298}{\kelvin}, met vergelijking~\eqref{eq:dG-meng}:
+
+\begin{align*}
+W_\text{min} &= -RT\bigl[x\ln x + (1-x)\ln(1-x)\bigr] \\ &= (2.48)\bigl[0.033(3.41) + 0.967(0.0336)\bigr] = \SI{0.360}{\kilo\joule\per\mole}
+\end{align*}
 Per mol ethanol is dat $0.360/0.033 = \SI{10.9}{\kilo\joule\per\mole}$, of \SI{0.24}{\mega\joule} per kilogram ethanol.
 
-\emph{Stap 2: vergelijk.} Dat is minder dan \SI{1}{\percent} van de verbrandingsenergie van de ethanol (\SI{29.7}{\mega\joule\per\kilogram}). De kolom verbruikt 7 tot \SI{10}{\mega\joule\per\kilogram}, dertig tot veertig keer meer. Een deel van dat verschil is geen echt verlies: de kolom werkt met warmte uit stoom, en warmte is geen arbeid. Stoom van \SI{150}{\celsius} kan in een omgeving van \SI{25}{\celsius} hoogstens voor $1 - 298/423 = 30\,\%$ in arbeid worden omgezet (rendement van Carnot, hoofdstuk~\ref{ch:spontaniteit}). Ook dan verbruikt de kolom nog ongeveer tien keer de minimale arbeid.
-
-\emph{Stap 3: waar gaat het naartoe?} Het verschil is entropie die de kolom zelf produceert: warmte die over een groot temperatuurverschil stroomt, in de herkoker en de condensor, en vloeistof en damp die niet in evenwicht zijn wanneer ze elkaar op een schotel ontmoeten. Een kolom zo bouwen dat ze dichter bij het minimum komt, is een van de belangrijkste opgaven van de scheidingstechnologie.
-
-\emph{Stap 4: een kanttekening.} Ethanol en water vormen geen ideaal mengsel. In \S\ref{sec:reele-mengsels} zien we dat de ethanol in het beslag een hogere chemische potentiaal heeft dan vergelijking~\eqref{eq:mu-mengsel-ideaal} voorspelt. Daardoor is de minimale arbeid in werkelijkheid nog kleiner, ongeveer \SI{7}{\kilo\joule} per mol ethanol.
+Dat is minder dan \SI{1}{\percent} van de verbrandingsenergie van de ethanol (\SI{29.7}{\mega\joule\per\kilogram}). De kolom verbruikt 7 tot \SI{10}{\mega\joule\per\kilogram}, dertig tot veertig keer meer. Een deel van dat verschil is geen echt verlies: de kolom werkt met warmte uit stoom, en warmte is geen arbeid. Stoom van \SI{150}{\celsius} kan in een omgeving van \SI{25}{\celsius} hoogstens voor $1 - 298/423 = 30\,\%$ in arbeid worden omgezet (rendement van Carnot, hoofdstuk~\ref{ch:spontaniteit}). Ook dan verbruikt de kolom nog ongeveer tien keer de minimale arbeid.
 \end{casusuitgewerkt}
 
 \begin{voorbeeld}{Benzeen--tolueen bij \SI{90}{\celsius}}
@@ -423,7 +420,6 @@ De damp bevat \SI{63}{\percent} benzeen, de vloeistof maar \SI{40}{\percent}. Co
 \begin{casus}{hoeveel ethanol verdwijnt er met het \ce{CO2}?}
 Per mol ethanol maakt de gist ook \'e\'en mol \ce{CO2}. Dat gas borrelt bij \SI{32}{\celsius} en \SI{1.013}{\bar} door het beslag en verlaat de tank, verzadigd met water- en ethanoldamp. Aan het einde van de gisting bevat het beslag $x = 0.033$ ethanol. Zuivere ethanol heeft bij \SI{32}{\celsius} een dampdruk van \SI{116}{\milli\bar}, water \SI{47}{\milli\bar}.
 
-\emph{Schat eerst zelf} met de wet van Raoult: hoeveel mol ethanol neemt elke mol \ce{CO2} mee? Is dat het waard om terug te winnen?
 \end{casus}
 
 \subsection{De activiteitsco\"effici\"ent}
