@@ -1,0 +1,325 @@
+%==============================================================================
+\chapter{Thermodynamisch evenwicht van reagerende systemen}
+\label{ch:reagerend}
+%==============================================================================
+
+\section{Van fasen naar chemische reacties}
+
+In hoofdstuk~\ref{ch:niet-reagerend} bleven de componenten behouden: alleen hun verdeling over fasen veranderde. Bij een reactie verdwijnen stoffen en ontstaan nieuwe. Het criterium blijft wel hetzelfde (hoofdstuk~\ref{ch:spontaniteit}): bij constante $T$ en $p$ evolueert het systeem naar de laagste Gibbs-energie. Het evenwicht is bereikt wanneer verdere omzetting $G$ niet meer kan verlagen.
+
+\subsection{Een industri\"ele uitdaging: de synthese van ammoniak}
+\label{sec:haber-bosch}
+
+Meer dan 180 miljoen ton ammoniak per jaar, vooral voor kunstmest, voedt een groot deel van de wereldbevolking. Het Haber--Boschproces:
+\begin{equation}
+\mathrm{N_2(g) + 3\,H_2(g) \rightleftharpoons 2\,NH_3(g)}, \qquad \Delta_r H^\circ \approx \SI{-92}{\kilo\joule\per\mole}, \quad \Delta_rS^\circ \approx \SI{-198}{\joule\per\mole\per\kelvin}.
+\end{equation}
+De reactie loopt nooit volledig af: ook na lange tijd zijn stikstof, waterstof \'en ammoniak samen aanwezig. Ze is exotherm en verlaagt het aantal mol gas, dus volgens hoofdstuk~\ref{ch:spontaniteit} zou je lage temperatuur en hoge druk kiezen. De industrie werkt inderdaad bij \SIrange{150}{300}{\bar}, maar ook bij \SIrange{400}{500}{\celsius}. Waarom stopt de reactie halfweg? Hoeveel ammoniak kan je hoogstens maken? En waarom die hoge temperatuur? Dit hoofdstuk beantwoordt die drie vragen, met ammoniak als rode draad.
+
+\section{De thermodynamica van reagerende systemen: Gibbs-energie en de evenwichtsconstante}
+
+\subsection{De Gibbs-vrije energie van een reagerend systeem}
+\label{sec:reactie-gibbsenergie}
+
+Bij een reactie veranderen de molhoeveelheden niet onafhankelijk: verdwijnt \SI{1}{\mole} \ce{N2}, dan verdwijnen ook \SI{3}{\mole} \ce{H2} en ontstaan \SI{2}{\mole} \ce{NH3}. We beschrijven dat met \'e\'en variabele, de \emph{reactie-uitbreiding} $\xi$: $\dd{n_i} = \nu_i\,\dd{\xi}$, met $\nu_i$ negatief voor reagentia en positief voor producten. Bij constante $T$ en $p$ wordt $\dd{G} = \sum_i \mu_i\,\dd{n_i} = \left(\sum_i \nu_i \mu_i\right)\dd{\xi}$, en de helling van $G$ is de \emph{reactie-Gibbsenergie}:
+\begin{equation}
+\boxed{\;\Delta_r G = \left(\frac{\partial G}{\partial \xi}\right)_{T,p} = \sum_i \nu_i \mu_i\;}
+\label{eq:delta-r-G}
+\end{equation}
+Is $\Delta_r G < 0$, dan loopt de reactie vooruit; is $\Delta_r G > 0$, dan achteruit; bij $\Delta_r G = 0$ is er evenwicht.
+
+\subsection{Het chemisch evenwicht als minimum van $G$}
+
+Figuur~\ref{fig:G-reactiecoordinaat} toont $G$ langs de reactie. Zonder menging zou $G$ rechtlijnig dalen naar zuiver product, en zou elke reactie met $\Delta_rG^\circ < 0$ volledig aflopen. Maar reagentia en producten mengen, en die mengentropie trekt de curve omlaag. Daardoor ligt het minimum \emph{tussen} beide uitersten: daarom stopt de reactie halfweg. In dat minimum lopen heen- en terugreactie even snel; het evenwicht is dynamisch.
+
+\begin{figure}[htb]
+    \centering
+    \includegraphics[width=0.7\linewidth]{Figuren/g_reactiecoordinaat}
+    \caption{Gibbs-vrije energie van een ideaal gasmengsel $\mathrm{A}\rightleftharpoons\mathrm{B}$ ($\Delta_rG^\circ=\SI{-3}{\kilo\joule\per\mole}$, \SI{298}{\kelvin}) in functie van de reactiecoördinaat $\xi$. Zonder menging zou $G$ lineair dalen tot zuiver B (stippellijn); de mengentropie trekt de curve omlaag en legt het minimum bij $\xi_{\text{eq}}=0.77$, waar de raaklijn horizontaal is ($\Delta_rG=\partial G/\partial\xi=0$). Links ervan verloopt de reactie spontaan naar rechts, rechts ervan verloopt de terugreactie.}
+    \label{fig:G-reactiecoordinaat}
+\end{figure}
+
+\subsection{Standaardtoestanden per fase}
+\label{sec:standaardtoestanden-reagerend}
+
+We schrijven elke chemische potentiaal als $\mu_i = \mu_i^\circ + RT \ln a_i$ (hoofdstuk~\ref{ch:niet-reagerend}, \S~\ref{sec:activiteit}). De standaardtoestand, en dus de vorm van $a_i$, hangt af van de fase:
+\begin{itemize}
+\item \textbf{gas}: ideaal gas bij $p^\circ = \SI{1}{\bar}$, dus $a_i \approx p_i/p^\circ = y_i P/p^\circ$;
+\item \textbf{zuivere vloeistof of vaste stof}: de zuivere stof, dus $a_i \approx 1$;
+\item \textbf{opgeloste stof}: een ideale oplossing van $c^\circ = \SI{1}{\mole\per\litre}$, dus $a_i = \gamma_i\,c_i/c^\circ$.
+\end{itemize}
+Voor een opgeloste stof is de verdunde oplossing de natuurlijke referentie (de logica van Henry, \S~\ref{sec:henry}); voor een zuivere fase de zuivere stof (Raoult). Dat zuivere vaste stoffen en vloeistoffen $a = 1$ hebben, vereenvoudigt heterogene evenwichten sterk (\S~\ref{sec:heterogene-evenwichten}).
+
+\subsection{Het reactiequoti\"ent en de evenwichtsconstante}
+\label{sec:evenwichtsconstante-reagerend}\label{sec:evenwichtsconstante}
+
+Vul $\mu_i = \mu_i^\circ + RT \ln a_i$ in in vergelijking~\eqref{eq:delta-r-G}:
+\begin{equation}
+\Delta_r G = \Delta_r G^\circ + RT \ln Q,
+\qquad
+\Delta_r G^\circ = \sum_i \nu_i \mu_i^\circ,
+\qquad
+Q = \prod_i a_i^{\nu_i}.
+\end{equation}
+$\Delta_r G^\circ$ hangt enkel van de temperatuur af; het \emph{reactiequoti\"ent} $Q$ verandert terwijl de reactie loopt. In evenwicht is $\Delta_r G = 0$ en $Q = K$:
+\begin{equation}
+\boxed{\;\Delta_r G^\circ = -RT \ln K\;}
+\label{eq:K-uit-drG}
+\end{equation}
+Zo kan je ook schrijven $\Delta_rG = RT\ln(Q/K)$: zolang $Q < K$ loopt de reactie vooruit, bij $Q > K$ achteruit. Elke \SI{5.7}{\kilo\joule\per\mole} in $\Delta_rG^\circ$ verschuift $K$ bij \SI{298}{\kelvin} met een factor tien.
+
+\subsection{Berekening van $\Delta_rG^\circ$ en $K$ uit tabelwaarden}
+\label{sec:drG-uit-tabellen}
+
+Er zijn twee equivalente routes, net als voor $\Delta_rH^\circ$ (hoofdstuk~\ref{ch:energie}):
+\begin{equation}
+\Delta_r G^\circ = \sum_i \nu_i\,\Delta_fG_i^\circ
+\qquad\text{of}\qquad
+\Delta_rG^\circ = \Delta_rH^\circ - T\,\Delta_rS^\circ,
+\end{equation}
+met $\Delta_fG^\circ$ de \emph{standaardvormings-Gibbsenergie} (nul voor elementen in hun standaardtoestand).
+
+\begin{voorbeeld}{$K$ voor de ammoniaksynthese bij \SI{298}{\kelvin}}
+Route 1: $\Delta_fG^\circ(\mathrm{NH_3,g}) = \SI{-16.4}{\kilo\joule\per\mole}$, dus $\Delta_rG^\circ = 2(-16.4) = \SI{-32.8}{\kilo\joule\per\mole}$.
+
+Route 2: $\Delta_rG^\circ = -92\,000 - 298.15 \times (-198.1) = \SI{-32.9}{\kilo\joule\per\mole}$ ($\Delta_rS^\circ$ uit hoofdstuk~\ref{ch:spontaniteit}, \S~\ref{sec:derde-hoofdwet}).
+
+Beide routes geven hetzelfde, zoals het hoort. Dan is
+\[
+\ln K = -\frac{-32\,900}{8.314 \times 298.15} = 13.3 \quad\Rightarrow\quad K \approx 6\times10^{5}.
+\]
+Bij kamertemperatuur is ammoniak dus sterk bevoordeeld. Waarom dan toch \SI{450}{\celsius}? Zie verder.
+\end{voorbeeld}
+
+\subsection{Invloed van de temperatuur: de vergelijking van Van 't Hoff}
+\label{sec:vanthoff}\label{sec:vanthoff-reagerend}
+
+Hoe $K$ met $T$ verandert, volgt uit de \emph{Gibbs--Helmholtzvergelijking}. Met $(\partial G/\partial T)_p = -S$ (vergelijking~\eqref{eq:fundG}) en $G = H - TS$ geeft de quoti\"entregel
+\begin{equation}
+\left(\frac{\partial (G/T)}{\partial T}\right)_p = -\frac{S}{T} - \frac{G}{T^2} = -\frac{H}{T^2}.
+\label{eq:gibbs-helmholtz}
+\end{equation}
+Pas dit toe op $\Delta_rG^\circ/T = -R\ln K$, en je krijgt de \emph{vergelijking van Van 't Hoff}:
+\begin{gather}
+\frac{\dd{\ln K}}{\dd T} = \frac{\Delta_r H^\circ}{RT^2}
+\label{eq:vanthoff-diff}\\
+\boxed{\;\ln\frac{K_2}{K_1} = -\frac{\Delta_rH^\circ}{R}\left(\frac{1}{T_2}-\frac{1}{T_1}\right)\;}
+\label{eq:vanthoff-int}
+\end{gather}
+De tweede vorm veronderstelt $\Delta_rH^\circ$ constant. Een exotherme reactie verliest dus $K$ bij opwarmen, een endotherme wint. Figuur~\ref{fig:K-temperatuur} toont dat voor vijf industri\"ele reacties: wie de grafiek kent, weet meteen waarom stoomreforming heet moet en waarom de SO$_3$-reactor gekoeld wordt.
+
+\begin{figure}[htb]
+    \centering
+    \includegraphics[width=0.75\linewidth]{Figuren/K_temperatuur}
+    \caption{Evenwichtsconstante van vijf industri\"ele reacties in functie van de temperatuur, berekend met $\Delta_rH^\circ$ en $\Delta_rS^\circ$ bij \SI{298}{\kelvin} (constant verondersteld; bron: NIST WebBook). Het punt op de horizontale lijn $K = 1$ ligt bij $T = \Delta_rH^\circ/\Delta_rS^\circ$. Exotherme reacties (volle lijn) worden ongunstiger bij hoge $T$, endotherme (streepjes) gunstiger.}
+    \label{fig:K-temperatuur}
+\end{figure}
+
+\begin{voorbeeld}{Ammoniak bij \SI{700}{\kelvin}}
+Met $K_1 = 6\times10^5$ bij \SI{298.15}{\kelvin}:
+\[
+\ln\frac{K_2}{K_1} = \frac{92\,000}{8.314}\left(\frac{1}{700}-\frac{1}{298.15}\right) = -21.3
+\quad\Rightarrow\quad K_2 \approx 3\times10^{-4}.
+\]
+Tien grootteordes minder (figuur~\ref{fig:vanthoff}). Bij \SI{700}{\kelvin} is de reactie thermodynamisch ongunstig. Dat men toch zo warm werkt, is een keuze voor snelheid (hoofdstuk~\ref{ch:kinetiek}); de hoge druk moet de opbrengst terugwinnen (\S~\ref{sec:ice-tabel}).
+\end{voorbeeld}
+
+\begin{figure}[htb]
+    \centering
+    \includegraphics[width=0.65\linewidth]{Figuren/vanthoff_ammoniak}
+    \caption{Van 't Hoff-diagram voor de ammoniaksynthese, met $\Delta_rH^\circ=\SI{-92}{\kilo\joule\per\mole}$ constant verondersteld en de twee punten uit het voorbeeld. Omdat de reactie exotherm is, stijgt $\ln K$ met $1/T$: de evenwichtsconstante daalt bij hogere temperatuur. De helling is $-\Delta_rH^\circ/R$ (vergelijking~\eqref{eq:vanthoff-int}).}
+    \label{fig:vanthoff}
+\end{figure}
+
+\subsection{Verband tussen $K_p$, $K_c$ en $K_x$}
+\label{sec:Kp-Kc-Kx}
+
+Voor gasreacties kan je $K$ uitdrukken met parti\"ele drukken ($K_p$), concentraties ($K_c$) of molfracties ($K_x$). Met $p_i = y_i P = c_i RT$ voor ideale gassen:
+\begin{equation}
+K_p = K_c \left(\frac{RT}{p^\circ}\right)^{\Delta \nu} = K_x \left(\frac{P}{p^\circ}\right)^{\Delta \nu},
+\label{eq:Kp-Kc-Kx-relatie}
+\end{equation}
+met $\Delta \nu$ de verandering van het aantal mol gas. $K_p$ en $K_c$ hangen enkel van $T$ af, $K_x$ ook van de totale druk. Voor ammoniak is $\Delta\nu = -2$, dus $K_x = K_p (P/p^\circ)^2$: honderd keer meer druk geeft $K_x$ tienduizend keer groter. Zo duwt druk het evenwicht naar ammoniak zonder $K_p$ te veranderen.
+
+\section{Het chemisch evenwicht kwantitatief berekenen}
+
+\subsection{Numerieke evenwichtsberekening met reactietabel (ICE-table)}
+\label{sec:ice-tabel}
+
+Het werkpaard van de ingenieur is de \emph{reactietabel} (ICE: Initial, Change, Equilibrium). Alle molhoeveelheden worden uitgedrukt in \'e\'en onbekende, $\xi$. Voor ammoniak met een stoichiometrische voeding:
+
+\begin{center}
+\begin{tabular}{lcccc}
+\toprule
+ & $\mathrm{N_2}$ & $\mathrm{H_2}$ & $\mathrm{NH_3}$ & totaal \\
+\midrule
+Initieel (mol) & 1 & 3 & 0 & 4 \\
+Verandering (mol) & $-\xi$ & $-3\xi$ & $+2\xi$ & $-2\xi$ \\
+Evenwicht (mol) & $1-\xi$ & $3-3\xi$ & $2\xi$ & $4-2\xi$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+Met $p_i = y_i P$ en $y_i = n_i/n_\text{tot}$ wordt $K_p$ een functie van $\xi$ alleen, op te lossen met Doelzoeken in Excel.
+
+\begin{voorbeeld}{Ammoniak bij \SI{700}{\kelvin} en \SI{100}{\bar}}
+Met $K_p \approx 3\times10^{-4}$ (\S~\ref{sec:vanthoff}):
+\[
+K_p = \frac{\left(\dfrac{2\xi}{4-2\xi}\right)^2}{\left(\dfrac{1-\xi}{4-2\xi}\right)\left(\dfrac{3-3\xi}{4-2\xi}\right)^3}\left(\frac{P}{p^\circ}\right)^{-2} = 3\times10^{-4}
+\quad\Rightarrow\quad \xi \approx 0.445.
+\]
+Het evenwichtsmengsel bevat $y_{\mathrm{NH_3}} = 0.891/3.109 = \SI{28.6}{\percent}$ ammoniak, en \SI{44.5}{\percent} van de stikstof is omgezet. Herhaal je dat voor andere drukken, dan krijg je figuur~\ref{fig:nh3-vs-druk}: bij \SI{1}{\bar} amper \SI{0.6}{\percent}, bij \SI{300}{\bar} bijna de helft.
+\end{voorbeeld}
+
+\begin{figure}[htb]
+    \centering
+    \includegraphics[width=0.7\linewidth]{Figuren/nh3_druk}
+    \caption{Evenwichtsmolfractie ammoniak bij \SI{700}{\kelvin} in functie van de totale druk, voor een stoichiometrische voeding, berekend met de reactietabel. De opbrengst stijgt eerst snel en vlakt daarna af; de band toont het industri\"ele drukbereik.}
+    \label{fig:nh3-vs-druk}
+\end{figure}
+
+\section{Factoren die het evenwicht be\"invloeden}
+
+\subsection{Invloed van druk en inerte gassen}
+\label{sec:druk-inerte-gassen}
+
+\textbf{Druk} verandert $K_p$ niet, maar wel $K_x = K_p (P/p^\circ)^{-\Delta\nu}$ (\S~\ref{sec:Kp-Kc-Kx}). Bij $\Delta\nu < 0$ (ammoniak, methanol) helpt druk, bij $\Delta\nu > 0$ (stoomreforming) werkt ze tegen, bij $\Delta\nu = 0$ (watergasshift) maakt ze niets uit.
+
+\textbf{Inerte gassen} (argon en methaan in de ammoniaklus) doen bij constante totale druk hetzelfde als een lagere druk: ze verdunnen de reagentia. Bij $\Delta\nu < 0$ daalt de opbrengst. Daarom spuit men in een recyclelus voortdurend een kleine \emph{purge} af, anders stapelen de inerten zich op (\S~\ref{sec:haber-bosch-integraal}).
+
+\subsection{Het principe van Le Ch\^atelier}
+\label{sec:le-chatelier-reagerend}\label{sec:le-chatelier}
+
+Een verstoord evenwicht verschuift zo dat de verstoring deels wordt tegengewerkt:
+opwarmen bevoordeelt de endotherme richting; druk verhogen de kant met minder mol gas; een product wegnemen of een reagens toevoegen bevoordeelt de producten. Dat is geen extra natuurwet: de verstoring verandert $G$ van alle toestanden, en het minimum schuift op. Van 't Hoff en $K_x$ maken het kwantitatief.
+
+\subsection{Heterogene evenwichten}
+\label{sec:heterogene-evenwichten}
+
+Zuivere vaste stoffen en vloeistoffen hebben $a \approx 1$ en verdwijnen uit $K$.
+
+\begin{voorbeeld}{Ontleding van kalksteen}
+Voor $\mathrm{CaCO_3(s) \rightleftharpoons CaO(s) + CO_2(g)}$ is $K = p_{\mathrm{CO_2}}/p^\circ$. Bij elke temperatuur hoort dus \'e\'en evenwichtsdruk van \ce{CO2}, ongeacht hoeveel kalk er ligt: bij \SI{800}{\celsius} ongeveer \SI{0.22}{\bar}. Een kalkoven werkt alleen als de \ce{CO2}-druk boven de kalk lager blijft; daarom blaast men er rookgas of lucht door.
+\end{voorbeeld}
+
+Hetzelfde geldt voor het oplossen van een zout: voor $\mathrm{AgCl(s) \rightleftharpoons Ag^+ + Cl^-}$ is $K_{ps} = a_{\mathrm{Ag^+}}a_{\mathrm{Cl^-}} = 1.8\times10^{-10}$ bij \SI{25}{\celsius}, zodat $s = \sqrt{K_{ps}} = \SI{1.3e-5}{\mole\per\litre}$ (meer hierover in Analytische chemie).
+
+\subsection{Gekoppelde reacties en simultane evenwichten}
+\label{sec:gekoppelde-reacties}
+
+Vaak lopen meerdere reacties tegelijk, met gemeenschappelijke componenten. Dan moet het mengsel aan elke evenwichtsvoorwaarde tegelijk voldoen, met een reactie-uitbreiding $\xi_1$, $\xi_2$, \ldots\ per reactie. Dat is de ICE-methode met meer onbekenden; in de praktijk lost een processimulator dit op. Het belangrijkste voorbeeld is de productie van waterstof.
+
+\subsection{Tweede case: waterstof uit aardgas}
+\label{sec:case-waterstof}
+
+De waterstof voor ammoniak komt grotendeels uit aardgas, via twee gekoppelde evenwichten met een tegengesteld karakter (figuur~\ref{fig:K-temperatuur}).
+
+\paragraph{Stoomreforming: endotherm, dus heet.}
+\[
+\ce{CH4 + H2O <=> CO + 3 H2}, \qquad \Delta_r H^\circ = \SI{+206}{\kilo\joule\per\mole},\quad \Delta\nu = +2.
+\]
+Hoge temperatuur en lage druk zijn gunstig. Men werkt bij \SIrange{800}{900}{\celsius} in buizen met nikkelkatalysator, van buitenaf verwarmd in een oven. De druk is toch \SIrange{20}{30}{\bar}: de rest van de installatie werkt onder druk, en een compacte reactor is goedkoper, ook al kost dat wat omzetting.
+
+\paragraph{Watergasshift: exotherm, dus in twee trappen.}
+\[
+\ce{CO + H2O <=> CO2 + H2}, \qquad \Delta_r H^\circ = \SI{-41.2}{\kilo\joule\per\mole},\quad \Delta_r S^\circ = \SI{-42.1}{\joule\per\mole\per\kelvin},\quad \Delta\nu = 0.
+\]
+
+\begin{voorbeeld}{Watergasshift bij 400 en \SI{200}{\celsius}}
+Voeding: 1 mol \ce{CO} en 2 mol \ce{H2O}. Bij omzetting $X$ is (druk en totaal aantal mol vallen weg, want $\Delta\nu = 0$):
+\[
+K = \frac{X^2}{(1-X)(2-X)}.
+\]
+\textbf{Bij \SI{400}{\celsius}}: $\ln K = 41\,200/(8.314 \times 673) - 42.1/8.314 = 7.36 - 5.06 = 2.30$, dus $K \approx 10$ en $9X^2 - 30X + 20 = 0$ geeft $X = 0.92$.
+
+\textbf{Bij \SI{200}{\celsius}}: $\ln K = 10.48 - 5.06 = 5.41$, dus $K \approx 220$ en $X = 0.995$.
+
+Bij \SI{400}{\celsius} blijft 8\,\% CO over, bij \SI{200}{\celsius} nog 0.5\,\%. Daarom twee shiftreactoren na elkaar: een \emph{hogetemperatuurshift} (\SIrange{350}{450}{\celsius}, ijzer-chroom) die snel het grootste deel omzet, en na tussenkoeling een \emph{lagetemperatuurshift} (\SIrange{200}{250}{\celsius}, koper) die het evenwicht verder duwt. De thermodynamica wil koud, de kinetiek warm: de ingenieur splitst het probleem op.
+\end{voorbeeld}
+
+\section{Van thermodynamica naar procesontwerp}
+
+\subsection{Thermodynamische strategie\"en voor procesontwerp}
+\label{sec:procesontwerp-strategieen}
+
+De thermodynamica bepaalt de maximale omzetting; het procesontwerp bepaalt hoe dicht je erbij komt. Vier strategie\"en volgen rechtstreeks uit dit hoofdstuk:
+\begin{enumerate}
+\item \textbf{Temperatuur en druk kiezen} met Van 't Hoff en $K_x$.
+\item \textbf{Product verwijderen}: houdt $Q < K$, zodat de reactie blijft lopen zonder dat $K$ verandert. Ammoniak wordt na afkoeling gecondenseerd; bij een verestering haalt men het water weg.
+\item \textbf{Recycleren}: wat per doorgang niet reageert (bij ammoniak meer dan de helft), wordt na scheiding teruggestuurd, met een purge voor de inerten.
+\item \textbf{Reactie en scheiding integreren}: reactieve destillatie, membraanreactoren. Het product verdwijnt al tijdens de reactie.
+\end{enumerate}
+
+\subsection{Evenwicht en warmte samen: de adiabatische reactor}
+\label{sec:adiabatische-evenwichtsreactor}
+
+In een adiabatische reactor warmt een exotherme reactie het mengsel op: $T = T_\mathrm{in} + \Delta T_\mathrm{ad}\,X$ (hoofdstuk~\ref{ch:energie}, \S~\ref{sec:warmte-effecten}). Bij een evenwichtsreactie is dat vervelend: hoe meer omzetting, hoe warmer, hoe lager de evenwichtsomzetting. De reactie stopt waar de rechte van de energiebalans de evenwichtscurve snijdt.
+
+Figuur~\ref{fig:so2-bedden} toont dat voor $\ce{SO2 + 1/2 O2 <=> SO3}$ ($\Delta_r H^\circ = \SI{-98.9}{\kilo\joule\per\mole}$) in een zwavelzuurfabriek, met 10\,\% \ce{SO2}, 11\,\% \ce{O2} en 79\,\% \ce{N2}. Met een gemiddelde $C_p = \SI{32}{\joule\per\mole\per\kelvin}$ is $\Delta T_\mathrm{ad} = 0.10 \times 98\,900/32 \approx \SI{310}{\kelvin}$ bij volledige omzetting.
+
+\begin{figure}[htb]
+    \centering
+    \includegraphics[width=0.75\linewidth]{Figuren/so2_bedden}
+    \caption{Evenwichtsomzetting van \ce{SO2} naar \ce{SO3} (blauw) en drie adiabatische katalysatorbedden met tussenkoeling tot \SI{430}{\celsius} (rood). In elk bed stijgen omzetting en temperatuur samen langs een rechte, tot dicht bij het evenwicht. Berekend met $\Delta_r H^\circ$ en $\Delta_r S^\circ$ uit tabellen (NIST) en een gemiddelde $C_p$.}
+    \label{fig:so2-bedden}
+\end{figure}
+
+Het eerste bed start bij \SI{420}{\celsius} (kouder werkt de vanadiumkatalysator niet) en loopt op tot ongeveer \SI{615}{\celsius} bij 63\,\% omzetting. Na afkoeling tot \SI{430}{\celsius} brengt een tweede bed de omzetting naar 90\,\%, een derde naar 97\,\%. Moderne installaties absorberen dan het \ce{SO3} en sturen het restgas door een vierde bed (\emph{dubbele absorptie}): product weg, $Q$ omlaag, meer dan 99.7\,\%. Met de warmte uit de tussenkoelers maakt men stoom: een zwavelzuurfabriek levert netto energie.
+
+\subsection{Ge\"integreerde casestudy: de synthese van ammoniak}
+\label{sec:haber-bosch-integraal}
+
+We kunnen nu de drie vragen uit \S~\ref{sec:haber-bosch} beantwoorden (figuur~\ref{fig:haber-bosch-schema}).
+
+\begin{figure}[htb]
+    \centering
+    \includegraphics[width=0.85\linewidth]{Figuren/haber_bosch_schema}
+    \caption{Vereenvoudigd blokschema van de Haber--Boschlus. Per doorgang wordt slechts een deel van \ce{N2} en \ce{H2} omgezet; na afkoeling condenseert \ce{NH3} en wordt het afgescheiden. De rest gaat terug naar de reactor (recycle), met een kleine purge om inerte gassen af te voeren.}
+    \label{fig:haber-bosch-schema}
+\end{figure}
+
+\begin{itemize}
+\item \textbf{Waarom stopt de reactie halfweg?} Het minimum van $G$ ligt tussen reagentia en producten (figuur~\ref{fig:G-reactiecoordinaat}).
+\item \textbf{Waarom \SI{450}{\celsius}?} Bij kamertemperatuur is $K = 6\times10^5$, maar de $\mathrm{N{\equiv}N}$-binding maakt de reactie veel te traag. Warmer gaat sneller, maar $K$ daalt tot $3\times10^{-4}$ bij \SI{700}{\kelvin}. Een ijzerkatalysator verlaagt de nodige temperatuur, zonder $K$ te veranderen (hoofdstuk~\ref{ch:kinetiek}).
+\item \textbf{Waarom \SIrange{150}{300}{\bar}?} Omdat $\Delta\nu = -2$: druk wint de opbrengst terug die de temperatuur kost (figuur~\ref{fig:nh3-vs-druk}).
+\item \textbf{Hoeveel ammoniak?} Per doorgang zet men minder dan de helft om. Ammoniak condenseren en het restgas recycleren (met purge) brengt de globale omzetting toch boven \SI{95}{\percent}.
+\end{itemize}
+
+\begin{besluit}{Thermodynamica bepaalt, kinetiek levert}
+De thermodynamica legt de grens vast; het werkpunt van een installatie is een compromis tussen evenwicht, snelheid, energie, investering en veiligheid.
+\end{besluit}
+
+\section{Samenvatting en reflectie}
+
+Het criterium van hoofdstuk~\ref{ch:spontaniteit}, een minimale Gibbs-vrije energie, bepaalt ook waar een chemische reactie stopt. In hoofdstuk~\ref{ch:elektrochemie} breiden we dit uit naar systemen waarin naast de chemische potentiaal ook de elektrische potentiaal een rol speelt: batterijen, brandstofcellen, elektrolysers en corrosie.
+
+\begin{samenvatting}{Thermodynamisch evenwicht van reagerende systemen}
+\begin{itemize}
+\item De reactie-Gibbsenergie $\Delta_rG=\sum_i\nu_i\mu_i$ is de helling van $G$ langs de reactieco\"ordinaat $\xi$; evenwicht ligt in het minimum, waar $\Delta_rG=0$.
+\item Met $\mu_i=\mu_i^\circ+RT\ln a_i$ volgt $\Delta_rG=\Delta_rG^\circ+RT\ln Q$ en in evenwicht $\Delta_rG^\circ=-RT\ln K$. $Q<K$: de reactie loopt vooruit.
+\item $\Delta_rG^\circ$ volgt uit tabellen: $\sum_i\nu_i\Delta_fG_i^\circ$ of $\Delta_rH^\circ-T\Delta_rS^\circ$.
+\item Van 't Hoff: $\dd\ln K/\dd T=\Delta_rH^\circ/RT^2$. Exotherme reacties verliezen opbrengst bij hogere temperatuur.
+\item $K_p$ en $K_c$ hangen enkel van $T$ af; $K_x=K_p(P/p^\circ)^{-\Delta\nu}$ hangt ook van de druk af. Inerte gassen verlagen bij constante druk de opbrengst van reacties met $\Delta\nu<0$.
+\item De evenwichtssamenstelling volgt uit een reactietabel en \'e\'en vergelijking in $\xi$ (of meerdere, bij gekoppelde reacties).
+\item Zuivere vaste stoffen en vloeistoffen hebben activiteit 1 en verschijnen niet in $K$.
+\item In een adiabatische reactor stijgt de temperatuur met de omzetting (werklijn) tot ze de evenwichtscurve snijdt. Bij exotherme evenwichtsreacties (SO$_2$-oxidatie, watergasshift) werkt men daarom met meerdere bedden en tussenkoeling: eerst snelheid bij hoge $T$, dan opbrengst bij lage $T$.
+\item Ontwerpstrategie\"en: $T$ en $P$ kiezen, product verwijderen, recycleren met purge, reactie en scheiding integreren. Thermodynamica bepaalt de grens, kinetiek en economie het werkpunt.
+\end{itemize}
+\end{samenvatting}
+
+\begin{reflectie}{Thermodynamisch evenwicht van reagerende systemen}
+\begin{enumerate}
+\item Waarom stopt een reactie in een gesloten vat meestal v\'o\'or alle reagentia op zijn, ook als $\Delta_rG^\circ$ sterk negatief is?
+\item Een katalysator verlaagt de activeringsenergie. Waarom verandert hij $K$ niet?
+\item Waarom heeft een drukverhoging geen invloed op $K_p$, maar wel op de opbrengst van ammoniak?
+\item Bij de ammoniaksynthese daalt $K$ met tien grootteordes tussen \SI{298}{\kelvin} en \SI{700}{\kelvin}. Waarom werkt men toch bij \SI{700}{\kelvin}?
+\item Waarom haalt een groter adiabatisch katalysatorbed niet altijd een hogere omzetting?
+\item Wat gebeurt er met de reactorcapaciteit als je de purge in de Haber--Boschlus dichtdraait?
+\item Een kalkoven werkt bij atmosferische druk. Waarom blaast men lucht of rookgas door de oven?
+\item Geef een voorbeeld van een proces waarin reactie en scheiding in \'e\'en toestel gebeuren, en leg uit waarom dat de omzetting verhoogt.
+\end{enumerate}
+\end{reflectie}
+
+\newpage
+\section{Oefeningen}
+
+\input{Oefeningen_H6}

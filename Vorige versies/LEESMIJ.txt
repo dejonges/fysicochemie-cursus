@@ -27,3 +27,8 @@ Nieuwe volgorde (4/12/2026): Energie - Spontaniteit - Niet-reagerend evenwicht -
 Niet-reagerend evenwicht (H3 in de nieuwe volgorde):
 - Niet-reagerend_2026-12-05_voor_herwerking.tex: versie van 5/12 voor de herwerking rond de bio-ethanolfabriek.
 - Onderwerpen_Niet-reagerend.md: lijst van alle onderwerpen uit die versie en waar ze in de nieuwe tekst staan.
+
+Reagerend evenwicht (H4 in de nieuwe volgorde):
+- Reagerend_2026-12-09_voor_herwerking.tex: versie van 9/12 voor de herwerking rond de methanolfabriek.
+- Oefeningen_H6_2026-12-09_voor_herwerking.tex: de oefeningen van die versie.
+- Onderwerpen_Reagerend.md: lijst van alle onderwerpen uit die versie en waar ze in de nieuwe tekst staan.
