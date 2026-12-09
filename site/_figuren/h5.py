@@ -202,7 +202,7 @@ def _xy(A, W):
 
 
 def _ternair_menging(zA=0.15, zW=0.35):
-    """Bindlijn door het mengpunt (lineaire interpolatie tussen bindlijnen)."""
+    """Tie-line door het mengpunt (lineaire interpolatie tussen tie-lines)."""
     def door(i, t):
         r = np.array(_RAF[i]) + t * (np.array(_RAF[i + 1]) - np.array(_RAF[i]))
         e = np.array(_EXT[i]) + t * (np.array(_EXT[i + 1]) - np.array(_EXT[i]))
@@ -220,7 +220,7 @@ def _ternair_menging(zA=0.15, zW=0.35):
 
 
 def ternair():
-    """Ternair diagram water–aceton–MIBK met binodaal, bindlijnen en een extractievoorbeeld."""
+    """Ternair diagram water–aceton–MIBK met binodaal, tie-lines en een extractievoorbeeld."""
     fig, ax = figuur(6.6, 5.8)
     h = np.sqrt(3) / 2
     ax.plot([0, 1, 0.5, 0], [0, 0, h, 0], color=K.tekst, lw=1.4)
@@ -852,7 +852,7 @@ def destillatie_stappen():
             label(ax, x - 0.012, P + 0.012, f"{100 * x:.0f} %", K.blauw, fontsize=10, ha="right", va="bottom")
         x = y
     ax.plot(x, pB + x * (pA - pB), "o", color=K.blauw, ms=6, zorder=5)
-    label(ax, 0.02, 1.38, "1, 2, 3: bindlijn = verdampen (damp in evenwicht met de vloeistof)",
+    label(ax, 0.02, 1.38, "1, 2, 3: tie-line = verdampen (damp in evenwicht met de vloeistof)",
           K.oker, fontsize=10, va="top")
     label(ax, 0.02, 1.32, "stippellijn: de damp volledig condenseren", K.zacht, fontsize=10, va="top")
     ax.set_xlim(0, 1)
