@@ -534,6 +534,13 @@ vier keer meer dan met Raoult. Het model van Van Laar geeft \SI{17}{\milli\bar}.
 \begin{voorbeeld}{Waarom een fles spuitwater bruist}
 Spuitwater wordt gemaakt door water onder \ce{CO2}-druk te verzadigen en de fles meteen te sluiten. In de gesloten fles staat boven het water een kleine gasruimte met \ce{CO2} onder ongeveer \SI{3}{\bar}. Wat gebeurt er als je de dop eraf draait? We volgen het in vier stappen (figuur~\ref{fig:henry-fles}).
 
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\linewidth]{Figuren/henry_fles}
+    \caption{Wet van Henry voor \ce{CO2} in water: opgeloste hoeveelheid tegen de parti\"ele druk van \ce{CO2}, bij drie temperaturen. In de gesloten fles (\SI{25}{\celsius}, \SI{3}{\bar}) is \SI{4.5}{\gram\per\litre} opgelost. Na het openen groeien bellen zolang het water in evenwicht is met meer dan \SI{1}{\bar} \ce{CO2}; daarna verdwijnt de rest langzaam via het oppervlak, tot het evenwicht met de lucht (\SI{4e-4}{\bar}, praktisch nul). Dezelfde fles staat bij \SI{5}{\celsius} onder \SI{1.7}{\bar}, bij \SI{35}{\celsius} onder \SI{3.9}{\bar}.}
+    \label{fig:henry-fles}
+\end{figure}
+
 \emph{Stap 1: hoeveel \ce{CO2} zit er in het water?} Opgelost \ce{CO2} is een sterk verdunde opgeloste stof, dus geldt de wet van Henry (\ref{eq:henry}). Voor \ce{CO2} in water bij \SI{25}{\celsius} is $k_\mathrm{H} = \SI{0.034}{\mole\per\litre\per\bar}$, of $H = 55.5/0.034 \approx \SI{1640}{\bar}$. Onder \SI{3}{\bar} \ce{CO2} is
 \[
 x_{\ce{CO2}} = \frac{p_{\ce{CO2}}}{H} = \frac{3}{1640} = \num{1.8e-3}, \qquad c_{\ce{CO2}} = 55.5\,x_{\ce{CO2}} = \SI{0.10}{\mole\per\litre} = \SI{4.5}{\gram\per\litre}.
@@ -551,26 +558,11 @@ Van de \SI{4.5}{\gram\per\litre} kan zo \SI{3.0}{\gram\per\litre} of twee derde 
 \emph{Stap 4: waarom een warme fles harder bruist.} Net als een dampdruk stijgt de Henry-constante met de temperatuur: bij \SI{5}{\celsius} is $H \approx \SI{920}{\bar}$, bij \SI{35}{\celsius} ongeveer \SI{2130}{\bar}. Verwaarlozen we de kleine gasruimte, dan blijft de hoeveelheid opgelost \ce{CO2} in de gesloten fles gelijk, \SI{4.5}{\gram\per\litre}, maar de druk waarmee ze in evenwicht is, verandert: $p = xH$ geeft \SI{1.7}{\bar} in de koelkast en \SI{3.9}{\bar} in een warme auto. Bij het openen is het overschot boven de belgrens van \SI{1}{\bar} bij \SI{5}{\celsius} \SI{1.8}{\gram\per\litre} (\SI{41}{\percent}), bij \SI{35}{\celsius} \SI{3.3}{\gram\per\litre} (\SI{74}{\percent}). De warme fles staat onder meer druk en verliest bijna twee keer zoveel gas in bellen: ze spuit.
 \end{voorbeeld}
 
-\begin{figure}[htb]
-    \centering
-    \includegraphics[width=0.7\linewidth]{Figuren/henry_fles}
-    \caption{Wet van Henry voor \ce{CO2} in water: opgeloste hoeveelheid tegen de parti\"ele druk van \ce{CO2}, bij drie temperaturen. In de gesloten fles (\SI{25}{\celsius}, \SI{3}{\bar}) is \SI{4.5}{\gram\per\litre} opgelost. Na het openen groeien bellen zolang het water in evenwicht is met meer dan \SI{1}{\bar} \ce{CO2}; daarna verdwijnt de rest langzaam via het oppervlak, tot het evenwicht met de lucht (\SI{4e-4}{\bar}, praktisch nul). Dezelfde fles staat bij \SI{5}{\celsius} onder \SI{1.7}{\bar}, bij \SI{35}{\celsius} onder \SI{3.9}{\bar}.}
-    \label{fig:henry-fles}
-\end{figure}
-
-\begin{toepassing}{Zuurstof in water: van vissenkom tot stoomketel}
-Voor zuurstof in water bij \SI{25}{\celsius} is $k_\mathrm{H} = \SI{1.3e-3}{\mole\per\litre\per\bar}$. Met \SI{0.21}{\bar} zuurstof in de lucht geeft dat $c_{\ce{O2}} = \SI{2.7e-4}{\mole\per\litre} \approx \SI{8.7}{\milli\gram\per\litre}$. Bij \SI{5}{\celsius} is dat ongeveer \SI{13}{\milli\gram\per\litre}, bij \SI{35}{\celsius} nog \SI{7.3}{\milli\gram\per\litre}. Vissen hebben minstens 4 tot \SI{5}{\milli\gram\per\litre} nodig: in een warme zomernacht wordt het in een vijver kritiek, en daarom blazen waterzuiveringen lucht in hun bekkens.
-
-Een stoomketel wil net \emph{geen} zuurstof, omdat die het staal aantast (hoofdstuk~\ref{ch:elektrochemie}). In een \emph{ontgasser} wordt het voedingswater met stoom tot het kookpunt verwarmd. Daar is de oplosbaarheid het kleinst, en de stoom voert de vrijgekomen zuurstof af tot onder \SI{10}{\micro\gram\per\litre}.
-\end{toepassing}
-
 \section{Een damp-vloeistofdiagram opstellen}
 \label{sec:vle-diagram}
 
 \begin{casus}{waarom raakt de destillatie niet voorbij \SI{95.6}{\percent}?}
-De biercolonne maakt van beslag met \SI{10}{\percent} ethanol een damp met ongeveer \SI{50}{\percent}. De rectificatiekolom zet dat verder tot \SI{95.6}{\percent} in massa, maar hoeveel schotels je ook toevoegt, verder komt ze niet. Voor benzine is \SI{99.7}{\percent} nodig.
-
-\emph{Schat eerst zelf:} elke schotel in een kolom is een nieuwe verdamping, en de damp is telkens rijker aan ethanol, de meest vluchtige component. Waarom zou dat ergens stoppen?
+De eerste destillatiekolom maakt van beslag met \SI{10}{\percent} ethanol een damp met ongeveer \SI{50}{\percent}. De rectificatiekolom zet dat verder tot \SI{95.6}{\percent} in massa, maar hoeveel trappen je ook toevoegt, verder komt ze niet. Voor benzine is \SI{99.7}{\percent} nodig.
 \end{casus}
 
 Een damp-vloeistofdiagram (VLE-diagram, van \emph{vapour--liquid equilibrium}) toont voor een binair mengsel welke vloeistof met welke damp in evenwicht is. Met de fasenregel ($F = 2$) kan je \'e\'en grootheid vastzetten, de temperatuur of de druk, en de rest uitzetten tegen de samenstelling. Je kan het diagram volledig zelf opstellen met de dampdrukken van de zuivere componenten (Antoine) en de wet van Raoult, of voor een re\"eel mengsel de gemodificeerde wet van Raoult. We beginnen met een ideaal mengsel.
@@ -583,7 +575,7 @@ Kies de temperatuur, bereken $p_A^*$ en $p_B^*$ met Antoine, en doorloop $x_A$ v
 \item de samenstelling van de damp: $y_A = x_A p_A^*/P$;
 \item zet $P$ uit tegen $x_A$ (de \emph{bubbelpuntlijn}, voor een ideaal mengsel een rechte) en tegen $y_A$ (de \emph{dauwpuntlijn}, gekromd).
 \end{enumerate}
-Boven de bubbelpuntlijn is het mengsel volledig vloeibaar: de druk is te hoog om te koken. Onder de dauwpuntlijn is het volledig damp. Daartussen bestaan vloeistof en damp naast elkaar (figuur~\ref{fig:vle-diagram}). Een horizontale lijn in dat gebied verbindt een vloeistof met de damp waarmee ze in evenwicht is: een \emph{bindlijn}.
+Boven de bubbelpuntlijn is het mengsel volledig vloeibaar: de druk is te hoog om te koken. Onder de dauwpuntlijn is het volledig damp. Daartussen bestaan vloeistof en damp naast elkaar (figuur~\ref{fig:vle-diagram}). Een horizontale lijn in dat gebied verbindt een vloeistof met de damp waarmee ze in evenwicht is: een \emph{tie-line}.
 
 \begin{figure}[htb]
     \centering
