@@ -532,8 +532,31 @@ vier keer meer dan met Raoult. Het model van Van Laar geeft \SI{17}{\milli\bar}.
 \end{casusuitgewerkt}
 
 \begin{voorbeeld}{Waarom een fles spuitwater bruist}
-Voor \ce{CO2} in water bij \SI{25}{\celsius} is $H \approx \SI{1640}{\bar}$. Onder \SI{3}{\bar} \ce{CO2} in de gesloten fles is $x_{\ce{CO2}} = 3/1640 = \num{1.8e-3}$. Na het openen is de parti\"ele druk van \ce{CO2} die van de lucht, ongeveer \SI{4e-4}{\bar}, en is de evenwichtsoplosbaarheid $x = \num{2.4e-7}$: \num{7500} keer minder. Het overtollige gas komt vrij als bellen. Een warme fles bruist harder, omdat $H$ met de temperatuur stijgt.
+Spuitwater wordt gemaakt door water onder \ce{CO2}-druk te verzadigen en de fles meteen te sluiten. In de gesloten fles staat boven het water een kleine gasruimte met \ce{CO2} onder ongeveer \SI{3}{\bar}. Wat gebeurt er als je de dop eraf draait? We volgen het in vier stappen (figuur~\ref{fig:henry-fles}).
+
+\emph{Stap 1: hoeveel \ce{CO2} zit er in het water?} Opgelost \ce{CO2} is een sterk verdunde opgeloste stof, dus geldt de wet van Henry (\ref{eq:henry}). Voor \ce{CO2} in water bij \SI{25}{\celsius} is $k_\mathrm{H} = \SI{0.034}{\mole\per\litre\per\bar}$, of $H = 55.5/0.034 \approx \SI{1640}{\bar}$. Onder \SI{3}{\bar} \ce{CO2} is
+\[
+x_{\ce{CO2}} = \frac{p_{\ce{CO2}}}{H} = \frac{3}{1640} = \num{1.8e-3}, \qquad c_{\ce{CO2}} = 55.5\,x_{\ce{CO2}} = \SI{0.10}{\mole\per\litre} = \SI{4.5}{\gram\per\litre}.
+\]
+Een fles van \SI{1.5}{\litre} bevat dus \SI{6.7}{\gram} opgelost \ce{CO2}. Als gas bij \SI{1}{atm} en \SI{25}{\celsius} is dat \SI{3.7}{\litre}: meer dan twee keer het volume van de fles.
+
+\emph{Stap 2: het evenwicht na het openen.} Na het openen wordt de gasruimte lucht. De parti\"ele druk van \ce{CO2} daarin is ongeveer \SI{4e-4}{\bar}, en het water kan in evenwicht nog maar $x = \num{4e-4}/1640 = \num{2.4e-7}$ \ce{CO2} bevatten: \num{7500} keer minder dan in de gesloten fles. Het water is sterk \emph{oververzadigd}. Thermodynamisch moet bijna al het \ce{CO2} eruit.
+
+\emph{Stap 3: waarom bellen, en hoe lang?} Het \ce{CO2} kan op twee manieren ontsnappen: langzaam via het vloeistofoppervlak, of snel via bellen. Een bel in het water bevat bijna zuiver \ce{CO2} (met wat waterdamp) onder de druk van de omgeving, ongeveer \SI{1}{\bar}. Opgelost \ce{CO2} diffundeert de bel in zolang de parti\"ele druk waarmee het water in evenwicht is, $x H$, groter is dan de druk in de bel. Een bel groeit dus zolang
+\[
+x_{\ce{CO2}} > \frac{\SI{1}{\bar}}{H} = \num{6.1e-4}, \qquad \text{of} \quad c_{\ce{CO2}} > \SI{1.5}{\gram\per\litre}.
+\]
+Van de \SI{4.5}{\gram\per\litre} kan zo \SI{3.0}{\gram\per\litre} of twee derde als bellen ontsnappen: \SI{1.7}{\litre} gas per liter water. Bellen ontstaan niet midden in de vloeistof, maar aan krasjes in het glas of aan stofdeeltjes, waar al een klein gasbelletje vastzit. Daarom stijgen de bellen in een glas altijd vanuit dezelfde puntjes. Onder \SI{1.5}{\gram\per\litre} groeien er geen bellen meer: de rest verlaat het water enkel via het oppervlak, en dat duurt uren. Zo wordt een open fles ``plat''.
+
+\emph{Stap 4: waarom een warme fles harder bruist.} Net als een dampdruk stijgt de Henry-constante met de temperatuur: bij \SI{5}{\celsius} is $H \approx \SI{920}{\bar}$, bij \SI{35}{\celsius} ongeveer \SI{2130}{\bar}. Verwaarlozen we de kleine gasruimte, dan blijft de hoeveelheid opgelost \ce{CO2} in de gesloten fles gelijk, \SI{4.5}{\gram\per\litre}, maar de druk waarmee ze in evenwicht is, verandert: $p = xH$ geeft \SI{1.7}{\bar} in de koelkast en \SI{3.9}{\bar} in een warme auto. Bij het openen is het overschot boven de belgrens van \SI{1}{\bar} bij \SI{5}{\celsius} \SI{1.8}{\gram\per\litre} (\SI{41}{\percent}), bij \SI{35}{\celsius} \SI{3.3}{\gram\per\litre} (\SI{74}{\percent}). De warme fles staat onder meer druk en verliest bijna twee keer zoveel gas in bellen: ze spuit.
 \end{voorbeeld}
+
+\begin{figure}[htb]
+    \centering
+    \includegraphics[width=0.7\linewidth]{Figuren/henry_fles}
+    \caption{Wet van Henry voor \ce{CO2} in water: opgeloste hoeveelheid tegen de parti\"ele druk van \ce{CO2}, bij drie temperaturen. In de gesloten fles (\SI{25}{\celsius}, \SI{3}{\bar}) is \SI{4.5}{\gram\per\litre} opgelost. Na het openen groeien bellen zolang het water in evenwicht is met meer dan \SI{1}{\bar} \ce{CO2}; daarna verdwijnt de rest langzaam via het oppervlak, tot het evenwicht met de lucht (\SI{4e-4}{\bar}, praktisch nul). Dezelfde fles staat bij \SI{5}{\celsius} onder \SI{1.7}{\bar}, bij \SI{35}{\celsius} onder \SI{3.9}{\bar}.}
+    \label{fig:henry-fles}
+\end{figure}
 
 \begin{toepassing}{Zuurstof in water: van vissenkom tot stoomketel}
 Voor zuurstof in water bij \SI{25}{\celsius} is $k_\mathrm{H} = \SI{1.3e-3}{\mole\per\litre\per\bar}$. Met \SI{0.21}{\bar} zuurstof in de lucht geeft dat $c_{\ce{O2}} = \SI{2.7e-4}{\mole\per\litre} \approx \SI{8.7}{\milli\gram\per\litre}$. Bij \SI{5}{\celsius} is dat ongeveer \SI{13}{\milli\gram\per\litre}, bij \SI{35}{\celsius} nog \SI{7.3}{\milli\gram\per\litre}. Vissen hebben minstens 4 tot \SI{5}{\milli\gram\per\litre} nodig: in een warme zomernacht wordt het in een vijver kritiek, en daarom blazen waterzuiveringen lucht in hun bekkens.
