@@ -187,12 +187,13 @@ def eutecticum():
 
 
 # ------------------------------------------------------------- ternair
-# benaderende LLE-gegevens water (W) – aceton (A) – MIBK (S) bij 25 °C, massafracties (A, W)
-_RAF = [(0.00, 0.98), (0.05, 0.93), (0.10, 0.875), (0.15, 0.82), (0.20, 0.77), (0.25, 0.71),
-        (0.30, 0.655), (0.35, 0.59), (0.40, 0.52), (0.45, 0.43)]
+# benaderende LLE-gegevens water (W) – aceton (A) – MIBK (S) bij 25 °C, massafracties (A, W).
+# _RAF[i] en _EXT[i] liggen telkens op dezelfde tie-line; het plooipunt sluit beide takken af.
+_RAF = [(0.00, 0.98), (0.05, 0.93), (0.10, 0.875), (0.15, 0.82), (0.20, 0.765), (0.25, 0.705),
+        (0.30, 0.64), (0.35, 0.57), (0.40, 0.49), (0.44, 0.41)]
 _EXT = [(0.00, 0.02), (0.06, 0.025), (0.12, 0.03), (0.19, 0.04), (0.26, 0.05), (0.32, 0.065),
-        (0.38, 0.08), (0.43, 0.10), (0.47, 0.13), (0.49, 0.17)]
-_PLOOI = (0.48, 0.27)
+        (0.38, 0.085), (0.43, 0.11), (0.465, 0.145), (0.485, 0.19)]
+_PLOOI = (0.49, 0.29)
 
 
 def _xy(A, W):
@@ -201,17 +202,55 @@ def _xy(A, W):
     return S + A / 2, A * np.sqrt(3) / 2
 
 
+def _binodaal_punten():
+    """Alle steunpunten in volgorde: raffinaattak, plooipunt, extracttak (omgekeerd)."""
+    return np.array(_RAF + [_PLOOI] + _EXT[::-1], dtype=float)
+
+
+def _cr(P, j, t):
+    """Centripetale Catmull-Rom-spline door de punten P (in (A, W)), segment j -> j+1, 0 <= t <= 1."""
+    n = len(P)
+    p0, p1, p2, p3 = P[max(j - 1, 0)], P[j], P[j + 1], P[min(j + 2, n - 1)]
+    if j == 0:
+        p0 = 2 * p1 - p2
+    if j + 2 > n - 1:
+        p3 = 2 * p2 - p1
+
+    def tj(ti, a, b):
+        return ti + max(np.linalg.norm(b - a), 1e-9) ** 0.5
+    t0 = 0.0
+    t1 = tj(t0, p0, p1)
+    t2 = tj(t1, p1, p2)
+    t3 = tj(t2, p2, p3)
+    u = t1 + t * (t2 - t1)
+    A1 = (t1 - u) / (t1 - t0) * p0 + (u - t0) / (t1 - t0) * p1
+    A2 = (t2 - u) / (t2 - t1) * p1 + (u - t1) / (t2 - t1) * p2
+    A3 = (t3 - u) / (t3 - t2) * p2 + (u - t2) / (t3 - t2) * p3
+    B1 = (t2 - u) / (t2 - t0) * A1 + (u - t0) / (t2 - t0) * A2
+    B2 = (t3 - u) / (t3 - t1) * A2 + (u - t1) / (t3 - t1) * A3
+    return (t2 - u) / (t2 - t1) * B1 + (u - t1) / (t2 - t1) * B2
+
+
+def _binodaal():
+    P = _binodaal_punten()
+    return np.array([_cr(P, j, t) for j in range(len(P) - 1) for t in np.linspace(0, 1, 30)])
+
+
+def _tie_line(i, t):
+    """Tie-line tussen steunpunt i en i+1, met dezelfde parameter t op beide takken (op de spline)."""
+    P = _binodaal_punten()
+    n = len(P)
+    r = _cr(P, i, t)
+    e = _cr(P, n - 2 - i, 1 - t)     # extracttak: E_{i+1} -> E_i in de omgekeerde lijst
+    return r, e
+
+
 def _ternair_menging(zA=0.15, zW=0.35):
-    """Tie-line door het mengpunt (lineaire interpolatie tussen tie-lines)."""
-    def door(i, t):
-        r = np.array(_RAF[i]) + t * (np.array(_RAF[i + 1]) - np.array(_RAF[i]))
-        e = np.array(_EXT[i]) + t * (np.array(_EXT[i + 1]) - np.array(_EXT[i]))
-        return r, e
+    """Tie-line door het mengpunt M."""
     best = None
     for i in range(len(_RAF) - 1):
         for t in np.linspace(0, 1, 201):
-            r, e = door(i, t)
-            # afstand van M tot lijn R-E in (A, W)-coördinaten
+            r, e = _tie_line(i, t)
             u, v = e - r, np.array([zA, zW]) - r
             d = (u[0] * v[1] - u[1] * v[0]) / np.linalg.norm(u)
             if best is None or abs(d) < best[0]:
@@ -224,35 +263,36 @@ def ternair():
     fig, ax = figuur(6.6, 5.8)
     h = np.sqrt(3) / 2
     ax.plot([0, 1, 0.5, 0], [0, 0, h, 0], color=K.tekst, lw=1.4)
-    for f in np.arange(0.1, 1.0, 0.1):  # rasterlijnen
-        for a, b in [((f, 1 - f), (f, 0)), ((0, f), (1 - f, f)), ((f, 0), (0, 1 - f))]:
+    for f in np.arange(0.1, 1.0, 0.1):  # rasterlijnen: constante A, W en S
+        for a, b in [((f, 1 - f), (f, 0)), ((0, f), (1 - f, f)), ((0, 1 - f), (1 - f, 0))]:
             p1, p2 = _xy(a[0], a[1]), _xy(b[0], b[1])
             ax.plot([p1[0], p2[0]], [p1[1], p2[1]], color=K.rand, lw=0.6, zorder=0)
-    pts = _RAF + [_PLOOI] + _EXT[::-1]
-    X, Y = zip(*[_xy(a, w) for a, w in pts])
+    B = _binodaal()
+    X, Y = zip(*[_xy(a, w) for a, w in B])
     ax.fill(X, Y, color=K.vlak_blauw, lw=0, zorder=1)
     ax.plot(X, Y, color=K.blauw, lw=2.2, zorder=2)
     for (ra, rw), (ea, ew) in list(zip(_RAF, _EXT))[1::2]:
         p1, p2 = _xy(ra, rw), _xy(ea, ew)
         ax.plot([p1[0], p2[0]], [p1[1], p2[1]], color=K.blauw, lw=0.9, alpha=0.8, zorder=2)
     pp = _xy(*_PLOOI)
-    ax.plot(*pp, "o", color=K.blauw, ms=5, zorder=4)
-    label(ax, pp[0] + 0.03, pp[1] + 0.01, "plooipunt", K.blauw, fontsize=10)
+    ax.plot(*pp, "o", color=K.blauw, ms=6, zorder=4)
+    label(ax, pp[0] - 0.03, pp[1] + 0.02, "plooipunt", K.blauw, fontsize=10, ha="right", va="bottom")
     # extractievoorbeeld: F (30 % aceton in water) + S (zuiver MIBK) -> M -> R + E
     F, S, M = _xy(0.30, 0.70), _xy(0.0, 0.0), _xy(0.15, 0.35)
     ax.plot([F[0], S[0]], [F[1], S[1]], color=K.oker, lw=1.4, ls=(0, (4, 3)), zorder=3)
     r, e = _ternair_menging()
     R, E = _xy(*r), _xy(*e)
     ax.plot([R[0], E[0]], [R[1], E[1]], color=K.rood, lw=1.8, zorder=3)
-    for P, n, k, dx, dy in [(F, "F", K.oker, -0.05, 0.0), (S, "S", K.oker, 0.0, -0.05), (M, "M", K.oker, 0.0, 0.03),
-                            (R, "R", K.rood, -0.05, 0.0), (E, "E", K.rood, 0.02, 0.0)]:
+    for P, n, k, dx, dy in [(F, "F", K.oker, -0.05, 0.0), (S, "S", K.oker, 0.035, 0.035),
+                            (M, "M", K.oker, 0.0, 0.035),
+                            (R, "R", K.rood, -0.05, 0.0), (E, "E", K.rood, 0.045, 0.0)]:
         ax.plot(*P, "o", color=k, ms=6, zorder=5)
         label(ax, P[0] + dx, P[1] + dy, n, k, fontsize=11, ha="center", va="center")
-    label(ax, -0.02, -0.05, "water", K.tekst, fontsize=11, ha="center", va="top")
-    label(ax, 1.02, -0.05, "MIBK", K.tekst, fontsize=11, ha="center", va="top")
+    label(ax, 0.0, -0.04, "water", K.tekst, fontsize=11, ha="center", va="top")
+    label(ax, 1.0, -0.04, "MIBK", K.tekst, fontsize=11, ha="center", va="top")
     label(ax, 0.5, h + 0.03, "aceton", K.tekst, fontsize=11, ha="center")
     label(ax, 0.5, 0.06, "twee vloeistoffasen", K.blauw, fontsize=10.5, ha="center")
-    label(ax, 0.62, 0.55, "één fase", K.tekst, fontsize=11)
+    label(ax, 0.6, 0.6, "één fase", K.tekst, fontsize=11)
     ax.set_xlim(-0.08, 1.08)
     ax.set_ylim(-0.1, h + 0.08)
     ax.set_aspect("equal")
