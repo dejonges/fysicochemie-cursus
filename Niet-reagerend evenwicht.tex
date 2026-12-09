@@ -579,7 +579,7 @@ Boven de bubbelpuntlijn is het mengsel volledig vloeibaar: de druk is te hoog om
 
 \begin{figure}[htb]
     \centering
-    \includegraphics[width=0.75\linewidth]{Figuren/pxy_benzeen_tolueen}
+    \includegraphics[width=0.7\linewidth]{Figuren/pxy_benzeen_tolueen}
     \caption{$P$--$x$--$y$-diagram van benzeen (A) en tolueen (B) bij \SI{90}{\celsius}, berekend met de wet van Raoult en de Antoine-vergelijking. De tie-line bij $P \approx \SI{0.87}{\bar}$ verbindt vloeistof met $x_A = 0.40$ en damp met $y_A = 0.63$; het punt $z_A = 0.50$ hoort bij het voorbeeld van de hefboomregel (\S\ref{sec:hefboomwet}).}
     \label{fig:vle-diagram}
 \end{figure}
@@ -695,19 +695,18 @@ of \SI{46}{\percent} ethanol: \'e\'en verdamping verrijkt van 8 tot \SI{46}{\per
 \]
 Dat is een thermodynamische grens, geen technische: ook een oneindig hoge kolom komt er niet voorbij.
 
-
-\emph{Stap 3: hoe dan verder?} Het laatste water haalt men eruit met een stap die niet op damp-vloeistofevenwicht berust. In moderne fabrieken is dat een \emph{moleculaire zeef}: een zeoliet met pori\"en van \SI{0.3}{\nano\metre}, waarin de kleine watermoleculen wel binnendringen en de grotere ethanolmoleculen niet. Een andere oplossing is een hulpstof toevoegen, zoals cyclohexaan, die met het water een nieuw azeotroop vormt dat in twee vloeistoflagen uiteenvalt (\S\ref{sec:lle}).
-\end{casusuitgewerkt}
-
-\begin{figure}[htb]
+\begin{figure}[H]
     \centering
     \includegraphics[width=0.65\linewidth]{Figuren/trapjes_ethanol_water}
     \caption{Evenwichtstrappen voor ethanol--water bij \SI{1}{atm}, vertrekkend van het beslag, zonder producten af te tappen (totale reflux). Elke trap is \'e\'en schotel: verticaal van vloeistof naar de damp in evenwicht, horizontaal naar de vloeistof die ontstaat als die damp condenseert. De eerste trappen zijn groot; naar de azeotroop toe worden ze steeds kleiner en bereiken die nooit.}
     \label{fig:trapjes}
 \end{figure}
 
+\emph{Stap 3: hoe dan verder?} Het laatste water haalt men eruit met een stap die niet op damp-vloeistofevenwicht berust. In moderne fabrieken is dat een \emph{moleculaire zeef}: een zeoliet met pori\"en van \SI{0.3}{\nano\metre}, waarin de kleine watermoleculen wel binnendringen en de grotere ethanolmoleculen niet. Een andere oplossing is een hulpstof toevoegen, zoals cyclohexaan, die met het water een nieuw azeotroop vormt dat in twee vloeistoflagen uiteenvalt (\S\ref{sec:lle}).
+\end{casusuitgewerkt}
+
 \begin{toepassing}{Jenever en whisky: twee keer distilleren}
-Een stokerij werkt zonder kolom, met een eenvoudige ketel (een \emph{alambiek}). Wat uit de ketel komt, is de damp van \'e\'en verdamping: uit een gegist beslag met \SI{8}{\percent} alcohol krijg je een destillaat van ongeveer \SI{25}{\percent}. Daarom distilleert men twee keer: de tweede keer vertrekt men van dat rijkere destillaat, en komt men op ongeveer \SI{70}{\percent}. Bovendien verandert de samenstelling tijdens het stoken: de vluchtigste stoffen komen eerst. De stoker vangt daarom de eerste fractie (de \emph{voorloop}, met onder meer methanol en aceetaldehyde) en de laatste (de \emph{naloop}, met zwaardere alcoholen) apart op, en houdt enkel het \emph{hart} bij.
+Een stokerij werkt zonder kolom, met een eenvoudige ketel (een \emph{alambiek}). Wat uit de ketel komt, is de damp van \'e\'en verdamping: uit een gegist beslag met \SI{8}{\percent} alcohol krijg je een destillaat van ongeveer \SI{25}{\percent}. Daarom distilleert men twee keer: de tweede keer vertrekt men van dat rijkere destillaat, en komt men op ongeveer \SI{70}{\percent}. Bovendien verandert de samenstelling tijdens het stoken: de vluchtigste stoffen komen eerst. De stoker vangt daarom de eerste fractie (de \emph{voorloop}, met onder meer methanol en acetaldehyde) en de laatste (de \emph{naloop}, met zwaardere alcoholen) apart op, en houdt enkel het \emph{hart} bij.
 \end{toepassing}
 
 \section{Vloeistof-vloeistofevenwicht en ternaire diagrammen}
@@ -724,6 +723,8 @@ Een stof die zich verdeelt over twee vloeistoffen die niet mengen, heeft in even
 \label{eq:nernst-verdeling}
 \end{equation}
 
+Het is gebruikelijk bij analytische chemie om de organische fase in de teller te zetten en de waterige fase in de noemer. Bij scheidingstechnieken is het eerder het extract in de noemer en het raffinaat in de teller. Al komt dit vaak bij beide gelijk overeen.
+
 \begin{voorbeeld}{Extractie van jodium}
 Jodium verdeelt zich tussen \ce{CCl4} en water met $K_D \approx 86$. Extraheer je \SI{1}{\litre} waterige oplossing met \SI{0.1}{\mole\per\litre} jodium met \SI{0.5}{\litre} \ce{CCl4}, dan geldt een jodiumbalans: $c_\text{w}V_\text{w} + K_D c_\text{w} V_\text{o} = 0.1\,V_\text{w}$. Daaruit blijft in het water
 \[
@@ -738,7 +739,7 @@ E\'en stap verwijdert dus \SI{97.7}{\percent} van het jodium.
 Bij extractie zijn er minstens drie componenten: de \emph{drager} (bijvoorbeeld water), de \emph{opgeloste stof} die je wil winnen (bijvoorbeeld aceton) en het \emph{extractiemiddel} (bijvoorbeeld methylisobutylketon, MIBK). Hun evenwicht stel je voor in een \emph{ternair diagram}: een gelijkzijdige driehoek (figuur~\ref{fig:ternair}).
 \begin{itemize}
 \item Elke hoek is een zuivere component; elke zijde een binair mengsel.
-\item Een punt binnen de driehoek is een mengsel van alle drie. De massafractie van een component lees je af als de afstand tot de zijde tegenover zijn hoek: op die zijde is ze 0, in de hoek 1. De drie fracties tellen altijd op tot 1.
+\item Een punt binnen de driehoek is een mengsel van alle drie. De massafractie (kan ook molfractie zijn) van een component lees je af als de afstand tot de zijde tegenover zijn hoek: op die zijde is ze 0, in de hoek 1. De drie fracties tellen altijd op tot 1.
 \item De \emph{binodale curve} begrenst het gebied waarin het mengsel in twee vloeistoffasen uiteenvalt. Binnen dat gebied verbinden \emph{tie-lines} de twee fasen die met elkaar in evenwicht zijn: het \emph{raffinaat} (waterrijk, links) en het \emph{extract} (MIBK-rijk, rechts).
 \item Waar de tie-lines krimpen tot een punt, worden beide fasen identiek: het \emph{plooipunt}.
 \end{itemize}
