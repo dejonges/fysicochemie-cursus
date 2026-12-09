@@ -903,3 +903,41 @@ def destillatie_ketels():
     ax.set_xlim(-0.2, 10.0)
     ax.set_ylim(-0.95, 2.8)
     return kader(fig)
+
+
+def henry_fles():
+    """Henry voor CO2 in water: c tegen p_CO2 bij 5, 25 en 35 °C; fles openen en bruisen."""
+    fig, ax = figuur(6.4, 4.6)
+
+    def c_co2(p, T):  # g/l; k_H = 0.0338 mol/(l bar) bij 25 °C, d ln k_H/d(1/T) = 2400 K (Sander)
+        return 0.0338 * np.exp(2400 * (1 / (T + 273.15) - 1 / 298.15)) * p * 44.0
+
+    p = np.linspace(0, 4.5, 50)
+    for T, k, xl in [(5, K.blauw, 2.35), (25, K.accent, 4.05), (35, K.rood, 4.05)]:
+        ax.plot(p, c_co2(p, T), color=k, lw=2.4)
+        label(ax, xl, c_co2(xl, T) + 0.25, f"{T} °C", k, fontsize=10.5, ha="center", va="bottom")
+    c0 = c_co2(3.0, 25)
+    ax.axhline(c0, color=K.zacht, lw=0.9, ls=":")
+    ax.axvline(1.0, color=K.zacht, lw=1, ls=(0, (4, 3)))
+    label(ax, 1.05, 8.6, "druk in een bel\n≈ 1 bar", K.zacht, fontsize=9.5, va="top")
+    ax.fill_between([1.0, 4.5], 0, 9, color=K.vlak_oker, lw=0, zorder=0)
+    label(ax, 2.6, 0.35, "bellen groeien", K.oker, fontsize=10, ha="center")
+    # gesloten fles en het bruisen
+    ax.plot(3.0, c0, "o", color=K.accent, ms=8, zorder=5)
+    label(ax, 2.95, c0 + 0.35, "gesloten fles\n3 bar, 4.5 g/l", K.accent, fontsize=10, ha="right", va="bottom")
+    c1 = c_co2(1.0, 25)
+    pijl(ax, (2.9, c_co2(2.9, 25) - 0.15), (1.08, c1 - 0.1), K.oker, lw=2)
+    label(ax, 2.05, 1.75, "bruisen", K.oker, fontsize=10.5, rotation=0)
+    ax.plot(1.0, c1, "o", color=K.accent, ms=6, zorder=5)
+    label(ax, 0.05, 3.3, "daarna langzaam\nplat worden (uren)", K.zacht, fontsize=9.5, va="bottom")
+    pijl(ax, (0.4, 3.25), (0.42, 0.72), K.zacht, lw=1.3)
+    # dezelfde fles bij 5 en 35 °C
+    for T, k in [(5, K.blauw), (35, K.rood)]:
+        pT = c0 / c_co2(1.0, T)
+        ax.plot(pT, c0, "o", color=k, ms=6, zorder=5)
+        label(ax, pT + 0.05, c0 - 0.2, f"{pT:.1f} bar", k, fontsize=9.5, va="top")
+    ax.set_xlim(0, 4.5)
+    ax.set_ylim(0, 9)
+    ax.set_xlabel(r"partiële druk CO$_2$ (bar)")
+    ax.set_ylabel(r"opgelost CO$_2$ (g/l)")
+    return kader(fig)
