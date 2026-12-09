@@ -446,11 +446,11 @@ De \emph{activiteitsco\"effici\"ent} $\gamma_i$ is de correctie op het ideale ge
 \end{equation}
 \begin{itemize}
 \item $\gamma_i > 1$ (\emph{positieve afwijking}): de component heeft een hogere $\mu$ dan in een ideaal mengsel, en ontsnapt makkelijker naar de damp. Meestal zijn de krachten tussen A en B zwakker dan die tussen gelijke moleculen.
-\item $\gamma_i < 1$ (\emph{negatieve afwijking}): de component zit er beter dan in een ideaal mengsel, en wordt vastgehouden. Meestal trekken A en B elkaar sterker aan, bijvoorbeeld door een waterstofbrug die in de zuivere stoffen niet bestaat.
+\item $\gamma_i < 1$ (\emph{negatieve afwijking}): de component wordt sterker vastgehouden dan in een ideaal mengsel (sterkere A-B-interacties), zodat zijn dampdruk onder die van Raoult ligt.. Meestal trekken A en B elkaar sterker aan, bijvoorbeeld door een waterstofbrug die in de zuivere stoffen niet bestaat.
 \item Voor een bijna zuivere component ($x_i \to 1$) gaat $\gamma_i$ altijd naar 1: zijn buren zijn dan bijna allemaal van zijn eigen soort, en de wet van Raoult geldt weer.
 \end{itemize}
 
-\paragraph{Ethanol en water.} Ethanol en water mengen in elke verhouding, en bij het mengen komt zelfs een beetje warmte vrij. Toch is $\gamma_\text{ethanol}$ in verdund water ongeveer 4 tot 5 (figuur~\ref{fig:ethanol-water-reeel}b). De oorzaak is de ethylgroep: rond dat apolaire stuk van de molecule kunnen de watermoleculen hun netwerk van waterstofbruggen niet op de gewone manier vormen, en ordenen ze zich in een kooi. Die orde kost entropie, en verhoogt de chemische potentiaal van de ethanol. Hetzelfde \emph{hydrofobe effect} doet olie zich afscheiden van water, en duwt de apolaire zijketens van een eiwit naar de binnenkant van de molecule.
+Ethanol en water mengen in elke verhouding, en bij het mengen komt zelfs een beetje warmte vrij. Toch is $\gamma_\text{ethanol}$ in verdund water ongeveer 4 tot 5 (figuur~\ref{fig:ethanol-water-reeel}b). De oorzaak is de ethylgroep: rond dat apolaire stuk van de molecule kunnen de watermoleculen hun netwerk van waterstofbruggen niet op de gewone manier vormen, en ordenen ze zich in een kooi. Die orde kost entropie, en verhoogt de chemische potentiaal van de ethanol. Hetzelfde \emph{hydrofobe effect} doet olie zich afscheiden van water, en duwt de apolaire zijketens van een eiwit naar de binnenkant van de molecule.
 
 \subsection{Modellen voor activiteitsco\"effici\"enten}
 \label{sec:activiteitsmodellen}
@@ -484,7 +484,7 @@ Bij oneindige verdunning is $\ln\gamma_1^\infty = A_{12}$ en $\ln\gamma_2^\infty
     \label{fig:ethanol-water-reeel}
 \end{figure}
 
-Voor ingenieursberekeningen bestaan nog meer modellen (tabel~\ref{tab:gamma-modellen}). Je hoeft hun formules niet te kennen: processimulatoren bevatten ze, samen met parameters uit databanken. Belangrijk is wel te weten wat elk model kan, en dat geen enkel model buiten het gebied waar het gefit werd zomaar te vertrouwen is.
+Voor ingenieursberekeningen bestaan nog meer modellen (tabel~\ref{tab:gamma-modellen}). Je hoeft hun formules niet te kennen: processimulatoren bevatten ze, samen met parameters uit databanken.
 
 \begin{table}[htb]
 \centering
@@ -514,9 +514,9 @@ Bekijk een sterk verdunde component, zoals de ethanol in het beslag of \ce{CO2} 
 \end{equation}
 Dit is de \emph{wet van Henry}. De \emph{Henry-constante} $H_i = \gamma_i^\infty p_i^*$ is een eigenschap van het paar opgeloste stof--oplosmiddel, en heeft de eenheid van een druk. In dezelfde verdunde oplossing volgt het oplosmiddel dus de wet van Raoult, en de opgeloste stof de wet van Henry (figuur~\ref{fig:ethanol-water-reeel}a): beide parti\"ele drukken zijn recht evenredig met de molfractie, maar met een andere evenredigheidsconstante. Voor gassen als \ce{O2} en \ce{N2}, ver boven hun kritische temperatuur, bestaat er zelfs geen zuivere vloeistof en dus geen $p_i^*$: daar is de wet van Henry de enige bruikbare vorm.
 
-\paragraph{Let op de eenheden.} Tabellen geven vaak de oplosbaarheid $k_\mathrm{H} = c_i/p_i$ in \si{\mole\per\litre\per\bar}, het omgekeerde van een Henry-constante en op een concentratieschaal. Voor verdunde waterige oplossingen, met \SI{55.5}{\mole} water per liter, is $c_i = 55.5\,x_i$, zodat $H_i = 55.5/k_\mathrm{H}$ in bar. Een verwisseling van beide vormen geeft al snel een fout van een factor tienduizend.
+Tabellen geven vaak de oplosbaarheid $k_\mathrm{H} = c_i/p_i$ in \si{\mole\per\litre\per\bar}, het omgekeerde van een Henry-constante en op een concentratieschaal. Voor verdunde waterige oplossingen, met \SI{55.5}{\mole} water per liter, is $c_i = 55.5\,x_i$, zodat $H_i = 55.5/k_\mathrm{H}$ in bar. Een verwisseling van beide vormen geeft al snel een fout van een factor tienduizend.
 
-\paragraph{Temperatuur.} Gassen lossen bijna altijd \emph{slechter} op bij hogere temperatuur. Een opgeloste gasmolecule wordt door het water aangetrokken: oplossen is exotherm, en ontsnappen uit de oplossing is endotherm. Het ontsnappen gedraagt zich dus zoals verdampen, en net als bij Clausius--Clapeyron stijgt $H_i$ ongeveer exponentieel met de temperatuur, met een helling die door de oploswarmte wordt bepaald.
+Gassen lossen bijna altijd \emph{slechter} op bij hogere temperatuur. Een opgeloste gasmolecule wordt door het water aangetrokken: oplossen is exotherm, en ontsnappen uit de oplossing is endotherm. Het ontsnappen gedraagt zich dus zoals verdampen, en net als bij Clausius--Clapeyron stijgt $H_i$ ongeveer exponentieel met de temperatuur, met een helling die door de oploswarmte wordt bepaald.
 
 \begin{casusuitgewerkt}{hoeveel ethanol verdwijnt er met het \ce{CO2}?}
 \emph{Stap 1: met Raoult.} De parti\"ele druk van ethanol boven het beslag zou zijn $p = 0.033 \times \SI{116}{\milli\bar} = \SI{3.8}{\milli\bar}$. Elke mol gas die de tank verlaat, bevat dan $3.8/1013 = \SI{0.4}{\percent}$ ethanol: een verwaarloosbaar verlies.
@@ -536,19 +536,11 @@ vier keer meer dan met Raoult. Het model van Van Laar geeft \SI{17}{\milli\bar}.
 Voor \ce{CO2} in water bij \SI{25}{\celsius} is $H \approx \SI{1640}{\bar}$. Onder \SI{3}{\bar} \ce{CO2} in de gesloten fles is $x_{\ce{CO2}} = 3/1640 = \num{1.8e-3}$. Na het openen is de parti\"ele druk van \ce{CO2} die van de lucht, ongeveer \SI{4e-4}{\bar}, en is de evenwichtsoplosbaarheid $x = \num{2.4e-7}$: \num{7500} keer minder. Het overtollige gas komt vrij als bellen. Een warme fles bruist harder, omdat $H$ met de temperatuur stijgt.
 \end{voorbeeld}
 
-\begin{toepassing}{Zuurstof in water: van vissenkom tot stoomketel}
-Voor zuurstof in water bij \SI{25}{\celsius} is $k_\mathrm{H} = \SI{1.3e-3}{\mole\per\litre\per\bar}$. Met \SI{0.21}{\bar} zuurstof in de lucht geeft dat $c_{\ce{O2}} = \SI{2.7e-4}{\mole\per\litre} \approx \SI{8.7}{\milli\gram\per\litre}$. Bij \SI{5}{\celsius} is dat ongeveer \SI{13}{\milli\gram\per\litre}, bij \SI{35}{\celsius} nog \SI{7.3}{\milli\gram\per\litre}. Vissen hebben minstens 4 tot \SI{5}{\milli\gram\per\litre} nodig: in een warme zomernacht wordt het in een vijver kritiek, en daarom blazen waterzuiveringen lucht in hun bekkens.
-
-Een stoomketel wil net \emph{geen} zuurstof, omdat die het staal aantast (hoofdstuk~\ref{ch:elektrochemie}). In een \emph{ontgasser} wordt het voedingswater met stoom tot het kookpunt verwarmd. Daar is de oplosbaarheid het kleinst, en de stoom voert de vrijgekomen zuurstof af tot onder \SI{10}{\micro\gram\per\litre}.
-\end{toepassing}
-
 \section{Een damp-vloeistofdiagram opstellen}
 \label{sec:vle-diagram}
 
 \begin{casus}{waarom raakt de destillatie niet voorbij \SI{95.6}{\percent}?}
 De biercolonne maakt van beslag met \SI{10}{\percent} ethanol een damp met ongeveer \SI{50}{\percent}. De rectificatiekolom zet dat verder tot \SI{95.6}{\percent} in massa, maar hoeveel schotels je ook toevoegt, verder komt ze niet. Voor benzine is \SI{99.7}{\percent} nodig.
-
-\emph{Schat eerst zelf:} elke schotel in een kolom is een nieuwe verdamping, en de damp is telkens rijker aan ethanol, de meest vluchtige component. Waarom zou dat ergens stoppen?
 \end{casus}
 
 Een damp-vloeistofdiagram (VLE-diagram, van \emph{vapour--liquid equilibrium}) toont voor een binair mengsel welke vloeistof met welke damp in evenwicht is. Met de fasenregel ($F = 2$) kan je \'e\'en grootheid vastzetten, de temperatuur of de druk, en de rest uitzetten tegen de samenstelling. Je kan het diagram volledig zelf opstellen met de dampdrukken van de zuivere componenten (Antoine) en de wet van Raoult, of voor een re\"eel mengsel de gemodificeerde wet van Raoult. We beginnen met een ideaal mengsel.
