@@ -506,3 +506,28 @@ def eiwit_stabiliteit():
     ax2.set_xlabel("temperatuur (°C)")
     ax2.set_ylabel("$\\Delta G^\\circ$ (kJ/mol)")
     return kader(fig)
+
+
+def reactie_uitbreiding():
+    """Molhoeveelheden tegen de reactie-uitbreiding voor CO + 2 H2 -> CH3OH (1 mol CO, 3 mol H2)."""
+    fig, ax = figuur(6.4, 4.4)
+    xi = np.linspace(0, 1, 50)
+    lijnen = [("CO", 1 - xi, K.rood, (0.06, 1.02)), ("H$_2$", 3 - 2 * xi, K.blauw, (0.55, 2.05)),
+              ("CH$_3$OH", xi, K.groen, (0.55, 0.70)), ("totaal", 4 - 2 * xi, K.zacht, (0.55, 3.25))]
+    for naam, n, kl, pos in lijnen:
+        ax.plot(xi, n, color=kl, lw=2.6 if naam != "totaal" else 1.6,
+                ls="-" if naam != "totaal" else (0, (5, 3)))
+        label(ax, *pos, naam, kl, fontsize=11)
+    ax.axvline(1, color=K.oker, lw=1.2, ls=(0, (4, 3)))
+    label(ax, 1.03, 3.6, "$\\xi_\\mathrm{max}$ = 1 mol\n(CO op)", K.oker, fontsize=10.5)
+    ax.plot(1, 1, "o", color=K.blauw, ms=6)
+    label(ax, 1.03, 1.0, "1 mol H$_2$\nover", K.blauw, fontsize=10, va="center")
+    ax.set_xlim(0, 1.27)
+    ax.set_ylim(0, 4.2)
+    ax.set_xlabel("reactie-uitbreiding $\\xi$ (mol)")
+    ax.set_ylabel("hoeveelheid $n_i$ (mol)")
+    boven = ax.secondary_xaxis("top")
+    boven.set_xticks([0, 0.25, 0.5, 0.75, 1.0])
+    boven.set_xticklabels(["0", "0.25", "0.50", "0.75", "1"])
+    boven.set_xlabel("omzettingsgraad $X_\\mathrm{CO}$")
+    return kader(fig)

@@ -44,14 +44,48 @@ Met de tabelwaarden van hoofdstuk~\ref{ch:spontaniteit} vind je voor \ce{CO + 2 
 \subsection{De reactie-uitbreiding}
 \label{sec:reactie-uitbreiding}
 
-Bij een faseovergang verandert de hoeveelheid van een stof in elke fase, maar de stof blijft bestaan. Bij een reactie verdwijnen stoffen en ontstaan nieuwe, en dat gebeurt niet willekeurig: verdwijnt \SI{1}{\mole} \ce{CO}, dan verdwijnen ook \SI{2}{\mole} \ce{H2} en ontstaat \SI{1}{\mole} \ce{CH3OH}. Alle molhoeveelheden veranderen samen, in de verhouding van de reactievergelijking. Daarom volstaat \'e\'en variabele om de toestand van het mengsel te beschrijven: de \emph{reactie-uitbreiding} $\xi$ (spreek uit: ksi), het aantal keer dat de reactie, zoals ze opgeschreven is, heeft plaatsgevonden. Voor elke stof is
+Bij een faseovergang verandert de hoeveelheid van een stof in elke fase, maar de stof blijft bestaan. Bij een reactie verdwijnen stoffen en ontstaan nieuwe, en dat gebeurt niet willekeurig: verdwijnt \SI{1}{\mole} \ce{CO}, dan verdwijnen ook \SI{2}{\mole} \ce{H2} en ontstaat \SI{1}{\mole} \ce{CH3OH}. Alle molhoeveelheden veranderen samen, in de verhouding van de reactievergelijking. Daarom volstaat \'e\'en variabele om te beschrijven hoe ver de reactie gevorderd is. We bouwen ze op in drie stappen.
+\begin{enumerate}
+\item \emph{Geef elke stof een teken.} Schrijf de reactievergelijking met een \emph{stoichiometrische co\"effici\"ent} $\nu_i$ per stof: negatief voor een reagens, positief voor een product. Voor \ce{CO + 2 H2 -> CH3OH} is $\nu_{\ce{CO}} = -1$, $\nu_{\ce{H2}} = -2$ en $\nu_{\ce{CH3OH}} = +1$.
+\item \emph{Deel elke verandering door haar co\"effici\"ent.} Gaat de reactie een stapje vooruit, dan veranderen de hoeveelheden met $\dd n_\ce{CO}$, $\dd n_\ce{H2}$ en $\dd n_\ce{CH3OH}$. Gedeeld door hun co\"effici\"ent zijn die drie veranderingen gelijk: verdwijnt er \SI{0.1}{\mole} \ce{CO}, dan is $\dd n_\ce{CO}/\nu_\ce{CO} = (-0.1)/(-1)$, $\dd n_\ce{H2}/\nu_\ce{H2} = (-0.2)/(-2)$ en $\dd n_\ce{CH3OH}/\nu_\ce{CH3OH} = (+0.1)/(+1)$, telkens \SI{0.1}{\mole}.
+\item \emph{Geef die gemeenschappelijke waarde een naam.} Dat is de verandering van de reactie-uitbreiding.
+\end{enumerate}
+
+\begin{definitie}{Reactie-uitbreiding}
+De \emph{reactie-uitbreiding} $\xi$ (spreek uit: ksi; ook \emph{reactievoortgang}, Engels \emph{extent of reaction}) is gedefinieerd door
 \begin{equation}
-n_i = n_{i,0} + \nu_i\,\xi
-\qquad\text{of}\qquad
-\dd n_i = \nu_i\,\dd\xi,
+\dd\xi = \frac{\dd n_i}{\nu_i}
+\qquad\text{voor elke stof } i,
+\qquad\text{zodat}\qquad
+n_i = n_{i,0} + \nu_i\,\xi,
 \label{eq:reactie-uitbreiding}
 \end{equation}
-met $\nu_i$ de \emph{stoichiometrische co\"effici\"ent}: negatief voor een reagens, positief voor een product. Voor de methanolsynthese is $\nu_{\ce{CO}} = -1$, $\nu_{\ce{H2}} = -2$ en $\nu_{\ce{CH3OH}} = +1$. Vertrek je van \SI{1}{\mole} \ce{CO} en \SI{2}{\mole} \ce{H2}, dan bevat het mengsel na een uitbreiding $\xi$ nog $1-\xi$ mol \ce{CO}, $2-2\xi$ mol \ce{H2} en $\xi$ mol methanol. Bij $\xi = 0$ is er nog niets gebeurd, bij $\xi = \SI{1}{\mole}$ is alles omgezet.
+met $n_{i,0}$ de hoeveelheid bij de start, waar $\xi = 0$. Omdat $\nu_i$ een zuiver getal is en $n_i$ in mol staat, heeft $\xi$ de eenheid \emph{mol}.
+\end{definitie}
+
+In woorden: $\xi$ telt hoeveel mol keer de reactie, zoals ze opgeschreven is, heeft plaatsgevonden. Bij $\xi = \SI{1}{\mole}$ is \SI{1}{\mole} \ce{CO} met \SI{2}{\mole} \ce{H2} gereageerd tot \SI{1}{\mole} methanol, ongeacht hoeveel er in het vat zit. Dat heeft twee gevolgen die je moet kennen.
+\begin{itemize}
+\item \emph{$\xi$ hangt af van hoe je de reactie opschrijft.} Schrijf je \ce{2 CO + 4 H2 -> 2 CH3OH}, dan zijn alle $\nu_i$ dubbel zo groot, en hoort bij dezelfde hoeveelheid gevormde methanol een half zo grote $\xi$. Bij elke $\xi$, en bij elke $K$ (\S\ref{sec:evenwichtsconstante}), hoort dus een welbepaalde reactievergelijking.
+\item \emph{$\xi$ is extensief.} Een vat dat tien keer meer gas bevat, bereikt een tien keer grotere $\xi$. Daarom rekenen we altijd op een gekozen \emph{basis}, bijvoorbeeld \SI{1}{\mole} \ce{CO} of \SI{100}{\mole} voeding.
+\end{itemize}
+
+\paragraph{De maximale uitbreiding.} De reactie kan niet verder lopen dan tot een reagens op is. Voor elk reagens is $n_i = n_{i,0} + \nu_i\xi \geq 0$, dus $\xi \leq n_{i,0}/|\nu_i|$. Het reagens met de kleinste waarde van $n_{i,0}/|\nu_i|$ is het \emph{limiterend reagens}, en die waarde is de maximale uitbreiding $\xi_\text{max}$. Figuur~\ref{fig:reactie-uitbreiding} toont dat voor een voeding van \SI{1}{\mole} \ce{CO} en \SI{3}{\mole} \ce{H2}. Voor \ce{CO} is $n_{i,0}/|\nu_i| = 1/1 = \SI{1}{\mole}$, voor \ce{H2} is dat $3/2 = \SI{1.5}{\mole}$. \ce{CO} is dus limiterend, $\xi_\text{max} = \SI{1}{\mole}$, en bij volledige omzetting blijft er \SI{1}{\mole} \ce{H2} over.
+
+\paragraph{De omzettingsgraad.} In de procestechniek gebruikt men vaak de \emph{omzettingsgraad} $X$ van een reagens A: het deel ervan dat gereageerd heeft,
+\begin{equation}
+X_\mathrm{A} = \frac{n_{\mathrm{A},0} - n_\mathrm{A}}{n_{\mathrm{A},0}} = \frac{|\nu_\mathrm{A}|\,\xi}{n_{\mathrm{A},0}}.
+\label{eq:omzettingsgraad}
+\end{equation}
+$X$ is dimensieloos, ligt tussen 0 en 1, en hangt niet af van de basis of van hoe je de reactie opschrijft; wel van welk reagens je kiest. Voor het limiterend reagens is $X = \xi/\xi_\text{max}$. In figuur~\ref{fig:reactie-uitbreiding} is $X_\ce{CO} = \xi/(\SI{1}{\mole})$, maar $X_\ce{H2} = 2\xi/(\SI{3}{\mole})$: bij volledige omzetting van \ce{CO} is maar twee derde van de waterstof gebruikt. Beide grootheden beschrijven hetzelfde. $\xi$ is handig om de thermodynamica op te schrijven, omdat ze voor alle stoffen tegelijk geldt; $X$ is handig om een reactor te beoordelen.
+
+\begin{figure}[htb]
+    \centering
+    \includegraphics[width=0.7\linewidth]{Figuren/reactie_uitbreiding}
+    \caption{Molhoeveelheden in functie van de reactie-uitbreiding $\xi$ voor \ce{CO + 2 H2 -> CH3OH}, vertrekkend van \SI{1}{\mole} \ce{CO} en \SI{3}{\mole} \ce{H2}. Elke lijn is $n_i = n_{i,0} + \nu_i\xi$, met helling $\nu_i$. \ce{CO} raakt als eerste op: het is limiterend, en $\xi_\text{max} = \SI{1}{\mole}$. De bovenste as geeft de omzettingsgraad van \ce{CO}.}
+    \label{fig:reactie-uitbreiding}
+\end{figure}
+
+In de rest van dit hoofdstuk vertrekken we meestal van een stoichiometrisch mengsel, \SI{1}{\mole} \ce{CO} en \SI{2}{\mole} \ce{H2}. Na een uitbreiding $\xi$ bevat het dan $1-\xi$ mol \ce{CO}, $2-2\xi$ mol \ce{H2} en $\xi$ mol methanol. Bij $\xi = 0$ is er nog niets gebeurd; bij $\xi = \xi_\text{max} = \SI{1}{\mole}$ zouden beide reagentia volledig op zijn. Hoe ver de reactie werkelijk loopt, is de vraag van de rest van deze sectie.
 
 \subsection{De Gibbs-vrije energie langs de reactie}
 \label{sec:reactie-gibbsenergie}
