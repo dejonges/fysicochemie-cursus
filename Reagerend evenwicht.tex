@@ -182,7 +182,18 @@ De koper-zinkoxidekatalysator werkt pas goed boven ongeveer \SI{220}{\celsius}, 
 \end{casus}
 
 
-Dezelfde vergelijking geldt voor het verschil tussen producten en reagentia, dus voor $\Delta_rG^\circ$ en $\Delta_rH^\circ$. Met $\Delta_rG^\circ/T = -R\ln K$ wordt het linkerlid $-R\,\dd\ln K/\dd T$, zodat
+Hoe verandert $K$ met de temperatuur? We vertrekken van $\Delta_rG^\circ = -RT\ln K$ (vergelijking~\eqref{eq:K-uit-drG}) en leiden het af in drie stappen.
+\begin{enumerate}
+\item \emph{Schrijf $\ln K$ uit.} Met $\Delta_rG^\circ = \Delta_rH^\circ - T\Delta_rS^\circ$ is
+\[
+\ln K = -\frac{\Delta_rG^\circ}{RT} = -\frac{\Delta_rH^\circ}{RT} + \frac{\Delta_rS^\circ}{R}.
+\]
+\item \emph{Leid af naar $T$.} De eerste term geeft $\Delta_rH^\circ/RT^2$, plus een term met de afgeleide van $\Delta_rH^\circ$ zelf; de tweede geeft enkel een term met de afgeleide van $\Delta_rS^\circ$:
+\[
+\frac{\dd\ln K}{\dd T} = \frac{\Delta_rH^\circ}{RT^2} - \frac{1}{RT}\frac{\dd\Delta_rH^\circ}{\dd T} + \frac{1}{R}\frac{\dd\Delta_rS^\circ}{\dd T}.
+\]
+\item \emph{De laatste twee termen heffen elkaar op.} Volgens Kirchhoff is $\dd\Delta_rH^\circ/\dd T = \Delta_rC_p^\circ$ (hoofdstuk~\ref{ch:energie}), en bij opwarmen is $\dd\Delta_rS^\circ/\dd T = \Delta_rC_p^\circ/T$ (hoofdstuk~\ref{ch:spontaniteit}, vergelijking~\eqref{eq:dS-opwarming}). Dan staat er $-\Delta_rC_p^\circ/RT + \Delta_rC_p^\circ/RT = 0$, zodat
+\end{enumerate}
 \begin{equation}
 \boxed{\;\frac{\dd{\ln K}}{\dd T} = \frac{\Delta_r H^\circ}{RT^2}\;}
 \label{eq:vanthoff-diff}
