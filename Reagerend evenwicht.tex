@@ -41,7 +41,7 @@ Het criterium voor al die vragen kennen we uit hoofdstuk~\ref{ch:spontaniteit}: 
 Met de tabelwaarden van hoofdstuk~\ref{ch:spontaniteit} vind je voor \ce{CO + 2 H2 -> CH3OH} bij \SI{25}{\celsius} $\Delta_rG^\circ = \SI{-24.8}{\kilo\joule\per\mole}$, en bij \SI{250}{\celsius} $\Delta_rG^\circ \approx \SI{+24.5}{\kilo\joule\per\mole}$.
 \end{casus}
 
-\subsection{De reactie-uitbreiding}
+\subsection{Verloop van een reactie}
 \label{sec:reactie-uitbreiding}
 
 Bij een faseovergang verandert de hoeveelheid van een stof in elke fase, maar de stof blijft bestaan. Bij een reactie verdwijnen stoffen en ontstaan nieuwe, en dat gebeurt niet willekeurig: verdwijnt \SI{1}{\mole} \ce{CO}, dan verdwijnen ook \SI{2}{\mole} \ce{H2} en ontstaat \SI{1}{\mole} \ce{CH3OH}. Alle molhoeveelheden veranderen samen, in de verhouding van de reactievergelijking. Daarom volstaat \'e\'en variabele om te beschrijven hoe ver de reactie gevorderd is. 
@@ -64,9 +64,9 @@ In woorden: $\xi$ telt hoeveel mol keer de reactie, zoals ze opgeschreven is, he
 \item \emph{$\xi$ is extensief.} Een vat dat tien keer meer gas bevat, bereikt een tien keer grotere $\xi$. Daarom rekenen we altijd op een gekozen \emph{basis}, bijvoorbeeld \SI{1}{\mole} \ce{CO} of \SI{100}{\mole} voeding.
 \end{itemize}
 
-\paragraph{De maximale uitbreiding.} De reactie kan niet verder lopen dan tot een reagens op is. Voor elk reagens is $n_i = n_{i,0} + \nu_i\xi \geq 0$, dus $\xi \leq n_{i,0}/|\nu_i|$. Het reagens met de kleinste waarde van $n_{i,0}/|\nu_i|$ is het \emph{limiterend reagens}, en die waarde is de maximale uitbreiding $\xi_\text{max}$. Figuur~\ref{fig:reactie-uitbreiding} toont dat voor een voeding van \SI{1}{\mole} \ce{CO} en \SI{3}{\mole} \ce{H2}. Voor \ce{CO} is $n_{i,0}/|\nu_i| = 1/1 = \SI{1}{\mole}$, voor \ce{H2} is dat $3/2 = \SI{1.5}{\mole}$. \ce{CO} is dus limiterend, $\xi_\text{max} = \SI{1}{\mole}$, en bij volledige omzetting blijft er \SI{1}{\mole} \ce{H2} over.
+De reactie kan niet verder lopen dan tot een reagens op is. Voor elk reagens is $n_i = n_{i,0} + \nu_i\xi \geq 0$, dus $\xi \leq n_{i,0}/|\nu_i|$. Het reagens met de kleinste waarde van $n_{i,0}/|\nu_i|$ is het \emph{limiterend reagens}, en die waarde is de maximale uitbreiding $\xi_\text{max}$. Figuur~\ref{fig:reactie-uitbreiding} toont dat voor een voeding van \SI{1}{\mole} \ce{CO} en \SI{3}{\mole} \ce{H2}. Voor \ce{CO} is $n_{i,0}/|\nu_i| = 1/1 = \SI{1}{\mole}$, voor \ce{H2} is dat $3/2 = \SI{1.5}{\mole}$. \ce{CO} is dus limiterend, $\xi_\text{max} = \SI{1}{\mole}$, en bij volledige omzetting blijft er \SI{1}{\mole} \ce{H2} over.
 
-\paragraph{De omzettingsgraad.} In de procestechniek gebruikt men vaak de \emph{omzettingsgraad} $X$ van een reagens A: het deel ervan dat gereageerd heeft,
+In de chemische technologie gebruikt men vaak de \emph{omzettingsgraad} $X$ van een reagens A: het deel ervan dat gereageerd heeft,
 \begin{equation}
 X_\mathrm{A} = \frac{n_{\mathrm{A},0} - n_\mathrm{A}}{n_{\mathrm{A},0}} = \frac{|\nu_\mathrm{A}|\,\xi}{n_{\mathrm{A},0}}.
 \label{eq:omzettingsgraad}
@@ -85,7 +85,7 @@ In de rest van dit hoofdstuk vertrekken we meestal van een stoichiometrisch meng
 \subsection{De Gibbs-vrije energie langs de reactie}
 \label{sec:reactie-gibbsenergie}
 
-Hoe verandert $G$ als de reactie een klein stapje $\dd\xi$ vooruit gaat? In een mengsel hangt $G$ af van de temperatuur, de druk en de hoeveelheid van elke stof. Bij constante $T$ en $p$ blijft enkel de bijdrage van de hoeveelheden over, en elke stof draagt bij met haar chemische potentiaal (hoofdstuk~\ref{ch:spontaniteit}, \S\ref{sec:chemische-potentiaal}). We leiden het af in drie stappen.
+In een mengsel hangt $G$ af van de temperatuur, de druk en de hoeveelheid van elke stof. Bij constante $T$ en $p$ blijft enkel de bijdrage van de hoeveelheden over, en elke stof draagt bij met haar chemische potentiaal (hoofdstuk~\ref{ch:spontaniteit}, \S\ref{sec:chemische-potentiaal}). We leiden het af in drie stappen.
 \begin{enumerate}
 \item \emph{Tel de bijdragen van alle stoffen op.} Bij constante $T$ en $p$ is $\dd G = \sum_i \mu_i\,\dd n_i$.
 \item \emph{Druk alle $\dd n_i$ uit in $\dd\xi$.} Met vergelijking~\eqref{eq:reactie-uitbreiding} wordt dat $\dd G = \sum_i \mu_i\,\nu_i\,\dd\xi = \left(\sum_i \nu_i\mu_i\right)\dd\xi$.
@@ -95,14 +95,14 @@ Hoe verandert $G$ als de reactie een klein stapje $\dd\xi$ vooruit gaat? In een 
 \boxed{\;\Delta_r G = \left(\frac{\partial G}{\partial \xi}\right)_{T,p} = \sum_i \nu_i \mu_i\;}
 \label{eq:delta-r-G}
 \end{equation}
-Voor de methanolsynthese is $\Delta_rG = \mu_\ce{CH3OH} - \mu_\ce{CO} - 2\mu_\ce{H2}$: de chemische potentiaal van wat ontstaat, min die van wat verdwijnt. Het criterium van hoofdstuk~\ref{ch:spontaniteit} wordt dan heel concreet. Is $\Delta_r G < 0$, dan daalt $G$ als de reactie vooruit gaat, en loopt ze vanzelf naar rechts. Is $\Delta_r G > 0$, dan loopt ze naar links. Is $\Delta_r G = 0$, dan levert een stap in geen van beide richtingen nog winst op: het mengsel is in evenwicht.
+Voor de methanolsynthese is $\Delta_rG = \mu_{\ce{CH3OH}} - \mu_{\ce{CO}} - 2\mu_{\ce{H2}}$: de chemische potentiaal van wat ontstaat, min die van wat verdwijnt. Het criterium van hoofdstuk~\ref{ch:spontaniteit} wordt dan heel concreet. Is $\Delta_r G < 0$, dan daalt $G$ als de reactie vooruit gaat, en loopt ze vanzelf naar rechts. Is $\Delta_r G > 0$, dan loopt ze naar links. Is $\Delta_r G = 0$, dan levert een stap in geen van beide richtingen nog winst op: het mengsel is in evenwicht.
 
 Let op het verschil tussen $\Delta_rG$ en $\Delta_rG^\circ$. Het rondje betekent: alle stoffen in hun standaardtoestand, dus voor gassen elk zuiver bij \SI{1}{\bar}. $\Delta_rG^\circ$ is een vast getal bij een gegeven temperatuur, dat je in tabellen opzoekt. $\Delta_rG$ hangt af van de samenstelling van het mengsel en verandert terwijl de reactie loopt. Het is $\Delta_rG$ dat beslist.
 
-\subsection{Waarom de reactie halfweg stopt: de mengterm}
+\subsection{De mengeterm}
 \label{sec:mengterm}
 
-Waarom zou $\Delta_rG$ ergens tussenin nul worden? Bekijk de eenvoudigste reactie die er is, de omzetting van een ideaal gas A in een ideaal gas B, $\ce{A <=> B}$, bij een totale druk van \SI{1}{\bar}. Vertrek van \SI{1}{\mole} A. Na een uitbreiding $\xi$ bevat het mengsel $1-\xi$ mol A en $\xi$ mol B, met molfracties $y_\mathrm{A} = 1-\xi$ en $y_\mathrm{B} = \xi$. We bouwen $G(\xi)$ op in drie stappen.
+Bekijk de eenvoudigste reactie die er is, de omzetting van een ideaal gas A in een ideaal gas B, $\ce{A <=> B}$, bij een totale druk van \SI{1}{\bar}. Vertrek van \SI{1}{\mole} A. Na een uitbreiding $\xi$ bevat het mengsel $1-\xi$ mol A en $\xi$ mol B, met molfracties $y_\mathrm{A} = 1-\xi$ en $y_\mathrm{B} = \xi$. We bouwen $G(\xi)$ op in drie stappen.
 \begin{enumerate}
 \item \emph{Tel de stoffen op.} De Gibbs-vrije energie van het mengsel is de som van hoeveelheid maal chemische potentiaal: $G = n_\mathrm{A}\mu_\mathrm{A} + n_\mathrm{B}\mu_\mathrm{B}$.
 \item \emph{Vul de chemische potentiaal in een ideaal gasmengsel in.} In hoofdstuk~\ref{ch:niet-reagerend} vonden we $\mu_i = \mu_i^\circ + RT\ln(p_i/p^\circ)$ (vergelijking~\eqref{eq:mu-ideaalgas}), met $p_i = y_iP$ de parti\"ele druk. Bij $P = p^\circ$ is dat $\mu_i = \mu_i^\circ + RT\ln y_i$.
@@ -124,13 +124,13 @@ Figuur~\ref{fig:G-reactiecoordinaat} toont beide termen samen. De mengterm trekt
     \label{fig:G-reactiecoordinaat}
 \end{figure}
 
-Waar ligt het minimum precies? Leid vergelijking~\eqref{eq:G-xi} af naar $\xi$ en stel ze gelijk aan nul. De afgeleide van $(1-\xi)\ln(1-\xi)$ is $-\ln(1-\xi) - 1$, die van $\xi\ln\xi$ is $\ln\xi + 1$; de enen vallen weg:
+Het minimum vinden we door vergelijking~\eqref{eq:G-xi} af te leiden naar $\xi$ en ze gelijk te stellen aan nul. De afgeleide van $(1-\xi)\ln(1-\xi)$ is $-\ln(1-\xi) - 1$, die van $\xi\ln\xi$ is $\ln\xi + 1$; de enen vallen weg:
 \[
 \frac{\dd G}{\dd\xi} = \Delta_rG^\circ + RT\ln\frac{\xi}{1-\xi} = 0
 \qquad\Rightarrow\qquad
 \frac{\xi_\text{eq}}{1-\xi_\text{eq}} = \frac{y_\mathrm{B}}{y_\mathrm{A}} = \exp\left(-\frac{\Delta_rG^\circ}{RT}\right).
 \]
-De verhouding product/reagens in evenwicht hangt dus enkel af van $\Delta_rG^\circ$ en $T$. Voor figuur~\ref{fig:G-reactiecoordinaat} is $\exp(3000/2479) = 3.36$, zodat $\xi_\text{eq} = 3.36/4.36 = 0.77$. Dat getal krijgt zo meteen een naam.
+De verhouding product/reagens in evenwicht hangt dus enkel af van $\Delta_rG^\circ$ en $T$. Voor figuur~\ref{fig:G-reactiecoordinaat} is $\exp(3000/2479) = 3.36$, zodat $\xi_\text{eq} = 3.36/4.36 = 0.77$. Dat getal krijgt later een specifieke naam.
 
 \subsection{Het reactiequoti\"ent en de evenwichtsconstante}
 \label{sec:evenwichtsconstante-reagerend}\label{sec:evenwichtsconstante}
@@ -159,9 +159,9 @@ K = \exp\left(-\frac{\Delta_rG^\circ}{RT}\right).
 \end{equation}
 Omdat $\Delta_rG^\circ$ enkel van de temperatuur afhangt, hangt ook $K$ enkel van de temperatuur af. Dat maakt $K$ zo nuttig: \'e\'en getal per temperatuur legt vast welke samenstellingen in evenwicht zijn, welke hoeveelheden je ook in het vat stopt.
 
-Combineer vergelijkingen~\eqref{eq:drG-Q} en~\eqref{eq:K-uit-drG}, en je krijgt $\Delta_rG = RT\ln(Q/K)$. Dat is een handige toets voor elk mengsel: is $Q < K$, dan is $\Delta_rG < 0$ en loopt de reactie vooruit; is $Q > K$, dan loopt ze achteruit. Het teken van $\Delta_rG^\circ$ zegt enkel of $K$ groter of kleiner is dan \'e\'en, niet of de reactie loopt. Een handig ezelsbruggetje bij \SI{298}{\kelvin}: omdat $RT\ln 10 = \SI{5.7}{\kilo\joule\per\mole}$, verandert $K$ met een factor tien voor elke \SI{5.7}{\kilo\joule\per\mole} in $\Delta_rG^\circ$.
+Combineer vergelijkingen~\eqref{eq:drG-Q} en~\eqref{eq:K-uit-drG}, en je krijgt $\Delta_rG = RT\ln(Q/K)$. Dat is een handige toets voor elk mengsel: is $Q < K$, dan is $\Delta_rG < 0$ en loopt de reactie vooruit; is $Q > K$, dan loopt ze achteruit. Het teken van $\Delta_rG^\circ$ zegt enkel of $K$ groter of kleiner is dan \'e\'en, niet of de reactie loopt.
 
-\paragraph{Een dynamisch evenwicht.} In evenwicht staat de reactie niet stil. Moleculen \ce{CO} en \ce{H2} reageren nog altijd tot methanol, en methanol valt nog altijd uiteen, maar beide gaan even snel. In hoofdstuk~\ref{ch:kinetiek} zien we dat $K$ gelijk is aan de verhouding van de snelheidsconstanten van heen- en terugreactie. Een katalysator versnelt beide evenveel: hij brengt het mengsel sneller naar het evenwicht, maar verandert $K$ niet.
+In evenwicht staat de reactie niet stil. Moleculen \ce{CO} en \ce{H2} reageren nog altijd tot methanol, en methanol valt nog altijd uiteen, maar beide gaan even snel. In hoofdstuk~\ref{ch:kinetiek} zien we dat $K$ gelijk is aan de verhouding van de snelheidsconstanten van heen- en terugreactie. Een katalysator versnelt beide evenveel: hij brengt het mengsel sneller naar het evenwicht, maar verandert $K$ niet.
 
 \subsection{Standaardtoestanden en activiteiten per fase}
 \label{sec:standaardtoestanden-reagerend}
