@@ -172,83 +172,15 @@ De activiteiten in $Q$ en $K$ zijn dimensieloos. Hun vorm hangt af van de fase v
 \item \textbf{zuivere vloeistof of vaste stof}: $a_i = 1$. Een gecondenseerde fase is bijna onsamendrukbaar, zodat haar $\mu$ nauwelijks met de druk verandert. Ze verdwijnt dus uit $Q$ en $K$ (\S\ref{sec:heterogene-evenwichten}).
 \item \textbf{opgeloste stof}: $a_i = \gamma_i\,c_i/c^\circ$, met $c^\circ = \SI{1}{\mole\per\litre}$. In verdunde oplossing is $\gamma_i \approx 1$. Deze vorm gebruikt de Analytische chemie voor zuren, basen en neerslagen.
 \end{itemize}
-Omdat elke activiteit een verhouding is, zijn $Q$ en $K$ altijd dimensieloos. Hun \emph{getalwaarde} hangt wel af van de gekozen standaardtoestand: een tabelwaarde van $\Delta_rG^\circ$ of $K$ hoort bij $p^\circ = \SI{1}{\bar}$ en $c^\circ = \SI{1}{\mole\per\litre}$. Dat heeft een praktisch gevolg. \textbf{Bereken je $Q$ of $K$ met drukken of concentraties, vul ze dan in bar en in \si{\mole\per\litre} in, of zet ze eerst om naar activiteiten} ($a_i = p_i/p^\circ$ of $c_i/c^\circ$). Alleen in die eenheden is het getal van de druk of de concentratie gelijk aan de activiteit. Wie een druk in pascal invult, deelt eigenlijk door $p^\circ = \SI{1}{\pascal}$ in plaats van \SI{1}{\bar}, en maakt per mol gas die de reactie wint of verliest een fout van een factor $10^5$: voor de methanolsynthese, met twee mol gas minder, een factor $10^{10}$. Met atmosfeer is de fout \SI{1.3}{\percent} per mol gas, klein maar niet nul. Alleen als het aantal mol gas niet verandert, vallen de eenheden weg.
+Omdat elke activiteit een verhouding is, zijn $Q$ en $K$ altijd dimensieloos. Hun \emph{getalwaarde} hangt wel af van de gekozen standaardtoestand: een tabelwaarde van $\Delta_rG^\circ$ of $K$ hoort bij $p^\circ = \SI{1}{\bar}$ en $c^\circ = \SI{1}{\mole\per\litre}$. Dat heeft een praktisch gevolg. Bereken je $Q$ of $K$ met drukken of concentraties, vul ze dan in bar en in \si{\mole\per\litre} in, of zet ze eerst om naar activiteiten ($a_i = p_i/p^\circ$ of $c_i/c^\circ$). Alleen in die eenheden is het getal van de druk of de concentratie gelijk aan de activiteit.
 
-\subsection{\texorpdfstring{$\Delta_rG^\circ$}{DrG} en \texorpdfstring{$K$}{K} uit tabelwaarden}
-\label{sec:drG-uit-tabellen}
-
-Net als voor $\Delta_rH^\circ$ in hoofdstuk~\ref{ch:energie} (wet van Hess, \S\ref{sec:hess}) zijn er twee routes:
-\begin{equation}
-\Delta_r G^\circ = \sum_i \nu_i\,\Delta_fG_i^\circ
-\qquad\text{of}\qquad
-\Delta_rG^\circ = \Delta_rH^\circ - T\,\Delta_rS^\circ,
-\label{eq:drG-tabellen}
-\end{equation}
-met $\Delta_fG^\circ$ de \emph{standaardvormings-Gibbsenergie}: de $\Delta_rG^\circ$ om een stof te vormen uit haar elementen, die zelf nul hebben. De eerste route werkt enkel bij \SI{298}{\kelvin}, waar de tabellen staan. De tweede werkt ook bij andere temperaturen, als je $\Delta_rH^\circ$ en $\Delta_rS^\circ$ constant mag nemen; hoe goed dat is, bekijken we in \S\ref{sec:vanthoff}.
-
-\begin{casusuitgewerkt}{ontstaat er methanol bij \SI{250}{\celsius} en \SI{1}{\bar}?}
-\emph{Stap 1: $\Delta_rG^\circ$ en $K$ bij \SI{25}{\celsius}.} Met $\Delta_fG^\circ(\ce{CH3OH},\mathrm{g}) = \SI{-161.96}{}$ en $\Delta_fG^\circ(\ce{CO}) = \SI{-137.17}{\kilo\joule\per\mole}$ is $\Delta_rG^\circ = -161.96 + 137.17 = \SI{-24.79}{\kilo\joule\per\mole}$. De tweede route geeft hetzelfde: met $\Delta_rH^\circ = \SI{-90.13}{\kilo\joule\per\mole}$ en $\Delta_rS^\circ = 239.81 - 197.67 - 2(130.68) = \SI{-219.2}{\joule\per\mole\per\kelvin}$ is $\Delta_rG^\circ = -90.13 + 298.15 \times 0.2192 = \SI{-24.78}{\kilo\joule\per\mole}$. Dan is
-\[
-K = \exp\left(\frac{24\,790}{8.314 \times 298.15}\right) = e^{10.0} = 2.2\times10^{4}.
-\]
-
-\emph{Stap 2: hoe ver loopt de reactie bij \SI{25}{\celsius}?} Vertrek van \SI{1}{\mole} \ce{CO} en \SI{2}{\mole} \ce{H2}. Na een uitbreiding $\xi$ is er $3-2\xi$ mol gas, zodat de molfracties $y_\ce{CO} = (1-\xi)/(3-2\xi)$, $y_\ce{H2} = (2-2\xi)/(3-2\xi)$ en $y_\ce{CH3OH} = \xi/(3-2\xi)$ zijn. Bij \SI{1}{\bar} is $a_i = y_i$, dus
-\[
-K = \frac{y_\ce{CH3OH}}{y_\ce{CO}\,y_\ce{H2}^2} = \frac{\xi\,(3-2\xi)^2}{(1-\xi)(2-2\xi)^2} = 2.2\times10^4.
-\]
-Proberen (of Doelzoeken in Excel) geeft $\xi = 0.977$: zelfs met een evenwichtsconstante van twintigduizend blijft \SI{2.3}{\percent} van het \ce{CO} over. Bij \SI{25}{\celsius} is de katalysator echter volledig inactief; in de praktijk gebeurt er niets.
-
-\emph{Stap 3: $\Delta_rG^\circ$ en $K$ bij \SI{250}{\celsius}.} Met constante $\Delta_rH^\circ$ en $\Delta_rS^\circ$:
-\[
-\Delta_rG^\circ(\SI{523}{\kelvin}) = -90.13 + 523 \times 0.2192 = \SI{+24.5}{\kilo\joule\per\mole},
-\qquad
-K = \exp\left(-\frac{24\,500}{8.314 \times 523}\right) = e^{-5.63} = 3.6\times10^{-3}.
-\]
-
-\emph{Stap 4: hoeveel methanol bij \SI{250}{\celsius}?} Nu is $K$ klein, dus ook $\xi$, en mag je in de molfracties van \ce{CO} en \ce{H2} gewoon de beginwaarden $1/3$ en $2/3$ nemen:
-\[
-y_\ce{CH3OH} \approx K\,y_\ce{CO}\,y_\ce{H2}^2 = (3.6\times10^{-3})\left(\tfrac13\right)\left(\tfrac23\right)^2 = 5\times10^{-4}.
-\]
-Een positieve $\Delta_rG^\circ$ betekent dus niet dat er niets gebeurt: er ontstaat \SI{0.05}{\percent} methanol. Dat is echter veel te weinig om een fabriek mee te bouwen. Bij \SI{250}{\celsius} en \SI{1}{\bar} werkt de katalysator wel, maar het evenwicht ligt ver aan de kant van het synthesegas. Hoe de fabriek daar toch \SI{5}{} tot \SI{7}{\percent} methanol uit haalt, volgt in \S\ref{sec:ice-tabel}.
-\end{casusuitgewerkt}
-
-\begin{voorbeeld}{Stikstofoxide in een motor}
-Lucht is een mengsel van stikstof en zuurstof, maar die reageren niet merkbaar met elkaar: voor \ce{N2 + O2 <=> 2 NO} is $\Delta_rH^\circ = \SI{+180.6}{\kilo\joule\per\mole}$ en $\Delta_rS^\circ = \SI{+24.8}{\joule\per\mole\per\kelvin}$. Bij \SI{298}{\kelvin} is $\Delta_rG^\circ = \SI{173.2}{\kilo\joule\per\mole}$ en $K = 4.6\times10^{-31}$: in de buitenlucht zou er in evenwicht minder dan \'e\'en molecule NO per $10^{15}$ moleculen lucht zijn.
-
-In de verbrandingskamer van een motor wordt het gas echter \SI{2000}{\kelvin} of warmer. Daar is $\Delta_rG^\circ = 180.6 - 2000 \times 0.0248 = \SI{131}{\kilo\joule\per\mole}$ en $K = \exp(-131\,000/(8.314 \times 2000)) = 3.8\times10^{-4}$. Met $\Delta\nu = 0$ hangt het evenwicht niet van de druk af, en met $y_\ce{N2} \approx 0.78$ en $y_\ce{O2} \approx 0.21$ (bijna niet veranderd door de reactie) is
-\[
-y_\ce{NO} = \sqrt{K\,y_\ce{N2}\,y_\ce{O2}} = \sqrt{3.8\times10^{-4} \times 0.78 \times 0.21} = 8\times10^{-3},
-\]
-bijna \SI{1}{\percent}. Bij het afkoelen zou het NO weer moeten verdwijnen, maar de terugreactie wordt zo traag dat ze praktisch stilvalt: het uitlaatgas bevat honderden ppm NO, ver boven het evenwicht bij kamertemperatuur. Hoe snel een evenwicht zich instelt, en hoe een katalysator in de uitlaat het NO toch afbreekt, is een vraag voor hoofdstuk~\ref{ch:kinetiek}.
-\end{voorbeeld}
-
-\section{De temperatuur: de vergelijking van Van 't Hoff}
+\section{De vergelijking van Van ’t Hoff}
 \label{sec:vanthoff}\label{sec:vanthoff-reagerend}
 
 \begin{casus}{welke temperatuur kies je voor de reactor?}
 De koper-zinkoxidekatalysator werkt pas goed boven ongeveer \SI{220}{\celsius}, en boven \SI{300}{\celsius} klonteren de koperdeeltjes samen en verliest hij zijn activiteit. Het venster is dus smal. Bij \SI{250}{\celsius} vonden we $K \approx 3.6\times10^{-3}$ met constante $\Delta_rH^\circ$ en $\Delta_rS^\circ$.
-
-\emph{Schat eerst zelf:} hoeveel keer kleiner wordt $K$ als je de reactor niet op \SI{230}{\celsius} maar op \SI{280}{\celsius} laat werken? Een factor 1.2, een factor 2, of een factor 10? En hoe betrouwbaar is een $K$ die je berekent met tabelwaarden bij \SI{25}{\celsius}?
 \end{casus}
 
-\subsection{De vergelijking van Gibbs--Helmholtz}
-
-Uit vergelijking~\eqref{eq:K-uit-drG} is $\ln K = -\Delta_rG^\circ/RT$. Om te weten hoe $K$ met de temperatuur verandert, moeten we dus weten hoe $G/T$ met de temperatuur verandert. Dat volgt uit de fundamentele vergelijking van hoofdstuk~\ref{ch:spontaniteit}, in drie stappen.
-\begin{enumerate}
-\item \emph{De helling van $G$.} Bij constante druk is $(\partial G/\partial T)_p = -S$ (vergelijking~\eqref{eq:fundG}).
-\item \emph{De quoti\"entregel.} Voor $G/T$ geeft die
-\[
-\left(\frac{\partial (G/T)}{\partial T}\right)_p = \frac{1}{T}\left(\frac{\partial G}{\partial T}\right)_p - \frac{G}{T^2} = -\frac{S}{T} - \frac{G}{T^2} = -\frac{TS + G}{T^2}.
-\]
-\item \emph{Gebruik $G = H - TS$.} In de teller staat dan $TS + H - TS = H$:
-\end{enumerate}
-\begin{equation}
-\boxed{\;\left(\frac{\partial (G/T)}{\partial T}\right)_p = -\frac{H}{T^2}\;}
-\label{eq:gibbs-helmholtz}
-\end{equation}
-Dit is de \emph{vergelijking van Gibbs--Helmholtz}. Het bijzondere is dat de entropie verdwenen is: hoe $G/T$ met de temperatuur verandert, wordt volledig bepaald door de enthalpie, een grootheid die je met een calorimeter meet.
-
-\subsection{De vergelijking van Van 't Hoff}
 
 Dezelfde vergelijking geldt voor het verschil tussen producten en reagentia, dus voor $\Delta_rG^\circ$ en $\Delta_rH^\circ$. Met $\Delta_rG^\circ/T = -R\ln K$ wordt het linkerlid $-R\,\dd\ln K/\dd T$, zodat
 \begin{equation}
