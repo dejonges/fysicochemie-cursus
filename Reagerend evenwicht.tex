@@ -314,7 +314,7 @@ Zo'n vergelijking los je niet met de hand op, maar met Doelzoeken of de Oplosser
 
 Uit vergelijking~\eqref{eq:Kp-Kc-Kx-relatie} volgen drie regels die elke procesingenieur gebruikt.
 
-\paragraph{De druk.} Bij $\Delta\nu < 0$ (methanol, ammoniak) stijgt $K_x$ met de druk: hogere druk geeft meer product. Bij $\Delta\nu > 0$ (stoomreforming, \S\ref{sec:case-waterstof}) werkt druk tegen, bij $\Delta\nu = 0$ (watergasshift, de vorming van NO) maakt ze niets uit. Fysisch: in een mengsel met minder moleculen is de druk lager, en bij een opgelegde hoge druk is dat de kant die het minst ``tegenduwt''. In termen van hoofdstuk~\ref{ch:spontaniteit}: $(\partial G/\partial p)_T = V$, en de kant met het kleinste volume wint bij hoge druk.
+\paragraph{De druk.} Bij $\Delta\nu < 0$ (methanol, ammoniak) stijgt $K_x$ met de druk: hogere druk geeft meer product. Bij $\Delta\nu > 0$ (stoomreforming van aardgas, \ce{CH4 + H2O <=> CO + 3 H2}) werkt druk tegen, bij $\Delta\nu = 0$ (watergasshift, de vorming van NO) maakt ze niets uit. Fysisch: in een mengsel met minder moleculen is de druk lager, en bij een opgelegde hoge druk is dat de kant die het minst ``tegenduwt''. In termen van hoofdstuk~\ref{ch:spontaniteit}: $(\partial G/\partial p)_T = V$, en de kant met het kleinste volume wint bij hoge druk.
 
 \paragraph{Inerte gassen.} Methaan, stikstof en argon reageren niet, maar ze tellen mee in het totaal $n_\text{tot}$ en verdunnen dus alle reagerende gassen. Bij een vaste totale druk verlagen ze alle parti\"ele drukken, wat hetzelfde effect heeft als een lagere druk. Bij $\Delta\nu < 0$ kost een inert gas dus opbrengst. Daarom moet de syntheselus voortdurend gespuid worden (\S\ref{sec:evenwicht-verschuiven}).
 
@@ -342,7 +342,7 @@ De reactor van \S\ref{sec:ice-tabel} werkt bij \SI{250}{\celsius} en \SI{80}{\ba
 
 \emph{Stap 4: wat kost de druk?} Waarom dan niet \SI{300}{\bar}, zoals in de eerste methanolfabriek van BASF in 1923? Omdat elke bar compressiearbeid kost (hoofdstuk~\ref{ch:energie}, \S\ref{sec:compressor}) en dikkere wanden vraagt, terwijl de winst afneemt (figuur~\ref{fig:methanol-druk}). Met de actieve koperkatalysator, die bij lagere temperatuur werkt en dus een grotere $K$ heeft, volstaan sinds de jaren 1970 50 tot \SI{100}{\bar}.
 
-\emph{Stap 5: en het \ce{CO2}?} We deden alsof het \ce{CO2} niet reageerde. Op de koperkatalysator reageert het echter ook met waterstof, tot methanol en water, en via de omgekeerde watergasshift (\S\ref{sec:case-waterstof}) tot \ce{CO} en water. Met beide evenwichten samen, twee vergelijkingen in twee onbekenden die de Oplosser van Excel of een processimulator oplost, stijgt het methanolgehalte tot \SI{6.9}{\percent}, en wordt per doorgang ongeveer \SI{60}{\percent} van alle koolstof (\ce{CO} plus \ce{CO2}) omgezet. De prijs is water: de ruwe methanol bevat ongeveer een kwart water (in mol), en moet gedestilleerd worden.
+\emph{Stap 5: en het \ce{CO2}?} We deden alsof het \ce{CO2} niet reageerde. Op de koperkatalysator reageert het echter ook met waterstof, tot methanol en water, en via de omgekeerde watergasshift, \ce{CO2 + H2 <=> CO + H2O}, tot \ce{CO} en water. Met beide evenwichten samen, twee vergelijkingen in twee onbekenden die de Oplosser van Excel of een processimulator oplost, stijgt het methanolgehalte tot \SI{6.9}{\percent}, en wordt per doorgang ongeveer \SI{60}{\percent} van alle koolstof (\ce{CO} plus \ce{CO2}) omgezet. De prijs is water: de ruwe methanol bevat ongeveer een kwart water (in mol), en moet gedestilleerd worden.
 
 Bij \SI{80}{\bar} gedraagt het gas zich niet meer helemaal ideaal; de fugaciteitsco\"effici\"ent van methanol ligt er onder \'e\'en (hoofdstuk~\ref{ch:niet-reagerend}, \S\ref{sec:fugaciteit}), wat de opbrengst wat verhoogt. Een processimulator rekent daarmee; voor een eerste ontwerp volstaat het ideale gas.
 \end{voorbeeld}
@@ -369,31 +369,6 @@ Het evenwichtsmengsel bevat $y_\ce{NH3} = 0.891/3.109 = \SI{28.6}{\percent}$ amm
     \caption{Evenwichtsmolfractie ammoniak bij \SI{700}{\kelvin} in functie van de totale druk, voor een stoichiometrische voeding, berekend met de reactietabel. De opbrengst stijgt eerst snel en vlakt daarna af; de band toont het industri\"ele drukbereik.}
     \label{fig:nh3-vs-druk}
 \end{figure}
-
-\subsection{Waar het synthesegas vandaan komt}
-\label{sec:case-waterstof}
-
-Het synthesegas zelf komt uit twee gekoppelde evenwichten met een tegengesteld karakter (figuur~\ref{fig:K-temperatuur}). In de \emph{stoomreformer} reageert aardgas met stoom:
-\[
-\ce{CH4 + H2O <=> CO + 3 H2}, \qquad \Delta_r H^\circ = \SI{+206}{\kilo\joule\per\mole},\quad \Delta\nu = +2.
-\]
-Endotherm en met meer mol gas: hoge temperatuur en lage druk zijn gunstig. Men werkt bij 800 tot \SI{900}{\celsius} in buizen met nikkelkatalysator, die van buitenaf in een oven verwarmd worden. De druk is toch 20 tot \SI{30}{\bar}: de rest van de installatie werkt onder druk, en een compactere reformer is goedkoper, ook al kost dat wat omzetting. Tegelijk loopt de \emph{watergasshift}:
-\[
-\ce{CO + H2O <=> CO2 + H2}, \qquad \Delta_r H^\circ = \SI{-41.2}{\kilo\joule\per\mole},\quad \Delta_r S^\circ = \SI{-42.1}{\joule\per\mole\per\kelvin},\quad \Delta\nu = 0.
-\]
-Voor een methanolfabriek is het \ce{CO} welkom, en blijft de shift beperkt tot wat in de reformer gebeurt. Een ammoniakfabriek wil echter enkel waterstof: daar zet men het \ce{CO} met extra stoom zo volledig mogelijk om.
-
-\begin{voorbeeld}{De watergasshift in twee trappen}
-Voeding: \SI{1}{\mole} \ce{CO} en \SI{2}{\mole} \ce{H2O}. Bij omzetting $X$ is (druk en totaal aantal mol vallen weg, want $\Delta\nu = 0$):
-\[
-K = \frac{X^2}{(1-X)(2-X)}.
-\]
-\textbf{Bij \SI{400}{\celsius}}: $\ln K = 41\,200/(8.314 \times 673) - 42.1/8.314 = 7.36 - 5.06 = 2.30$, dus $K \approx 10$ en $9X^2 - 30X + 20 = 0$ geeft $X = 0.92$.
-
-\textbf{Bij \SI{200}{\celsius}}: $\ln K = 10.48 - 5.06 = 5.41$, dus $K \approx 220$ en $X = 0.995$.
-
-Bij \SI{400}{\celsius} blijft \SI{8}{\percent} CO over, bij \SI{200}{\celsius} nog \SI{0.5}{\percent}. Daarom twee shiftreactoren na elkaar: een \emph{hogetemperatuurshift} (350 tot \SI{450}{\celsius}, ijzer-chroom) die snel het grootste deel omzet, en na tussenkoeling een \emph{lagetemperatuurshift} (200 tot \SI{250}{\celsius}, koper) die het evenwicht verder duwt. De thermodynamica wil koud, de kinetiek warm: de ingenieur splitst het probleem op.
-\end{voorbeeld}
 
 \section{Evenwicht en warmte samen: de reactor}
 \label{sec:adiabatische-evenwichtsreactor}
@@ -492,7 +467,7 @@ Per doorgang door de reactor wordt ongeveer \SI{60}{\percent} van de koolstof om
 
 \emph{Stap 2: wat gaat er verloren?} Het recyclegas bestaat na de condensor vooral uit waterstof: de purge bevat ongeveer \SI{15}{\mole} \ce{H2}, \SI{3}{\mole} inerten, \SI{0.2}{\mole} \ce{CO} en \SI{0.5}{\mole} \ce{CO2}. Van de \SI{25}{\mole} koolstof in het verse gas gaat dus minder dan \SI{1}{\mole} verloren: meer dan \SI{97}{\percent} wordt methanol. Een volledige berekening van de lus, met het evenwicht in de reactor en deze balansen, geeft figuur~\ref{fig:methanol-purge}.
 
-\emph{Stap 3: de waterstof in de purge is geen verlies.} Het verse gas bevat meer waterstof dan de reactie nodig heeft: \SI{16}{\mole} \ce{CO} vraagt \SI{32}{\mole} en \SI{9}{\mole} \ce{CO2} vraagt \SI{27}{\mole} \ce{H2}, samen \SI{59}{\mole} van de \SI{72}{\mole}. Die overmaat van ongeveer \SI{13}{\mole} moet de lus toch verlaten, en de purge is daarvoor de enige uitweg. Men verbrandt ze in de oven van de stoomreformer (\S\ref{sec:case-waterstof}).
+\emph{Stap 3: de waterstof in de purge is geen verlies.} Het verse gas bevat meer waterstof dan de reactie nodig heeft: \SI{16}{\mole} \ce{CO} vraagt \SI{32}{\mole} en \SI{9}{\mole} \ce{CO2} vraagt \SI{27}{\mole} \ce{H2}, samen \SI{59}{\mole} van de \SI{72}{\mole}. Die overmaat van ongeveer \SI{13}{\mole} moet de lus toch verlaten, en de purge is daarvoor de enige uitweg. Men verbrandt ze als brandstof, bijvoorbeeld in de oven van de stoomreformer die van aardgas en stoom het synthesegas maakt.
 
 \emph{Stap 4: wat kost het?} Met \SI{5}{\percent} purge circuleert er in de lus drie \`a vier keer zoveel gas als er vers binnenkomt (een \emph{recycleverhouding} van ongeveer 3.5). De recyclecompressor moet die stroom telkens terugbrengen op druk, en de reactor moet groot genoeg zijn. Het evenwicht bepaalt dus niet hoeveel methanol de fabriek kan maken, maar wel hoe groot en hoe duur de lus wordt.
 
