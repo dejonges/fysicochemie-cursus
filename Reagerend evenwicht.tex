@@ -349,9 +349,32 @@ Er zijn twee manieren om voorbij dat snijpunt te komen:
 Idealiter begint een reactor warm, waar de snelheid groot is en het evenwicht nog ver weg, en eindigt hij koeler, waar het evenwicht meer product toelaat. Zo'n dalend temperatuurprofiel benaderen beide oplossingen elk op hun manier.
 
 \begin{voorbeeld}{Zwavelzuur: bedden met tussenkoeling}
-Bij de oxidatie \ce{SO2 + 1/2 O2 <=> SO3} ($\Delta_r H^\circ = \SI{-98.9}{\kilo\joule\per\mole}$) in een zwavelzuurfabriek is het gas sterk verdund: \SI{10}{\percent} \ce{SO2}, \SI{11}{\percent} \ce{O2} en \SI{79}{\percent} \ce{N2}. Met een gemiddelde $C_p = \SI{32}{\joule\per\mole\per\kelvin}$ is de temperatuurstijging bij volledige omzetting $0.10 \times 98\,900/32 \approx \SI{310}{\kelvin}$. Dat is te veel voor \'e\'en bed, maar per bed beheersbaar.
+Zwavelzuur is de chemische stof die wereldwijd in de grootste hoeveelheid gemaakt wordt, vooral voor kunstmest. In de \emph{converter} van een zwavelzuurfabriek wordt zwaveldioxide over een vanadiumkatalysator geoxideerd:
+\[
+\ce{SO2 + 1/2 O2 <=> SO3}, \qquad \Delta_r H^\circ = \SI{-98.9}{\kilo\joule\per\mole}, \quad \Delta_r S^\circ = \SI{-94.0}{\joule\per\mole\per\kelvin}.
+\]
+Het gas komt uit een zwavelbrander en is sterk verdund: \SI{10}{\percent} \ce{SO2}, \SI{11}{\percent} \ce{O2} en \SI{79}{\percent} \ce{N2}, bij ongeveer \SI{1}{\bar}. De katalysator werkt pas boven ongeveer \SI{420}{\celsius}. Hoe ver geraakt de omzetting, en waarom bouwt men de converter uit vier bedden?
 
-Het eerste bed start bij \SI{420}{\celsius} (kouder werkt de vanadiumkatalysator niet) en loopt op tot ongeveer \SI{615}{\celsius} bij \SI{63}{\percent} omzetting (figuur~\ref{fig:so2-bedden}). Na afkoeling tot \SI{430}{\celsius} brengt een tweede bed de omzetting naar \SI{90}{\percent}, een derde naar \SI{97}{\percent}. Moderne installaties absorberen dan het \ce{SO3} en sturen het restgas door een vierde bed (\emph{dubbele absorptie}): product weg, $Q$ omlaag, meer dan \SI{99.7}{\percent} omzetting. Met de warmte uit de tussenkoelers maakt men stoom: een zwavelzuurfabriek levert netto energie.
+\emph{Stap 1: de evenwichtscurve.} Per \SI{100}{\mole} voeding en bij omzetting $X$ van het \ce{SO2} geeft de reactietabel \ce{SO2} $10(1-X)$, \ce{O2} $11-5X$, \ce{SO3} $10X$, \ce{N2} 79, en in totaal $100-5X$ mol. Met $\Delta\nu = -\tfrac12$ wordt de evenwichtsvoorwaarde
+\[
+K = \frac{y_{\ce{SO3}}}{y_{\ce{SO2}}\,y_{\ce{O2}}^{1/2}}\left(\frac{P}{p^\circ}\right)^{-1/2}
+= \frac{X}{1-X}\sqrt{\frac{100-5X}{11-5X}}\left(\frac{P}{p^\circ}\right)^{-1/2}.
+\]
+$K$ volgt uit $\ln K = -\Delta_rH^\circ/RT + \Delta_rS^\circ/R$. Bij \SI{430}{\celsius} is $K = 274$, bij \SI{600}{\celsius} nog 10. Los je de vergelijking op naar $X$ (Doelzoeken), dan vind je de evenwichtsomzetting: \SI{98.6}{\percent} bij \SI{430}{\celsius}, \SI{86}{\percent} bij \SI{550}{\celsius} en maar \SI{74}{\percent} bij \SI{600}{\celsius}. Dat is de blauwe curve van figuur~\ref{fig:so2-bedden}: de reactie is exotherm, dus hoe kouder, hoe vollediger.
+
+\emph{Stap 2: de adiabatische lijn.} In een bed zonder koeling blijft de reactiewarmte in het gas. Met een gemiddelde $C_p = \SI{32}{\joule\per\mole\per\kelvin}$ voor het mengsel stijgt de temperatuur bij volledige omzetting met
+\[
+\Delta T_\text{ad} = \frac{10 \times 98\,900}{100 \times 32} = \SI{309}{\kelvin},
+\]
+dus ongeveer \SI{3.1}{\kelvin} per procent omzetting. Elk bed volgt een rechte met die helling (de rode lijnen in figuur~\ref{fig:so2-bedden}).
+
+\emph{Stap 3: het eerste bed.} Het gas komt binnen op \SI{420}{\celsius} met $X = 0$ en schuift langs de adiabatische lijn omhoog. Bij $X = 0.66$ en \SI{625}{\celsius} snijdt die lijn de evenwichtscurve: verder kan het bed niet, hoe groot het ook is. Omdat de reactie vlak bij het evenwicht traag wordt, ontwerpt men het bed tot ongeveer \SI{95}{\percent} van die weg: het gas verlaat het bed met $X = 0.63$ bij \SI{615}{\celsius}. Meer dan een derde van het \ce{SO2} is dus nog niet omgezet, en het gas is te heet om nog veel bij te winnen.
+
+\emph{Stap 4: tussenkoelen en verder.} Een warmtewisselaar koelt het gas terug tot \SI{430}{\celsius}, zonder de samenstelling te veranderen: in de figuur een horizontale stap naar links, weg van de evenwichtscurve. Het tweede bed vertrekt bij $X = 0.63$ en loopt op tot $X = 0.90$ bij \SI{514}{\celsius}; na opnieuw koelen haalt het derde bed $X = 0.97$ bij \SI{452}{\celsius}. Elk volgend bed wint minder, omdat de evenwichtscurve bij lage temperatuur steeds vlakker tegen \SI{100}{\percent} aan loopt, en ook de temperatuurstijging wordt per bed kleiner.
+
+\emph{Stap 5: waarom niet gewoon een vierde bed?} Bij \SI{430}{\celsius} ligt het plafond op \SI{98.6}{\percent}: nog eens \SI{1.4}{\percent} van het \ce{SO2} zou door de schoorsteen gaan, voor een grote fabriek tientallen ton per dag. Daarom haalt men na het derde bed het \ce{SO3} uit het gas, door het in zwavelzuur te absorberen, en stuurt men het restgas door een vierde bed. Dat is het principe van \S\ref{sec:evenwicht-verschuiven}: product weg, $Q$ omlaag. Per \SI{100}{\mole} voeding blijft er \SI{0.28}{\mole} \ce{SO2} over in ongeveer \SI{85}{\mole} gas, met \SI{7}{\percent} \ce{O2}. Het verdunde gas warmt in het vierde bed maar ongeveer \SI{10}{\kelvin} op ($0.28 \times 98\,900/(85 \times 32)$). Bij de uitlaattemperatuur van \SI{440}{\celsius} is $K = 216$, en de evenwichtsvoorwaarde (nu zonder \ce{SO3} in de voeding) geeft $X/(1-X) = K\,y_{\ce{O2}}^{1/2} = 216\sqrt{0.072} = 58$: \SI{98}{\percent} van het resterende \ce{SO2} reageert nog. In totaal wordt dan meer dan \SI{99.9}{\percent} omgezet, in de praktijk 99.7 tot \SI{99.9}{\percent}. Deze \emph{dubbele absorptie} is sinds de jaren 1970 de standaard, en de reden dat zwavelzuurfabrieken nog maar weinig \ce{SO2} uitstoten.
+
+\emph{Stap 6: de warmte.} Per mol \ce{SO3} komt \SI{98.9}{\kilo\joule} vrij, ongeveer \SI{1}{\giga\joule} per ton zwavelzuur. De tussenkoelers zijn stoomketels: met die warmte, en die van de zwavelbrander, maakt de fabriek hogedrukstoom en elektriciteit. Een zwavelzuurfabriek is daardoor netto een energieleverancier.
 \end{voorbeeld}
 
 \begin{figure}[htb]
