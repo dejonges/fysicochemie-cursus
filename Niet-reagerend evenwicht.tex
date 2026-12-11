@@ -237,33 +237,6 @@ NIST geeft voor ethanol $A = 5.24677$, $B = 1598.673$, $C = -46.424$, met $p$ in
 Gemeten is \SI{59.5}{\milli\bar}.
 \end{voorbeeld}
 
-\begin{voorbeeld}{Is de dampruimte van een ethanoltank explosief?}
-De fabriek slaat haar ethanol op in tanks van enkele duizenden kubieke meter. Boven de vloeistof zit een mengsel van lucht en ethanoldamp. Ethanoldamp vormt met lucht een explosief mengsel als ze tussen \SI{3.3}{\percent} en \SI{19}{\percent} van het volume uitmaakt. Ethanol kookt bij \SI{78.3}{\celsius} en heeft een verdampingsenthalpie van ongeveer \SI{42}{\kilo\joule\per\mole}. Is de dampruimte bij \SI{20}{\celsius} explosief? En in de winter?
-
-\emph{Stap 1: de dampdruk bij \SI{20}{\celsius}.} Clausius--Clapeyron vanaf het kookpunt (\SI{351.4}{\kelvin}, \SI{1.013}{\bar}), met de verdampingsenthalpie bij kamertemperatuur, \SI{42.3}{\kilo\joule\per\mole}:
-\[
-\ln\frac{p^*}{\SI{1.013}{\bar}} = -\frac{42\,300}{8.314}\left(\frac{1}{293.15} - \frac{1}{351.4}\right) = -2.88
-\quad\Rightarrow\quad p^* = \SI{57}{\milli\bar}.
-\]
-Antoine geeft \SI{58.5}{\milli\bar}. Gebruik je de verdampingsenthalpie bij het kookpunt, \SI{38.6}{\kilo\joule\per\mole}, dan vind je \SI{73}{\milli\bar}, een kwart te veel: kies $\Delta H_\text{vap}$ bij de temperatuur waar je rekent, of gebruik Antoine.
-
-\emph{Stap 2: van druk naar volumeprocent.} In een ideaal gasmengsel is de volumefractie gelijk aan de molfractie, en die is gelijk aan de parti\"ele druk gedeeld door de totale druk (Dalton). Is de dampruimte verzadigd, dan bevat ze $58.5/1013 = \SI{5.8}{\percent}$ ethanol: midden in het explosieve gebied (figuur~\ref{fig:ethanol-tank}).
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.7\linewidth]{Figuren/ethanol_tank}
-    \caption{Volumefractie ethanol in een verzadigde dampruimte bij \SI{1}{atm}, berekend met de dampdruk (Antoine). Boven ongeveer \SI{11}{\celsius} komt de damp boven de onderste explosiegrens van \SI{3.3}{\percent}; bij \SI{20}{\celsius} bevat de dampruimte \SI{5.8}{\percent} ethanol. Boven ongeveer \SI{42}{\celsius} komt ze boven de bovenste explosiegrens van \SI{19}{\percent}: dan is het mengsel te rijk.}
-    \label{fig:ethanol-tank}
-\end{figure}
-
-\emph{Stap 3: wanneer is het veilig?} De dampruimte wordt explosief zodra de dampdruk \SI{3.3}{\percent} van \SI{1.013}{\bar} bereikt, of \SI{33.4}{\milli\bar}:
-\[
-\frac{1}{T} = \frac{1}{351.4} - \frac{8.314}{42\,300}\ln\frac{0.0334}{1.013} = 0.002\,846 + 0.000\,671
-\quad\Rightarrow\quad T = \SI{284}{\kelvin} = \SI{11}{\celsius}.
-\]
-Die temperatuur heeft een naam: het \emph{vlampunt}, de laagste temperatuur waarbij een vloeistof genoeg damp afgeeft om te ontvlammen. Voor ethanol is het gemeten vlampunt \SI{13}{\celsius}. Op dezelfde manier vind je dat de damp pas boven ongeveer \SI{42}{\celsius} te rijk wordt om te ontploffen (\SI{19}{\percent}). Waarom ontploft een te rijk mengsel niet? Ethanol verbrandt volgens $\ce{C2H5OH + 3 O2 -> 2 CO2 + 3 H2O}$. Lucht bevat \SI{21}{\percent} zuurstof, dus per molecule ethanol is $3/0.21 \approx 14$ moleculen lucht nodig: het stoichiometrische mengsel bevat ongeveer \SI{6.5}{\percent} ethanol. Bij \SI{19}{\percent} ethanol bevat het mengsel nog $0.81 \times \SI{21}{\percent} \approx \SI{17}{\percent}$ zuurstof, minder dan \'e\'en \ce{O2} per ethanol in plaats van drie. Slechts een derde van de ethanol kan verbranden, en de warmte die daarbij vrijkomt, volstaat niet meer om de laag gas ernaast tot ontsteking te brengen: de overtollige ethanol en de stikstof slorpen ze op, en het vlamfront dooft. Veilig is een te rijk mengsel in de praktijk niet: zodra er lucht bijkomt, bij het openen van de tank of bij een lek, verdunt het weer tot in het explosieve gebied. Tussen 11 en \SI{42}{\celsius}, dus bijna het hele jaar, is de dampruimte van een ethanoltank explosief. Daarom vult men ze met stikstof, of gebruikt men tanks met een drijvend dak dat op de vloeistof ligt, zodat er geen dampruimte is. Bij benzine, met een veel hogere dampdruk, is de dampruimte bij gewone temperaturen meestal te rijk om te ontploffen.
-\end{voorbeeld}
-
 \subsection{Het fasediagram van een zuivere stof}
 \label{sec:fasediagram}
 
@@ -292,7 +265,7 @@ De dampdruklijn houdt op in het \emph{kritische punt}. Verwarm je water in een g
 Boven het kritische punt spreekt men van een \emph{superkritisch flu\"idum}. Het heeft een dichtheid, en dus een oplosvermogen, dat bijna zo groot is als dat van een vloeistof, maar het stroomt en diffundeert als een gas. Met de druk kan je het oplosvermogen bijsturen. Superkritisch \ce{CO2} ($T_c = \SI{31}{\celsius}$, $p_c = \SI{74}{\bar}$) haalt cafe\"ine uit koffiebonen en extraheert hop en aroma's. Na afloop laat je de druk dalen, het \ce{CO2} wordt een gas en ontsnapt, en er blijft geen oplosmiddel in het product achter.
 
 \begin{voorbeeld}{Het koelmiddel van de warmtepomp, de snelkookpan en de bergen}
-In hoofdstuk~\ref{ch:spontaniteit} (\S\ref{sec:gibbs}) vonden we dat propaan bij \SI{1}{\bar} kookt bij \SI{232}{\kelvin}, met $\Delta H_\text{vap} = \SI{19.0}{\kilo\joule\per\mole}$. Bij welke temperatuur kookt het in de buitenunit, bij \SI{4}{\bar}? Clausius--Clapeyron, opgelost naar $T_2$:
+Propaan (R290), het koelmiddel van moderne warmtepompen (hoofdstuk~\ref{ch:spontaniteit}), kookt bij \SI{1}{\bar} bij \SI{232}{\kelvin}, met $\Delta H_\text{vap} = \SI{19.0}{\kilo\joule\per\mole}$. Bij welke temperatuur kookt het in de buitenunit, bij \SI{4}{\bar}? Clausius--Clapeyron, opgelost naar $T_2$:
 \[
 \frac{1}{T_2} = \frac{1}{T_1} - \frac{R}{\Delta H_\text{vap}}\ln\frac{p_2}{p_1} = \frac{1}{232} - \frac{8.314}{19\,000}\ln 4
 \Rightarrow T_2 = \SI{270}{\kelvin} = \SI{-3}{\celsius}.
@@ -386,19 +359,6 @@ De damp is altijd rijker aan de meest vluchtige component dan de vloeistof. Hoev
 \label{eq:alpha}
 \end{equation}
 De tweede gelijkheid volgt uit Raoult (\ref{eq:raoult}), en geldt dus voor ideale mengsels. Ze toont dat de verrijking enkel afhangt van de verhouding van de dampdrukken, niet van de samenstelling. Bij $\alpha \approx 1$ is destillatie praktisch onmogelijk, bij $\alpha \approx 2$ eenvoudig, en bij $\alpha \geq 5$ zeer eenvoudig.
-
-\begin{voorbeeld}{Hoeveel energie kost het minstens om ethanol uit het beslag te halen?}
-Het beslag bevat \SI{10}{\percent} ethanol in volume. Per liter is dat \SI{78.9}{\gram} of \SI{1.71}{\mole} ethanol, naast ongeveer \SI{50}{\mole} water: een molfractie $x = 0.033$. Een destillatiekolom die zo'n beslag scheidt, verbruikt 7 tot \SI{10}{\mega\joule} warmte per kilogram ethanol. Ter vergelijking: ethanol levert bij verbranding \SI{29.7}{\mega\joule\per\kilogram}.
-
-Scheiden is het omgekeerde van mengen. Ze verloopt niet vanzelf, en kost minstens zoveel arbeid als $G$ bij het mengen daalde: $W_\text{min} = -\Delta G_\text{meng}$. Per mol mengsel, bij \SI{298}{\kelvin}, met vergelijking~\eqref{eq:dG-meng}:
-
-\begin{align*}
-W_\text{min} &= -RT\bigl[x\ln x + (1-x)\ln(1-x)\bigr] \\ &= (2.48)\bigl[0.033(3.41) + 0.967(0.0336)\bigr] = \SI{0.360}{\kilo\joule\per\mole}
-\end{align*}
-Per mol ethanol is dat $0.360/0.033 = \SI{10.9}{\kilo\joule\per\mole}$, of \SI{0.24}{\mega\joule} per kilogram ethanol.
-
-Dat is minder dan \SI{1}{\percent} van de verbrandingsenergie van de ethanol (\SI{29.7}{\mega\joule\per\kilogram}). De kolom verbruikt 7 tot \SI{10}{\mega\joule\per\kilogram}, dertig tot veertig keer meer. Een deel van dat verschil is geen echt verlies: de kolom werkt met warmte uit stoom, en warmte is geen arbeid. Stoom van \SI{150}{\celsius} kan in een omgeving van \SI{25}{\celsius} hoogstens voor $1 - 298/423 = 30\,\%$ in arbeid worden omgezet (rendement van Carnot, hoofdstuk~\ref{ch:spontaniteit}). Ook dan verbruikt de kolom nog ongeveer tien keer de minimale arbeid.
-\end{voorbeeld}
 
 \begin{voorbeeld}{Benzeen--tolueen bij \SI{90}{\celsius}}
 Een vloeistof met $x_A = 0.40$ benzeen staat in evenwicht met haar damp bij \SI{90}{\celsius}. Met $p_A^* = \SI{1.36}{\bar}$ en $p_B^* = \SI{0.54}{\bar}$:
@@ -505,22 +465,6 @@ Dit is de \emph{wet van Henry}. De \emph{Henry-constante} $H_i = \gamma_i^\infty
 \paragraph{Let op de eenheden.} Tabellen geven vaak de oplosbaarheid $k_\mathrm{H} = c_i/p_i$ in \si{\mole\per\litre\per\bar}, het omgekeerde van een Henry-constante en op een concentratieschaal. Voor verdunde waterige oplossingen, met \SI{55.5}{\mole} water per liter, is $c_i = 55.5\,x_i$, zodat $H_i = 55.5/k_\mathrm{H}$ in bar. Een verwisseling van beide vormen geeft al snel een fout van een factor tienduizend.
 
 \paragraph{Temperatuur.} Gassen lossen bijna altijd \emph{slechter} op bij hogere temperatuur. Een opgeloste gasmolecule wordt door het water aangetrokken: oplossen is exotherm, en ontsnappen uit de oplossing is endotherm. Het ontsnappen gedraagt zich dus zoals verdampen, en net als bij Clausius--Clapeyron stijgt $H_i$ ongeveer exponentieel met de temperatuur, met een helling die door de oploswarmte wordt bepaald.
-
-\begin{voorbeeld}{Hoeveel ethanol verdwijnt er met het \ce{CO2} uit de gisttank?}
-Per mol ethanol maakt de gist ook \'e\'en mol \ce{CO2}. Dat gas borrelt bij \SI{32}{\celsius} en \SI{1.013}{\bar} door het beslag en verlaat de tank, verzadigd met water- en ethanoldamp. Aan het einde van de gisting bevat het beslag $x = 0.033$ ethanol. Zuivere ethanol heeft bij \SI{32}{\celsius} een dampdruk van \SI{116}{\milli\bar}, water \SI{47}{\milli\bar}.
-
-\emph{Stap 1: met Raoult.} De parti\"ele druk van ethanol boven het beslag zou zijn $p = 0.033 \times \SI{116}{\milli\bar} = \SI{3.8}{\milli\bar}$. Elke mol gas die de tank verlaat, bevat dan $3.8/1013 = \SI{0.4}{\percent}$ ethanol: een verwaarloosbaar verlies.
-
-\emph{Stap 2: met Henry.} Maar ethanol in verdund water is geen ideaal mengsel. Voor ethanol in water bij \SI{32}{\celsius} is de Henry-constante gemeten $H = \SI{0.48}{\bar}$, ruim vier keer $p^*$. Dan is
-\[
-p_\text{ethanol} = x\,H = 0.033 \times \SI{480}{\milli\bar} = \SI{16}{\milli\bar},
-\]
-vier keer meer dan met Raoult. Het model van Van Laar geeft \SI{17}{\milli\bar}.
-
-\emph{Stap 3: per mol \ce{CO2}.} Het gas dat de tank verlaat, is verzadigd. Naast \SI{16}{\milli\bar} ethanol bevat het $0.967 \times 47 = \SI{46}{\milli\bar}$ waterdamp (Raoult geldt voor het water), en de rest is \ce{CO2}: $1013 - 16 - 46 = \SI{951}{\milli\bar}$. Per mol \ce{CO2} vertrekt dus $16/951 = \SI{0.017}{\mole}$ ethanol. Omdat de gist per mol ethanol ook een mol \ce{CO2} maakt, verlies je aan het einde van de gisting \SI{1.7}{\percent} van de ethanol die op dat ogenblik gevormd wordt. Gemiddeld over de gisting, waarin het ethanolgehalte van nul tot \SI{10}{\percent} stijgt, is dat ongeveer de helft: bijna \SI{1}{\percent}.
-
-\emph{Besluit.} Voor een fabriek die \SI{300000}{\metre\cubed} ethanol per jaar maakt, is dat een paar miljoen liter. Daarom stuurt men het \ce{CO2} door een \emph{wasser}, een kolom waarin het gas tegen een stroom koud water in loopt. Juist omdat ethanol zo goed oplost in water, is de wasser doeltreffend: het waswater gaat met de teruggewonnen ethanol naar de gisting. Het gezuiverde \ce{CO2} wordt vaak verkocht, bijvoorbeeld voor frisdrank of serres.
-\end{voorbeeld}
 
 \begin{voorbeeld}{Waarom een fles spuitwater bruist}
 Spuitwater wordt gemaakt door water onder \ce{CO2}-druk te verzadigen en de fles meteen te sluiten. In de gesloten fles staat boven het water een kleine gasruimte met \ce{CO2} onder ongeveer \SI{3}{\bar}. Wat gebeurt er als je de dop eraf draait? We volgen het in vier stappen (figuur~\ref{fig:henry-fles}).
@@ -676,7 +620,7 @@ De eerste destillatiekolom maakt van beslag met \SI{10}{\percent} ethanol een da
 \[
 \frac{0.25 \times 46.07}{0.25 \times 46.07 + 0.75 \times 18.02} = 0.46,
 \]
-of \SI{46}{\percent} ethanol: \'e\'en verdamping verrijkt van 8 tot \SI{46}{\percent} in massa. Met Raoult had je maar $y = 0.07$ gevonden. Het hydrofobe effect, dat het verlies met het \ce{CO2} vergrootte, maakt de eerste destillatiestap net heel doeltreffend.
+of \SI{46}{\percent} ethanol: \'e\'en verdamping verrijkt van 8 tot \SI{46}{\percent} in massa. Met Raoult had je maar $y = 0.07$ gevonden. De sterke positieve afwijking van Raoult (\S\ref{sec:reele-mengsels}) maakt de eerste destillatiestap net heel doeltreffend.
 
 \emph{Stap 2: de rectificatie.} Elke volgende schotel herhaalt die stap: de damp van de ene schotel condenseert op de volgende en verdampt opnieuw. In het $x$--$y$-diagram is elke schotel een trapje tussen de evenwichtslijn en de diagonaal (figuur~\ref{fig:trapjes}). Bij lage $x$ zijn de trapjes groot, maar boven $x = 0.6$ kruipt de evenwichtslijn steeds dichter tegen de diagonaal, en worden de trapjes steeds kleiner. In de azeotroop, bij $x = 0.894$, is $y = x$: de damp heeft dezelfde samenstelling als de vloeistof, en een extra schotel verandert niets meer. In massa is dat
 \[
@@ -872,9 +816,9 @@ Bij de vriespuntsdaling bevroor enkel het oplosmiddel. Koel je een oplossing ver
 
 Met de begrippen uit dit hoofdstuk kan je de vragen uit het begin beantwoorden:
 \begin{itemize}
-\item \emph{De opslagtank} (\S\ref{sec:dampdruk-zuiver}): de dampdruk volgt uit Clausius--Clapeyron of Antoine. Boven ongeveer \SI{11}{\celsius}, het vlampunt, bevat de dampruimte meer dan \SI{3.3}{\percent} ethanol en is ze explosief. Daarom wordt ze met stikstof gevuld.
-\item \emph{De minimale scheidingsenergie} (\S\ref{sec:ideale-mengsels}): in een mengsel is $\mu_i = \mu_i^* + RT\ln x_i$, lager dan in de zuivere stof. Ethanol uit het beslag halen kost minstens \SI{11}{\kilo\joule\per\mole}; een kolom verbruikt tien tot veertig keer meer, door de entropie die ze zelf produceert.
-\item \emph{Het \ce{CO2}-afgas} (\S\ref{sec:reele-mengsels}): verdunde ethanol volgt de wet van Henry, met een activiteitsco\"effici\"ent van ongeveer 4. Het \ce{CO2} neemt daardoor gemiddeld bijna \SI{1}{\percent} van de ethanol mee, vier keer meer dan Raoult voorspelt, en een wasser wint die terug.
+\item \emph{De opslagtank} (\S\ref{sec:dampdruk-zuiver}): de dampdruk volgt uit Clausius--Clapeyron of Antoine. Bij kamertemperatuur bevat een verzadigde dampruimte ongeveer \SI{6}{\percent} ethanol, binnen de explosiegrenzen (3.3 tot \SI{19}{\percent}). Daarom wordt ze met stikstof gevuld.
+\item \emph{De minimale scheidingsenergie} (\S\ref{sec:ideale-mengsels}): in een mengsel is $\mu_i = \mu_i^* + RT\ln x_i$, lager dan in de zuivere stof. Scheiden kost dus minstens $-\Delta G_\text{meng}$, voor het beslag ongeveer \SI{11}{\kilo\joule} per mol ethanol: een kleine fractie van wat een destillatiekolom werkelijk verbruikt.
+\item \emph{Het \ce{CO2}-afgas} (\S\ref{sec:reele-mengsels}): verdunde ethanol volgt de wet van Henry, met een activiteitsco\"effici\"ent ver boven \'e\'en. Het \ce{CO2} neemt daardoor meer ethanol mee dan Raoult voorspelt, en een wasser met koud water wint die terug.
 \item \emph{De azeotroop} (\S\ref{sec:vle-diagram}): het VLE-diagram stel je op met Antoine en de gemodificeerde wet van Raoult. Bij $x = 0.894$, of \SI{95.6}{\percent} in massa, hebben vloeistof en damp dezelfde samenstelling, en stopt de destillatie. Een moleculaire zeef haalt het laatste water eruit.
 \item \emph{De gist} (\S\ref{sec:colligatief}): \SI{250}{\gram\per\litre} glucose heeft een osmotische druk van \SI{35}{\bar}. De cel verliest water, en maakt glycerol aan om zich te verweren. Daarom krijgt de gist haar suiker geleidelijk.
 \end{itemize}
