@@ -66,7 +66,7 @@ In de chemische technologie gebruikt men vaak de \emph{omzettingsgraad} $X$ van 
 X_\mathrm{A} = \frac{n_{\mathrm{A},0} - n_\mathrm{A}}{n_{\mathrm{A},0}} = \frac{|\nu_\mathrm{A}|\,\xi}{n_{\mathrm{A},0}}.
 \label{eq:omzettingsgraad}
 \end{equation}
-$X$ is dimensieloos, ligt tussen 0 en 1, en hangt niet af van de basis of van hoe je de reactie opschrijft; wel van welk reagens je kiest. Voor het limiterend reagens is $X = \xi/\xi_\text{max}$. In figuur~\ref{fig:reactie-uitbreiding} is $X_\ce{CO} = \xi/(\SI{1}{\mole})$, maar $X_\ce{H2} = 2\xi/(\SI{3}{\mole})$: bij volledige omzetting van \ce{CO} is maar twee derde van de waterstof gebruikt. Beide grootheden beschrijven hetzelfde. $\xi$ is handig om de thermodynamica op te schrijven, omdat ze voor alle stoffen tegelijk geldt; $X$ is handig om een reactor te beoordelen.
+$X$ is dimensieloos, ligt tussen 0 en 1, en hangt niet af van de basis of van hoe je de reactie opschrijft; wel van welk reagens je kiest. Voor het limiterend reagens is $X = \xi/\xi_\text{max}$. In figuur~\ref{fig:reactie-uitbreiding} is $X_{\ce{CO}} = \xi/(\SI{1}{\mole})$, maar $X_{\ce{H2}} = 2\xi/(\SI{3}{\mole})$: bij volledige omzetting van \ce{CO} is maar twee derde van de waterstof gebruikt. Beide grootheden beschrijven hetzelfde. $\xi$ is handig om de thermodynamica op te schrijven, omdat ze voor alle stoffen tegelijk geldt; $X$ is handig om een reactor te beoordelen.
 
 \begin{figure}[htb]
     \centering
@@ -143,7 +143,7 @@ Q = \prod_i a_i^{\nu_i}.
 \end{equation}
 $Q$ is het \emph{reactiequoti\"ent}: de activiteiten van de producten in de teller, die van de reagentia in de noemer (hun $\nu_i$ is negatief), elk tot de macht van hun co\"effici\"ent. Voor de methanolsynthese in de gasfase is
 \[
-Q = \frac{p_\ce{CH3OH}/p^\circ}{(p_\ce{CO}/p^\circ)(p_\ce{H2}/p^\circ)^2}.
+Q = \frac{p_{\ce{CH3OH}}/p^\circ}{(p_{\ce{CO}}/p^\circ)(p_{\ce{H2}}/p^\circ)^2}.
 \]
 Terwijl de reactie loopt, stijgt de teller en daalt de noemer, zodat $Q$ toeneemt. In evenwicht is $\Delta_rG = 0$. De waarde die $Q$ dan heeft, noemen we de \emph{evenwichtsconstante} $K$:
 \begin{equation}
@@ -304,7 +304,7 @@ evenwicht (mol) & $5-\xi$ & $76-2\xi$ & $\xi$ & 5 & 14 & $100-2\xi$ \\
 De laatste kolom is belangrijk: het totale aantal mol verandert, want drie moleculen gas worden er \'e\'en. Elke molfractie is het aantal mol gedeeld door dat totaal. Zo wordt vergelijking~\eqref{eq:Kp-Kc-Kx-relatie} \'e\'en vergelijking in \'e\'en onbekende:
 \[
 K\left(\frac{P}{p^\circ}\right)^2
-= \frac{y_\ce{CH3OH}}{y_\ce{CO}\,y_\ce{H2}^2}
+= \frac{y_{\ce{CH3OH}}}{y_{\ce{CO}}\,y_{\ce{H2}}^2}
 = \frac{\xi\,(100-2\xi)^2}{(5-\xi)(76-2\xi)^2}.
 \]
 Zo'n vergelijking los je niet met de hand op, maar met Doelzoeken of de Oplosser in Excel, of door enkele waarden van $\xi$ te proberen. Kies $\xi$ altijd tussen nul en de waarde waarbij een reagens op is, hier \SI{5}{\mole}.
@@ -318,7 +318,7 @@ Uit vergelijking~\eqref{eq:Kp-Kc-Kx-relatie} volgen drie regels die elke procesi
 
 \paragraph{Inerte gassen.} Methaan, stikstof en argon reageren niet, maar ze tellen mee in het totaal $n_\text{tot}$ en verdunnen dus alle reagerende gassen. Bij een vaste totale druk verlagen ze alle parti\"ele drukken, wat hetzelfde effect heeft als een lagere druk. Bij $\Delta\nu < 0$ kost een inert gas dus opbrengst. Daarom moet de syntheselus voortdurend gespuid worden (\S\ref{sec:evenwicht-verschuiven}).
 
-\paragraph{Een overmaat reagens.} Meer \ce{H2} in de teller van $y_\ce{H2}^2$ dwingt $y_\ce{CO}$ omlaag. Een overmaat van het goedkope of makkelijk te recycleren reagens duwt dus het dure reagens verder naar product. In de methanollus is er veel meer waterstof dan nodig, en daardoor wordt bijna al het \ce{CO} omgezet.
+\paragraph{Een overmaat reagens.} Meer \ce{H2} in de teller van $y_{\ce{H2}}^2$ dwingt $y_{\ce{CO}}$ omlaag. Een overmaat van het goedkope of makkelijk te recycleren reagens duwt dus het dure reagens verder naar product. In de methanollus is er veel meer waterstof dan nodig, en daardoor wordt bijna al het \ce{CO} omgezet.
 
 \subsection{Het principe van Le Ch\^atelier}
 \label{sec:le-chatelier-reagerend}\label{sec:le-chatelier}
@@ -330,7 +330,7 @@ Le Ch\^atelier is geen extra natuurwet en geen verklaring, maar een samenvatting
 \begin{voorbeeld}{Hoeveel methanol levert \'e\'en doorgang door de reactor?}
 De reactor van \S\ref{sec:ice-tabel} werkt bij \SI{250}{\celsius} en \SI{80}{\bar}, waar $K = 1.9\times10^{-3}$. Hoeveel procent methanol bevat het gas aan de uitgang, als het evenwicht bereikt wordt?
 
-\emph{Schat eerst zelf:} bij \SI{1}{\bar} en een stoichiometrisch mengsel ($y_\ce{CO} = 1/3$, $y_\ce{H2} = 2/3$) is $y_\ce{CH3OH} \approx K\,y_\ce{CO}\,y_\ce{H2}^2 = 3\times10^{-4}$: amper \SI{0.03}{\percent}. Hoeveel wordt dat bij \SI{80}{\bar}? En helpt het dat er veel meer waterstof in zit dan de reactie nodig heeft?
+\emph{Schat eerst zelf:} bij \SI{1}{\bar} en een stoichiometrisch mengsel ($y_{\ce{CO}} = 1/3$, $y_{\ce{H2}} = 2/3$) is $y_{\ce{CH3OH}} \approx K\,y_{\ce{CO}}\,y_{\ce{H2}}^2 = 3\times10^{-4}$: amper \SI{0.03}{\percent}. Hoeveel wordt dat bij \SI{80}{\bar}? En helpt het dat er veel meer waterstof in zit dan de reactie nodig heeft?
 
 \emph{Stap 1: de vergelijking.} Met $K = 1.9\times10^{-3}$ en $P = \SI{80}{\bar}$ is $K\,(P/p^\circ)^2 = 1.9\times10^{-3} \times 6400 = 12.4$, zodat
 \[
@@ -338,7 +338,7 @@ De reactor van \S\ref{sec:ice-tabel} werkt bij \SI{250}{\celsius} en \SI{80}{\ba
 \]
 \emph{Stap 2: oplossen.} Probeer $\xi = 4$: links staat $4 \times 92^2/(1 \times 68^2) = 7.3$, te weinig. Probeer $\xi = 4.4$: $4.4 \times 91.2^2/(0.6 \times 67.2^2) = 13.5$, te veel. Doelzoeken geeft $\xi = \SI{4.35}{\mole}$.
 
-\emph{Stap 3: de samenstelling.} Het gas aan de uitgang bevat $100 - 2(4.35) = \SI{91.3}{\mole}$, waarvan \SI{4.35}{\mole} methanol: $y_\ce{CH3OH} = \SI{4.8}{\percent}$. Van het \ce{CO} wordt $4.35/5 = \SI{87}{\percent}$ omgezet. Vergelijk met amper \SI{0.03}{\percent} bij \SI{1}{\bar}: de druk vermenigvuldigt $K_x$ met 6400, en dat maakt het proces mogelijk. De grote overmaat waterstof helpt mee: in een stoichiometrisch mengsel bij dezelfde $T$ en $P$ zou maar \SI{67}{\percent} van het \ce{CO} omgezet worden.
+\emph{Stap 3: de samenstelling.} Het gas aan de uitgang bevat $100 - 2(4.35) = \SI{91.3}{\mole}$, waarvan \SI{4.35}{\mole} methanol: $y_{\ce{CH3OH}} = \SI{4.8}{\percent}$. Van het \ce{CO} wordt $4.35/5 = \SI{87}{\percent}$ omgezet. Vergelijk met amper \SI{0.03}{\percent} bij \SI{1}{\bar}: de druk vermenigvuldigt $K_x$ met 6400, en dat maakt het proces mogelijk. De grote overmaat waterstof helpt mee: in een stoichiometrisch mengsel bij dezelfde $T$ en $P$ zou maar \SI{67}{\percent} van het \ce{CO} omgezet worden.
 
 \emph{Stap 4: wat kost de druk?} Waarom dan niet \SI{300}{\bar}, zoals in de eerste methanolfabriek van BASF in 1923? Omdat elke bar compressiearbeid kost (hoofdstuk~\ref{ch:energie}, \S\ref{sec:compressor}) en dikkere wanden vraagt, terwijl de winst afneemt (figuur~\ref{fig:methanol-druk}). Met de actieve koperkatalysator, die bij lagere temperatuur werkt en dus een grotere $K$ heeft, volstaan sinds de jaren 1970 50 tot \SI{100}{\bar}.
 
@@ -360,7 +360,7 @@ Voor de ammoniaksynthese bij \SI{700}{\kelvin} is $K \approx 3\times10^{-4}$ en 
 \frac{\left(\dfrac{2\xi}{4-2\xi}\right)^2}{\left(\dfrac{1-\xi}{4-2\xi}\right)\left(\dfrac{3-3\xi}{4-2\xi}\right)^3} = K\left(\frac{P}{p^\circ}\right)^2 = 3
 \quad\Rightarrow\quad \xi \approx 0.445.
 \]
-Het evenwichtsmengsel bevat $y_\ce{NH3} = 0.891/3.109 = \SI{28.6}{\percent}$ ammoniak. Herhaal je dat voor andere drukken, dan krijg je figuur~\ref{fig:nh3-vs-druk}: bij \SI{1}{\bar} amper \SI{0.6}{\percent}, bij \SI{300}{\bar} bijna de helft. Omdat de ijzerkatalysator een hoge temperatuur en dus een kleine $K$ vraagt, werken ammoniakfabrieken bij 150 tot \SI{300}{\bar}, ongeveer dubbel zo hoog als methanolfabrieken.
+Het evenwichtsmengsel bevat $y_{\ce{NH3}} = 0.891/3.109 = \SI{28.6}{\percent}$ ammoniak. Herhaal je dat voor andere drukken, dan krijg je figuur~\ref{fig:nh3-vs-druk}: bij \SI{1}{\bar} amper \SI{0.6}{\percent}, bij \SI{300}{\bar} bijna de helft. Omdat de ijzerkatalysator een hoge temperatuur en dus een kleine $K$ vraagt, werken ammoniakfabrieken bij 150 tot \SI{300}{\bar}, ongeveer dubbel zo hoog als methanolfabrieken.
 \end{voorbeeld}
 
 \begin{figure}[htb]
@@ -447,10 +447,10 @@ $K$ ligt vast bij een gegeven temperatuur, maar $Q$ niet. Haal je een product we
 Bij die laatste manier komt een eigenaardigheid van zuivere gecondenseerde fasen goed van pas. Een zuivere vaste stof of vloeistof heeft activiteit $a = 1$ (\S\ref{sec:standaardtoestanden-reagerend}), en dus verdwijnt ze uit $K$. Het maakt niet uit hoeveel ervan aanwezig is, zolang er iets van is.
 
 \begin{voorbeeld}{De kalkoven}
-Bij het branden van kalk, \ce{CaCO3(s) <=> CaO(s) + CO2(g)}, zijn beide vaste stoffen zuiver, zodat $K = p_\ce{CO2}/p^\circ$. Bij elke temperatuur hoort dus \'e\'en evenwichtsdruk van \ce{CO2}, de \emph{ontledingsdruk}, ongeacht hoeveel kalk er ligt: bij \SI{800}{\celsius} ongeveer \SI{0.22}{\bar}, en pas rond \SI{900}{\celsius} \SI{1}{\bar}. Ligt de \ce{CO2}-druk boven de kalk lager dan de ontledingsdruk, dan is $Q < K$ en ontleedt de kalk volledig; ligt ze hoger, dan neemt het \ce{CaO} juist \ce{CO2} op. Daarom blaast men lucht of rookgas door een kalkoven: het voert het \ce{CO2} af en houdt $Q$ laag. Het evenwicht lijkt op dat van een dampdruk: ook daar hoort bij elke temperatuur \'e\'en druk, onafhankelijk van hoeveel vloeistof er is.
+Bij het branden van kalk, \ce{CaCO3(s) <=> CaO(s) + CO2(g)}, zijn beide vaste stoffen zuiver, zodat $K = p_{\ce{CO2}}/p^\circ$. Bij elke temperatuur hoort dus \'e\'en evenwichtsdruk van \ce{CO2}, de \emph{ontledingsdruk}, ongeacht hoeveel kalk er ligt: bij \SI{800}{\celsius} ongeveer \SI{0.22}{\bar}, en pas rond \SI{900}{\celsius} \SI{1}{\bar}. Ligt de \ce{CO2}-druk boven de kalk lager dan de ontledingsdruk, dan is $Q < K$ en ontleedt de kalk volledig; ligt ze hoger, dan neemt het \ce{CaO} juist \ce{CO2} op. Daarom blaast men lucht of rookgas door een kalkoven: het voert het \ce{CO2} af en houdt $Q$ laag. Het evenwicht lijkt op dat van een dampdruk: ook daar hoort bij elke temperatuur \'e\'en druk, onafhankelijk van hoeveel vloeistof er is.
 \end{voorbeeld}
 
-Hetzelfde geldt voor het oplossen van een zout: voor \ce{AgCl(s) <=> Ag+(aq) + Cl^-(aq)} is $K_s = a_\ce{Ag+}\,a_\ce{Cl-} = 1.8\times10^{-10}$ bij \SI{25}{\celsius}, het \emph{oplosbaarheidsproduct}. Zulke evenwichten in oplossing behandelt de Analytische chemie in detail.
+Hetzelfde geldt voor het oplossen van een zout: voor \ce{AgCl(s) <=> Ag+(aq) + Cl^-(aq)} is $K_s = a_{\ce{Ag+}}\,a_{\ce{Cl-}} = 1.8\times10^{-10}$ bij \SI{25}{\celsius}, het \emph{oplosbaarheidsproduct}. Zulke evenwichten in oplossing behandelt de Analytische chemie in detail.
 
 \subsection{Recycle en purge}
 
