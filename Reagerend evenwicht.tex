@@ -210,32 +210,14 @@ Dezelfde vorm kwam al twee keer voor: als de vergelijking van Clausius--Clapeyro
 \end{equation}
 Een processimulator doet hetzelfde, maar met de volledige temperatuurafhankelijkheid van elke $C_p$.
 
+Voor de methanolsynthese is $K_{298} = 2.2\times10^4$. Neem je $\Delta_rH^\circ$ en $\Delta_rS^\circ$ constant, dan is bij \SI{250}{\celsius} $\Delta_rG^\circ = -90.13 + 523 \times 0.2192 = \SI{+24.5}{\kilo\joule\per\mole}$ en $K = 3.6\times10^{-3}$. Met Kirchhoff vind je $1.9\times10^{-3}$, gemeten is $1.6\times10^{-3}$ (figuur~\ref{fig:methanol-vanthoff}). Over enkele tientallen graden volstaat een constante $\Delta_rH^\circ$, maar wie van \SI{25}{\celsius} naar een reactortemperatuur extrapoleert, moet de warmtecapaciteiten meenemen. In de rest van dit hoofdstuk gebruiken we bij \SI{250}{\celsius} $K = 1.9\times10^{-3}$. Dat $\Delta_rG^\circ$ daar positief is, betekent niet dat er geen methanol ontstaat, maar dat $K$ kleiner is dan \'e\'en: het evenwicht ligt aan de kant van het synthesegas (\S\ref{sec:evenwichtsconstante}).
+
 \begin{figure}[htb]
     \centering
     \includegraphics[width=0.7\linewidth]{Figuren/methanol_vanthoff}
     \caption{Van 't Hoff-diagram voor \ce{CO + 2 H2 <=> CH3OH}. De rechte gebruikt $\Delta_rH^\circ$ en $\Delta_rS^\circ$ bij \SI{298}{\kelvin}; de gebogen lijn houdt rekening met de warmtecapaciteiten (Kirchhoff, met temperatuurafhankelijke $C_p$ uit NIST); de bolletjes zijn metingen (correlatie van Graaf e.a., 1986). De band is het werkvenster van de koperkatalysator. Bij \SI{250}{\celsius} wijkt de rechte een factor twee af.}
     \label{fig:methanol-vanthoff}
 \end{figure}
-
-\begin{voorbeeld}{Welke temperatuur kies je voor de methanolreactor?}
-De koper-zinkoxidekatalysator werkt pas goed boven ongeveer \SI{220}{\celsius}, en boven \SI{300}{\celsius} klonteren de koperdeeltjes samen en verliest hij zijn activiteit. Het venster is dus smal. Hoeveel verandert $K$ binnen dat venster? En hoe betrouwbaar is een $K$ die je met tabelwaarden bij \SI{25}{\celsius} berekent?
-
-\emph{Stap 1: van \SI{230}{\celsius} naar \SI{280}{\celsius}.} Rond \SI{250}{\celsius} is $\Delta_rH^\circ = \SI{-98.0}{\kilo\joule\per\mole}$ (Kirchhoff; de reactie wordt meer exotherm bij hogere $T$, omdat $\Delta_rC_p^\circ \approx \SI{-43}{\joule\per\mole\per\kelvin}$: drie moleculen gas met elk hun warmtecapaciteit worden er \'e\'en). Over \SI{50}{\kelvin} mag je die constant nemen:
-\[
-\ln\frac{K_{553}}{K_{503}} = \frac{98\,000}{8.314}\left(\frac{1}{553} - \frac{1}{503}\right) = 11\,790 \times (-1.80\times10^{-4}) = -2.12.
-\]
-$K$ wordt dus $e^{2.12} = 8.3$ keer kleiner. Vijftig graden is weinig in een fabriek, maar veel voor het evenwicht: een reactie met $\Delta_rH^\circ \approx \SI{-100}{\kilo\joule\per\mole}$ verliest ongeveer een factor twee per \SI{20}{\kelvin}.
-
-\emph{Stap 2: hoe betrouwbaar is $K$ uit de tabel bij \SI{25}{\celsius}?} Drie schattingen voor $K$ bij \SI{523}{\kelvin}, vertrekkend van $K_{298} = 2.2\times10^4$:
-\begin{itemize}
-\item met constante $\Delta_rH^\circ = \SI{-90.1}{\kilo\joule\per\mole}$ (vergelijking~\eqref{eq:vanthoff-int}), of wat hetzelfde is, met constante $\Delta_rH^\circ$ en $\Delta_rS^\circ$: $\Delta_rG^\circ(\SI{523}{\kelvin}) = -90.13 + 523 \times 0.2192 = \SI{+24.5}{\kilo\joule\per\mole}$, dus $K = 3.6\times10^{-3}$;
-\item met constante $\Delta_rC_p^\circ = \SI{-43.3}{\joule\per\mole\per\kelvin}$ (vergelijking~\eqref{eq:vanthoff-cp}): $K = 1.8\times10^{-3}$;
-\item gemeten: $K = 1.6\times10^{-3}$.
-\end{itemize}
-Over \SI{225}{\kelvin} geeft een constante $\Delta_rH^\circ$ een fout van een factor twee (figuur~\ref{fig:methanol-vanthoff}). Kirchhoff brengt dat terug tot ruim tien procent. De les: Van 't Hoff met constante $\Delta_rH^\circ$ is uitstekend over enkele tientallen graden, zoals in stap 1, maar wie van \SI{25}{\celsius} naar een reactortemperatuur extrapoleert, moet de warmtecapaciteiten meenemen. In de rest van dit hoofdstuk gebruiken we de waarden met Kirchhoff, bij \SI{250}{\celsius} dus $K = 1.9\times10^{-3}$. Merk op dat $\Delta_rG^\circ$ bij die temperatuur positief is. Dat betekent niet dat er geen methanol ontstaat, maar dat $K$ kleiner is dan \'e\'en: het evenwicht ligt aan de kant van het synthesegas (\S\ref{sec:evenwichtsconstante}).
-
-\emph{Stap 3: waarom dan toch \SI{250}{\celsius}?} De thermodynamica zegt: zo koud mogelijk. De kinetiek zegt: warm genoeg om de katalysator te laten werken. Het werkpunt is de laagste temperatuur waarbij de reactie in een reactor van redelijke grootte dicht genoeg bij het evenwicht komt. Die afweging is de rode draad van hoofdstuk~\ref{ch:kinetiek}. Waarom de koperkatalysator daarbij onder \SI{300}{\celsius} moet blijven, en hoe de reactor dat verzekert, zien we in \S\ref{sec:adiabatische-evenwichtsreactor}.
-\end{voorbeeld}
 
 Figuur~\ref{fig:K-temperatuur} zet zes industri\"ele reacties naast elkaar. Wie de grafiek kent, weet meteen waarom stoomreforming heet moet, waarom een zwavelzuurreactor gekoeld wordt, en waarom kalk pas boven \SI{800}{\celsius} gebrand wordt. Het punt waar een lijn de horizontale $\log K = 0$ kruist, ligt bij $T^* = \Delta_rH^\circ/\Delta_rS^\circ$: dezelfde temperatuur waarbij in hoofdstuk~\ref{ch:spontaniteit} het teken van $\Delta_rG^\circ$ wisselde (figuur~\ref{fig:dG-temperatuur}).
 
@@ -288,7 +270,7 @@ Op dezelfde manier vind je met $p_i = c_iRT$ een $K_c$ in concentraties: $K = K_
 \subsection{De reactietabel}
 \label{sec:ice-tabel}
 
-Het werkpaard van de ingenieur is de \emph{reactietabel}, in het Engels de ICE-tabel (Initial, Change, Equilibrium). Je drukt alle molhoeveelheden uit in \'e\'en onbekende, de reactie-uitbreiding $\xi$, en vult ze in $K$ in. Neem het gas dat de methanolreactor binnenkomt, een mengsel van vers synthesegas en recyclegas (figuur~\ref{fig:methanolfabriek}). Per \SI{100}{\mole} bevat het \SI{76}{\mole} \ce{H2}, \SI{5}{\mole} \ce{CO}, \SI{5}{\mole} \ce{CO2} en \SI{14}{\mole} methaan en stikstof, die niet reageren. We nemen aan dat ook het \ce{CO2} niet reageert (wat het wel doet, staat in het voorbeeld verderop). De reactietabel is dan:
+Het werkpaard van de ingenieur is de \emph{reactietabel}, in het Engels de ICE-tabel (Initial, Change, Equilibrium). Je drukt alle molhoeveelheden uit in \'e\'en onbekende, de reactie-uitbreiding $\xi$, en vult ze in $K$ in. Neem het gas dat de methanolreactor binnenkomt, een mengsel van vers synthesegas en recyclegas (figuur~\ref{fig:methanolfabriek}). Per \SI{100}{\mole} bevat het \SI{76}{\mole} \ce{H2}, \SI{5}{\mole} \ce{CO}, \SI{5}{\mole} \ce{CO2} en \SI{14}{\mole} methaan en stikstof, die niet reageren. We nemen aan dat ook het \ce{CO2} niet reageert; in werkelijkheid vormt het mee methanol en water, wat de opbrengst wat verhoogt. De reactietabel is dan:
 
 \begin{center}
 \begin{tabular}{lcccccc}
@@ -307,7 +289,7 @@ K\left(\frac{P}{p^\circ}\right)^2
 = \frac{y_{\ce{CH3OH}}}{y_{\ce{CO}}\,y_{\ce{H2}}^2}
 = \frac{\xi\,(100-2\xi)^2}{(5-\xi)(76-2\xi)^2}.
 \]
-Zo'n vergelijking los je niet met de hand op, maar met Doelzoeken of de Oplosser in Excel, of door enkele waarden van $\xi$ te proberen. Kies $\xi$ altijd tussen nul en de waarde waarbij een reagens op is, hier \SI{5}{\mole}.
+Zo'n vergelijking los je niet met de hand op, maar met Doelzoeken of de Oplosser in Excel, of door enkele waarden van $\xi$ te proberen. Kies $\xi$ altijd tussen nul en de waarde waarbij een reagens op is, hier \SI{5}{\mole}. Bij \SI{250}{\celsius} en \SI{80}{\bar} is $K\,(P/p^\circ)^2 = 1.9\times10^{-3} \times 6400 = 12.4$, en Doelzoeken geeft $\xi = \SI{4.35}{\mole}$: het gas aan de uitgang bevat $4.35/91.3 = \SI{4.8}{\percent}$ methanol, en \SI{87}{\percent} van het \ce{CO} wordt omgezet. Bij \SI{1}{\bar} zou dat amper \SI{0.03}{\percent} zijn. Figuur~\ref{fig:methanol-druk} toont voor een stoichiometrische voeding hoe de opbrengst met de druk stijgt en daarna afvlakt.
 
 \subsection{Druk, inerte gassen en een overmaat reagens}
 \label{sec:druk-inerte-gassen}
@@ -326,26 +308,6 @@ Uit vergelijking~\eqref{eq:Kp-Kc-Kx-relatie} volgen drie regels die elke procesi
 Al die regels vat men samen in het \emph{principe van Le Ch\^atelier} (1884): een evenwicht dat verstoord wordt, verschuift zo dat de verstoring gedeeltelijk wordt tegengewerkt. Warm je op, dan wint de endotherme richting, die warmte opslorpt. Verhoog je de druk, dan wint de kant met minder mol gas, die de druk verlaagt. Voeg je een reagens toe of neem je een product weg, dan schuift de reactie naar de productkant.
 
 Le Ch\^atelier is geen extra natuurwet en geen verklaring, maar een samenvatting van wat Van 't Hoff (vergelijking~\eqref{eq:vanthoff-diff}) en vergelijking~\eqref{eq:Kp-Kc-Kx-relatie} kwantitatief zeggen. Het principe geeft de richting, de vergelijkingen geven hoeveel. En waar het principe dubbelzinnig wordt, zoals bij een inert gas dat je bij constant \emph{volume} toevoegt, geven de vergelijkingen het juiste antwoord: dan veranderen de parti\"ele drukken niet, en verschuift het evenwicht niet.
-
-\begin{voorbeeld}{Hoeveel methanol levert \'e\'en doorgang door de reactor?}
-De reactor van \S\ref{sec:ice-tabel} werkt bij \SI{250}{\celsius} en \SI{80}{\bar}, waar $K = 1.9\times10^{-3}$. Hoeveel procent methanol bevat het gas aan de uitgang, als het evenwicht bereikt wordt?
-
-\emph{Schat eerst zelf:} bij \SI{1}{\bar} en een stoichiometrisch mengsel ($y_{\ce{CO}} = 1/3$, $y_{\ce{H2}} = 2/3$) is $y_{\ce{CH3OH}} \approx K\,y_{\ce{CO}}\,y_{\ce{H2}}^2 = 3\times10^{-4}$: amper \SI{0.03}{\percent}. Hoeveel wordt dat bij \SI{80}{\bar}? En helpt het dat er veel meer waterstof in zit dan de reactie nodig heeft?
-
-\emph{Stap 1: de vergelijking.} Met $K = 1.9\times10^{-3}$ en $P = \SI{80}{\bar}$ is $K\,(P/p^\circ)^2 = 1.9\times10^{-3} \times 6400 = 12.4$, zodat
-\[
-\frac{\xi\,(100-2\xi)^2}{(5-\xi)(76-2\xi)^2} = 12.4.
-\]
-\emph{Stap 2: oplossen.} Probeer $\xi = 4$: links staat $4 \times 92^2/(1 \times 68^2) = 7.3$, te weinig. Probeer $\xi = 4.4$: $4.4 \times 91.2^2/(0.6 \times 67.2^2) = 13.5$, te veel. Doelzoeken geeft $\xi = \SI{4.35}{\mole}$.
-
-\emph{Stap 3: de samenstelling.} Het gas aan de uitgang bevat $100 - 2(4.35) = \SI{91.3}{\mole}$, waarvan \SI{4.35}{\mole} methanol: $y_{\ce{CH3OH}} = \SI{4.8}{\percent}$. Van het \ce{CO} wordt $4.35/5 = \SI{87}{\percent}$ omgezet. Vergelijk met amper \SI{0.03}{\percent} bij \SI{1}{\bar}: de druk vermenigvuldigt $K_x$ met 6400, en dat maakt het proces mogelijk. De grote overmaat waterstof helpt mee: in een stoichiometrisch mengsel bij dezelfde $T$ en $P$ zou maar \SI{67}{\percent} van het \ce{CO} omgezet worden.
-
-\emph{Stap 4: wat kost de druk?} Waarom dan niet \SI{300}{\bar}, zoals in de eerste methanolfabriek van BASF in 1923? Omdat elke bar compressiearbeid kost (hoofdstuk~\ref{ch:energie}, \S\ref{sec:compressor}) en dikkere wanden vraagt, terwijl de winst afneemt (figuur~\ref{fig:methanol-druk}). Met de actieve koperkatalysator, die bij lagere temperatuur werkt en dus een grotere $K$ heeft, volstaan sinds de jaren 1970 50 tot \SI{100}{\bar}.
-
-\emph{Stap 5: en het \ce{CO2}?} We deden alsof het \ce{CO2} niet reageerde. Op de koperkatalysator reageert het echter ook met waterstof, tot methanol en water, en via de omgekeerde watergasshift, \ce{CO2 + H2 <=> CO + H2O}, tot \ce{CO} en water. Met beide evenwichten samen, twee vergelijkingen in twee onbekenden die de Oplosser van Excel of een processimulator oplost, stijgt het methanolgehalte tot \SI{6.9}{\percent}, en wordt per doorgang ongeveer \SI{60}{\percent} van alle koolstof (\ce{CO} plus \ce{CO2}) omgezet. De prijs is water: de ruwe methanol bevat ongeveer een kwart water (in mol), en moet gedestilleerd worden.
-
-Bij \SI{80}{\bar} gedraagt het gas zich niet meer helemaal ideaal; de fugaciteitsco\"effici\"ent van methanol ligt er onder \'e\'en (hoofdstuk~\ref{ch:niet-reagerend}, \S\ref{sec:fugaciteit}), wat de opbrengst wat verhoogt. Een processimulator rekent daarmee; voor een eerste ontwerp volstaat het ideale gas.
-\end{voorbeeld}
 
 \begin{figure}[htb]
     \centering
@@ -377,44 +339,14 @@ Het evenwichtsmengsel bevat $y_{\ce{NH3}} = 0.891/3.109 = \SI{28.6}{\percent}$ a
 
 In een adiabatisch bed blijft alle reactiewarmte in het gas. In hoofdstuk~\ref{ch:energie} vonden we dat de temperatuur dan evenredig stijgt met de omzetting (vergelijking~\eqref{eq:adiabatische-lijn}): in een diagram van temperatuur tegen omzetting volgt het gas een rechte, de \emph{adiabatische lijn}. Het evenwicht legt een tweede lijn in hetzelfde diagram: bij elke temperatuur de hoogste omzetting die mogelijk is. Voor een exotherme reactie daalt die \emph{evenwichtscurve} met de temperatuur.
 
-Het gas start onderaan links, bij de inlaattemperatuur en nul omzetting. Terwijl het reageert, schuift het langs de adiabatische lijn naar rechts en omhoog: meer product, warmer. Het kan nooit voorbij de evenwichtscurve. Waar beide lijnen elkaar snijden, stopt de reactie, hoe groot het bed ook is. Een exotherme evenwichtsreactie in een adiabatisch bed remt zichzelf af: hoe meer omzetting, hoe warmer, hoe lager het plafond. Dat zagen we bij ammoniak (figuur~\ref{fig:ammoniak-bedden}), en het geldt voor elke exotherme evenwichtsreactie.
+Het gas start onderaan links, bij de inlaattemperatuur en nul omzetting. Terwijl het reageert, schuift het langs de adiabatische lijn naar rechts en omhoog: meer product, warmer. Het kan nooit voorbij de evenwichtscurve. Waar beide lijnen elkaar snijden, stopt de reactie, hoe groot het bed ook is. Een exotherme evenwichtsreactie in een adiabatisch bed remt zichzelf af: hoe meer omzetting, hoe warmer, hoe lager het plafond. Dat geldt voor de ammoniakreactor (hoofdstuk~\ref{ch:energie}, \S\ref{sec:katalysatorbed}) en voor elke exotherme evenwichtsreactie.
 
 Er zijn twee manieren om voorbij dat snijpunt te komen:
 \begin{itemize}
 \item \emph{bedden met tussenkoeling}: na elk bed koelt een warmtewisselaar het gas terug af, waarna het volgende bed verder gaat. Het traject wordt een zaagtand langs de evenwichtscurve. Dat is goedkoop en werkt goed als de adiabatische lijn steil loopt, dus als de temperatuur per procent omzetting weinig stijgt.
-\item \emph{een gekoelde reactor}: de warmte wordt afgevoerd terwijl de reactie loopt, zodat het gas bijna op dezelfde temperatuur blijft. Het traject wordt bijna verticaal, tot vlak onder de evenwichtscurve bij die temperatuur.
+\item \emph{een gekoelde reactor}: de warmte wordt afgevoerd terwijl de reactie loopt, zodat het gas bijna op dezelfde temperatuur blijft. Het traject wordt bijna verticaal, tot vlak onder de evenwichtscurve bij die temperatuur. In de methanolreactor kookt daarvoor water rond de buizen. Kokend water heeft bij een gegeven druk een vaste temperatuur (de dampdruk, hoofdstuk~\ref{ch:niet-reagerend}, \S\ref{sec:clausius-clapeyron}): stoom van ongeveer \SI{40}{\bar} houdt de buizen rond \SI{250}{\celsius}, de operator regelt de temperatuur met de druk in de stoomtrommel, en de reactiewarmte wordt nuttige stoom.
 \end{itemize}
 Idealiter begint een reactor warm, waar de snelheid groot is en het evenwicht nog ver weg, en eindigt hij koeler, waar het evenwicht meer product toelaat. Zo'n dalend temperatuurprofiel benaderen beide oplossingen elk op hun manier.
-
-\begin{voorbeeld}{Waarom kookt er water rond de buizen van de methanolreactor?}
-In hoofdstuk~\ref{ch:energie} (\S\ref{sec:katalysatorbed}) bestond de ammoniakreactor uit eenvoudige, adiabatische katalysatorbedden: grote vaten zonder koeling, met tussenkoelers erachter. Een moderne methanolreactor is een veel duurder toestel: duizenden buizen met katalysator in een mantel vol kokend water, dat stoom van ongeveer \SI{40}{\bar} maakt.
-
-\emph{Schat eerst zelf:} het gas komt binnen op \SI{230}{\celsius}. Hoe warm zou het worden in een adiabatisch bed, en hoeveel methanol zou er dan ontstaan? En waarom staat de temperatuur van het kokende water vast?
-
-\emph{Stap 1: hoeveel warmer per procent methanol?} Per \SI{100}{\mole} gas heeft de voeding een warmtecapaciteit van $\sum n_iC_{p,i} \approx \SI{3270}{\joule\per\kelvin}$ (tabel~\ref{tab:cp_coeff}, met vooral waterstof en methaan). Elke mol methanol geeft \SI{98}{\kilo\joule}, zodat elke procent methanol het gas
-\[
-\Delta T = \frac{98\,000}{3270} = \SI{30}{\kelvin}
-\]
-warmer maakt. Dat is dubbel zoveel als de \SI{16}{\kelvin} per procent ammoniak in hoofdstuk~\ref{ch:energie}: de reactiewarmte per mol product is groter, en het gas is meer verdund.
-
-\emph{Stap 2: waar stopt een adiabatisch bed?} Figuur~\ref{fig:methanol-reactor} zet de adiabatische lijn naast de evenwichtscurve van de voeding uit \S\ref{sec:ice-tabel}, met het \ce{CO2} dat meereageert. Vanaf \SI{230}{\celsius} botst de lijn al bij ongeveer \SI{3}{\percent} methanol en \SI{310}{\celsius} op het evenwicht. Dat is te weinig methanol, en vooral te heet: boven \SI{300}{\celsius} sintert de koperkatalysator, en ontstaan nevenproducten zoals dimethylether en hogere alcoholen.
-
-\emph{Stap 3: de gekoelde reactor.} In de buizenreactor geeft het gas zijn warmte meteen af aan het kokende water rond de buizen, en blijft het rond \SI{250}{\celsius}. Het traject loopt bijna verticaal omhoog, tot dicht bij het evenwicht bij die temperatuur: \SI{6.9}{\percent} methanol. In de praktijk haalt de reactor daarvan 6 tot \SI{7}{\percent}, omdat het laatste stuk naar het evenwicht te traag gaat.
-
-\emph{Stap 4: waarom de temperatuur vaststaat.} Kokend water heeft bij een gegeven druk een vaste temperatuur: de dampdruk (hoofdstuk~\ref{ch:niet-reagerend}, \S\ref{sec:clausius-clapeyron}). Clausius--Clapeyron vanaf \SI{100}{\celsius} en \SI{1.013}{\bar}, met $\Delta H_\text{vap} \approx \SI{40.7}{\kilo\joule\per\mole}$, geeft bij \SI{40}{\bar}
-\[
-\frac{1}{T} = \frac{1}{373.15} - \frac{8.314}{40\,700}\ln\frac{40}{1.013} = 0.002\,680 - 0.000\,751
-\quad\Rightarrow\quad T = \SI{518}{\kelvin} = \SI{245}{\celsius}
-\]
-(de stoomtabel geeft \SI{250}{\celsius}). De operator regelt de reactortemperatuur dus met \'e\'en knop: de druk in de stoomtrommel. De stoom gaat naar de destillatie van de ruwe methanol, zodat de reactiewarmte niet verloren gaat.
-\end{voorbeeld}
-
-\begin{figure}[htb]
-    \centering
-    \includegraphics[width=0.75\linewidth]{Figuren/methanol_reactor}
-    \caption{Methanolgehalte tegen temperatuur in de reactor bij \SI{80}{\bar}, voor de voeding uit \S\ref{sec:ice-tabel}, met het \ce{CO2} dat meereageert. De evenwichtscurve (blauw) daalt met de temperatuur. Een adiabatisch bed (rood, \SI{30}{\kelvin} per procent methanol) stopt waar het de evenwichtscurve raakt, warm en met weinig methanol. Een reactor gekoeld met kokend water (groen) blijft rond \SI{250}{\celsius} en komt veel hoger.}
-    \label{fig:methanol-reactor}
-\end{figure}
 
 \begin{voorbeeld}{Zwavelzuur: bedden met tussenkoeling}
 Bij de oxidatie \ce{SO2 + 1/2 O2 <=> SO3} ($\Delta_r H^\circ = \SI{-98.9}{\kilo\joule\per\mole}$) in een zwavelzuurfabriek is het gas sterk verdund: \SI{10}{\percent} \ce{SO2}, \SI{11}{\percent} \ce{O2} en \SI{79}{\percent} \ce{N2}. Met een gemiddelde $C_p = \SI{32}{\joule\per\mole\per\kelvin}$ is de temperatuurstijging bij volledige omzetting $0.10 \times 98\,900/32 \approx \SI{310}{\kelvin}$. Dat is te veel voor \'e\'en bed, maar per bed beheersbaar.
@@ -457,29 +389,6 @@ Hetzelfde geldt voor het oplossen van een zout: voor \ce{AgCl(s) <=> Ag+(aq) + C
 Een recyclelus lijkt het probleem van een onvolledige omzetting volledig op te lossen: wat niet reageert, gaat gewoon opnieuw door de reactor. Elke stof die binnenkomt, moet de lus echter ook weer verlaten, anders stapelt ze zich op. Methanol en water verlaten de lus via de condensor. Maar methaan, stikstof en argon reageren niet en condenseren niet. Zonder uitweg zou hun gehalte blijven stijgen, de parti\"ele drukken van de reagentia blijven dalen (\S\ref{sec:druk-inerte-gassen}), en de productie stilvallen. Daarom tapt men voortdurend een klein deel van het recyclegas af: de \emph{purge}.
 
 De grootte van de purge is een afweging. Een grote purge houdt de lus zuiver, maar gooit ook veel waardevol \ce{CO}, \ce{CO2} en \ce{H2} weg. Een kleine purge verspilt weinig, maar laat de inerten oplopen, zodat de recyclestroom en dus de compressor en de reactor groter moeten. Een \emph{massabalans} over de inerten legt het verband vast: in stationaire toestand verlaat per tijdseenheid evenveel inert gas de lus als er binnenkomt.
-
-\begin{voorbeeld}{Hoe zet de methanolfabriek toch bijna al het synthesegas om?}
-Per doorgang door de reactor wordt ongeveer \SI{60}{\percent} van de koolstof omgezet (\S\ref{sec:ice-tabel}). Het verse synthesegas bevat per \SI{100}{\mole} \SI{72}{\mole} \ce{H2}, \SI{16}{\mole} \ce{CO}, \SI{9}{\mole} \ce{CO2} en \SI{3}{\mole} methaan en stikstof. Na de reactor koelt men het gas af tot \SI{40}{\celsius}; de methanol en het water condenseren, en het restgas gaat terug naar de reactor.
-
-\emph{Schat eerst zelf:} als al het restgas teruggaat, waar blijven dan het methaan en de stikstof? En welk deel van de koolstof in het verse gas eindigt uiteindelijk als methanol: \SI{60}{\percent}, \SI{80}{\percent} of meer dan \SI{95}{\percent}?
-
-\emph{Stap 1: de balans over de inerten.} Per \SI{100}{\mole} vers gas komen er \SI{3}{\mole} inerten binnen. Ze kunnen de lus enkel via de purge verlaten, dus moet de purge per \SI{100}{\mole} vers gas \SI{3}{\mole} inerten bevatten. Bevat het gas na de condensor \SI{16}{\percent} inerten, dan is de purge $3/0.16 \approx \SI{19}{\mole}$ per \SI{100}{\mole} vers gas.
-
-\emph{Stap 2: wat gaat er verloren?} Het recyclegas bestaat na de condensor vooral uit waterstof: de purge bevat ongeveer \SI{15}{\mole} \ce{H2}, \SI{3}{\mole} inerten, \SI{0.2}{\mole} \ce{CO} en \SI{0.5}{\mole} \ce{CO2}. Van de \SI{25}{\mole} koolstof in het verse gas gaat dus minder dan \SI{1}{\mole} verloren: meer dan \SI{97}{\percent} wordt methanol. Een volledige berekening van de lus, met het evenwicht in de reactor en deze balansen, geeft figuur~\ref{fig:methanol-purge}.
-
-\emph{Stap 3: de waterstof in de purge is geen verlies.} Het verse gas bevat meer waterstof dan de reactie nodig heeft: \SI{16}{\mole} \ce{CO} vraagt \SI{32}{\mole} en \SI{9}{\mole} \ce{CO2} vraagt \SI{27}{\mole} \ce{H2}, samen \SI{59}{\mole} van de \SI{72}{\mole}. Die overmaat van ongeveer \SI{13}{\mole} moet de lus toch verlaten, en de purge is daarvoor de enige uitweg. Men verbrandt ze als brandstof, bijvoorbeeld in de oven van de stoomreformer die van aardgas en stoom het synthesegas maakt.
-
-\emph{Stap 4: wat kost het?} Met \SI{5}{\percent} purge circuleert er in de lus drie \`a vier keer zoveel gas als er vers binnenkomt (een \emph{recycleverhouding} van ongeveer 3.5). De recyclecompressor moet die stroom telkens terugbrengen op druk, en de reactor moet groot genoeg zijn. Het evenwicht bepaalt dus niet hoeveel methanol de fabriek kan maken, maar wel hoe groot en hoe duur de lus wordt.
-
-\emph{Stap 5: hoe goed is de scheiding?} Bij \SI{40}{\celsius} heeft methanol een dampdruk van \SI{0.35}{\bar}. Bij \SI{78}{\bar} bevat het recyclegas dus nog ongeveer $0.35/78 = \SI{0.5}{\percent}$ methanol (hoofdstuk~\ref{ch:niet-reagerend}, wet van Raoult). Dat is geen verlies, want het gaat terug naar de reactor, maar het verhoogt $Q$ aan de inlaat een beetje.
-\end{voorbeeld}
-
-\begin{figure}[htb]
-    \centering
-    \includegraphics[width=0.7\linewidth]{Figuren/methanol_purge}
-    \caption{Afweging bij de purge van de methanollus, berekend met het evenwicht bij \SI{250}{\celsius} en \SI{80}{\bar} in de reactor en een volledige condensatie van methanol en water. Een kleinere purge zet meer van de koolstof in het verse gas om tot methanol (groen), maar laat de recyclestroom en het gehalte inerten in de lus sterk oplopen (rood).}
-    \label{fig:methanol-purge}
-\end{figure}
 
 \begin{voorbeeld}{Reactieve destillatie: een ester maken}
 Bij de verestering van azijnzuur met ethanol tot ethylacetaat en water is $K \approx 4$. Vertrek je van \SI{1}{\mole} zuur en \SI{1}{\mole} alcohol, dan is in evenwicht $x^2/(1-x)^2 = 4$, dus $x = 2/3$: een derde blijft onomgezet, en het mengsel van vier stoffen is moeilijk te scheiden (er zijn verschillende azeotropen, hoofdstuk~\ref{ch:niet-reagerend}). In een \emph{reactieve destillatiekolom} zit de katalysator in de kolom zelf. Het vluchtige product stijgt naar boven terwijl het ontstaat, het water zakt naar beneden, zodat $Q$ overal laag blijft en de omzetting bijna volledig wordt. Eastman Chemical verving zo in 1983 een installatie met een reactor en een reeks kolommen voor methylacetaat door \'e\'en enkele kolom, met een fractie van de investering en het energieverbruik.
@@ -579,10 +488,10 @@ Een wasmiddel met enzymen moet werken bij \SI{60}{\celsius}, en een PCR-test voo
 Met de begrippen uit dit hoofdstuk kan je de vragen uit het begin beantwoorden:
 \begin{itemize}
 \item \emph{Waarom de reactie stopt} (\S\ref{sec:waar-stopt-reactie}): de mengterm legt het minimum van $G$ altijd tussen reagentia en producten. In dat minimum is $\Delta_rG = 0$ en $Q = K$, met $\Delta_rG^\circ = -RT\ln K$. Ook bij $\Delta_rG^\circ > 0$ ontstaat er methanol, bij \SI{250}{\celsius} en \SI{1}{\bar} echter maar \SI{0.03}{\percent}.
-\item \emph{De temperatuur} (\S\ref{sec:vanthoff}): volgens Van 't Hoff verliest de exotherme methanolreactie ongeveer een factor twee in $K$ per \SI{20}{\kelvin}. De reactor werkt zo koud als de katalysator toelaat, rond \SI{250}{\celsius}. Wie $K$ van \SI{25}{\celsius} naar \SI{250}{\celsius} extrapoleert, moet Kirchhoff gebruiken.
-\item \emph{De druk} (\S\ref{sec:ice-tabel}): bij $\Delta\nu = -2$ is $K_x = K(P/p^\circ)^2$. Bij \SI{80}{\bar} wordt $K_x$ 6400 keer groter, en geeft de reactietabel \SI{4.8}{\percent} methanol en \SI{87}{\percent} omzetting van het \ce{CO}, geholpen door de overmaat waterstof. Reageert ook het \ce{CO2} mee, dan wordt dat \SI{6.9}{\percent}.
-\item \emph{De gekoelde reactor} (\S\ref{sec:adiabatische-evenwichtsreactor}): een adiabatisch bed zou \SI{30}{\kelvin} per procent methanol opwarmen en bij \SI{3}{\percent} en \SI{310}{\celsius} op het evenwicht botsen. Kokend water bij \SI{40}{\bar} houdt de buizen op \SI{250}{\celsius}.
-\item \emph{De lus} (\S\ref{sec:evenwicht-verschuiven}): methanol condenseren houdt $Q$ onder $K$, recycleren geeft het gas telkens een nieuwe kans, en een purge van enkele procent voert de inerten en de overmaat waterstof af. Zo wordt meer dan \SI{95}{\percent} van de koolstof methanol.
+\item \emph{De temperatuur} (\S\ref{sec:vanthoff}): volgens Van 't Hoff verliest de exotherme methanolreactie $K$ bij opwarmen. De reactor werkt zo koud als de katalysator toelaat, rond \SI{250}{\celsius}. Wie $K$ van \SI{25}{\celsius} naar \SI{250}{\celsius} extrapoleert, moet Kirchhoff gebruiken.
+\item \emph{De druk} (\S\ref{sec:ice-tabel}): bij $\Delta\nu = -2$ is $K_x = K(P/p^\circ)^2$. Bij \SI{80}{\bar} wordt $K_x$ 6400 keer groter, en geeft de reactietabel \SI{4.8}{\percent} methanol en \SI{87}{\percent} omzetting van het \ce{CO}, geholpen door de overmaat waterstof.
+\item \emph{De gekoelde reactor} (\S\ref{sec:adiabatische-evenwichtsreactor}): in een adiabatisch bed zou het gas zo warm worden dat het evenwicht al bij weinig methanol bereikt is, en de koperkatalysator zou te heet worden. Kokend water rond de buizen voert de warmte af bij een vaste temperatuur.
+\item \emph{De lus} (\S\ref{sec:evenwicht-verschuiven}): methanol condenseren houdt $Q$ onder $K$, recycleren geeft het gas telkens een nieuwe kans, en een kleine purge voert de inerten en de overmaat waterstof af. Zo wordt bijna alle koolstof methanol.
 \item \emph{Het eiwit} (\S\ref{sec:eiwitdenaturatie}): ontvouwen is een evenwicht met een zeer grote $\Delta H^\circ$, en daarom speelt het zich af binnen enkele graden. De stabiliteit bij lichaamstemperatuur is maar \SI{42}{\kilo\joule\per\mole}.
 \end{itemize}
 

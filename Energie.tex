@@ -609,24 +609,6 @@ Het teken van $B$ vertelt wat domineert. Een negatieve $B$ (\ce{CO2}, en \ce{N2}
 
 De viriaalvergelijking is vooral een \emph{fitvergelijking}. Ze vertrekt niet van een fysisch beeld van de moleculen zoals Van der Waals, en de co\"effici\"enten volgen niet uit een theorie maar uit metingen. Dat is meteen haar sterkte: met genoeg termen beschrijft ze experimentele gegevens zo nauwkeurig als je wil. Bij lage tot matige dichtheid volstaat vaak de term in $B$ alleen. Haar zwakte is dat ze enkel geldt in het gebied waarop gefit werd: bij hoge dichtheid en in de buurt van condensatie convergeert de reeks niet meer, en een vloeistof beschrijft ze niet.
 
-\begin{voorbeeld}{Hoeveel gas zit er in de ammoniakreactor?}
-De reactor van de ammoniakfabriek staat op \SI{200}{\bar} en ongeveer \SI{450}{\celsius}. Hoeveel mol synthesegas zit er in \'e\'en kubieke meter reactor? Het antwoord bepaalt hoe groot de reactor moet zijn voor een gegeven productie.
-
-\emph{Schat eerst zelf:} reken met $pV = nRT$. Zit er in werkelijkheid meer of minder gas in? Denk aan wat er gebeurt als moleculen zo dicht op elkaar zitten.
-
-\emph{Stap 1: ideaal gas.} Bij \SI{200}{\bar} en \SI{723}{\kelvin} is
-\[
-\frac{n}{V} = \frac{p}{RT} = \frac{200\times10^{5}}{(8.314)(723)} = \SI{3330}{\mole\per\metre\cubed}.
-\]
-
-\emph{Stap 2: re\"eel gas.} Voor het mengsel (\SI{75}{\percent} \ce{H2}, \SI{25}{\percent} \ce{N2}) geeft Peng--Robinson bij deze temperatuur $Z = 1.05$, zodat
-\[
-\frac{n}{V} = \frac{p}{ZRT} = \frac{3330}{1.05} = \SI{3170}{\mole\per\metre\cubed}.
-\]
-
-\emph{Besluit.} Er zit \SI{5}{\percent} minder gas in de reactor dan de ideale gaswet voorspelt. De moleculen nemen zelf plaats in, en bij deze hoge temperatuur is hun onderlinge aantrekking te zwak om dat te compenseren ($Z > 1$). Na de compressor, bij \SI{40}{\celsius}, is de afwijking groter ($Z = 1.07$), en in een waterstoftank bij \SI{700}{\bar} loopt ze op tot \SI{50}{\percent}. Wie een reactor of een opslagtank dimensioneert, moet $Z$ dus kennen.
-\end{voorbeeld}
-
 \section{Warmte en arbeid}
 
 Tijdens compressie, expansie, opwarming of afkoeling wisselt een systeem energie uit met zijn omgeving. Dat kan op twee manieren: als \emph{arbeid} of als \emph{warmte}. Beide zijn padfuncties, maar ze verschillen fundamenteel van aard (figuur~\ref{fig:arbeid-warmte}).
@@ -676,27 +658,6 @@ De vuistregel is dus: een proces is (bijna) isotherm als het veel trager verloop
 Zuiver isotherm en reversibel bestaat in de industrie niet: het zou oneindig traag gaan. Wel benadert men het. Een gasexpander of stoomturbine wordt in trappen opgedeeld met \emph{tussenverwarming} ertussen, het spiegelbeeld van de tussenkoeling bij de compressor. Ook in de natuur zie je bijna isotherme expansie: een kleine luchtbel die in water opstijgt, verdubbelt van volume tussen \SI{10}{\metre} diepte en het oppervlak, maar blijft door het goede warmtecontact op watertemperatuur.
 \end{voorbeeld}
 
-\begin{voorbeeld}{Compressor en koeler: arbeid en warmte}
-De compressor duwt met een draaiende as op het gas. Na de compressor gaat het gas door een koeler, waar koelwater er energie uit haalt. In beide gevallen verandert de energie van het gas. Is dat twee keer hetzelfde, of is er een wezenlijk verschil? En hoeveel energie moet de compressor minstens leveren om \SI{1}{\mole} gas van \SI{25}{\bar} naar \SI{200}{\bar} te brengen?
-
-\emph{Schat eerst zelf:} de koeler voert energie af naar het koelwater. Zou je die energie kunnen terugwinnen om de compressor mee aan te drijven?
-
-\emph{Twee soorten overdracht.} Figuur~\ref{fig:energie-grens}a toont beide overdrachten over de systeemgrens. De as van de compressor levert \emph{arbeid}: een geordende duw van schoepen of zuiger op alle moleculen in dezelfde richting. De koeler wisselt \emph{warmte} uit: ongeordende botsingen met een koudere wand. Beide veranderen de energie van het gas, maar ze zijn niet gelijkwaardig. Arbeid kan je volledig in warmte omzetten, omgekeerd lukt dat nooit volledig (hoofdstuk~\ref{ch:spontaniteit}). De warmte uit de koeler, op een lage temperatuur, is als aandrijving zo goed als waardeloos.
-
-\emph{Minimale arbeid.} Arbeid hangt af van de weg. De minste arbeid vraagt een reversibele, isotherme compressie: het spiegelbeeld van de isotherme expansie hierboven. Bij \SI{40}{\celsius} is dat per mol
-\[
-W = RT\ln\frac{p_2}{p_1} = (8.314)(313)\ln 8 = \SI{5.41}{\kilo\joule\per\mole}.
-\]
-In het $pV$-diagram is dat de oppervlakte onder de isotherm tussen begin- en eindtoestand (figuur~\ref{fig:energie-grens}b). Elke echte compressor heeft meer nodig.
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=\linewidth]{Figuren/energie_grens}
-    \caption{(a) De compressor ontvangt arbeid via de as, de koeler geeft warmte af aan het koelwater; beide steken de systeemgrens over, maar arbeid is geordend en warmte niet. (b) De minste arbeid om \SI{1}{\mole} gas bij \SI{40}{\celsius} van \SI{25}{\bar} naar \SI{200}{\bar} te brengen, vraagt een reversibele isotherme compressie. De gekleurde oppervlakte onder de isotherm is $|W| = \SI{5.41}{\kilo\joule\per\mole}$.}
-    \label{fig:energie-grens}
-\end{figure}
-\end{voorbeeld}
-
 \section{De eerste hoofdwet van de thermodynamica}
 
 Warmte en arbeid zijn twee manieren waarop energie de systeemgrens oversteekt. Wanneer je een gas verwarmt, neemt het energie op; wanneer het uitzet en een zuiger wegduwt, geeft het energie af. Hoewel de twee mechanismen heel verschillend zijn, gaat het telkens om energie. Dat roept de vraag op: hoe beschrijf je de energie \emph{in} het systeem, los van de manier waarop ze binnenkwam?
@@ -744,18 +705,6 @@ Een ideaal gas heeft bij een gegeven temperatuur dus dezelfde interne energie pe
 \[
 W = -RT\ln\frac{V_2}{V_1} = RT\ln\frac{p_2}{p_1} = (8.314)(300)\ln 10 = \SI{5.74}{\kilo\joule\per\mole}, \qquad Q = -W.
 \]
-\end{voorbeeld}
-
-\begin{voorbeeld}{Waarom wordt gas in een compressor heet?}
-Een compressor verdubbelt de druk van het synthesegas, van \SI{25}{\bar} naar \SI{50}{\bar}. Het gas komt er ongeveer \SI{70}{\kelvin} warmer uit, hoewel er geen brander of verwarming in de compressor zit. Waar komt die energie vandaan, en waar is ze gebleven?
-
-\emph{Schat eerst zelf:} wordt het gas warm omdat het volume kleiner wordt? Wat zou er gebeuren als je even ver comprimeert, maar heel traag, in een koud waterbad?
-
-De energie komt van de as van de compressor, die arbeid verricht op het gas. Een gaspakketje is in een fractie van een seconde door de compressor, veel te snel om warmte af te geven. Dus is $Q \approx 0$ en
-\[
-\Delta U = W.
-\]
-De arbeid blijft als interne energie in het gas. Omdat $U$ van een (bijna) ideaal gas enkel van $T$ afhangt, kan die extra energie maar op \'e\'en manier zichtbaar worden: als een hogere temperatuur. Het kleinere volume is dus niet de oorzaak. Comprimeer je even ver maar heel traag in een koud bad, dan krijg je hetzelfde eindvolume bij de begintemperatuur: dezelfde soort arbeid vloeit dan als warmte naar het bad, zoals in het voorbeeld hierboven.
 \end{voorbeeld}
 
 \section{Enthalpie}
@@ -829,18 +778,6 @@ W &= -\Delta n_\text{gas}RT = -(-24.5)(8.314)(310) = \SI{+63}{\kilo\joule\per\mo
 \Delta U &= Q_p + W = -35\,700 + 63 = \SI{-35640}{\kilo\joule\per\mole}.
 \end{align*}
 De vrijgekomen warmte ($|Q_p| = \SI{35700}{\kilo\joule}$) is dus \emph{groter} dan de daling van de interne energie ($\SI{35640}{\kilo\joule}$): de \SI{63}{\kilo\joule} arbeid die de omgeving levert, komt er als warmte bij. Er lekt hier niets weg; het is precies omgekeerd als bij de kalkoven. Het effect is klein (\SI{0.2}{\percent}), wat bevestigt dat $\Delta H \approx \Delta U$ voor de meeste reacties, maar het teken van $\Delta n_\text{gas}$ bepaalt in welke richting de arbeid loopt.
-\end{voorbeeld}
-
-\begin{voorbeeld}{Wat draagt een stroom mee?}
-Compressor, reactor en condensor zijn open systemen: er stroomt voortdurend gas in en uit. Om de energiebalans van zo'n toestel op te stellen, moet je weten hoeveel energie elke stroom meevoert. Is dat enkel zijn interne energie?
-
-\emph{Schat eerst zelf:} het gas komt de compressor binnen tegen een druk van \SI{25}{\bar} in. Gaat het vanzelf naar binnen, of moet iets het duwen?
-
-Een stroom draagt niet enkel zijn interne energie $U$ mee, maar ook de stromingsarbeid $pV$ die nodig is om hem het toestel in en uit te duwen. Samen is dat de enthalpie $H = U + pV$. Voor de compressor, die stationair werkt en geen warmte uitwisselt, volgt uit $\dd H = \delta Q + V\,\dd p$ met $\delta Q = 0$:
-\[
-W_\text{as} = \Delta H = H_\text{uit} - H_\text{in}.
-\]
-De asarbeid is dus gelijk aan de enthalpiestijging van het gas, niet aan de stijging van zijn interne energie. Hetzelfde geldt voor elke pomp of turbine. Voor de reactor en de condensor, waar warmte wordt uitgewisseld bij nagenoeg constante druk, wordt de balans $Q = \Delta H$.
 \end{voorbeeld}
 
 \section{Warmtecapaciteiten}
@@ -933,7 +870,7 @@ Zou je het gas tijdens de compressie perfect koelen (isotherm), dan is $W = \int
 Perfect koelen tijdens de compressie lukt niet, maar je kan de compressie wel in stukken hakken. Een meertrapscompressor comprimeert in enkele trappen en koelt het gas na elke trap in een \emph{tussenkoeler} terug tot de begintemperatuur. Elke trap heeft dan een kleinere drukverhouding, dus een lagere eindtemperatuur, en het gas dat de volgende trap binnenkomt, neemt minder volume in. In figuur~\ref{fig:compressie} volgt de groene weg zo de isotherm veel dichter dan de adiabaat: voor lucht van 1 naar \SI{8}{\bar} daalt de arbeid met twee trappen al van 6.92 naar \SI{5.90}{\kilo\joule\per\mole}. Hoe meer trappen, hoe dichter bij het isotherme minimum. Hoeveel trappen je kiest, is een ontwerpbeslissing; in het voorbeeld hieronder maken we die voor de ammoniakfabriek.
 
 \begin{voorbeeld}{Hoeveel compressortrappen heeft de ammoniakfabriek nodig?}
-Bij de verdubbeling van de druk (van \SI{25}{\bar} naar \SI{50}{\bar}) steekt de compressor ongeveer \SI{2}{\kilo\joule} arbeid in elke mol synthesegas. Verklaart dat de \SI{70}{\kelvin} temperatuurstijging? En wat gebeurt er als je het gas in \'e\'en keer van \SI{25}{\bar} naar \SI{200}{\bar} brengt?
+Een compressor van de ammoniakfabriek verdubbelt de druk van het synthesegas, van \SI{25}{\bar} naar \SI{50}{\bar}, en steekt daarbij ongeveer \SI{2}{\kilo\joule} arbeid in elke mol. Het gas komt er ongeveer \SI{70}{\kelvin} warmer uit. Klopt dat met de arbeid? En wat gebeurt er als je het gas in \'e\'en keer van \SI{25}{\bar} naar \SI{200}{\bar} brengt?
 
 \emph{Schat eerst zelf:} de druk stijgt nu met een factor 8 in plaats van 2. Wordt de temperatuurstijging dan ook vier keer groter?
 
@@ -957,7 +894,7 @@ weg & $W$ (\si{\kilo\joule\per\mole}) \\
 \midrule
 \'e\'en trap: $(28.9)(570 - 313)$ & 7.4 \\
 drie trappen met tussenkoeling: $3\,(28.9)(382 - 313)$ & 6.0 \\
-isotherm minimum (figuur~\ref{fig:energie-grens}): $RT\ln 8$ & 5.41 \\
+isotherm minimum: $RT\ln 8$ & 5.41 \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -1046,21 +983,6 @@ Zolang een stof in dezelfde fase blijft, stijgt de enthalpie geleidelijk met $\i
 Om \SI{1}{\mole} water op te warmen van \SI{0}{\celsius} tot \SI{100}{\celsius} is $C_p\Delta T = (75.3)(100) = \SI{7.53}{\kilo\joule}$ nodig. Om het daarna te verdampen: \SI{40.7}{\kilo\joule}, 5.4 keer meer. Van de totale \SI{48.2}{\kilo\joule} gaat dus meer dan \SI{80}{\percent} naar de faseovergang. Daarom verbruikt de reboiler van een destillatiekolom zoveel meer energie dan een gewone vloeistofverwarmer.
 \end{voorbeeld}
 
-\begin{voorbeeld}{De condensor van de ammoniakfabriek}
-In de condensor wordt het gas van de reactor afgekoeld tot \SI{-10}{\celsius}. Eerst daalt de temperatuur van het gas, daarna condenseert de ammoniak. Hoeveel warmte moet de condensor afvoeren om de ammoniak van een fabriek van \SI{1000}{\tonne} per dag vloeibaar te maken, en waarmee koel je dat?
-
-\emph{Schat eerst zelf:} bij water kost verdampen veel meer energie dan opwarmen van 0 tot \SI{100}{\celsius}. Waarom zou dat zo zijn, en verwacht je bij ammoniak hetzelfde?
-
-In de condensor van figuur~\ref{fig:ammoniakfabriek} gebeurt het omgekeerde van verdampen: gasvormige ammoniak condenseert en geeft daarbij zijn verdampingsenthalpie af. Bij het normale kookpunt (\SI{-33}{\celsius}) is $\Delta H_\text{vap}(\ce{NH3}) = \SI{23.3}{\kilo\joule\per\mole}$; bij de condensortemperatuur van ongeveer \SI{-10}{\celsius} is ze iets kleiner, ongeveer \SI{22}{\kilo\joule\per\mole}, omdat de verdampingsenthalpie daalt naarmate je de kritische temperatuur nadert.
-
-Hoeveel koelvermogen vraagt een ammoniakproces met een productie van \SI{1000}{\tonne} \ce{NH3} per dag?
-\[
-\dot n = \frac{10^{9}\ \si{\gram}}{(17.03\ \si{\gram\per\mole})(86\,400\ \si{\second})} = \SI{680}{\mole\per\second},
-\dot Q = \dot n\,\Delta H_\text{vap} = (680)(22\times10^{3}) = \SI{15}{\mega\watt}.
-\]
-Dat is enkel de faseovergang; het afkoelen van het hete gas komt er nog bij. Omdat de condensor onder \SI{0}{\celsius} werkt, kan gewoon koelwater dit niet: er is een koelmachine nodig, en die verbruikt zelf weer elektrische energie. Waarom warmte niet vanzelf van koud naar warm stroomt en hoeveel arbeid een koelmachine daarvoor minstens nodig heeft, is een vraag voor Hoofdstuk~\ref{ch:spontaniteit}.
-\end{voorbeeld}
-
 \section{Reactiewarmte: calorimetrie en de wet van Hess}
 \label{sec:hess}
 
@@ -1131,19 +1053,6 @@ Voor \ce{CH4(g) + 2 O2(g) -> CO2(g) + 2 H2O(l)} met $\Delta H_f^\circ$ = $-74.8$
 Per mol methaan komt \SI{890.3}{\kilo\joule} vrij: de basis voor het ontwerp van elke aardgasbrander.
 \end{voorbeeld}
 
-\begin{voorbeeld}{De reactiewarmte van de ammoniaksynthese}
-Per mol ammoniak die in de reactor ontstaat, komt warmte vrij. Hoeveel, en hoe bereken je dat voor een reactie die je nooit zelf in een calorimeter hebt gemeten?
-
-\emph{Schat eerst zelf:} is de vorming van ammoniak sterk exotherm, zoals de verbranding van aardgas, of eerder bescheiden?
-
-Voor de ammoniaksynthese is de rekening eenvoudig, omdat \ce{N2} en \ce{H2} elementen zijn met $\Delta H_f^\circ = 0$:
-\[
-\Delta_r H^\circ = 2\,\Delta H_f^\circ(\ce{NH3}) = 2(\SI{-46.1}{\kilo\joule\per\mole}) = \SI{-92.2}{\kilo\joule}
-\]
-per 2 mol \ce{NH3}, bij \SI{25}{\celsius}.
-Per mol ammoniak is dat \SI{46.1}{\kilo\joule}, bijna twintig keer minder dan bij de verbranding van een mol methaan: de reactie is exotherm, maar bescheiden. Voor een fabriek van \SI{1000}{\tonne} per dag (\SI{680}{\mole\per\second}) is het toch $(680)(46.1) = \SI{31}{\mega\watt}$ aan warmte.
-\end{voorbeeld}
-
 \section{Temperatuurafhankelijkheid van reactie-enthalpie\"en: de wet van Kirchhoff}
 \label{sec:kirchhoff}
 
@@ -1203,40 +1112,10 @@ Over \SI{75}{\kelvin} is $\Delta_r C_p$ zeker constant, dus
 Een verschuiving van amper \SI{0.3}{\percent}: over enkele tientallen kelvin mag je de tabelwaarde meestal gewoon gebruiken.
 \end{voorbeeld}
 
-\begin{voorbeeld}{Tabellen bij \SI{25}{\celsius}, reactor bij \SI{450}{\celsius}}
-Tabellen geven de reactie-enthalpie bij \SI{298}{\kelvin}, maar de katalysator werkt pas bij 400 tot \SI{500}{\celsius}. Komt er bij die temperatuur evenveel warmte vrij?
-
-\emph{Schat eerst zelf:} bij \SI{450}{\celsius} bevatten zowel de reagentia als de producten meer enthalpie dan bij \SI{25}{\celsius}. Welke van de twee wint het meest bij het opwarmen: 4 mol gas of 2 mol gas?
-
-In de reactor reageert \ce{N2 + 3 H2 -> 2 NH3} bij ongeveer \SI{723}{\kelvin}. Bij \SI{298}{\kelvin} is $\Delta_r H^\circ = \SI{-92.2}{\kilo\joule}$ per 2 mol \ce{NH3}.
-
-\emph{Stap 1: $\Delta_r C_p$ als veelterm.} Met $C_p = a + bT + cT^2$ uit tabel~\ref{tab:cp_coeff} combineer je de co\"effici\"enten zoals de stoffen in de reactie:
-\begin{align*}
-\Delta a &= 2(24.4) - 28.5 - 3(29.1) = -67.0,\\
-\Delta b &= 2(3.86\times10^{-2}) - 3.6\times10^{-4} - 3(-6.1\times10^{-4}) = 7.87\times10^{-2},\\
-\Delta c &= 2(-6.40\times10^{-6}) - 4.00\times10^{-6} - 3(1.65\times10^{-6}) = -2.18\times10^{-5}.
-\end{align*}
-Bij \SI{298}{\kelvin} is $\Delta_r C_p = \SI{-45.5}{\joule\per\kelvin}$, bij \SI{723}{\kelvin} nog maar \SI{-21.5}{\joule\per\kelvin}.
-
-\emph{Stap 2: integreren} van \SI{298}{\kelvin} tot \SI{723}{\kelvin}, term per term zoals bij de opwarming van lucht:
-\begin{align*}
-\int_{298}^{723} \Delta_r C_p\,\dd T &= \Delta a\,(425) + \frac{\Delta b}{2}(723^2 - 298^2) + \frac{\Delta c}{3}(723^3 - 298^3)\\
-&= -28.5 + 17.1 - 2.5 = \SI{-14.0}{\kilo\joule}.
-\end{align*}
-
-\emph{Stap 3: optellen.}
-\[
-\Delta_r H^\circ(\SI{723}{\kelvin}) = -92.2 - 14.0 = \SI{-106.2}{\kilo\joule}.
-\]
-Bij de procestemperatuur komt dus \SI{15}{\percent} meer warmte vrij dan de tabelwaarde doet vermoeden, en dat moet de koeling aankunnen. Had je $\Delta_r C_p$ constant op zijn waarde bij \SI{298}{\kelvin} gehouden, dan vond je $-92.2 + (-45.5\times10^{-3})(425) = \SI{-111.5}{\kilo\joule}$: de fout van \SI{5}{\kilo\joule} is ruim een derde van de correctie zelf (figuur~\ref{fig:kirchhoff}, rechts). Over honderden kelvin gebruik je dus beter de temperatuurafhankelijke $C_p$.
-
-Ook de schatting klopt: 4 mol reagentia hebben samen een grotere warmtecapaciteit dan 2 mol product ($\Delta_r C_p < 0$). Bij het opwarmen stijgt de enthalpie van de reagentia dus het meest, en het verschil met de producten wordt groter.
-\end{voorbeeld}
-
 \section{Warmte-effecten van reacties: de adiabatische temperatuur}
 \label{sec:warmte-effecten}
 
-In het voorbeeld van de ammoniaksynthese moest de koeling de reactiewarmte afvoeren bij een vaste temperatuur. Als er niet gekoeld wordt dan blijft de vrijgekomen warmte in het reactiemengsel en stijgt de temperatuur. In een brander is dat precies de bedoeling, in een chemische reactor is het een veiligheidsrisico. In beide gevallen is de vraag voor de ingenieur dezelfde: \emph{hoe warm wordt het mengsel als alle reactiewarmte erin blijft?}
+Tot nu toe gingen we ervan uit dat een koeling de reactiewarmte afvoert bij een vaste temperatuur. Als er niet gekoeld wordt dan blijft de vrijgekomen warmte in het reactiemengsel en stijgt de temperatuur. In een brander is dat precies de bedoeling, in een chemische reactor is het een veiligheidsrisico. In beide gevallen is de vraag voor de ingenieur dezelfde: \emph{hoe warm wordt het mengsel als alle reactiewarmte erin blijft?}
 
 \subsection{De energiebalans over een reactor}
 
@@ -1297,40 +1176,6 @@ met $\Delta H_{\ce{NH3}}$ de reactie-enthalpie \emph{per mol gevormde ammoniak}.
 
 De eerste hoofdwet zegt enkel hoe warm het wordt, niet hoeveel ammoniak er kan ontstaan. Dat bepaalt het chemisch evenwicht. Voor een exotherme reactie zoals deze ligt het evenwicht bij hogere temperatuur bij \emph{minder} ammoniak. Waarom dat zo is (het principe van Le Chatelier en de vergelijking van Van 't Hoff), zien we in hoofdstuk~\ref{ch:reagerend} (\S\ref{sec:le-chatelier} en \S\ref{sec:vanthoff}). Hier volstaat het resultaat: hoe warmer het bed wordt, hoe lager het plafond voor de omzetting.
 
-\begin{voorbeeld}{Hoe warm wordt een katalysatorbed?}
-Het gas komt het katalysatorbed binnen op \SI{400}{\celsius}. Het bed is zo groot en zo goed ge\"isoleerd dat de reactiewarmte er niet uit kan. Hoe warm is het gas aan de uitgang, en wat betekent dat voor de omzetting?
-
-\emph{Schat eerst zelf:} hoe meer ammoniak er ontstaat, hoe warmer het gas wordt. Kan een bed dat maar lang genoeg is, dan al het synthesegas omzetten?
-
-Het gas komt het eerste bed binnen op \SI{400}{\celsius} met \SI{3}{\percent} \ce{NH3} (de rest die de condensor niet heeft opgevangen) en voor de rest \ce{N2} en \ce{H2} in de verhouding 1:3.
-
-\emph{Stap 1: hoeveel warmer per procent ammoniak?} We rekenen per \SI{100}{\mole} voeding: \SI{3}{\mole} \ce{NH3}, \SI{24.25}{\mole} \ce{N2} en \SI{72.75}{\mole} \ce{H2}. Als voorbeeld nemen we een bed dat \SI{8}{\mole} \ce{NH3} vormt. Dat verbruikt \SI{4}{\mole} \ce{N2} en \SI{12}{\mole} \ce{H2}, zodat het bed verlaten wordt door
-\[
-\SI{11}{\mole}\ \ce{NH3} + \SI{20.25}{\mole}\ \ce{N2} + \SI{60.75}{\mole}\ \ce{H2} = \SI{92}{\mole},
-\qquad y_{\ce{NH3}} = 11/92 = \SI{12.0}{\percent}.
-\]
-Het totale aantal mol daalt, omdat vier gasmoleculen er twee worden. Uit het voorbeeld bij de wet van Kirchhoff is $\Delta_r H = \SI{-106.2}{\kilo\joule}$ bij \SI{450}{\celsius}, dus $\Delta H_{\ce{NH3}} = \SI{-53.1}{\kilo\joule\per\mole}$ en komt er $8 \times 53.1 = \SI{425}{\kilo\joule}$ vrij. De gemeten warmtecapaciteiten (tabel~\ref{tab:cp_coeff}) bij de gemiddelde temperatuur in het bed, ongeveer \SI{740}{\kelvin}, zijn \ce{H2} \SI{29.6}{}, \ce{N2} \SI{31.0}{} en \ce{NH3} \SI{49.6}{\joule\per\mole\per\kelvin}, zodat
-\[
-\sum_i n_i\overline{C}_{p,i} = 60.75(29.6) + 20.25(31.0) + 11(49.6) = \SI{2970}{\joule\per\kelvin}.
-\]
-Vergelijking~\eqref{eq:adiabatische-lijn} geeft
-\[
-\Delta T = \frac{425\,000}{2970} = \SI{143}{\kelvin}.
-\]
-Het ammoniakgehalte steeg met 9 procentpunten (van 3 naar \SI{12}{\percent}), dus elke procent ammoniak verhoogt de temperatuur met ongeveer \SI{16}{\kelvin}. Voor het gas dat binnenkomt is $\sum n_i\overline{C}_{p,i} = \SI{3050}{\joule\per\kelvin}$, amper anders: daarom is de adiabatische lijn bijna recht.
-
-\emph{Stap 2: waar stopt het bed?} Figuur~\ref{fig:ammoniak-bedden} zet de adiabatische lijn naast de evenwichtscurve. Het gas vertrekt op \SI{400}{\celsius} en \SI{3}{\percent} en wordt per procent ammoniak \SI{16}{\kelvin} warmer. Bij ongeveer \SI{12}{\percent} en iets boven \SI{530}{\celsius} botst de lijn op het evenwicht. Een langer bed helpt dan niet meer: de reactie is niet te traag, het evenwicht laat gewoon niet meer ammoniak toe bij die temperatuur. Daarom koelt een warmtewisselaar het gas terug tot ongeveer \SI{400}{\celsius}, waarna het in een tweede bed verder reageert. Drie bedden met tussenkoeling brengen het gehalte zo van \SI{3}{} naar ongeveer \SI{20}{\percent}.
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.75\linewidth]{Figuren/ammoniak_bedden}
-    \caption{Temperatuur en ammoniakgehalte in een reactor met drie adiabatische katalysatorbedden bij \SI{200}{\bar} (voeding \SI{400}{\celsius}, \SI{3}{\percent} \ce{NH3}). In elk bed stijgt de temperatuur langs een rechte, zoals de eerste hoofdwet voorschrijft, tot dicht bij het evenwicht. Tussenkoeling brengt het gas terug naar \SI{400}{\celsius}.}
-    \label{fig:ammoniak-bedden}
-\end{figure}
-
-\emph{Stap 3: de warmte gaat niet verloren.} De warmte die de tussenkoelers afvoeren, maakt hogedrukstoom. Die stoom drijft de turbines aan van de compressoren uit \S\ref{sec:compressor}.
-\end{voorbeeld}
-
 \subsection{Adiabatische temperatuurstijging in een vloeistofreactor}
 
 In een vloeistofreactor is het oplosmiddel (vaak water) de grootste warmtebuffer. Per liter reactiemengsel met beginconcentratie $c_{A,0}$ van de reagens en volumieke warmtecapaciteit $\rho c_p$ wordt vergelijking~(\ref{eq:adiabatische-temperatuur-cp}) bij volledige omzetting:
@@ -1354,16 +1199,16 @@ Een vuistregel uit de procesveiligheid: bij $\Delta T_\mathrm{ad}$ kleiner dan o
 
 De eerste hoofdwet is een boekhouding: ze vertelt je hoeveel energie waar naartoe gaat, maar niet wat er \emph{kan} gebeuren. Een hete kop koffie koelt af tot kamertemperatuur; nooit warmt lauwe koffie spontaan op door warmte uit de kamer te halen. Beide processen respecteren de eerste hoofdwet, want in beide gevallen blijft de energie behouden. Toch gebeurt maar \'e\'en van de twee.
 
-Hetzelfde zie je in de ammoniakfabriek. De eerste hoofdwet vertelde ons hoe warm een katalysatorbed wordt per procent gevormde ammoniak, maar niet waarom de omzetting rond \SI{530}{\celsius} stopt (figuur~\ref{fig:ammoniak-bedden}). Ze verklaarde hoeveel warmte de condensor moet afvoeren, maar niet waarom je daarvoor een koelmachine nodig hebt die zelf energie verbruikt. Om de \emph{richting} van een proces te voorspellen, en de grens van wat haalbaar is, is een tweede grootheid nodig: de entropie. Haar moleculaire oorsprong en haar gevolgen zijn het onderwerp van hoofdstuk~\ref{ch:spontaniteit}; het evenwicht van de ammoniaksynthese zelf komt terug in hoofdstuk~\ref{ch:reagerend}.
+Hetzelfde zie je in de ammoniakfabriek. De eerste hoofdwet vertelt hoe warm een katalysatorbed wordt per mol gevormde ammoniak, maar niet waarom de omzetting in een warm bed vroeger stopt. Ze vertelt hoeveel warmte de condensor moet afvoeren, maar niet waarom je daarvoor onder \SI{0}{\celsius} een koelmachine nodig hebt die zelf energie verbruikt. Om de \emph{richting} van een proces te voorspellen, en de grens van wat haalbaar is, is een tweede grootheid nodig: de entropie. Haar moleculaire oorsprong en haar gevolgen zijn het onderwerp van hoofdstuk~\ref{ch:spontaniteit}; het evenwicht van de ammoniaksynthese zelf komt terug in hoofdstuk~\ref{ch:reagerend}.
 
 \section{De fabriek opnieuw bekeken}
 
-Met de begrippen uit dit hoofdstuk kan je de energiehuishouding van de syntheselus nu volledig doorrekenen:
+Met de begrippen uit dit hoofdstuk kan je de energiehuishouding van de syntheselus nu doorrekenen:
 \begin{itemize}
-\item \emph{Compressor} (\S\ref{sec:compressor}): de arbeid wordt interne energie van het gas, $\Delta U = W$. In drie trappen met tussenkoeling blijft het gas onder \SI{110}{\celsius} en kost de compressie ongeveer \SI{6}{\kilo\joule} per mol gas, zo'n \SI{8}{\mega\watt} voor \SI{1000}{\tonne} \ce{NH3} per dag.
-\item \emph{Gas bij \SI{200}{\bar}} (\S\ref{sec:toestandsvergelijkingen}): synthesegas wijkt \SI{7}{\percent} af van de ideale gaswet ($Z \approx 1.07$), ammoniak condenseert zelfs.
-\item \emph{Reactor} (\S\ref{sec:kirchhoff} en \S\ref{sec:katalysatorbed}): bij \SI{450}{\celsius} komt \SI{53}{\kilo\joule} per mol \ce{NH3} vrij; in een adiabatisch bed stijgt de temperatuur ongeveer \SI{16}{\kelvin} per procent gevormde ammoniak, en daarom zijn er tussenkoelers.
-\item \emph{Condensor} (\S\ref{sec:faseovergangen}): het condenseren van de ammoniak vraagt zo'n \SI{15}{\mega\watt} koeling onder \SI{0}{\celsius}.
+\item \emph{Compressor} (\S\ref{sec:compressor}): de arbeid wordt interne energie van het gas, en omdat dat te snel gaat om warmte af te geven, wordt het gas heet. In drie trappen met tussenkoeling blijft het onder \SI{110}{\celsius} en kost de compressie ongeveer \SI{6}{\kilo\joule} per mol gas, zo'n \SI{8}{\mega\watt} voor \SI{1000}{\tonne} \ce{NH3} per dag.
+\item \emph{Gas bij \SI{200}{\bar}} (\S\ref{sec:toestandsvergelijkingen}): synthesegas wijkt enkele procent af van de ideale gaswet, ammoniak condenseert zelfs.
+\item \emph{Reactor} (\S\ref{sec:hess} tot \S\ref{sec:katalysatorbed}): de reactiewarmte volgt uit vormingsenthalpie\"en en de wet van Kirchhoff; in een adiabatisch bed stijgt de temperatuur evenredig met de gevormde ammoniak, en daarom zijn er tussenkoelers.
+\item \emph{Condensor} (\S\ref{sec:faseovergangen}): het condenseren van de ammoniak vraagt de verdampingsenthalpie als koeling, onder \SI{0}{\celsius}.
 \end{itemize}
 Dezelfde redeneringen gelden voor elke installatie: een warmtepomp, een stoomketel, een fermentor, en veel meer.
 
