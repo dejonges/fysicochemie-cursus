@@ -332,10 +332,13 @@ Het evenwichtsmengsel bevat $y_{\ce{NH3}} = 0.891/3.109 = \SI{28.6}{\percent}$ a
     \label{fig:nh3-vs-druk}
 \end{figure}
 
-\section{Evenwicht en warmte samen: de reactor}
-\label{sec:adiabatische-evenwichtsreactor}
+\section{Evenwicht in de praktijk}
+\label{sec:evenwicht-praktijk}
 
-\subsection{De adiabatische lijn en de evenwichtscurve}
+Tot hier legden we temperatuur, druk en voeding vast en berekenden we waar de reactie stopt. In een echte installatie liggen ze niet vast. De reactie maakt zelf warmte, zodat de temperatuur verandert terwijl het evenwicht zich instelt. Producten worden weggehaald en onomgezet gas gaat terug naar de reactor, zodat de samenstelling verandert. In al die gevallen geldt hetzelfde criterium: de reactie loopt zolang $Q < K$. De ingenieur kan $K$ alleen veranderen via de temperatuur, maar $Q$ kan hij op veel manieren laag houden. Deze sectie bekijkt drie manieren.
+
+\subsection{Warmte en evenwicht in \'e\'en reactor}
+\label{sec:adiabatische-evenwichtsreactor}
 
 In een adiabatisch bed blijft alle reactiewarmte in het gas. In hoofdstuk~\ref{ch:energie} vonden we dat de temperatuur dan evenredig stijgt met de omzetting (vergelijking~\eqref{eq:adiabatische-lijn}): in een diagram van temperatuur tegen omzetting volgt het gas een rechte, de \emph{adiabatische lijn}. Het evenwicht legt een tweede lijn in hetzelfde diagram: bij elke temperatuur de hoogste omzetting die mogelijk is. Voor een exotherme reactie daalt die \emph{evenwichtscurve} met de temperatuur.
 
@@ -347,6 +350,15 @@ Er zijn twee manieren om voorbij dat snijpunt te komen:
 \item \emph{een gekoelde reactor}: de warmte wordt afgevoerd terwijl de reactie loopt, zodat het gas bijna op dezelfde temperatuur blijft. Het traject wordt bijna verticaal, tot vlak onder de evenwichtscurve bij die temperatuur. In de methanolreactor kookt daarvoor water rond de buizen. Kokend water heeft bij een gegeven druk een vaste temperatuur (de dampdruk, hoofdstuk~\ref{ch:niet-reagerend}, \S\ref{sec:clausius-clapeyron}): stoom van ongeveer \SI{40}{\bar} houdt de buizen rond \SI{250}{\celsius}, de operator regelt de temperatuur met de druk in de stoomtrommel, en de reactiewarmte wordt nuttige stoom.
 \end{itemize}
 Idealiter begint een reactor warm, waar de snelheid groot is en het evenwicht nog ver weg, en eindigt hij koeler, waar het evenwicht meer product toelaat. Zo'n dalend temperatuurprofiel benaderen beide oplossingen elk op hun manier.
+
+Figuur~\ref{fig:methanol-reactor} toont beide trajecten voor de methanolvoeding uit \S\ref{sec:ice-tabel}, nu met het \ce{CO2} dat meereageert. Elke procent methanol maakt het gas ongeveer \SI{30}{\kelvin} warmer. Een adiabatisch bed dat op \SI{230}{\celsius} begint, botst daardoor al bij ongeveer \SI{2.7}{\percent} methanol en \SI{310}{\celsius} op het evenwicht. Dat is weinig methanol, en vooral te heet: boven ongeveer \SI{300}{\celsius} sintert de koperkatalysator. De gekoelde reactor blijft rond \SI{250}{\celsius} en kan tot \SI{6.9}{\percent} methanol gaan. Bij zwavelzuur ligt dat anders: het gas is sterk verdund en de katalysator verdraagt \SI{600}{\celsius}, zodat eenvoudige bedden met tussenkoeling volstaan.
+
+\begin{figure}[htb]
+    \centering
+    \includegraphics[width=0.75\linewidth]{Figuren/methanol_reactor}
+    \caption{Methanolgehalte tegen temperatuur in de reactor bij \SI{80}{\bar}, voor de voeding uit \S\ref{sec:ice-tabel}, met het \ce{CO2} dat meereageert. De evenwichtscurve (blauw) daalt met de temperatuur. Een adiabatisch bed (rood, \SI{30}{\kelvin} per procent methanol) stopt waar het de evenwichtscurve raakt, warm en met weinig methanol. Een reactor gekoeld met kokend water (groen) blijft rond \SI{250}{\celsius} en komt veel hoger.}
+    \label{fig:methanol-reactor}
+\end{figure}
 
 \begin{voorbeeld}{Zwavelzuur: bedden met tussenkoeling}
 Zwavelzuur is de chemische stof die wereldwijd in de grootste hoeveelheid gemaakt wordt, vooral voor kunstmest. In de \emph{converter} van een zwavelzuurfabriek wordt zwaveldioxide over een vanadiumkatalysator geoxideerd:
@@ -384,10 +396,8 @@ dus ongeveer \SI{3.1}{\kelvin} per procent omzetting. Elk bed volgt een rechte m
     \label{fig:so2-bedden}
 \end{figure}
 
-\section{Het evenwicht verschuiven: product weghalen en recycleren}
+\subsection{Een product weghalen}
 \label{sec:evenwicht-verschuiven}\label{sec:procesontwerp-strategieen}
-
-\subsection{Een product weghalen: \texorpdfstring{$Q$}{Q} onder \texorpdfstring{$K$}{K} houden}
 
 $K$ ligt vast bij een gegeven temperatuur, maar $Q$ niet. Haal je een product weg, dan daalt $Q$ onder $K$, wordt $\Delta_rG = RT\ln(Q/K)$ negatief, en loopt de reactie verder. Dat is de krachtigste ingreep die een procesingenieur heeft, omdat hij geen temperatuur of druk kost. Er zijn drie manieren om het te doen.
 \begin{itemize}
@@ -396,26 +406,94 @@ $K$ ligt vast bij een gegeven temperatuur, maar $Q$ niet. Haal je een product we
 \item \emph{Een tweede fase laten ontstaan}: een gas dat ontsnapt of een vaste stof die neerslaat, verdwijnt uit het reagerende mengsel.
 \end{itemize}
 
-\subsection{Heterogene evenwichten}
-\label{sec:heterogene-evenwichten}
+\begin{voorbeeld}{Reactieve destillatie: een ester maken}
+Esters zoals ethylacetaat zijn oplosmiddelen in lakken, lijmen en nagellak. Ze ontstaan uit een zuur en een alcohol:
+\[
+\ce{CH3COOH + C2H5OH <=> CH3COOC2H5 + H2O}, \qquad K \approx 4.
+\]
+Aan beide kanten staan twee moleculen, zodat de volumes wegvallen en $K$ rechtstreeks een verhouding van molhoeveelheden is. Hoe krijg je de omzetting van het zuur toch bijna volledig?
 
+\emph{Stap 1: gelijke hoeveelheden.} Vertrek je van \SI{1}{\mole} zuur en \SI{1}{\mole} alcohol, dan is in evenwicht $x^2/(1-x)^2 = 4$, dus $x/(1-x) = 2$ en $x = 2/3$. Een derde van het zuur blijft over, in een mengsel van vier stoffen dat moeilijk te scheiden is: er zijn verschillende azeotropen (hoofdstuk~\ref{ch:niet-reagerend}).
+
+\emph{Stap 2: een overmaat alcohol.} Met \SI{3}{\mole} alcohol per mol zuur wordt de voorwaarde
+\[
+\frac{x^2}{(1-x)(3-x)} = 4
+\quad\Rightarrow\quad 3x^2 - 16x + 12 = 0
+\quad\Rightarrow\quad x = 0.90.
+\]
+Dat helpt, maar nu moet je \SI{2}{\mole} alcohol per mol ester terugwinnen en recycleren.
+
+\emph{Stap 3: het water weghalen.} Blijft door continue verwijdering maar een fractie $r$ van het gevormde water in het mengsel, dan wordt de voorwaarde bij gelijke hoeveelheden $x\cdot rx/(1-x)^2 = 4$, of
+\[
+x = \frac{2}{2 + \sqrt{r}}.
+\]
+Met $r = 0.1$ is $x = 0.86$, met $r = 0.01$ al $0.95$ en met $r = 0.001$ $0.98$. Elke factor tien in de verwijdering van het water halveert ongeveer wat er van het zuur overblijft.
+
+\emph{Stap 4: in \'e\'en kolom.} In een \emph{reactieve destillatiekolom} zit de katalysator in de kolom zelf. Het vluchtige product stijgt naar boven terwijl het ontstaat, het water zakt naar beneden, zodat $Q$ overal laag blijft en de omzetting bijna volledig wordt. Eastman Chemical verving zo in 1983 voor methylacetaat een installatie met een reactor en een reeks kolommen door \'e\'en enkele kolom, met ongeveer een vijfde van de investering en van het energieverbruik.
+\end{voorbeeld}
+
+\subsubsection{Heterogene evenwichten}
+\label{sec:heterogene-evenwichten}
 Bij die laatste manier komt een eigenaardigheid van zuivere gecondenseerde fasen goed van pas. Een zuivere vaste stof of vloeistof heeft activiteit $a = 1$ (\S\ref{sec:standaardtoestanden-reagerend}), en dus verdwijnt ze uit $K$. Het maakt niet uit hoeveel ervan aanwezig is, zolang er iets van is.
 
 \begin{voorbeeld}{De kalkoven}
-Bij het branden van kalk, \ce{CaCO3(s) <=> CaO(s) + CO2(g)}, zijn beide vaste stoffen zuiver, zodat $K = p_{\ce{CO2}}/p^\circ$. Bij elke temperatuur hoort dus \'e\'en evenwichtsdruk van \ce{CO2}, de \emph{ontledingsdruk}, ongeacht hoeveel kalk er ligt: bij \SI{800}{\celsius} ongeveer \SI{0.22}{\bar}, en pas rond \SI{900}{\celsius} \SI{1}{\bar}. Ligt de \ce{CO2}-druk boven de kalk lager dan de ontledingsdruk, dan is $Q < K$ en ontleedt de kalk volledig; ligt ze hoger, dan neemt het \ce{CaO} juist \ce{CO2} op. Daarom blaast men lucht of rookgas door een kalkoven: het voert het \ce{CO2} af en houdt $Q$ laag. Het evenwicht lijkt op dat van een dampdruk: ook daar hoort bij elke temperatuur \'e\'en druk, onafhankelijk van hoeveel vloeistof er is.
+Ongebluste kalk (\ce{CaO}) is een grondstof voor staal, glas, papier, suiker en rookgasreiniging. Men maakt hem door kalksteen te branden in een schachtoven: de stenen zakken naar beneden, het hete gas van de brander stroomt naar boven. Hoe heet moet de oven zijn, en hoeveel energie en \ce{CO2} kost een ton kalk?
+
+\emph{Stap 1: de evenwichtsconstante.} In \ce{CaCO3(s) <=> CaO(s) + CO2(g)} zijn beide vaste stoffen zuiver, met $a = 1$. Er blijft over:
+\[
+K = \frac{p_{\ce{CO2}}}{p^\circ}.
+\]
+Bij elke temperatuur hoort dus \'e\'en evenwichtsdruk van \ce{CO2}, de \emph{ontledingsdruk}, ongeacht hoeveel kalk er ligt. Gemeten: \SI{0.22}{\bar} bij \SI{800}{\celsius} en ongeveer \SI{1}{\bar} bij \SI{900}{\celsius}. Het lijkt op een dampdruk: ook daar hoort bij elke temperatuur \'e\'en druk, onafhankelijk van hoeveel vloeistof er is.
+
+\emph{Stap 2: de reactie-enthalpie.} Van 't Hoff (vergelijking~\eqref{eq:vanthoff-int}) tussen die twee metingen geeft
+\[
+\Delta_rH^\circ = \frac{R\ln(1/0.22)}{\dfrac{1}{1073} - \dfrac{1}{1173}} = \frac{8.314 \times 1.51}{7.9\times10^{-5}} \approx \SI{160}{\kilo\joule\per\mole}.
+\]
+De tabelwaarde bij \SI{25}{\celsius} is \SI{178}{\kilo\joule\per\mole}. Het verschil komt van de warmtecapaciteit (Kirchhoff): bij \SI{1100}{\kelvin} is de reactie-enthalpie kleiner dan bij kamertemperatuur.
+
+\emph{Stap 3: de oventemperatuur.} Ligt de \ce{CO2}-druk rond de steen lager dan de ontledingsdruk, dan is $Q < K$ en ontleedt de kalk. Ligt ze hoger, dan neemt het \ce{CaO} juist \ce{CO2} op. In een schachtoven bevat het gas rond de stenen het \ce{CO2} van de verbranding en van de kalk zelf, ongeveer \SI{35}{\percent} bij \SI{1}{\bar}. Van 't Hoff vanaf \SI{900}{\celsius} met $K = 0.35$:
+\[
+\frac{1}{T} = \frac{1}{1173} - \frac{8.314 \ln 0.35}{160\,000} = 8.53\times10^{-4} + 0.55\times10^{-4}
+\quad\Rightarrow\quad T = \SI{1102}{\kelvin} = \SI{829}{\celsius}.
+\]
+Onder ongeveer \SI{830}{\celsius} ontleedt de steen dus niet, hoe lang hij ook in de oven ligt. In de praktijk stookt men tot 900 \`a \SI{1100}{\celsius}, omdat de warmte tot in het hart van stenen van enkele centimeter moet geraken. Wil men zuiver \ce{CO2} opvangen, bijvoorbeeld in een elektrisch verwarmde oven zonder rookgas, dan is $p_{\ce{CO2}} = \SI{1}{\bar}$ en moet de steen boven \SI{900}{\celsius}.
+
+\emph{Stap 4: energie en \ce{CO2}.} Per mol \ce{CaO} (\SI{56}{\gram}) is \SI{178}{\kilo\joule} nodig, dus
+\[
+\frac{178\,000}{0.056} = \SI{3.2}{\giga\joule} \text{ per ton } \ce{CaO}.
+\]
+Moderne ovens verbruiken 3.5 \`a \SI{4.5}{\giga\joule} per ton: de rest gaat naar het opwarmen en naar verliezen. Daarnaast komt per ton \ce{CaO} $44/56 = \SI{0.79}{\tonne}$ \ce{CO2} uit de steen zelf vrij. Die uitstoot verdwijnt niet met een andere brandstof, omdat ze in de reactie zit. Bij cement, waarvan de grondstof grotendeels kalksteen is, is dat de grootste bron van \ce{CO2}.
 \end{voorbeeld}
 
 Hetzelfde geldt voor het oplossen van een zout: voor \ce{AgCl(s) <=> Ag+(aq) + Cl^-(aq)} is $K_s = a_{\ce{Ag+}}\,a_{\ce{Cl-}} = 1.8\times10^{-10}$ bij \SI{25}{\celsius}, het \emph{oplosbaarheidsproduct}. Zulke evenwichten in oplossing behandelt de Analytische chemie in detail.
 
 \subsection{Recycle en purge}
+\label{sec:recycle-purge}
 
 Een recyclelus lijkt het probleem van een onvolledige omzetting volledig op te lossen: wat niet reageert, gaat gewoon opnieuw door de reactor. Elke stof die binnenkomt, moet de lus echter ook weer verlaten, anders stapelt ze zich op. Methanol en water verlaten de lus via de condensor. Maar methaan, stikstof en argon reageren niet en condenseren niet. Zonder uitweg zou hun gehalte blijven stijgen, de parti\"ele drukken van de reagentia blijven dalen (\S\ref{sec:druk-inerte-gassen}), en de productie stilvallen. Daarom tapt men voortdurend een klein deel van het recyclegas af: de \emph{purge}.
 
 De grootte van de purge is een afweging. Een grote purge houdt de lus zuiver, maar gooit ook veel waardevol \ce{CO}, \ce{CO2} en \ce{H2} weg. Een kleine purge verspilt weinig, maar laat de inerten oplopen, zodat de recyclestroom en dus de compressor en de reactor groter moeten. Een \emph{massabalans} over de inerten legt het verband vast: in stationaire toestand verlaat per tijdseenheid evenveel inert gas de lus als er binnenkomt.
 
-\begin{voorbeeld}{Reactieve destillatie: een ester maken}
-Bij de verestering van azijnzuur met ethanol tot ethylacetaat en water is $K \approx 4$. Vertrek je van \SI{1}{\mole} zuur en \SI{1}{\mole} alcohol, dan is in evenwicht $x^2/(1-x)^2 = 4$, dus $x = 2/3$: een derde blijft onomgezet, en het mengsel van vier stoffen is moeilijk te scheiden (er zijn verschillende azeotropen, hoofdstuk~\ref{ch:niet-reagerend}). In een \emph{reactieve destillatiekolom} zit de katalysator in de kolom zelf. Het vluchtige product stijgt naar boven terwijl het ontstaat, het water zakt naar beneden, zodat $Q$ overal laag blijft en de omzetting bijna volledig wordt. Eastman Chemical verving zo in 1983 een installatie met een reactor en een reeks kolommen voor methylacetaat door \'e\'en enkele kolom, met een fractie van de investering en het energieverbruik.
+\begin{voorbeeld}{Hoe zet de methanolfabriek bijna al het synthesegas om?}
+Het verse synthesegas bevat per \SI{100}{\mole} \SI{72}{\mole} \ce{H2}, \SI{16}{\mole} \ce{CO}, \SI{9}{\mole} \ce{CO2} en \SI{3}{\mole} methaan en stikstof. Na de reactor koelt men het gas af tot \SI{40}{\celsius}. Methanol en water condenseren, \SI{95}{\percent} van het restgas gaat terug naar de reactor en \SI{5}{\percent} wordt gespuid. Welk deel van de koolstof wordt methanol, en wat kost dat?
+
+\emph{Stap 1: de balans over de inerten.} Per \SI{100}{\mole} vers gas komen er \SI{3}{\mole} inerten binnen. Ze verlaten de lus enkel via de purge, dus moet de purge in stationaire toestand ook \SI{3}{\mole} inerten bevatten. Een volledige berekening van de lus, met het evenwicht bij \SI{250}{\celsius} en \SI{80}{\bar} in de reactor, geeft \SI{16}{\percent} inerten in het gas na de condensor. De purge bedraagt dus $3/0.16 \approx \SI{18}{\mole}$ per \SI{100}{\mole} vers gas, en het gas na de condensor $18/0.05 \approx \SI{370}{\mole}$.
+
+\emph{Stap 2: wat gaat er verloren?} Het gas na de condensor is vooral waterstof. De purge bevat ongeveer \SI{14.8}{\mole} \ce{H2}, \SI{3}{\mole} inerten, \SI{0.2}{\mole} \ce{CO} en \SI{0.5}{\mole} \ce{CO2}. Van de \SI{25}{\mole} koolstof in het verse gas gaat dus maar \SI{0.65}{\mole} verloren: \SI{97.4}{\percent} wordt methanol. Per doorgang door de reactor is dat maar \SI{65}{\percent} van de koolstof die binnenkomt.
+
+\emph{Stap 3: de waterstof in de purge is geen verlies.} \SI{16}{\mole} \ce{CO} vraagt \SI{32}{\mole} \ce{H2} en \SI{9}{\mole} \ce{CO2} vraagt \SI{27}{\mole}, samen \SI{59}{\mole} van de \SI{72}{\mole}. Die overmaat van ongeveer \SI{13}{\mole} moet de lus toch verlaten, en de purge is de enige uitweg. Men verbrandt de purge, bijvoorbeeld in de oven van de stoomreformer die het synthesegas maakt.
+
+\emph{Stap 4: de afweging.} Het gas dat de reactor binnenkomt is vers gas plus recyclegas: ongeveer \SI{450}{\mole} per \SI{100}{\mole} vers gas, met \SI{13}{\percent} inerten. Dat ligt dicht bij de voeding waarmee we in \S\ref{sec:ice-tabel} rekenden. Figuur~\ref{fig:methanol-purge} toont wat er gebeurt bij een andere purge. Met \SI{2}{\percent} purge stijgt de koolstofomzetting tot \SI{99.4}{\percent}, maar de recyclestroom wordt acht keer de verse stroom in plaats van 3.5 keer. Met \SI{10}{\percent} purge zakt de omzetting tot \SI{93}{\percent}, bij een recyclestroom van 2. De recyclecompressor en de reactor moeten de hele stroom verwerken: het evenwicht bepaalt dus niet hoeveel methanol de fabriek uiteindelijk maakt, maar wel hoe groot en hoe duur de lus wordt.
+
+\emph{Stap 5: hoe goed is de scheiding?} Bij \SI{40}{\celsius} heeft methanol een dampdruk van \SI{0.35}{\bar}. Bij \SI{78}{\bar} bevat het recyclegas dus nog ongeveer $0.35/78 = \SI{0.5}{\percent}$ methanol (wet van Raoult, hoofdstuk~\ref{ch:niet-reagerend}). Dat is geen verlies, want het gaat terug naar de reactor, maar het verhoogt $Q$ aan de inlaat een beetje.
 \end{voorbeeld}
+
+\begin{figure}[htb]
+    \centering
+    \includegraphics[width=0.7\linewidth]{Figuren/methanol_purge}
+    \caption{Afweging bij de purge van de methanollus, berekend met het evenwicht bij \SI{250}{\celsius} en \SI{80}{\bar} in de reactor en een volledige condensatie van methanol en water. Een kleinere purge zet meer van de koolstof in het verse gas om tot methanol (groen), maar laat de recyclestroom sterk oplopen (rood).}
+    \label{fig:methanol-purge}
+\end{figure}
 
 \section{Evenwicht in een levende cel: eiwitdenaturatie}
 \label{sec:eiwitdenaturatie}
