@@ -3,60 +3,86 @@
 \label{ch:elektrochemie}
 %==============================================================================
 
-\section{Van chemische naar elektrische energie}
+\section{Een waterstoffabriek aan zee}
+\label{sec:waterstof-zee}
 
-Een spontane reactie verlaagt de Gibbs-energie. In een batterij of brandstofcel verschijnt die daling rechtstreeks als elektrische arbeid, zonder omweg via warmte. Omgekeerd dwingt elektrische arbeid in een elektrolyser een niet-spontane reactie af: waterstof uit water, aluminium uit bauxiet, chloor uit zout. Nieuwe thermodynamica is daarvoor niet nodig. We voegen aan $G$, $\mu$ en $K$ (hoofdstukken~\ref{ch:spontaniteit} en~\ref{ch:reagerend}) alleen de elektrische arbeid toe, en bouwen daarmee cellen, elektrolyse, corrosie en Pourbaix-diagrammen op.
+Voor de Belgische kust draaien honderden windturbines. Op winderige dagen leveren ze meer stroom dan het net op dat moment nodig heeft, op windstille dagen bijna niets. Een manier om die overschotten te bewaren, is er waterstof mee te maken. In een \emph{elektrolyser} splitst elektrische stroom water in waterstof en zuurstof:
+\[
+\ce{2 H2O(l) -> 2 H2(g) + O2(g)}.
+\]
+Die \emph{groene waterstof} kan later terug stroom worden in een brandstofcel, of grondstof zijn voor de ammoniak van hoofdstuk~\ref{ch:energie} en de methanol van hoofdstuk~\ref{ch:reagerend}, die nu nog uit aardgas komen.
 
-\subsection{Chemische energie als bron van elektrische arbeid}
+Figuur~\ref{fig:waterstof-zee} toont zo'n keten. Elke turbine staat op een \emph{monopaal}: een stalen buis van zeven meter diameter en tientallen meter lang, die in de zeebodem geheid is. De turbine moet minstens 25 jaar meegaan. Al die tijd staat de paal in zout, zuurstofrijk water, op een plaats waar onderhoud duur en gevaarlijk is. Een kabel brengt de stroom naar de haven, waar de elektrolyser waterstof maakt uit gezuiverd water. Op de paal zitten blokken van een andere metaallegering, die langzaam oplossen.
+
+\begin{figure}[htb]
+    \centering
+    \includegraphics[width=\linewidth]{Figuren/waterstof_zee}
+    \caption{Een windturbine op een stalen monopaal in zee levert stroom aan een elektrolyser in de haven. De paal doorloopt vier zones met elk een eigen corrosie: de atmosfeer, de spatzone waar golven het staal afwisselend nat en droog maken, het ondergedompelde deel en de zeebodem. Opofferingsanodes beschermen het ondergedompelde staal. De elektrolyser maakt waterstof, zuurstof en warmte.}
+    \label{fig:waterstof-zee}
+\end{figure}
+
+In deze keten zitten twee elektrochemische processen die elkaars spiegelbeeld zijn. In de elektrolyser dwingt stroom een reactie af die niet vanzelf verloopt. Aan de paal verloopt een reactie vanzelf, het roesten van ijzer, en levert ze zelf een (ongewenste) stroom. Wie zo'n installatie ontwerpt, botst op vragen als:
+\begin{itemize}
+\item Hoeveel spanning is minstens nodig om water te splitsen, en waarom werken echte elektrolysers bij een veel hogere spanning (\S\ref{sec:elektrolyse})?
+\item Hoeveel kilowattuur kost een kilogram waterstof, en hoeveel waterstof maakt een windpark van \SI{100}{\mega\watt} (\S\ref{sec:faraday} en \S\ref{sec:elektrolyse})?
+\item Sommige elektrolysers werken bij \SI{800}{\celsius}. Waarom zou je water eerst verdampen en verhitten (\S\ref{sec:elektrolyse-temperatuur})?
+\item Als je de waterstof terug omzet in stroom, hoeveel van de oorspronkelijke stroom krijg je terug (\S\ref{sec:batterijen})?
+\item Waarom roest staal in zeewater, en hoeveel millimeter verliest de paal in 25 jaar (\S\ref{sec:corrosie} en \S\ref{sec:corrosiesnelheid})?
+\item Onder welke omstandigheden is staal wel bestand tegen water (\S\ref{sec:pourbaix})?
+\item Hoe beschermen die blokken de paal, en hoeveel kilogram is er nodig voor 25 jaar (\S\ref{sec:sturen-stabiliteit})?
+\end{itemize}
+
+Nieuwe thermodynamica is daarvoor niet nodig. We kennen het criterium $\Delta G \leq 0$ (hoofdstuk~\ref{ch:spontaniteit}) en het verband tussen $\Delta_rG$, de samenstelling en $K$ (hoofdstuk~\ref{ch:reagerend}). Wat nog ontbreekt, is de elektrische arbeid: hoe een daling van $G$ een spanning wordt, en omgekeerd.
+
+%------------------------------------------------------------------------------
+\section{Van Gibbs-energie naar spanning}
 \label{sec:chemische-elektrische-arbeid}
 
-\subsubsection{Afleiding: waarom $\Delta G$ de maximale niet-expansiearbeid geeft}
+\subsection{De maximale elektrische arbeid}
 \label{sec:afleiding-wmax}
 
-Laat een systeem bij constante $T$ en $p$ naast volumearbeid ook ``extra'' arbeid $\dd{w}_{\text{extra}}$ uitwisselen, bijvoorbeeld elektrische. De eerste hoofdwet en de ongelijkheid van Clausius ($\delta Q \leq T\,\dd{S}$, hoofdstuk~\ref{ch:spontaniteit}) geven
+In hoofdstuk~\ref{ch:spontaniteit} leidden we af dat bij constante temperatuur en druk $\dd G \leq 0$ voor elk vrijwillig proces. Daar wisselde het systeem enkel volumearbeid uit: het zette uit tegen de atmosfeer of werd samengedrukt. Een batterij levert ook arbeid van een andere soort: elektrische arbeid, die een motor kan aandrijven. Zulke arbeid, naast de volumearbeid, noemen we \emph{niet-expansiearbeid} $\delta w_\text{e}$. Hoeveel ervan kan een reactie hoogstens leveren? We passen dezelfde redenering toe als in hoofdstuk~\ref{ch:spontaniteit}, met \'e\'en term erbij.
+\begin{enumerate}
+\item \emph{Eerste hoofdwet.} Het systeem ontvangt warmte $\delta Q$, volumearbeid $-p\,\dd V$ en elektrische arbeid $\delta w_\text{e}$:
 \[
-\dd{U} = \delta Q - p\,\dd{V} + \dd{w}_{\text{extra}} \leq T\,\dd{S} - p\,\dd{V} + \dd{w}_{\text{extra}}.
+\dd U = \delta Q - p\,\dd V + \delta w_\text{e}.
 \]
-Bij constante $T$ en $p$ is $\dd{U} - T\,\dd{S} + p\,\dd{V} = \dd{G}$, dus $\dd{w}_{\text{extra}} \geq \dd{G}$. De arbeid die het systeem kan \emph{leveren} is hoogstens $-\Delta G$, met gelijkheid in de reversibele limiet:
+\item \emph{Constante druk.} Met $H = U + pV$ is bij constante $p$ $\dd H = \dd U + p\,\dd V$, zodat $\delta Q = \dd H - \delta w_\text{e}$. De warmte is dus niet langer gelijk aan $\dd H$: een deel van de energie verlaat het systeem als elektrische arbeid in plaats van als warmte.
+\item \emph{Tweede hoofdwet.} Volgens Clausius is $\dd S \geq \delta Q/T$, met gelijkheid voor een reversibel proces. Vul $\delta Q$ in en vermenigvuldig met $T$:
+\[
+T\,\dd S \geq \dd H - \delta w_\text{e}
+\qquad\Longrightarrow\qquad
+\dd H - T\,\dd S \leq \delta w_\text{e}.
+\]
+\item \emph{Constante temperatuur.} Dan is $\dd H - T\,\dd S = \dd G$, dus $\dd G \leq \delta w_\text{e}$.
+\end{enumerate}
+De arbeid die het systeem \emph{levert}, is $-\delta w_\text{e}$. Die is hoogstens $-\dd G$, en voor een eindige verandering:
 \begin{equation}
-\boxed{\;w_{\max} = -\Delta G\;}
+\boxed{\;w_{\text{e,max}} = -\Delta G \qquad (\text{constante } T \text{ en } p)\;}
 \label{eq:wmax}
 \end{equation}
+Zonder elektrische arbeid ($\delta w_\text{e} = 0$) vinden we het oude criterium $\dd G \leq 0$ terug. De vergelijking zegt ook waarom $G$ ``vrije'' energie heet: het is het deel van de energie dat je als nuttige arbeid kan vrijmaken.
 
-\subsection{Elektrische arbeid en de wet van Faraday}
-\label{sec:faraday}
+Twee gevolgen zijn belangrijk voor de rest van het hoofdstuk.
+\begin{itemize}
+\item \emph{De grens geldt in beide richtingen.} Een proces met $\Delta G > 0$ kan je afdwingen door minstens $\Delta G$ aan elektrische arbeid toe te voegen. Dat is elektrolyse.
+\item \emph{Het maximum haal je enkel reversibel}, dus oneindig traag. Een batterij die een grote stroom levert, geeft minder arbeid dan $-\Delta G$, en een elektrolyser die snel werkt, vraagt meer dan $\Delta G$. Het verschil wordt warmte. Waar dat verlies vandaan komt, bekijken we in \S\ref{sec:overspanning}.
+\end{itemize}
+Vergelijk dat met een verbrandingsmotor. Die zet de reactie eerst om in warmte en haalt daar arbeid uit, zodat Carnot het rendement begrenst (hoofdstuk~\ref{ch:spontaniteit}). Een elektrochemische cel slaat die omweg over: ze kan in principe heel $-\Delta G$ als arbeid leveren.
 
-Een lading $Q_e$ die een potentiaalverschil $E$ doorloopt, levert arbeid $Q_e E$. Per mol elektronen is de lading de \emph{constante van Faraday}, $F = N_A e = \SI{96485}{\coulomb\per\mole}$, dus $n$ mol elektronen leveren hoogstens $nFE$.
+\subsection{Een elektrochemische cel}
+\label{sec:cel}
 
-Omdat elke mol elektronen een vaste hoeveelheid stof omzet, is lading ook stof. Een stroom $I$ gedurende een tijd $t$ zet een massa
-\begin{equation}
-\boxed{\;m = \frac{I\,t}{nF}\,M\;}
-\label{eq:faraday}
-\end{equation}
-om (\emph{wet van Faraday}, met $n$ elektronen per formule-eenheid). Bij een celspanning $U$ is de elektrische energie per kilogram product
-\begin{equation}
-\frac{W}{m} = \frac{nFU}{M\,\eta_F},
-\label{eq:energie-per-kg}
-\end{equation}
-met $\eta_F$ het \emph{stroomrendement}: het deel van de lading dat de gewenste reactie dient.
-
-\begin{toepassing}{Waarom aluminium recycleren loont}
-Aluminium wordt gemaakt door elektrolyse van $\mathrm{Al_2O_3}$ in gesmolten kryoliet bij \SI{960}{\celsius} (Hall--H\'eroult), met $n = 3$, \SI{4.2}{\volt} en $\eta_F = 0.95$:
+Hoe maak je van een reactie elektrische arbeid? Leg een staafje zink in een oplossing van kopersulfaat, en het zink wordt bedekt met een bruine koperlaag terwijl de blauwe kleur van de oplossing verbleekt:
 \[
-\frac{W}{m} = \frac{3 \times 96485 \times 4.2}{0.02698 \times 0.95} = \SI{4.7e7}{\joule\per\kilogram} \approx \SI{13}{\kilo\watt\hour\per\kilogram},
+\ce{Zn(s) + Cu^{2+}(aq) -> Zn^{2+}(aq) + Cu(s)}.
 \]
-anderhalve dag stroom van een Belgisch gezin voor \'e\'en kilogram metaal. Schroot omsmelten kost minder dan \SI{5}{\percent} daarvan: de Al--O-binding hoeft niet opnieuw verbroken te worden. Koperraffinage daarentegen werkt bij \SI{0.3}{\volt} (koper aan beide elektroden) en kost maar \SI{0.25}{\kilo\watt\hour\per\kilogram}.
-\end{toepassing}
-
-\section{De celpotentiaal als thermodynamische grootheid}
-\label{sec:celpotentiaal}
-
-In een elektrochemische cel verschijnt $w_{\max} = -\Delta_rG$ volledig als elektrische arbeid $nFE$. Dat geeft de brug tussen chemie en spanning:
-\begin{equation}
-\boxed{\;\Delta_r G = -n F E\;}
-\label{eq:drG-nFE}
-\end{equation}
-Een positieve celpotentiaal betekent een spontane reactie (galvanische cel); een negatieve vraagt elektrolyse; $E = 0$ is evenwicht.
+Elk zinkatoom geeft twee elektronen af aan een koperion. Dat gebeurt rechtstreeks aan het zinkoppervlak, zodat de vrijgekomen Gibbs-energie volledig als warmte verschijnt: de oplossing warmt op. Om er arbeid uit te halen, moet je de elektronen een omweg laten maken door een draad, en daarvoor moet je de reactie in twee \emph{halfreacties} splitsen:
+\begin{align*}
+\text{oxidatie:}\qquad & \ce{Zn -> Zn^{2+} + 2 e-},\\
+\text{reductie:}\qquad & \ce{Cu^{2+} + 2 e- -> Cu}.
+\end{align*}
+\emph{Oxidatie} is elektronen afgeven, \emph{reductie} is elektronen opnemen. In de \emph{Daniell-cel} van figuur~\ref{fig:daniell-cel} gebeuren ze in twee gescheiden bekers. De elektrode waar oxidatie plaatsvindt, heet de \emph{anode}; die waar reductie plaatsvindt, de \emph{kathode}. Die namen hangen dus aan de reactie, niet aan het teken van de spanning.
 
 \begin{figure}[htb]
     \centering
@@ -65,22 +91,92 @@ Een positieve celpotentiaal betekent een spontane reactie (galvanische cel); een
     \label{fig:daniell-cel}
 \end{figure}
 
-\begin{voorbeeld}{De Daniell-cel}
-Voor $\mathrm{Zn(s) + Cu^{2+}(aq) \rightarrow Zn^{2+}(aq) + Cu(s)}$ (figuur~\ref{fig:daniell-cel}) is $\Delta_r G^\circ = \SI{-212.3}{\kilo\joule\per\mole}$ en $n = 2$:
+De elektronen lopen door de draad van het zink naar het koper, en kunnen onderweg een lampje of een motor aandrijven. In de bekers zou er zonder verdere voorzieningen snel een ladingsoverschot ontstaan: positieve \ce{Zn^{2+}}-ionen links, een tekort aan positieve ionen rechts. Een \emph{zoutbrug}, een buis met een geleidende zoutoplossing (of in een batterij een poreus scheidingsmembraan), laat ionen tussen beide kanten bewegen zonder dat de oplossingen mengen. Elektronen door de draad en ionen door het elektrolyt vormen samen een gesloten stroomkring.
+
+Een voltmeter met een zeer grote weerstand laat bijna geen stroom door. Hij meet dan de spanning van de cel in de reversibele limiet: \SI{1.10}{\volt} voor de Daniell-cel bij standaardconcentraties. Die spanning heet de \emph{celpotentiaal} $E$.
+
+\subsection{Lading en spanning: \texorpdfstring{$\Delta_rG = -nFE$}{ΔG = -nFE}}
+\label{sec:celpotentiaal}
+
+Elektrische arbeid is lading maal spanning. Om dat te koppelen aan een reactie, tellen we de elektronen per mol reactie.
+\begin{enumerate}
+\item \emph{Lading per mol elektronen.} Eén elektron draagt een lading $e = \SI{1.602e-19}{\coulomb}$. Een mol elektronen draagt dus $N_A e$, de \emph{constante van Faraday}:
 \[
-E^\circ = -\frac{\Delta_r G^\circ}{nF} = \frac{212\,300}{2 \times 96485} = \SI{1.10}{\volt}.
+F = N_A e = (\SI{6.022e23}{\per\mole})(\SI{1.602e-19}{\coulomb}) = \SI{96485}{\coulomb\per\mole}.
 \]
+\item \emph{Lading per mol reactie.} Verloopt de reactie zoals ze opgeschreven is één mol keer ($\Delta\xi = \SI{1}{\mole}$, hoofdstuk~\ref{ch:reagerend}), en gaan er per keer $n$ elektronen over, dan loopt er een lading $nF$ door de draad. Voor de Daniell-cel is $n = 2$.
+\item \emph{Arbeid.} Een lading $nF$ die een potentiaalverschil $E$ doorloopt, levert een arbeid $nFE$. In de reversibele limiet is dat de maximale arbeid $-\Delta_rG$ uit vergelijking~\eqref{eq:wmax}.
+\end{enumerate}
+Dat geeft de centrale vergelijking van de elektrochemie:
+\begin{equation}
+\boxed{\;\Delta_r G = -n F E\;}
+\label{eq:drG-nFE}
+\end{equation}
+Een positieve celpotentiaal betekent een negatieve $\Delta_rG$: de reactie verloopt vanzelf, en de cel kan stroom leveren. Zo'n cel heet een \emph{galvanische cel}. Is $E$ negatief, dan verloopt de reactie vanzelf in de omgekeerde richting; om haar in de geschreven richting te dwingen, moet je een uitwendige spanning aanleggen, in een \emph{elektrolysecel}. Bij $E = 0$ is de cel in evenwicht: een lege batterij.
+
+Een spanning is dus een Gibbs-energie per lading. Daarin zit een belangrijk verschil: $\Delta_rG$ is extensief en hangt af van hoe je de reactie opschrijft, $E$ niet. Schrijf je de Daniell-reactie dubbel, dan verdubbelen $\Delta_rG$ en $n$, en blijft $E$ gelijk. Een grote batterij en een kleine van dezelfde chemie hebben dezelfde spanning; de grote bevat meer lading.
+
+\begin{voorbeeld}{De spanning van de Daniell-cel uit tabellen}
+Met de vormingsenergie\"en $\Delta_fG^\circ(\ce{Zn^{2+}},\text{aq}) = \SI{-147.1}{\kilo\joule\per\mole}$ en $\Delta_fG^\circ(\ce{Cu^{2+}},\text{aq}) = \SI{+65.5}{\kilo\joule\per\mole}$ (de metalen zijn elementen in hun standaardtoestand, met $\Delta_fG^\circ = 0$) is
+\[
+\Delta_rG^\circ = -147.1 - 65.5 = \SI{-212.6}{\kilo\joule\per\mole}.
+\]
+Met $n = 2$ is de \emph{standaardcelpotentiaal}, de spanning als alle stoffen in hun standaardtoestand zijn ($a = 1$ voor de ionen),
+\[
+E^\circ = -\frac{\Delta_r G^\circ}{nF} = \frac{212\,600}{2 \times 96485} = \SI{1.10}{\volt},
+\]
+precies wat de voltmeter aangeeft. Per mol zink kan de cel dus hoogstens \SI{212.6}{\kilo\joule} elektrische arbeid leveren. Leg je het zink rechtstreeks in de kopersulfaatoplossing, dan wordt diezelfde energie (plus $T\Delta_rS^\circ$, \S\ref{sec:temperatuur-E}) warmte.
 \end{voorbeeld}
 
-\subsection{De standaardcelpotentiaal en standaardreductiepotentiaal}
+\subsection{De wet van Faraday}
+\label{sec:faraday}
+
+Elke mol elektronen zet een vaste hoeveelheid stof om. Lading is dus ook een maat voor stof, en dat maakt elektrochemie zeer goed te sturen: de stroom zegt hoeveel product er per seconde ontstaat. We leiden het verband af in drie stappen.
+\begin{enumerate}
+\item Een stroom $I$ gedurende een tijd $t$ verplaatst een lading $Q_e = It$, of $It/F$ mol elektronen.
+\item Vraagt elke formule-eenheid product $n$ elektronen, dan ontstaat $It/(nF)$ mol product.
+\item Vermenigvuldig met de molaire massa $M$:
+\end{enumerate}
+\begin{equation}
+\boxed{\;m = \frac{I\,t}{nF}\,M\;}
+\label{eq:faraday}
+\end{equation}
+Dat is de \emph{wet van Faraday}. In de praktijk dient niet alle lading de gewenste reactie: een deel gaat naar nevenreacties, zoals waterstofontwikkeling bij het verchromen van metaal. Het deel dat wel nuttig is, heet het \emph{stroomrendement} $\eta_F$.
+
+Voor de energie per kilogram vermenigvuldigen we de lading met de spanning $U$ waarbij de cel werkt. De lading per kilogram product is $nF/(M\eta_F)$, dus
+\begin{equation}
+\frac{W}{m} = \frac{nFU}{M\,\eta_F}.
+\label{eq:energie-per-kg}
+\end{equation}
+De energie per kilogram stijgt evenredig met de spanning. Elke tiende volt die een cel meer nodig heeft dan strikt noodzakelijk, is dus rechtstreeks een kost.
+
+\begin{voorbeeld}{Waarom aluminium recycleren loont}
+Aluminium wordt gemaakt door elektrolyse van aluminiumoxide, opgelost in gesmolten kryoliet bij \SI{960}{\celsius} (het Hall--H\'eroultproces). Per aluminiumatoom zijn drie elektronen nodig ($\ce{Al^{3+} + 3 e- -> Al}$). Een cel werkt bij \SI{4.2}{\volt} en een stroomrendement van \SI{95}{\percent}. Hoeveel elektriciteit kost een kilogram aluminium?
+
+\emph{Stap 1: lading per kilogram.} Een kilogram aluminium is $1/0.02698 = \SI{37.1}{\mole}$, en vraagt $3 \times 37.1 = \SI{111}{\mole}$ elektronen, of $111 \times 96485 = \SI{1.07e7}{\coulomb}$. Met \SI{95}{\percent} stroomrendement moet er $\SI{1.07e7}{}/0.95 = \SI{1.13e7}{\coulomb}$ door de cel.
+
+\emph{Stap 2: energie.} Bij \SI{4.2}{\volt} is dat $\SI{1.13e7}{\coulomb} \times \SI{4.2}{\volt} = \SI{4.7e7}{\joule}$, of \SI{13}{\kilo\watt\hour}. Vergelijking~\eqref{eq:energie-per-kg} geeft hetzelfde in \'e\'en keer:
+\[
+\frac{W}{m} = \frac{3 \times 96485 \times 4.2}{0.02698 \times 0.95} = \SI{4.7e7}{\joule\per\kilogram} \approx \SI{13}{\kilo\watt\hour\per\kilogram}.
+\]
+
+\emph{Stap 3: vergelijken.} Een Belgisch gezin verbruikt ongeveer \SI{3500}{\kilo\watt\hour} per jaar, of \SI{9.6}{\kilo\watt\hour} per dag. Eén kilogram aluminium kost dus anderhalve dag gezinsverbruik. Schroot omsmelten kost minder dan \SI{5}{\percent} daarvan, omdat de sterke Al--O-binding niet opnieuw verbroken hoeft te worden. Koperraffinage daarentegen werkt bij maar \SI{0.3}{\volt} (koper lost op aan de ene elektrode en slaat neer aan de andere, zodat de netto reactie nul is) en kost met $n = 2$ ongeveer \SI{0.25}{\kilo\watt\hour\per\kilogram}.
+\end{voorbeeld}
+
+%------------------------------------------------------------------------------
+\section{Elektrodepotentialen}
 \label{sec:standaardreductiepotentiaal}
 
-Een enkele elektrodepotentiaal kan je niet meten, alleen een verschil. Daarom drukt men elke halfreactie uit als \emph{reductiepotentiaal} ten opzichte van de \emph{standaardwaterstofelektrode} (SHE: Pt in $a_{\mathrm{H^+}} = 1$ onder \SI{1}{\bar} \ce{H2}), die per definitie \SI{0}{\volt} is. De celpotentiaal is dan
+\subsection{De standaardwaterstofelektrode}
+
+Er bestaan duizenden mogelijke cellen. In plaats van voor elk paar elektroden een spanning te tabelleren, wil je liever één getal per halfreactie. Dat stuit op een praktisch probleem: je kan de potentiaal van één elektrode niet meten. Een voltmeter heeft twee draden, en de tweede draad vormt in de oplossing zelf een tweede elektrode. Je meet altijd een verschil.
+
+De oplossing is een gemeenschappelijk nulpunt kiezen. Dat is de \emph{standaardwaterstofelektrode} (SHE, \emph{standard hydrogen electrode}): een platinaplaatje in een oplossing met $a_{\ce{H+}} = 1$, waarover waterstofgas van \SI{1}{\bar} borrelt. Haar halfreactie is $\ce{2 H+ + 2 e- <=> H2}$, en haar potentiaal is per afspraak \SI{0}{\volt} bij elke temperatuur. De \emph{standaardreductiepotentiaal} $E^\circ$ van een halfreactie is de spanning van een cel met die halfreactie als kathode en de SHE als anode, alles in de standaardtoestand. Omdat in de tabel altijd de reductie staat, kan je de standaardcelpotentiaal van elke combinatie berekenen als
 \begin{equation}
 \boxed{\;E^\circ_{\text{cel}} = E^\circ_{\text{kathode}} - E^\circ_{\text{anode}}\;}
 \label{eq:Ecel}
 \end{equation}
-Voor de Daniell-cel: $0.34 - (-0.76) = \SI{1.10}{\volt}$, dezelfde waarde als uit $\Delta_rG^\circ$. Hoe hoger in tabel~\ref{tab:reductiepotentialen}, hoe sterker de oxidator; hoe lager, hoe sterker de reductor.
+Voor de Daniell-cel: $0.34 - (-0.76) = \SI{1.10}{\volt}$, dezelfde waarde als uit $\Delta_rG^\circ$.
 
 \begin{table}[htb]
 \centering
@@ -89,77 +185,192 @@ Voor de Daniell-cel: $0.34 - (-0.76) = \SI{1.10}{\volt}$, dezelfde waarde als ui
 \toprule
 Halfreactie & $E^\circ$ (V) & Halfreactie & $E^\circ$ (V) \\
 \midrule
-$\mathrm{F_2 + 2\,e^- \rightarrow 2\,F^-}$ & $+2.87$ & $\mathrm{Cu^{2+} + 2\,e^- \rightarrow Cu}$ & $+0.34$ \\
-$\mathrm{Au^+ + e^- \rightarrow Au}$ & $+1.69$ & $\mathrm{2\,H^+ + 2\,e^- \rightarrow H_2}$ & $0.00$ \\
-$\mathrm{Cl_2 + 2\,e^- \rightarrow 2\,Cl^-}$ & $+1.36$ & $\mathrm{Fe^{2+} + 2\,e^- \rightarrow Fe}$ & $-0.44$ \\
-$\mathrm{O_2 + 4\,H^+ + 4\,e^- \rightarrow 2\,H_2O}$ & $+1.23$ & $\mathrm{Zn^{2+} + 2\,e^- \rightarrow Zn}$ & $-0.76$ \\
-$\mathrm{Ag^+ + e^- \rightarrow Ag}$ & $+0.80$ & $\mathrm{Al^{3+} + 3\,e^- \rightarrow Al}$ & $-1.66$ \\
-$\mathrm{Fe^{3+} + e^- \rightarrow Fe^{2+}}$ & $+0.77$ & $\mathrm{Na^+ + e^- \rightarrow Na}$ & $-2.71$ \\
- & & $\mathrm{Li^+ + e^- \rightarrow Li}$ & $-3.04$ \\
+\ce{F2 + 2 e- -> 2 F-} & $+2.87$ & \ce{Cu^{2+} + 2 e- -> Cu} & $+0.34$ \\
+\ce{Au+ + e- -> Au} & $+1.69$ & \ce{AgCl + e- -> Ag + Cl-} & $+0.22$ \\
+\ce{Cl2 + 2 e- -> 2 Cl-} & $+1.36$ & \ce{2 H+ + 2 e- -> H2} & $0.00$ \\
+\ce{O2 + 4 H+ + 4 e- -> 2 H2O} & $+1.23$ & \ce{Fe^{3+} + 3 e- -> Fe} & $-0.04$ \\
+\ce{Ag+ + e- -> Ag} & $+0.80$ & \ce{Fe^{2+} + 2 e- -> Fe} & $-0.44$ \\
+\ce{Fe^{3+} + e- -> Fe^{2+}} & $+0.77$ & \ce{Zn^{2+} + 2 e- -> Zn} & $-0.76$ \\
+\ce{O2 + 2 H2O + 4 e- -> 4 OH-} & $+0.40$ & \ce{Al^{3+} + 3 e- -> Al} & $-1.66$ \\
+ & & \ce{Mg^{2+} + 2 e- -> Mg} & $-2.37$ \\
+ & & \ce{Na+ + e- -> Na} & $-2.71$ \\
+ & & \ce{Li+ + e- -> Li} & $-3.04$ \\
 \bottomrule
 \end{tabular}
-\caption{Standaardreductiepotentialen bij \SI{298}{\kelvin} (bron: CRC Handbook of Chemistry and Physics).}
+\caption{Standaardreductiepotentialen bij \SI{298}{\kelvin}, ten opzichte van de standaardwaterstofelektrode (bron: CRC Handbook of Chemistry and Physics).}
 \label{tab:reductiepotentialen}
 \end{table}
 
-\begin{voorbeeld}{Koper in een zilveroplossing}
-Met $E^\circ(\mathrm{Ag^+/Ag}) = \SI{0.80}{\volt}$ als kathode en $E^\circ(\mathrm{Cu^{2+}/Cu}) = \SI{0.34}{\volt}$ als anode is $E^\circ_\text{cel} = \SI{0.46}{\volt}$: $\mathrm{Cu + 2\,Ag^+ \rightarrow Cu^{2+} + 2\,Ag}$ is spontaan. Een koperdraad in zilvernitraat wordt inderdaad met zilverkristallen bedekt.
+Tabel~\ref{tab:reductiepotentialen} is een rangorde. Bovenaan staan stoffen die graag elektronen opnemen, de sterke \emph{oxidatoren}: fluor, chloor, zuurstof. Onderaan staan metalen die graag elektronen afgeven, de sterke \emph{reductoren}: lithium, natrium, magnesium. Een oxidator kan elke reductor oxideren die lager in de tabel staat; de celpotentiaal is dan positief. Hoe groter de afstand, hoe groter de spanning. Lithium staat helemaal onderaan, en daarom halen lithiumbatterijen de hoogste spanningen (\S\ref{sec:batterijen}).
+
+In de praktijk is de SHE onhandig: ze vraagt waterstofgas en een platinaplaatje. Daarom meet men potentialen met een \emph{referentie-elektrode} waarvan de potentiaal gekend is, zoals de zilver-zilverchloride-elektrode (\ce{AgCl + e- -> Ag + Cl-}, \SI{+0.22}{\volt} bij $a_{\ce{Cl-}} = 1$; in zeewater ongeveer \SI{+0.25}{\volt}). Wie de beschermingstoestand van een monopaal controleert, laat een Ag/AgCl-elektrode langs de paal zakken en meet de spanning tussen paal en elektrode.
+
+\begin{voorbeeld}{Welke metalen lossen op in zoutzuur?}
+In zoutzuur is \ce{H+} de oxidator, met $E^\circ = \SI{0}{\volt}$. Een metaal lost op als de reactie $\ce{M + 2 H+ -> M^{2+} + H2}$ een positieve celpotentiaal heeft, met \ce{H+}/\ce{H2} als kathode en het metaal als anode:
+\begin{itemize}
+\item zink: $E^\circ_\text{cel} = 0 - (-0.76) = \SI{+0.76}{\volt}$: zink lost op onder waterstofontwikkeling;
+\item ijzer: $0 - (-0.44) = \SI{+0.44}{\volt}$: ook ijzer lost op, trager;
+\item koper: $0 - 0.34 = \SI{-0.34}{\volt}$: koper lost niet op.
+\end{itemize}
+Koper staat boven waterstof in de tabel. Toch lost koper op in salpeterzuur: daar is niet \ce{H+} maar het nitraation de oxidator, en dat staat hoger dan koper. Om dezelfde reden bedekt een koperdraad in zilvernitraat zich met zilverkristallen: met \ce{Ag+}/\ce{Ag} als kathode is $E^\circ_\text{cel} = 0.80 - 0.34 = \SI{+0.46}{\volt}$.
 \end{voorbeeld}
 
-\subsection{De vergelijking van Nernst}
+\subsection{Halfreacties combineren}
+
+Omdat $E$ een Gibbs-energie per lading is, mag je potentialen enkel optellen als ze bij hetzelfde aantal elektronen horen, zoals in vergelijking~\eqref{eq:Ecel}, waar de elektronen van beide halfreacties tegen elkaar wegvallen. Combineer je twee halfreacties tot een nieuwe \emph{halfreactie}, dan blijven er elektronen over, en moet je langs $\Delta G$ rekenen.
+
+Neem de reductie van \ce{Fe^{3+}} tot metallisch ijzer. Die is de som van twee halfreacties uit de tabel:
+\[
+\begin{array}{lrr}
+\ce{Fe^{3+} + e- -> Fe^{2+}} & E^\circ = +0.77\ \text{V}, & \Delta G^\circ = -1F(0.77)\\
+\ce{Fe^{2+} + 2 e- -> Fe} & E^\circ = -0.44\ \text{V}, & \Delta G^\circ = -2F(-0.44)\\
+\hline
+\ce{Fe^{3+} + 3 e- -> Fe} & & \Delta G^\circ = F(-0.77 + 0.88) = +0.11\,F
+\end{array}
+\]
+De Gibbs-energie\"en tellen gewoon op, want $G$ is een toestandsfunctie. De potentiaal van de som is dan $E^\circ = -\Delta G^\circ/3F = \SI{-0.04}{\volt}$, en niet $0.77 + (-0.44) = \SI{0.33}{\volt}$. In de tabel staat inderdaad \SI{-0.04}{\volt}.
+
+%------------------------------------------------------------------------------
+\section{De vergelijking van Nernst}
 \label{sec:nernst-elektrochemie}
 
-Buiten de standaardtoestand volgt de celpotentiaal uit $\Delta_r G = \Delta_r G^\circ + RT \ln Q$ (hoofdstuk~\ref{ch:reagerend}), gedeeld door $-nF$:
+\subsection{De celpotentiaal buiten de standaardtoestand}
+
+Een batterij levert niet altijd dezelfde spanning: tijdens het ontladen verdwijnen de reagentia en ontstaan de producten, en de spanning daalt. In hoofdstuk~\ref{ch:reagerend} leidden we af hoe $\Delta_rG$ van de samenstelling afhangt (vergelijking~\eqref{eq:drG-Q}). Met $\Delta_rG = -nFE$ volgt daaruit meteen hoe de celpotentiaal ervan afhangt.
+\begin{enumerate}
+\item \emph{Vertrek van} $\Delta_rG = \Delta_rG^\circ + RT\ln Q$, met $Q = \prod_i a_i^{\nu_i}$ het reactiequoti\"ent.
+\item \emph{Vervang beide Gibbs-energie\"en door een spanning:} $-nFE = -nFE^\circ + RT\ln Q$.
+\item \emph{Deel door $-nF$:}
+\end{enumerate}
 \begin{equation}
 \boxed{\;E = E^\circ - \frac{RT}{nF} \ln Q\;}
 \label{eq:nernst}
 \end{equation}
-Bij \SI{298}{\kelvin}, met $\log_{10}$:
+Dat is de \emph{vergelijking van Nernst}. Ze zegt hetzelfde als vergelijking~\eqref{eq:drG-Q}, in volt in plaats van in joule per mol. In de elektrochemie rekent men meestal met de tiendelige logaritme. Bij \SI{298}{\kelvin} is
+\[
+\frac{RT\ln 10}{F} = \frac{(8.314)(298.15)(2.303)}{96485} = \SI{0.0592}{\volt},
+\]
+zodat
 \begin{equation}
-E = E^\circ - \frac{0.0592}{n} \log_{10} Q.
+E = E^\circ - \frac{0.0592\ \text{V}}{n} \log_{10} Q \qquad (\SI{298}{\kelvin}).
 \label{eq:nernst-log10}
 \end{equation}
-Een factor tien in $Q$ verschuift de spanning dus met $59/n$ millivolt. Diezelfde \SI{0.0592}{\volt} wordt verderop de helling van de lijnen in een Pourbaix-diagram (\S~\ref{sec:pourbaix-waterlijnen}).
+Een factor tien in $Q$ verschuift de spanning dus maar met $59/n$ millivolt. Een cel die een factor honderd verder van de standaardtoestand zit, levert bij $n = 2$ slechts \SI{59}{\milli\volt} minder. Daarom blijft de spanning van een batterij lang bijna constant, en zakt ze pas op het einde, als een van de reagentia bijna op is en $\ln Q$ steil stijgt.
 
-\begin{voorbeeld}{Concentratiecel}
-Twee koperelektroden in \SI{0.10}{} en \SI{1.0}{\mole\per\litre} $\mathrm{Cu^{2+}}$: $E^\circ = 0$, maar $E = -\frac{0.0592}{2}\log_{10}(0.10/1.0) = \SI{0.030}{\volt}$. Een concentratieverschil alleen levert al spanning. Zo ontstaat ook corrosie onder een druppel of in een spleet, waar de zuurstofconcentratie lager is.
+\paragraph{Nernst voor \'e\'en elektrode.} Dezelfde vergelijking geldt voor een halfreactie, als je ze leest als een cel met de SHE als anode. De SHE draagt niets bij aan $Q$, omdat $a_{\ce{H+}} = 1$ en $p_{\ce{H2}} = \SI{1}{\bar}$. Voor $\ce{Zn^{2+} + 2 e- -> Zn}$ is dan $Q = 1/a_{\ce{Zn^{2+}}}$ (vaste stoffen hebben activiteit 1), zodat
+\[
+E_{\ce{Zn^{2+}/Zn}} = -0.76 + \frac{0.0592}{2}\log_{10} a_{\ce{Zn^{2+}}}.
+\]
+Minder zinkionen in de oplossing maken de potentiaal negatiever: het zink lost gemakkelijker op. De celpotentiaal is het verschil van twee zulke elektrodepotentialen, net als bij vergelijking~\eqref{eq:Ecel}.
+
+\begin{voorbeeld}{Spanning uit een concentratieverschil}
+Twee koperelektroden staan in kopersulfaat, de ene in \SI{0.10}{\mole\per\litre}, de andere in \SI{1.0}{\mole\per\litre}, verbonden door een zoutbrug. Beide elektroden zijn van dezelfde soort, dus $E^\circ = 0$. Toch meet je een spanning.
+
+\emph{Stap 1: de elektrodepotentialen.} Met activiteit $\approx$ concentratie in mol per liter is
+\[
+E_\text{1.0} = 0.34 + \tfrac{0.0592}{2}\log_{10} 1.0 = \SI{0.340}{\volt},
+\qquad
+E_\text{0.10} = 0.34 + \tfrac{0.0592}{2}\log_{10} 0.10 = \SI{0.310}{\volt}.
+\]
+\emph{Stap 2: de cel.} De elektrode met de hoogste potentiaal is de kathode: in de geconcentreerde oplossing slaat koper neer, in de verdunde lost het op. De spanning is $0.340 - 0.310 = \SI{0.030}{\volt}$.
+
+\emph{Stap 3: wat er gebeurt.} De cel levert stroom tot beide concentraties gelijk zijn. De drijvende kracht is niet een chemische verandering, maar het mengen: dezelfde entropieterm die in hoofdstuk~\ref{ch:niet-reagerend} gassen en vloeistoffen deed mengen. Zo'n \emph{concentratiecel} ontstaat ook vanzelf op een metaaloppervlak waar de zuurstofconcentratie niet overal gelijk is, en dat is een belangrijke oorzaak van corrosie (\S\ref{sec:beluchting}).
 \end{voorbeeld}
+
+\subsection{De invloed van de pH}
+\label{sec:nernst-pH}
+
+Veel halfreacties verbruiken \ce{H+}-ionen. Dan hangt hun potentiaal af van de pH, via $\ln a_{\ce{H+}} = -\ln(10)\,\mathrm{pH}$. Het eenvoudigste voorbeeld is de waterstofelektrode zelf, $\ce{2 H+ + 2 e- -> H2}$, bij $p_{\ce{H2}} = \SI{1}{\bar}$:
+\[
+Q = \frac{p_{\ce{H2}}/p^\circ}{a_{\ce{H+}}^2} = \frac{1}{a_{\ce{H+}}^2}
+\qquad\Longrightarrow\qquad
+E = 0 - \frac{0.0592}{2}\log_{10}\frac{1}{a_{\ce{H+}}^2} = -0.0592\,\mathrm{pH}.
+\]
+De potentiaal daalt met \SI{59}{\milli\volt} per pH-eenheid. Dat is het principe van de pH-meter: een glaselektrode reageert op dezelfde manier op de \ce{H+}-activiteit, en het toestel zet de gemeten spanning om in pH met \SI{59}{\milli\volt} per eenheid bij \SI{25}{\celsius}. Daarom moet een pH-meter weten hoe warm de oplossing is: de helling is $RT\ln 10/F$, evenredig met $T$.
+
+Ook de zuurstofelektrode hangt af van de pH. Zuurstof uit de lucht is dus een sterkere oxidator in zuur dan in base. Die pH-afhankelijkheid wordt de basis van het Pourbaix-diagram (\S\ref{sec:pourbaix}).
 
 \subsection{De evenwichtsconstante uit de standaardcelpotentiaal}
 \label{sec:evenwichtsconstante-elektrochemie}
 
-In evenwicht is $E = 0$ en $Q = K$:
+Een cel die stroom levert, schuift naar haar evenwicht: $Q$ stijgt en $E$ daalt, tot de batterij leeg is. In evenwicht is $E = 0$ en $Q = K$. Vul dat in vergelijking~\eqref{eq:nernst} in:
 \begin{equation}
 \boxed{\;E^\circ = \frac{RT}{nF} \ln K \;\;\Leftrightarrow\;\; \Delta_r G^\circ = -nFE^\circ = -RT \ln K\;}
 \label{eq:K-uit-E0}
 \end{equation}
-Voor $\mathrm{Cu + 2\,Ag^+}$ ($E^\circ = \SI{0.46}{\volt}$, $n = 2$) is $\ln K = 2 \times 96485 \times 0.46/(8.314 \times 298) = 35.8$, dus $K \approx 4\times10^{15}$: de reactie loopt volledig af. Een spanning van enkele tienden volt betekent al een enorme $K$.
+Een spanningsmeting is dus een manier om evenwichtsconstanten te bepalen, ook als ze zo groot of zo klein zijn dat je de concentraties niet meer kan meten. Voor $\ce{Cu + 2 Ag+ -> Cu^{2+} + 2 Ag}$ ($E^\circ = \SI{0.46}{\volt}$, $n = 2$) is
+\[
+\ln K = \frac{2 \times 96485 \times 0.46}{8.314 \times 298} = 35.8,
+\qquad K \approx \num{4e15}.
+\]
+De reactie loopt volledig af: in evenwicht blijft er geen meetbare hoeveelheid zilverionen over. Een spanning van enkele tienden volt betekent al een enorme $K$. Omgekeerd volgt uit vergelijking~\eqref{eq:K-uit-E0} dat een factor tien in $K$ bij $n = 1$ maar \SI{59}{\milli\volt} is.
 
-\subsubsection{Temperatuursafhankelijkheid van de celpotentiaal: $\Delta_rS^\circ$ en $\Delta_rH^\circ$ zonder calorimetrie}
+\subsection{De temperatuur: \texorpdfstring{$\Delta_rS^\circ$}{ΔS°} en \texorpdfstring{$\Delta_rH^\circ$}{ΔH°} uit een spanningsmeting}
 \label{sec:temperatuur-E}
 
-Leid $\Delta_rG^\circ = -nFE^\circ$ af naar $T$ en gebruik $(\partial \Delta_rG^\circ/\partial T)_p = -\Delta_rS^\circ$:
+Hoe verandert de celpotentiaal met de temperatuur? Uit de fundamentele vergelijking $\dd G = V\,\dd p - S\,\dd T$ (hoofdstuk~\ref{ch:spontaniteit}, vergelijking~\eqref{eq:fundG}) volgt voor een reactie $(\partial \Delta_rG^\circ/\partial T)_p = -\Delta_rS^\circ$. Met $\Delta_rG^\circ = -nFE^\circ$:
 \begin{gather}
 \boxed{\;\Delta_rS^\circ = nF\left(\frac{\partial E^\circ}{\partial T}\right)_p\;}
 \label{eq:dSdE}\\
-\Delta_rH^\circ = \Delta_rG^\circ + T\Delta_rS^\circ = -nFE^\circ + nFT\left(\frac{\partial E^\circ}{\partial T}\right)_p
+\Delta_rH^\circ = \Delta_rG^\circ + T\Delta_rS^\circ = -nFE^\circ + nFT\left(\frac{\partial E^\circ}{\partial T}\right)_p.
 \label{eq:dH-uit-E}
 \end{gather}
-Een spanningsmeting bij enkele temperaturen geeft dus $\Delta_rG^\circ$, $\Delta_rS^\circ$ \'en $\Delta_rH^\circ$, zonder calorimeter. Voor de Daniell-cel is $\partial E^\circ/\partial T \approx \SI{-1.1e-4}{\volt\per\kelvin}$, zodat $\Delta_rS^\circ = 2 \times 96485 \times (-1.1\times10^{-4}) \approx \SI{-21}{\joule\per\mole\per\kelvin}$ en $\Delta_rH^\circ = -212.3 + 298 \times (-0.021) \approx \SI{-218.5}{\kilo\joule\per\mole}$, in overeenstemming met de vormingsenthalpie\"en.
+Een spanningsmeting bij enkele temperaturen geeft dus $\Delta_rG^\circ$, $\Delta_rS^\circ$ \'en $\Delta_rH^\circ$, zonder calorimeter, en met de nauwkeurigheid van een voltmeter. Het teken van de helling heeft een fysische betekenis: stijgt de spanning met de temperatuur, dan neemt de entropie toe tijdens de reactie, en neemt de cel bij reversibele werking warmte $T\Delta_rS$ op uit de omgeving. Daalt de spanning, dan geeft de cel ook bij reversibele werking warmte af.
 
-\section{Elektrolyse en de thermodynamische minimumspanning}
+\begin{voorbeeld}{Entropie en enthalpie van de Daniell-reactie}
+De spanning van een Daniell-cel daalt met \SI{0.11}{\milli\volt} per kelvin: $\partial E^\circ/\partial T = \SI{-1.1e-4}{\volt\per\kelvin}$.
 
-Een niet-spontane reactie ($\Delta_r G > 0$) kan je afdwingen met een uitwendige spanning van minstens $\Delta_r G/nF$. In de praktijk is meer nodig, door overspanning aan de elektroden en weerstand in elektrolyt en membraan (\S~\ref{sec:overspanning}).
+\emph{Stap 1: entropie.} $\Delta_rS^\circ = 2 \times 96485 \times (-1.1\times10^{-4}) = \SI{-21}{\joule\per\mole\per\kelvin}$. De entropie daalt licht tijdens de reactie.
 
-\begin{voorbeeld}{Elektrolyse van water}
-Voor $\mathrm{2\,H_2O(l) \rightarrow 2\,H_2(g) + O_2(g)}$ is $\Delta_r G^\circ = \SI{+474.4}{\kilo\joule\per\mole}$ en $n = 4$:
-\[
-E^\circ_{\text{min}} = \frac{474\,400}{4 \times 96485} = \SI{1.23}{\volt}.
-\]
-Industri\"ele elektrolysers werken bij \SIrange{1.7}{2.2}{\volt}, vooral door de overspanning aan de zuurstofelektrode.
+\emph{Stap 2: enthalpie.} $\Delta_rH^\circ = -212.6 + 298 \times (-0.021) = \SI{-218.9}{\kilo\joule\per\mole}$. Uit de vormingsenthalpie\"en (\ce{Zn^{2+}}: \SI{-153.9}{}, \ce{Cu^{2+}}: \SI{+64.8}{\kilo\joule\per\mole}) volgt $\SI{-218.7}{\kilo\joule\per\mole}$: de spanningsmeting en de calorimetrie stemmen overeen.
+
+\emph{Stap 3: warmte bij reversibele werking.} Zelfs als de cel oneindig traag ontlaadt, geeft ze per mol zink $-T\Delta_rS^\circ = \SI{6.3}{\kilo\joule}$ warmte af. Van de \SI{218.9}{\kilo\joule} reactie-enthalpie kan hoogstens \SI{212.6}{\kilo\joule} arbeid worden.
 \end{voorbeeld}
 
-\paragraph{Omkeerbare en thermoneutrale spanning.} De \SI{1.23}{\volt} dekt enkel $\Delta_rG^\circ$. De reactie vraagt in totaal $\Delta_rH^\circ = \SI{571.6}{\kilo\joule}$; het verschil $T\Delta_rS^\circ$ moet als warmte binnenkomen. Levert de stroom ook die warmte, dan is $U_\mathrm{tn} = \Delta_rH^\circ/nF = \SI{1.48}{\volt}$, de \emph{thermoneutrale spanning}. Figuur~\ref{fig:waterstof-spanning} vertaalt elke spanning met Faraday naar elektriciteit per kilogram waterstof.
+%------------------------------------------------------------------------------
+\section{Elektrolyse: waterstof uit water}
+\label{sec:elektrolyse}
+
+\subsection{De omkeerbare spanning}
+
+Water splitsen is het omgekeerde van waterstof verbranden, en verloopt niet vanzelf. Per mol waterstof is
+\[
+\ce{H2O(l) -> H2(g) + 1/2 O2(g)},
+\qquad
+\Delta_rG^\circ = \SI{+237.1}{\kilo\joule\per\mole},
+\quad
+\Delta_rH^\circ = \SI{+285.8}{\kilo\joule\per\mole},
+\quad
+\Delta_rS^\circ = \SI{+163.3}{\joule\per\mole\per\kelvin}.
+\]
+In een elektrolyser zijn de twee halfreacties gescheiden, net als in een batterij. Aan de kathode ontstaat waterstof, aan de anode zuurstof; ertussen zit een membraan dat ionen doorlaat maar de gassen gescheiden houdt. In een PEM-elektrolyser (\emph{proton exchange membrane}) is dat een zuur polymeermembraan waardoor \ce{H+} beweegt:
+\[
+\text{anode: } \ce{H2O -> 1/2 O2 + 2 H+ + 2 e-},
+\qquad
+\text{kathode: } \ce{2 H+ + 2 e- -> H2},
+\]
+met $n = 2$ per mol waterstof. Volgens vergelijking~\eqref{eq:wmax} moet de stroombron minstens $\Delta_rG^\circ$ aan elektrische arbeid leveren, dus een spanning van minstens
+\[
+E_\text{rev} = \frac{\Delta_rG^\circ}{nF} = \frac{237\,100}{2 \times 96485} = \SI{1.23}{\volt}.
+\]
+Dat is de \emph{omkeerbare spanning}. Ze is gelijk aan $E^\circ$ van de zuurstofelektrode in tabel~\ref{tab:reductiepotentialen}, omdat de waterstofelektrode \SI{0}{\volt} is. Ze hangt niet af van de pH: beide elektroden verschuiven met \SI{59}{\milli\volt} per pH-eenheid in dezelfde richting (\S\ref{sec:nernst-pH}). Een alkalische elektrolyser, waarin \ce{OH-} door een loog beweegt, heeft dus dezelfde \SI{1.23}{\volt}.
+
+\subsection{De thermoneutrale spanning}
+
+De omkeerbare spanning dekt enkel $\Delta_rG^\circ$. De reactie vraagt in totaal $\Delta_rH^\circ = \SI{285.8}{\kilo\joule}$ per mol: het verschil, $T\Delta_rS^\circ = \SI{48.7}{\kilo\joule}$, moet als warmte binnenkomen. Een ideale elektrolyser bij \SI{1.23}{\volt} koelt dus af, en moet warmte opnemen uit de omgeving. Dat is geen schending van de eerste hoofdwet: bij een reversibel proces is de opgenomen warmte $T\Delta S$, en de entropie van het systeem stijgt sterk omdat er uit een vloeistof anderhalve mol gas ontstaat.
+
+Werkt de elektrolyser bij een hogere spanning $U$, dan levert de stroom meer energie dan $\Delta_rG$. Per mol waterstof bedraagt de elektrische energie $nFU$, en de energiebalans (eerste hoofdwet bij constante druk) wordt
+\[
+nFU = \Delta_rH^\circ + Q_\text{af},
+\qquad
+Q_\text{af} = nF\left(U - \frac{\Delta_rH^\circ}{nF}\right),
+\]
+met $Q_\text{af}$ de warmte die de cel afgeeft. Bij
+\begin{equation}
+U_\mathrm{tn} = \frac{\Delta_rH^\circ}{nF} = \frac{285\,800}{2 \times 96485} = \SI{1.48}{\volt}
+\label{eq:thermoneutraal}
+\end{equation}
+is $Q_\text{af} = 0$: de stroom levert precies de reactie-enthalpie, en de cel blijft op temperatuur zonder koeling of verwarming. Dat is de \emph{thermoneutrale spanning}. Onder \SI{1.48}{\volt} koelt de cel af, erboven warmt ze op en moet ze gekoeld worden. Figuur~\ref{fig:waterstof-spanning} vertaalt elke spanning met vergelijking~\eqref{eq:energie-per-kg} naar elektriciteit per kilogram waterstof. Bij \SI{1.48}{\volt} is dat \SI{39.4}{\kilo\watt\hour\per\kilogram}, precies de verbrandingswarmte van waterstof (de \emph{bovenste verbrandingswaarde}, HHV, met condensatie van het gevormde water). Het rendement van een elektrolyser drukt men daarom uit als $U_\mathrm{tn}/U$.
 
 \begin{figure}[htb]
     \centering
@@ -168,133 +379,242 @@ Industri\"ele elektrolysers werken bij \SIrange{1.7}{2.2}{\volt}, vooral door de
     \label{fig:waterstof-spanning}
 \end{figure}
 
-\subsection{De galvanische cel en de batterij}
+\subsection{Temperatuur en druk}
+\label{sec:elektrolyse-temperatuur}
 
-In een galvanische cel zijn oxidatie (aan de \emph{anode}) en reductie (aan de \emph{kathode}) ruimtelijk gescheiden, zodat de elektronen door een uitwendige kring moeten. Een \emph{batterij} is zo'n cel, gebouwd om energie op te slaan. Primaire batterijen (alkalisch Zn--\ce{MnO2}) ontlaad je \'e\'en keer; secundaire (lood, lithium-ion) laad je op door elektrolyse in de omgekeerde richting.
-
-\begin{voorbeeld}{Hoeveel energie past er in een kilogram batterij?}
-De loodaccu werkt met $\mathrm{Pb + PbO_2 + 2\,H_2SO_4 \rightleftharpoons 2\,PbSO_4 + 2\,H_2O}$, $E^\circ = \SI{2.04}{\volt}$ (zes cellen geven \SI{12}{\volt}). Het vaste \ce{PbSO4} blijft op de elektroden zitten, daarom is hij herlaadbaar. Met $n = 2$ en \SI{642.6}{\gram} reagentia:
+\paragraph{De temperatuur.} Met vergelijking~\eqref{eq:dSdE} is
 \[
-\frac{2 \times 96485 \times 2.04}{0.6426} = \SI{6.1e5}{\joule\per\kilogram} = \SI{170}{\watt\hour\per\kilogram}.
+\left(\frac{\partial E_\text{rev}}{\partial T}\right)_p = -\frac{\Delta_rS^\circ}{nF} = -\frac{163.3}{2 \times 96485} = \SI{-0.85}{\milli\volt\per\kelvin}.
 \]
-Voor lithium-ion ($\mathrm{LiC_6 + CoO_2 \rightarrow C_6 + LiCoO_2}$, $n = 1$, \SI{3.7}{\volt}, \SI{169.9}{\gram}) is dat \SI{580}{\watt\hour\per\kilogram}. Echte cellen halen een kwart (lood: \SIrange{30}{40}{\watt\hour\per\kilogram}) tot de helft (Li-ion: \SIrange{150}{270}{\watt\hour\per\kilogram}) van de theorie. Hoge spanning en lichte elementen maakten de elektrische auto mogelijk.
-\end{voorbeeld}
+Het minus komt van de richting: bij elektrolyse lezen we $E_\text{rev} = +\Delta_rG/nF$ als de spanning die je moet aanleggen. Omdat de entropie bij het splitsen sterk stijgt, daalt de benodigde spanning met de temperatuur. Een PEM-elektrolyser bij \SI{80}{\celsius} heeft een omkeerbare spanning van \SI{1.18}{\volt}. De thermoneutrale spanning verandert nauwelijks, omdat $\Delta_rH$ weinig van de temperatuur afhangt (hoofdstuk~\ref{ch:energie}, wet van Kirchhoff).
 
-\subsection{Brandstofcellen}
+Boven \SI{100}{\celsius} splitst men waterdamp in plaats van vloeibaar water. Figuur~\ref{fig:e-rev-temperatuur} toont wat er dan gebeurt. De thermoneutrale spanning springt omlaag, van \SI{1.47}{} naar \SI{1.26}{\volt}: de verdampingswarmte (\SI{41}{\kilo\joule\per\mole} bij \SI{100}{\celsius}) hoeft niet meer door de cel geleverd te worden, maar wordt vooraf in een stoomketel toegevoerd. De omkeerbare spanning loopt door zonder sprong, omdat water en stoom bij \SI{100}{\celsius} en \SI{1}{\bar} met elkaar in evenwicht zijn en dus dezelfde Gibbs-energie hebben (hoofdstuk~\ref{ch:niet-reagerend}). Daarna blijft ze dalen. Bij \SI{800}{\celsius}, de werktemperatuur van een \emph{vaste-oxide-elektrolyser} (SOEC, met een keramisch membraan dat \ce{O^{2-}} geleidt), is ze nog \SI{0.98}{\volt}, en de thermoneutrale spanning \SI{1.29}{\volt}.
 
-Een \emph{brandstofcel} zet continu toegevoerde brandstof (meestal \ce{H2}) en zuurstof om in stroom: de omgekeerde waterelektrolyse, met $E^\circ = \SI{1.23}{\volt}$. Een PEM-cel levert in de praktijk \SIrange{0.6}{0.8}{\volt}, door dezelfde kinetische verliezen.
+\begin{figure}[htb]
+    \centering
+    \includegraphics[width=0.72\linewidth]{Figuren/e_rev_temperatuur}
+    \caption{Omkeerbare spanning $\Delta_rG/2F$ (groen) en thermoneutrale spanning $\Delta_rH/2F$ (oker) voor het splitsen van water bij \SI{1}{\bar}, berekend met tabelwaarden bij \SI{298}{\kelvin} en de wet van Kirchhoff. Onder \SI{100}{\celsius} vloeibaar water, erboven waterdamp. Het okergele vlak is de warmte $T\Delta_rS$ die bij reversibele werking van buiten moet komen. De blauwe banden tonen het werkgebied van de belangrijkste soorten elektrolysers.}
+    \label{fig:e-rev-temperatuur}
+\end{figure}
 
-\section{Overspanning: waarom de spanning afwijkt}
+Wat win je daarmee? Bij \SI{800}{\celsius} kan de elektrolyser thermoneutraal werken met \SI{1.29}{\volt}, wat met vergelijking~\eqref{eq:energie-per-kg} \SI{34}{\kilo\watt\hour} elektriciteit per kilogram waterstof is. Een PEM-elektrolyser bij \SI{80}{\celsius} heeft in de praktijk ongeveer \SI{50}{\kilo\watt\hour\per\kilogram} nodig (\S\ref{sec:overspanning}). Het verschil wordt niet gratis: de energie komt nu voor een deel als warmte binnen, onder meer om het water te verdampen. Maar warmte is goedkoper dan elektriciteit, zeker als er restwarmte van een chemische fabriek in de buurt is. Dat is hetzelfde inzicht als in hoofdstuk~\ref{ch:spontaniteit}: niet elke joule is evenveel waard. Bovendien verlopen de elektrodereacties bij hoge temperatuur veel sneller, zodat de verliezen kleiner zijn. Het nadeel is het materiaal: keramiek dat honderden keren opgewarmd en afgekoeld wordt, barst.
+
+\paragraph{De druk.} Waterstof moet voor transport of opslag onder druk. Een elektrolyser kan het gas meteen onder druk maken, door de kathodezijde onder druk te houden. Dat kost spanning, en Nernst zegt hoeveel. Met $p_{\ce{O2}} = \SI{1}{\bar}$ en $Q = p_{\ce{H2}}/p^\circ$ is
+\[
+E_\text{rev}(p_{\ce{H2}}) = E^\circ + \frac{RT}{2F}\ln\frac{p_{\ce{H2}}}{p^\circ}.
+\]
+Bij \SI{30}{\bar} waterstof is dat $\frac{(8.314)(298)}{2 \times 96485}\ln 30 = \SI{0.044}{\volt}$ extra, of $2F \times 0.044 = \SI{8.4}{\kilo\joule\per\mole}$. Dat is precies $RT\ln 30$, de minimale arbeid om een mol ideaal gas isotherm samen te drukken van \SI{1}{} naar \SI{30}{\bar} (hoofdstuk~\ref{ch:niet-reagerend}, vergelijking~\eqref{eq:mu-ideaalgas}). Zo moet het ook: de thermodynamica laat geen goedkopere weg toe. Het voordeel van de elektrochemische compressie is dat ze zonder bewegende delen en bijna reversibel verloopt, terwijl een mechanische compressor het gas opwarmt (hoofdstuk~\ref{ch:energie}, \S\ref{sec:compressor}) en dus meer arbeid vraagt.
+
+\subsection{Overspanning: waarom de spanning afwijkt}
 \label{sec:overspanning}
 
-Thermodynamica geeft de spanning bij stroom nul. Met stroom verliest een galvanische cel spanning en vraagt een elektrolyser er extra. Dat verschil met de evenwichtspotentiaal heet \emph{overspanning} $\eta$, met drie bronnen:
+Tot hier rekenden we met de reversibele limiet: geen stroom, geen verlies. Een elektrolyser moet echter waterstof \emph{maken}, en daarvoor moet er stroom lopen. Hoe meer stroom per vierkante centimeter elektrode, hoe meer waterstof per uur, maar hoe hoger de spanning die nodig is. Het verschil tussen de werkelijke elektrodepotentiaal en de evenwichtspotentiaal heet de \emph{overspanning} $\eta$. Ze heeft drie oorzaken:
 \begin{itemize}
-\item \textbf{activering}: de elektronenoverdracht aan de elektrode verloopt niet oneindig snel. Om ze sneller te laten gaan, is een extra spanning nodig, en die groeit met de stroom;
-\item \textbf{ohmse verliezen}: elektrolyt, membraan en contacten hebben weerstand, verlies $iR$;
-\item \textbf{concentratie}: bij hoge stroom raken de reagentia aan het oppervlak op; diffusie begrenst de stroom.
+\item \textbf{activering}: de elektronenoverdracht aan het elektrodeoppervlak verloopt niet oneindig snel. Om een reactie sneller te laten gaan dan haar terugreactie, moet je de potentiaal wat verder van het evenwicht duwen, en hoe groter de gewenste stroom, hoe verder;
+\item \textbf{ohmse verliezen}: membraan, elektrolyt en contacten hebben elektrische weerstand $R$, die een spanningsval $IR$ veroorzaakt, evenredig met de stroom;
+\item \textbf{concentratie}: bij zeer hoge stroom worden de reagentia aan het oppervlak sneller verbruikt dan ze worden aangevoerd, of kunnen gasbellen niet snel genoeg weg.
 \end{itemize}
-Hoe groot de activeringsoverspanning is, hangt sterk af van het elektrodemateriaal. Waterstof ontstaat op platina bij een kleine overspanning, op kwik pas bij meer dan een volt extra. Een \emph{elektrokatalysator} verkleint de overspanning zonder de evenwichtspotentiaal te veranderen, zoals elke katalysator. Hoe de overspanning precies van de stroom afhangt (de vergelijking van Tafel), volgt uit de reactiekinetiek: dat werken we uit in hoofdstuk~\ref{ch:kinetiek} (\S~\ref{sec:elektrodekinetiek}). Hier volstaat het beeld van figuur~\ref{fig:elektrolyser-polarisatie}.
+Figuur~\ref{fig:elektrolyser-polarisatie} toont hoe die bijdragen samen de \emph{polarisatiecurve} van een PEM-elektrolyser vormen: de celspanning in functie van de stroomdichtheid. De zuurstofelektrode is de grootste kinetische rem. Zuurstof vormen vraagt vier elektronen en het breken van vier O--H-bindingen per molecule, en dat verloopt in verschillende stappen, elk met een eigen drempel.
 
 \begin{figure}[htb]
     \centering
     \includegraphics[width=0.75\linewidth]{Figuren/elektrolyser_polarisatie}
-    \caption{Celspanning van een PEM-elektrolyser als functie van de stroomdichtheid, opgesplitst in de omkeerbare spanning en de drie verliezen (illustratieve parameters). De zuurstofelektrode is de grootste kinetische rem; bij hoge stroom wegen de ohmse verliezen door.}
+    \caption{Celspanning van een PEM-elektrolyser als functie van de stroomdichtheid, opgesplitst in de omkeerbare spanning en de verliezen (illustratieve parameters). De zuurstofelektrode is de grootste kinetische rem; bij hoge stroom wegen de ohmse verliezen door.}
     \label{fig:elektrolyser-polarisatie}
 \end{figure}
 
-\begin{toepassing}{Rendement van elektrolysers en brandstofcellen}
-Een PEM-elektrolyser bij \SI{2}{\ampere\per\centi\metre\squared} werkt rond \SI{1.9}{\volt} (figuur~\ref{fig:elektrolyser-polarisatie}): een rendement van $1.48/1.9 = \SI{78}{\percent}$ (HHV). Een brandstofcel bij \SI{0.7}{\volt} haalt $0.7/1.48 = \SI{47}{\percent}$. De keten stroom $\rightarrow$ waterstof $\rightarrow$ stroom verliest dus meer dan de helft. De ontwerper kiest telkens tussen een grote stroomdichtheid (kleine, goedkope stack) en een lage spanning (hoog rendement).
-\end{toepassing}
+Hoe groot de activeringsoverspanning is, hangt sterk af van het elektrodemateriaal. Waterstof ontstaat op platina bij een kleine overspanning, op kwik pas bij meer dan een volt extra. Een \emph{elektrokatalysator} verkleint de overspanning zonder de evenwichtspotentiaal te veranderen, zoals elke katalysator de snelheid verandert maar niet het evenwicht (hoofdstuk~\ref{ch:reagerend}). In PEM-elektrolysers is dat platina aan de waterstofkant en iridiumoxide aan de zuurstofkant, twee van de zeldzaamste metalen op aarde. Hoe de overspanning precies van de stroom afhangt, is een kwestie van reactiesnelheid; dat werken we uit in hoofdstuk~\ref{ch:kinetiek} (\S\ref{sec:elektrodekinetiek}).
 
-Corrosie is ook een elektrodeproces, met dezelfde soorten verliezen (\S~\ref{sec:corrosiesnelheid}).
+Voor de ontwerper is de polarisatiecurve een economische afweging. Bij een lage stroomdichtheid is de spanning laag en het rendement hoog, maar heb je veel membraanoppervlak nodig, met veel dure katalysator. Bij een hoge stroomdichtheid is de installatie klein en goedkoop, maar het elektriciteitsverbruik hoog. Commerci\"ele PEM-elektrolysers werken rond \SI{2}{\ampere\per\centi\metre\squared} en \SI{1.9}{\volt}.
 
-\section{Corrosie en het Pourbaix-diagram}
+\begin{voorbeeld}{Hoeveel waterstof maakt een windpark van 100 MW?}
+Een windpark levert \SI{100}{\mega\watt} aan een PEM-elektrolyser die werkt bij \SI{1.9}{\volt} per cel en \SI{2}{\ampere\per\centi\metre\squared}, met een stroomrendement van praktisch \SI{100}{\percent}.
 
-\subsection{Corrosie als spontane galvanische cel}
-\label{sec:corrosie-galvanisch}
+\emph{Stap 1: de stroom.} De cellen staan elektrisch in serie in stapels, maar voor de stoffenbalans telt enkel de totale lading die door alle cellen samen loopt. Bij \SI{1.9}{\volt} per cel is dat
+\[
+I = \frac{P}{U} = \frac{\SI{100e6}{\watt}}{\SI{1.9}{\volt}} = \SI{5.3e7}{\ampere}.
+\]
+\emph{Stap 2: waterstof met Faraday.} Per mol waterstof zijn twee mol elektronen nodig:
+\[
+\dot n_{\ce{H2}} = \frac{I}{2F} = \frac{\SI{5.3e7}{}}{2 \times 96485} = \SI{273}{\mole\per\second},
+\qquad
+\dot m_{\ce{H2}} = 273 \times \SI{2.016}{\gram\per\mole} = \SI{0.55}{\kilo\gram\per\second} \approx \SI{2.0}{\tonne\per\hour}.
+\]
+Dat komt overeen met \SI{50.5}{\kilo\watt\hour} per kilogram (figuur~\ref{fig:waterstof-spanning}). In de praktijk komen er nog pompen, gelijkrichters en de droging van het gas bij, samen ongeveer \SI{10}{\percent}.
+
+\emph{Stap 3: membraanoppervlak.} Bij \SI{2}{\ampere\per\centi\metre\squared} is $\SI{5.3e7}{}/2 = \SI{2.6e7}{\centi\metre\squared}$ of ongeveer \SI{2600}{\metre\squared} membraan nodig, verdeeld over duizenden cellen.
+
+\emph{Stap 4: water en warmte.} Per kilogram waterstof wordt $18.02/2.016 = \SI{8.9}{\kilo\gram}$ water gesplitst, dus \SI{18}{\tonne} zuiver water per uur. Aan zee wordt dat ontzout zeewater: het zout zou aan de anode chloor vormen. Volgens tabel~\ref{tab:reductiepotentialen} zou zuurstof eerst moeten ontstaan (\SI{1.23}{\volt} tegenover \SI{1.36}{\volt}), maar chloor vormen vraagt veel minder overspanning, zodat het in de praktijk toch gebeurt. De warmte die de cel afgeeft, is
+\[
+\dot Q_\text{af} = I\,(U - U_\mathrm{tn}) = \SI{5.3e7}{\ampere} \times (1.9 - 1.48)\ \si{\volt} = \SI{22}{\mega\watt}.
+\]
+Meer dan een vijfde van de windstroom wordt dus warmte van ongeveer \SI{80}{\celsius}, goed voor een warmtenet. Het rendement van de elektrolyser zelf is $1.48/1.9 = \SI{78}{\percent}$.
+
+\emph{Stap 5: per jaar.} Een windpark op zee draait gemiddeld op ongeveer \SI{45}{\percent} van zijn vermogen. Per jaar levert het park dan $1.98 \times 8760 \times 0.45 \approx \SI{7800}{\tonne}$ waterstof. Een ammoniakfabriek van \SI{1000}{\tonne} per dag (hoofdstuk~\ref{ch:energie}) heeft per jaar ongeveer \SI{65000}{\tonne} waterstof nodig: acht zulke windparken, en een buffer voor windstille dagen.
+\end{voorbeeld}
+
+%------------------------------------------------------------------------------
+\section{Batterijen en brandstofcellen}
+\label{sec:batterijen}
+
+Een batterij is een galvanische cel die gebouwd is om energie op te slaan. Primaire batterijen, zoals de alkalische zink-mangaandioxidecel van een afstandsbediening, ontlaad je \'e\'en keer. Secundaire batterijen, zoals de loodaccu van een auto of de lithium-ionbatterij van een smartphone, laad je opnieuw op door er stroom in de omgekeerde richting door te sturen: elektrolyse, die de ontlaadreactie ongedaan maakt. Dat lukt enkel als de producten van het ontladen op de elektroden blijven zitten, als vaste stof of opgeslagen in het elektrodemateriaal.
+
+Hoeveel energie past er theoretisch in een kilogram batterij? Per mol reactie levert de cel $nFE$ arbeid, en de reagentia wegen samen $\sum M$ (in kilogram per mol reactie). De \emph{theoretische specifieke energie} is dus
+\[
+\frac{W}{m} = \frac{nFE}{\sum M}.
+\]
+Een goede batterij combineert een hoge spanning, dus een sterke oxidator en een sterke reductor ver uit elkaar in tabel~\ref{tab:reductiepotentialen}, met lichte reagentia.
+
+\begin{voorbeeld}{Loodaccu tegenover lithium-ion}
+\emph{Loodaccu.} De celreactie is $\ce{Pb + PbO2 + 2 H2SO4 <=> 2 PbSO4 + 2 H2O}$, met $E^\circ = \SI{2.04}{\volt}$ en $n = 2$; zes cellen in serie geven \SI{12}{\volt}. Het vaste \ce{PbSO4} blijft op beide elektroden zitten, daarom is de accu herlaadbaar. De reagentia wegen $207.2 + 239.2 + 2 \times 98.1 = \SI{642.6}{\gram}$ per mol reactie:
+\[
+\frac{W}{m} = \frac{2 \times 96485 \times 2.04}{0.6426} = \SI{6.1e5}{\joule\per\kilogram} = \SI{170}{\watt\hour\per\kilogram}.
+\]
+\emph{Lithium-ion.} Bij het ontladen verhuist lithium van grafiet naar kobaltoxide: $\ce{LiC6 + CoO2 -> C6 + LiCoO2}$, met $n = 1$ en ongeveer \SI{3.7}{\volt}. De reagentia wegen $79.0 + 90.9 = \SI{169.9}{\gram}$:
+\[
+\frac{W}{m} = \frac{1 \times 96485 \times 3.7}{0.1699} = \SI{2.1e6}{\joule\per\kilogram} = \SI{580}{\watt\hour\per\kilogram}.
+\]
+\emph{Vergelijking.} Lithium-ion wint door een bijna dubbele spanning en veel lichtere reagentia. Echte cellen halen een kwart (lood: \SIrange{30}{40}{\watt\hour\per\kilogram}) tot de helft (lithium-ion: \SIrange{150}{270}{\watt\hour\per\kilogram}) van de theoretische waarde, door de behuizing, de stroomcollectoren, het elektrolyt en de overmaat materiaal die nodig is voor een lange levensduur. Een liter benzine bevat \SI{12000}{\watt\hour\per\kilogram} chemische energie. Dat lijkt veel meer, maar een verbrandingsmotor zet er maar een kwart tot een derde van om in arbeid, en de zuurstof komt gratis uit de lucht.
+\end{voorbeeld}
+
+Een \emph{brandstofcel} is een batterij waarvan de reagentia continu worden aangevoerd: meestal waterstof aan de anode en zuurstof uit de lucht aan de kathode. Ze werkt als een elektrolyser in omgekeerde richting, met dezelfde omkeerbare spanning van \SI{1.23}{\volt} en dezelfde soorten verliezen. Bij stroom zakt de spanning daardoor onder \SI{1.23}{\volt}, terwijl ze bij de elektrolyser erboven stijgt. Een PEM-brandstofcel in een waterstofbus levert ongeveer \SI{0.7}{\volt} per cel.
+
+\begin{voorbeeld}{Van stroom naar waterstof en terug}
+Hoeveel van de windstroom krijg je terug als je de waterstof later in een brandstofcel omzet?
+
+\emph{Stap 1: elektrolyse.} Bij \SI{1.9}{\volt} kost een mol waterstof $2F \times 1.9 = \SI{367}{\kilo\joule}$ elektriciteit.
+
+\emph{Stap 2: brandstofcel.} Bij \SI{0.7}{\volt} levert dezelfde mol $2F \times 0.7 = \SI{135}{\kilo\joule}$ terug. Het rendement van de keten is $0.7/1.9 = \SI{37}{\percent}$, en met compressie en opslag nog minder. Het verlies van \SI{232}{\kilo\joule} per mol bestaat volledig uit overspanningen en ohmse verliezen in beide toestellen, en verschijnt als warmte.
+
+\emph{Stap 3: de les.} De omkeerbare spanning is aan beide kanten dezelfde \SI{1.23}{\volt}: een ideale keten zou alles terug geven. Elke elektrochemische omzetting die snel moet gaan, verliest spanning. Waar een batterij volstaat, is ze daarom de betere keuze (rendement heen en terug ongeveer \SI{90}{\percent}). Waterstof is zinvol voor opslag over weken of seizoenen, en als grondstof voor de chemie, waar de omzetting naar stroom niet nodig is.
+\end{voorbeeld}
+
+%------------------------------------------------------------------------------
+\section{Corrosie}
 \label{sec:corrosie}
 
-Corrosie is een galvanische cel die niemand wil: het metaal is de anode en wordt geoxideerd, terwijl zuurstof of H$^+$ wordt gereduceerd. Voor ijzer in belucht water:
-\begin{align}
-\mathrm{Fe} &\rightarrow \mathrm{Fe^{2+}} + 2\,e^-, & E^\circ&=\SI{-0.44}{\volt}\ \text{(reductiepotentiaal, tabel~\ref{tab:reductiepotentialen})},\\
-\mathrm{O_2 + 4\,H^+ + 4\,e^-} &\rightarrow \mathrm{2\,H_2O}, & E^\circ&=\SI{1.23}{\volt}.
-\end{align}
+\subsection{Corrosie als galvanische cel}
+\label{sec:corrosie-galvanisch}
 
-\begin{voorbeeld}{De drijvende kracht achter roestvorming}
-De volledige corrosiereactie is $\mathrm{2\,Fe + O_2 + 4\,H^+ \rightarrow 2\,Fe^{2+} + 2\,H_2O}$, met $n=4$. De standaardcelpotentiaal bedraagt
+Corrosie is een galvanische cel die niemand wil. Het metaal is de anode en wordt geoxideerd; een oxidator uit de omgeving wordt gereduceerd aan de kathode. Anode en kathode zitten op hetzelfde stuk metaal, vaak maar millimeters van elkaar. Het metaal zelf is de draad, en het water op het oppervlak is het elektrolyt. Er loopt dus een stroom, maar die verdwijnt in kortsluiting binnen het metaal, en de vrijgekomen Gibbs-energie wordt warmte.
+
+Voor ijzer in neutraal of licht basisch water met opgeloste zuurstof zijn de halfreacties:
+\begin{align*}
+\text{anode:}\qquad & \ce{Fe -> Fe^{2+} + 2 e-},\\
+\text{kathode:}\qquad & \ce{O2 + 2 H2O + 4 e- -> 4 OH-}.
+\end{align*}
+De ijzerionen en de hydroxide-ionen ontmoeten elkaar in het water en vormen \ce{Fe(OH)2}, dat met meer zuurstof verder oxideert tot het oranjebruine \ce{FeOOH}: roest. Roest is dus niet het product van de elektrodereactie, maar van een neerslagreactie daarna, vaak op enige afstand van de plaats waar het metaal verdwijnt. In zuur water zonder zuurstof kan ook \ce{H+} de oxidator zijn, met waterstofgas als product (\S\ref{sec:standaardreductiepotentiaal}).
+
+Figuur~\ref{fig:corrosie-druppel} toont wat er gebeurt onder een druppel zout water op staal. Aan de rand is de weg voor zuurstof uit de lucht kort: daar ligt de kathode. In het midden raakt de zuurstof sneller op dan ze wordt aangevoerd, en daar lost het ijzer op. De roest vormt een ring tussen beide. Het staal verdwijnt dus net op de plaats waar de minste zuurstof is. Dat lijkt tegenintu\"itief, maar het volgt uit de cel: zuurstof is de oxidator aan de kathode, niet aan de anode.
+
+\begin{figure}[htb]
+    \centering
+    \includegraphics[width=0.8\linewidth]{Figuren/corrosie_druppel}
+    \caption{Corrosie onder een druppel zout water op staal (doorsnede). Zuurstof uit de lucht bereikt vooral de rand van de druppel: daar ligt de kathode. In het midden lost het ijzer op. Elektronen lopen door het staal van anode naar kathode; \ce{Fe^{2+}} en \ce{OH-} ontmoeten elkaar in de druppel en vormen een roestring.}
+    \label{fig:corrosie-druppel}
+\end{figure}
+
+\begin{voorbeeld}{De drijvende kracht voor roest in zeewater}
+Hoe groot is de drijvende kracht voor het roesten van de monopaal? Zeewater heeft een pH van ongeveer 8, bevat zuurstof uit de lucht ($p_{\ce{O2}} \approx \SI{0.21}{\bar}$), en er is nog nauwelijks ijzer opgelost; neem $a_{\ce{Fe^{2+}}} = 10^{-6}$. We berekenen de potentiaal van elke elektrode apart met Nernst, en trekken ze van elkaar af.
+
+\emph{Stap 1: de zuurstofelektrode.} We schrijven ze in de zure vorm uit de tabel, $\ce{O2 + 4 H+ + 4 e- -> 2 H2O}$, met $E^\circ = \SI{1.23}{\volt}$ en $n = 4$. De basische vorm met \ce{OH-} geeft hetzelfde resultaat, omdat \ce{H+} en \ce{OH-} via het waterevenwicht aan elkaar vastliggen. Met $Q = 1/(p_{\ce{O2}}\,a_{\ce{H+}}^4)$ is
 \[
-E^\circ_{\text{cel}} = E^\circ_{\text{kathode}} - E^\circ_{\text{anode}} = \SI{1.23}{\volt} - (\SI{-0.44}{\volt}) = \SI{1.67}{\volt}.
+E_\text{kathode} = 1.23 - \frac{0.0592}{4}\log_{10}\frac{1}{0.21 \times (10^{-8})^4}
+= 1.23 - \frac{0.0592}{4}(32 + 0.68) = 1.23 - 0.48 = \SI{0.75}{\volt}.
 \]
-We passen de Nernstvergelijking~\eqref{eq:nernst} toe op typische omstandigheden: neutraal water (pH~7, dus $a_{\mathrm{H^+}}=10^{-7}$), lucht ($p_{\mathrm{O_2}}\approx\SI{0.21}{\bar}$) en een spoor opgelost $\mathrm{Fe^{2+}}$ ($a_{\mathrm{Fe^{2+}}}\approx10^{-6}$):
+\emph{Stap 2: de ijzerelektrode.} Voor $\ce{Fe^{2+} + 2 e- -> Fe}$ is $Q = 1/a_{\ce{Fe^{2+}}}$:
 \[
-Q = \frac{a_{\mathrm{Fe^{2+}}}^2}{p_{\mathrm{O_2}}\cdot a_{\mathrm{H^+}}^4} = \frac{(10^{-6})^2}{(0.21)(10^{-7})^4} \approx 4.8\times10^{16}.
+E_\text{anode} = -0.44 + \frac{0.0592}{2}\log_{10}(10^{-6}) = -0.44 - 0.18 = \SI{-0.62}{\volt}.
 \]
+\emph{Stap 3: de cel.} $E = 0.75 - (-0.62) = \SI{1.37}{\volt}$, en voor de reactie $\ce{2 Fe + O2 + 4 H+ -> 2 Fe^{2+} + 2 H2O}$ met $n = 4$:
 \[
-E = E^\circ_{\text{cel}} - \frac{RT}{nF}\ln Q = \SI{1.67}{\volt} - \frac{(\SI{8.314}{})( \SI{298}{})}{(4)(\SI{96485}{})}\ln(4.8\times10^{16}) \approx \SI{1.42}{\volt}.
+\Delta_rG = -4 \times 96485 \times 1.37 = \SI{-529}{\kilo\joule\per\mole}.
 \]
-Ook onder realistische omstandigheden blijft $E$ sterk positief ($\Delta_rG \approx \SI{-549}{\kilo\joule\per\mole}$). De thermodynamica biedt geen enkele rem: bescherming (verf, coatings, legeren, kathodische bescherming, \S~\ref{sec:sturen-stabiliteit}) is onmisbaar.
+\emph{Stap 4: besluit.} Zelfs in licht basisch water, met weinig zuurstof en zonder zuur, is de drijvende kracht enorm. Opgelost ijzer dat zich ophoopt, verandert er weinig aan: een factor tien meer \ce{Fe^{2+}} kost maar \SI{30}{\milli\volt}. De thermodynamica biedt geen enkele rem. Of en hoe snel de paal roest, hangt af van wat de reactie afremt: de aanvoer van zuurstof, een beschermende laag, of een opgelegde potentiaal (\S\ref{sec:sturen-stabiliteit}).
 \end{voorbeeld}
+
+\subsection{Beluchtingscellen en galvanische koppels}
+\label{sec:beluchting}
+
+De druppel van figuur~\ref{fig:corrosie-druppel} is een voorbeeld van een \emph{beluchtingscel}: een concentratiecel (\S\ref{sec:nernst-elektrochemie}) waarin de zuurstofconcentratie verschilt van plaats tot plaats. Waar meer zuurstof is, ligt de potentiaal van de zuurstofelektrode hoger, en daar ligt de kathode. Hetzelfde gebeurt in spleten onder bouten en pakkingen, onder vuil of aangroei, en vlak onder de waterlijn van een paal of een schip: overal waar het metaal deels van zuurstof is afgeschermd, corrodeert het afgeschermde deel. Daarom ontwerpt men constructies zonder spleten en waar water niet kan blijven staan.
+
+Een tweede soort cel ontstaat als twee verschillende metalen elektrisch contact maken in een elektrolyt: een \emph{galvanisch koppel}. Het metaal met de laagste potentiaal wordt anode en corrodeert sneller dan alleen; het andere wordt kathode en is beschermd. Een stalen bout in een koperen plaat in zeewater corrodeert dus snel. Voor de rangorde gebruikt men in de praktijk niet de standaardpotentialen van tabel~\ref{tab:reductiepotentialen}, maar een \emph{galvanische reeks}: de gemeten potentialen van legeringen in zeewater, met hun oxidelaag en al. Daarin staan magnesium, zink en aluminiumlegeringen onderaan, dan staal en gietijzer, en hoger koper, brons en passief roestvast staal. Hoe sterk een koppel corrodeert, hangt ook af van de verhouding van de oppervlakken, en dat is een kwestie van snelheid (hoofdstuk~\ref{ch:kinetiek}, \S\ref{sec:evans}). Een galvanisch koppel kan ook nuttig zijn: een metaal dat lager staat dan staal, beschermt het staal door zelf op te lossen. Dat is het principe van de blokken op de monopaal (\S\ref{sec:sturen-stabiliteit}).
 
 \subsection{Hoe snel corrodeert een metaal?}
 \label{sec:corrosiesnelheid}
 
-De thermodynamica zegt \emph{of} een metaal corrodeert; de ingenieur wil weten \emph{hoeveel millimeter per jaar}. Omdat corrosie een elektrochemische reactie is, volgt de snelheid rechtstreeks uit de \emph{corrosiestroomdichtheid} $i_\mathrm{corr}$ en de wet van Faraday (vergelijking~\eqref{eq:faraday}). Delen door de dichtheid $\rho$ geeft de dikte die per tijdseenheid verdwijnt:
+De thermodynamica zegt \emph{of} een metaal corrodeert. De ingenieur wil weten \emph{hoeveel millimeter per jaar}, want daarop baseert hij de wanddikte. Omdat corrosie een elektrochemische reactie is, volgt de snelheid uit de stroom. De anodische stroom per vierkante meter metaal heet de \emph{corrosiestroomdichtheid} $i_\mathrm{corr}$. We vertalen ze in drie stappen naar een dikte.
+\begin{enumerate}
+\item \emph{Faraday:} per seconde en per oppervlakte-eenheid lost $i_\mathrm{corr}/(nF)$ mol metaal op, of een massa $i_\mathrm{corr}M/(nF)$.
+\item \emph{Volume:} gedeeld door de dichtheid $\rho$ is dat een volume per oppervlakte en per seconde, dus een dikte per seconde.
+\item \emph{Resultaat:}
+\end{enumerate}
 \begin{equation}
 \boxed{\;v_\mathrm{corr} = \frac{i_\mathrm{corr}\,M}{nF\rho}\;}
 \label{eq:corrosiesnelheid}
 \end{equation}
 
-\begin{voorbeeld}{Van microampère naar millimeter per jaar}
-Voor staal ($M = \SI{55.85}{\gram\per\mole}$, $n=2$, $\rho = \SI{7.87}{\gram\per\centi\metre\cubed}$) en $i_\mathrm{corr} = \SI{1}{\micro\ampere\per\centi\metre\squared}$:
+\begin{voorbeeld}{Hoeveel staal verliest de monopaal?}
+Voor staal is $M = \SI{55.85}{\gram\per\mole}$, $n = 2$ en $\rho = \SI{7.87}{\gram\per\centi\metre\cubed}$.
+
+\emph{Stap 1: een vuistregel.} Voor $i_\mathrm{corr} = \SI{1}{\micro\ampere\per\centi\metre\squared}$ is
 \[
-v_\mathrm{corr} = \frac{(\SI{e-6}{\ampere\per\centi\metre\squared})(\SI{55.85}{\gram\per\mole})}{(2)(\SI{96485}{\coulomb\per\mole})(\SI{7.87}{\gram\per\centi\metre\cubed})} = \SI{3.7e-11}{\centi\metre\per\second} = \SI{0.012}{\milli\metre}/jaar.
+v_\mathrm{corr} = \frac{(\SI{1e-6}{\ampere\per\centi\metre\squared})(\SI{55.85}{\gram\per\mole})}{(2)(\SI{96485}{\coulomb\per\mole})(\SI{7.87}{\gram\per\centi\metre\cubed})} = \SI{3.7e-11}{\centi\metre\per\second}.
 \]
-Een handige vuistregel: \SI{1}{\micro\ampere\per\centi\metre\squared} komt voor staal overeen met ongeveer \SI{12}{\micro\metre} per jaar. Onbeschermd staal in zeewater corrodeert met \SIrange{0.1}{0.2}{\milli\metre}/jaar, dus \SIrange{10}{20}{\micro\ampere\per\centi\metre\squared}. Daarom voorziet de ontwerper van een drukvat of leiding een \emph{corrosietoeslag}: typisch \SI{3}{\milli\metre} extra wanddikte voor twintig jaar dienst.
+Een jaar telt \SI{3.16e7}{\second}, dus dat is \SI{1.2e-3}{\centi\metre} of \SI{12}{\micro\metre} per jaar. Onthoud: \SI{1}{\micro\ampere\per\centi\metre\squared} komt voor staal overeen met ongeveer \SI{12}{\micro\metre} per jaar.
+
+\emph{Stap 2: de paal in zee.} Onbeschermd staal dat ondergedompeld is in de Noordzee, verliest ongeveer \SI{0.1}{\milli\metre} per jaar. Dat komt overeen met $100/12 \approx \SI{8}{\micro\ampere\per\centi\metre\squared}$, of \SI{0.08}{\ampere\per\metre\squared}. In de spatzone, waar golven het staal afwisselend nat maken en laten drogen, is er veel meer zuurstof en geen rust: daar is de snelheid drie tot vier keer groter.
+
+\emph{Stap 3: 25 jaar.} Zonder bescherming verliest de paal onder water \SI{2.5}{\milli\metre} en in de spatzone ongeveer \SI{9}{\milli\metre}. Een monopaal heeft een wand van 60 tot \SI{100}{\milli\metre}, maar die is berekend op de vermoeiing door golven en wind, en elke millimeter minder vermindert de levensduur. Daarom krijgt de spatzone een dikke coating plus een \emph{corrosietoeslag}: extra wanddikte die mag wegroesten. Onder water, waar coating moeilijk te herstellen is, kiest men voor kathodische bescherming.
+
+\emph{Stap 4: hoeveel ijzer.} Een paal van \SI{7}{\metre} diameter in \SI{30}{\metre} water heeft een ondergedompeld buitenoppervlak van $\pi \times 7 \times 30 = \SI{660}{\metre\squared}$. Bij \SI{0.1}{\milli\metre} per jaar verdwijnt daarvan $660 \times \SI{1e-4}{\metre} \times \SI{7870}{\kilo\gram\per\metre\cubed} = \SI{520}{\kilo\gram}$ staal per jaar.
 \end{voorbeeld}
 
-De corrosiestroom zelf meet men met elektrochemische technieken, of men voorspelt ze met elektrodekinetiek (hoofdstuk~\ref{ch:kinetiek}, \S~\ref{sec:evans}). Kwalitatief kan je ze al begrijpen. Op een corroderend metaal lopen twee reacties tegelijk: de oxidatie van het metaal en de reductie van zuurstof of H$^+$, en beide moeten even snel gaan, want er loopt geen netto stroom naar buiten. De traagste van de twee bepaalt dus het tempo. In neutraal water is dat meestal de aanvoer van opgeloste zuurstof: daarom is het ontgassen van ketelvoedingswater (hoofdstuk~\ref{ch:niet-reagerend}) een corrosiebeschermingsmaatregel.
+Waar komt die corrosiestroom vandaan? Op een corroderend metaal lopen twee reacties tegelijk, de oxidatie van het metaal en de reductie van zuurstof, en beide moeten even snel gaan, want er loopt geen netto stroom naar buiten. De traagste van de twee bepaalt dus het tempo. In neutraal water en zeewater is dat meestal de aanvoer van opgeloste zuurstof naar het oppervlak: zeewater bevat maar ongeveer \SI{8}{\milli\gram} zuurstof per liter. Daarom corrodeert staal sneller in stromend dan in stilstaand water, sneller in de spatzone dan diep onder water, en is het ontgassen van ketelvoedingswater (hoofdstuk~\ref{ch:niet-reagerend}) een corrosiebeschermingsmaatregel. Hoe je de corrosiestroom kwantitatief voorspelt uit de snelheid van beide elektrodereacties, zien we in hoofdstuk~\ref{ch:kinetiek} (\S\ref{sec:evans}).
 
-\subsection{Het Pourbaix-diagram}
+%------------------------------------------------------------------------------
+\section{Het Pourbaix-diagram}
 \label{sec:pourbaix}
 
-Het \emph{Pourbaix-diagram} is het fasediagram van de elektrochemie. Waar een gewoon fasediagram (\S~\ref{sec:fasediagram}) de stabiele fase toont in functie van $T$ en $p$, toont een Pourbaix-diagram de stabiele vorm van een element in functie van de potentiaal $E$ (de oxiderende kracht van de omgeving) en de pH (want veel reacties verbruiken H$^+$ of OH$^-$). Het verdeelt het vlak in drie soorten gebieden:
+Onder welke omstandigheden is een metaal bestand tegen water? Het \emph{Pourbaix-diagram}, genoemd naar de Belgische elektrochemicus Marcel Pourbaix, beantwoordt die vraag in \'e\'en figuur. Het is het fasediagram van de elektrochemie. Een gewoon fasediagram (hoofdstuk~\ref{ch:niet-reagerend}, \S\ref{sec:fasediagram}) toont welke fase het stabielst is in functie van temperatuur en druk. Een Pourbaix-diagram toont welke vorm van een element het stabielst is in functie van twee andere variabelen:
 \begin{itemize}
-\item \textbf{immuniteit}: het metaal zelf is stabiel;
-\item \textbf{corrosie}: opgeloste ionen zijn stabieler, het metaal lost op;
-\item \textbf{passiviteit}: een vast oxide of hydroxide is stabiel en kan het metaal afschermen.
+\item de \emph{potentiaal} $E$ (verticaal): hoe oxiderend de omgeving is. Lucht en chloor duwen de potentiaal omhoog, een opofferingsanode of een uitwendige stroombron duwt ze omlaag;
+\item de \emph{pH} (horizontaal): veel reacties verbruiken of maken \ce{H+} of \ce{OH-}, zoals de vorming van een oxide uit een ion.
 \end{itemize}
-Op elke grenslijn hebben de twee soorten dezelfde Gibbs-energie. Reacties met enkel elektronen geven horizontale lijnen, reacties met enkel H$^+$ verticale, en reacties met beide schuine lijnen, waarvan Nernst de helling geeft.
+Het verdeelt het vlak in drie soorten gebieden:
+\begin{itemize}
+\item \textbf{immuniteit}: het metaal zelf is de stabielste vorm. Het kan niet corroderen;
+\item \textbf{corrosie}: een opgelost ion is stabieler. Het metaal lost op;
+\item \textbf{passiviteit}: een vast oxide of hydroxide is stabieler. Het metaal reageert wel, maar het product blijft als een laag op het oppervlak zitten en kan het metaal afschermen.
+\end{itemize}
+Op elke grenslijn hebben twee vormen dezelfde Gibbs-energie, zoals op een lijn in een fasediagram. Die lijnen volgen volledig uit tabelwaarden van $\Delta_fG^\circ$ en de vergelijking van Nernst.
 
-\subsubsection{Het stabiliteitsgebied van water: afleiding van de grenslijnen}
+\subsection{Het stabiliteitsgebied van water}
 \label{sec:pourbaix-waterlijnen}
 
-Vrijwel alle Pourbaix-diagrammen bevatten twee schuine lijnen die het stabiliteitsgebied van water begrenzen. Buiten deze grenzen is vloeibaar water thermodynamisch niet stabiel. We leiden beide lijnen expliciet af met de vergelijking van Nernst (vergelijking~\eqref{eq:nernst}).
+Vrijwel elk Pourbaix-diagram bevat twee schuine stippellijnen: de grenzen van het gebied waarin water zelf stabiel is. Buiten die grenzen wordt water geoxideerd tot zuurstof of gereduceerd tot waterstof. We leiden ze af met Nernst, zoals de waterstofelektrode in \S\ref{sec:nernst-pH}.
 
-\textbf{Bovengrens: oxidatie van water tot zuurstof.} Bij hoge potentiaal wordt water geoxideerd:
+\paragraph{Bovengrens: oxidatie van water tot zuurstof.} Bij hoge potentiaal is de evenwichtsreactie
 \[
-\mathrm{2\,H_2O \rightleftharpoons O_2 + 4\,H^+ + 4\,e^-}, \qquad E^\circ=\SI{1.23}{\volt}\ (n=4).
+\ce{O2 + 4 H+ + 4 e- <=> 2 H2O}, \qquad E^\circ = \SI{1.23}{\volt},\ n = 4.
 \]
-Met $a_{\mathrm{H_2O}}\approx1$ en, als referentie, $p_{\mathrm{O_2}}=\SI{1}{\bar}$, is het reactiequoti\"ent voor de \emph{reductie}-vorm $Q=1/a_{\mathrm{H^+}}^4$. De Nernstvergelijking geeft:
+Met $a_{\ce{H2O}} = 1$ en als referentie $p_{\ce{O2}} = \SI{1}{\bar}$ is $Q = 1/a_{\ce{H+}}^4$, en
 \[
-E = E^\circ - \frac{RT}{4F}\ln\frac{1}{a_{\mathrm{H^+}}^4} = E^\circ + \frac{RT}{F}\ln a_{\mathrm{H^+}}.
+E = 1.23 - \frac{0.0592}{4}\log_{10}\frac{1}{a_{\ce{H+}}^4} = 1.23 + 0.0592\log_{10} a_{\ce{H+}},
 \]
-Met $\ln a_{\mathrm{H^+}} = -\ln(10)\cdot\mathrm{pH}$ en $RT\ln(10)/F=\SI{0.0592}{\volt}$ bij \SI{298}{\kelvin} (\S~\ref{sec:nernst-elektrochemie}):
+of met $\log_{10} a_{\ce{H+}} = -\mathrm{pH}$:
 \begin{equation}
-\boxed{\;E_{\mathrm{O_2/H_2O}} = \SI{1.23}{\volt} - \num{0.0592}\cdot\mathrm{pH}.\;}
+\boxed{\;E_{\ce{O2/H2O}} = \SI{1.23}{\volt} - \num{0.0592}\,\mathrm{pH}\;}
 \label{eq:lijn-boven}
 \end{equation}
 
-\textbf{Ondergrens: reductie van water tot waterstof.} Bij lage potentiaal wordt water (via $\mathrm{H^+}$) gereduceerd tot waterstofgas:
-\[
-\mathrm{2\,H^+ + 2\,e^- \rightleftharpoons H_2}, \qquad E^\circ=\SI{0}{\volt}\ (n=2).
-\]
-Met $p_{\mathrm{H_2}}=\SI{1}{\bar}$ als referentie is $Q=1/a_{\mathrm{H^+}}^2$, zodat op dezelfde manier:
+\paragraph{Ondergrens: reductie van water tot waterstof.} Bij lage potentiaal is de reactie $\ce{2 H+ + 2 e- <=> H2}$ met $p_{\ce{H2}} = \SI{1}{\bar}$, en we vonden al:
 \begin{equation}
-\boxed{\;E_{\mathrm{H^+/H_2}} = 0 - \num{0.0592}\cdot\mathrm{pH}.\;}
+\boxed{\;E_{\ce{H+/H2}} = 0 - \num{0.0592}\,\mathrm{pH}\;}
 \label{eq:lijn-onder}
 \end{equation}
 
-Beide lijnen dalen met \SI{0.0592}{\volt} per pH-eenheid en blijven \SI{1.23}{\volt} uit elkaar (figuur~\ref{fig:pourbaix-generiek}). Bij pH~7 ligt de bovengrens op \SI{0.82}{\volt}, de ondergrens op \SI{-0.41}{\volt}. Daartussen is water stabiel; erboven ontwikkelt het zuurstof, eronder waterstof. Bijna alle corrosie in de praktijk speelt zich tussen die twee lijnen af.
+Beide lijnen dalen met \SI{59}{\milli\volt} per pH-eenheid, omdat beide reacties evenveel \ce{H+} als elektronen gebruiken. Ze blijven dus altijd \SI{1.23}{\volt} uit elkaar (figuur~\ref{fig:pourbaix-generiek}). In zeewater bij pH~8 ligt de bovengrens op \SI{0.76}{\volt} en de ondergrens op \SI{-0.47}{\volt}. Daartussen is water stabiel; erboven ontwikkelt het zuurstof, eronder waterstof. In natuurlijke omstandigheden speelt bijna alle corrosie zich tussen die twee lijnen af: belucht water ligt dicht bij de bovenste lijn, zuurstofvrij water dichter bij de onderste.
 
 \begin{figure}[htb]
     \centering
@@ -306,37 +626,46 @@ Beide lijnen dalen met \SI{0.0592}{\volt} per pH-eenheid en blijven \SI{1.23}{\v
 \subsection{Zelf een Pourbaix-diagram opstellen: zink}
 \label{sec:pourbaix-zelf}
 
-Een Pourbaix-diagram is geen mysterie: het volgt volledig uit tabelwaarden van $\Delta_fG^\circ$ en de vergelijking van Nernst. We stellen het diagram van zink stap voor stap op.
+Zink is een goed eerste voorbeeld: het heeft maar \'e\'en oxidatietoestand (+2), en het beschermt staal. We stellen het diagram stap voor stap op.
 
 \paragraph{Stap 1: kies de soorten en zoek $\Delta_fG^\circ$.} We beperken ons tot de vier belangrijkste vormen van zink in water (waarden in kJ/mol bij \SI{298}{\kelvin}, uit de NBS-tabellen):
 \begin{center}
 \begin{tabular}{lcccc}
 \toprule
-soort & Zn(s) & Zn$^{2+}$(aq) & Zn(OH)$_2$(s) & ZnO$_2^{2-}$(aq) \\
+soort & \ce{Zn}(s) & \ce{Zn^{2+}}(aq) & \ce{Zn(OH)2}(s) & \ce{ZnO2^{2-}}(aq) \\
 $\Delta_fG^\circ$ & 0 & $-147.1$ & $-553.5$ & $-384.2$ \\
 \bottomrule
 \end{tabular}
 \end{center}
-Daarnaast is $\Delta_fG^\circ(\mathrm{H_2O,l}) = \SI{-237.1}{\kilo\joule\per\mole}$ en $\Delta_fG^\circ(\mathrm{H^+}) = 0$.
+Daarnaast is $\Delta_fG^\circ(\ce{H2O},\text{l}) = \SI{-237.1}{\kilo\joule\per\mole}$, en per afspraak $\Delta_fG^\circ(\ce{H+}) = 0$ en $\Delta_fG^\circ(\ce{e-}) = 0$, wat overeenkomt met de SHE als nulpunt.
 
-\paragraph{Stap 2: kies de activiteit van de opgeloste ionen.} Bij corrosie stelt men de grens meestal bij $a = 10^{-6}$: lost er minder dan dat op, dan noemt men het metaal praktisch niet aangetast.
+\paragraph{Stap 2: kies de activiteit van de opgeloste ionen.} Een grens tussen een metaal en een ion hangt af van hoeveel ion er in de oplossing zit (Nernst). Bij corrosie legt men de grens meestal bij $a = 10^{-6}$: lost er minder dan dat op, dan noemt men het metaal praktisch niet aangetast.
 
-\paragraph{Stap 3: schrijf elke grensreactie en pas Nernst toe.} Elke grens is een evenwicht tussen twee soorten. Er zijn drie types.
+\paragraph{Stap 3: schrijf elke grensreactie en pas Nernst toe.} Elke grens is een evenwicht tussen twee soorten, geschreven als reductie. Er zijn drie types.
 
-\emph{Horizontale lijn, enkel elektronen.} $\mathrm{Zn^{2+} + 2\,e^- \rightleftharpoons Zn}$ met $E^\circ = \Delta_fG^\circ(\mathrm{Zn^{2+}})/2F = \SI{-0.762}{\volt}$:
+\emph{Horizontale lijn: enkel elektronen.} Tussen \ce{Zn^{2+}} en \ce{Zn}: $\ce{Zn^{2+} + 2 e- <=> Zn}$. Hier doet geen \ce{H+} mee, dus de grens hangt niet van de pH af. Uit $\Delta_rG^\circ = 0 - (-147.1) = \SI{147.1}{\kilo\joule\per\mole}$ volgt $E^\circ = -147\,100/(2F) = \SI{-0.762}{\volt}$, en bij $a_{\ce{Zn^{2+}}} = 10^{-6}$:
 \[
-E = -0.762 + \frac{0.0592}{2}\log a_{\mathrm{Zn^{2+}}} = -0.762 - 0.178 = \SI{-0.94}{\volt}.
+E = -0.762 + \frac{0.0592}{2}\log_{10} 10^{-6} = -0.762 - 0.178 = \SI{-0.94}{\volt}.
 \]
+Onder deze lijn is zink immuun, erboven lost het op.
 
-\emph{Verticale lijn, enkel H$^+$.} $\mathrm{Zn(OH)_2 + 2\,H^+ \rightleftharpoons Zn^{2+} + 2\,H_2O}$ heeft $\Delta_rG^\circ = -147.1 + 2(-237.1) - (-553.5) = \SI{-67.8}{\kilo\joule\per\mole}$, dus $\log K = 67\,800/(2.303\,RT) = 11.9$. Met $K = a_{\mathrm{Zn^{2+}}}/a_{\mathrm{H^+}}^2$ volgt $\log a_{\mathrm{Zn^{2+}}} = 11.9 - 2\,\mathrm{pH}$, en de grens $a = 10^{-6}$ ligt bij pH~8.9. Op dezelfde manier ligt de grens Zn(OH)$_2$/ZnO$_2^{2-}$ bij pH~11.8.
-
-\emph{Schuine lijn, elektronen en H$^+$.} $\mathrm{Zn(OH)_2 + 2\,H^+ + 2\,e^- \rightleftharpoons Zn + 2\,H_2O}$ heeft $\Delta_rG^\circ = 2(-237.1) - (-553.5) = \SI{79.2}{\kilo\joule\per\mole}$, dus $E^\circ = -79\,200/2F = \SI{-0.41}{\volt}$ en
+\emph{Verticale lijn: enkel \ce{H+}.} Tussen \ce{Zn(OH)2} en \ce{Zn^{2+}}: $\ce{Zn(OH)2 + 2 H+ <=> Zn^{2+} + 2 H2O}$. Hier doen geen elektronen mee, dus de grens hangt niet van de potentiaal af. Dit is een gewoon chemisch evenwicht (hoofdstuk~\ref{ch:reagerend}):
 \[
-E = -0.41 - 0.0592\,\mathrm{pH}.
+\Delta_rG^\circ = -147.1 + 2(-237.1) - (-553.5) = \SI{-67.8}{\kilo\joule\per\mole},
+\qquad
+\log_{10} K = \frac{67\,800}{2.303 \times 8.314 \times 298} = 11.9.
 \]
-Per H$^+$ per elektron daalt de lijn met \SI{0.0592}{\volt} per pH-eenheid, net als de waterlijnen.
+Met $K = a_{\ce{Zn^{2+}}}/a_{\ce{H+}}^2$ volgt $\log_{10} a_{\ce{Zn^{2+}}} = 11.9 - 2\,\mathrm{pH}$. De grens $a = 10^{-6}$ ligt dus bij $\mathrm{pH} = (11.9 + 6)/2 = 8.9$. Bij lagere pH lost het hydroxide op, bij hogere pH is het stabiel. Op dezelfde manier geeft $\ce{Zn(OH)2 <=> ZnO2^{2-} + 2 H+}$, met $\Delta_rG^\circ = -384.2 + 553.5 = \SI{169.3}{\kilo\joule\per\mole}$ en $\log_{10} K = -29.7$, de grens met het zinkaation bij $\mathrm{pH} = (29.7 - 6)/2 = 11.8$.
 
-\paragraph{Stap 4: teken en controleer.} De lijnen snijden elkaar; van elke lijn houd je enkel het stuk waar beide soorten ook echt de stabielste zijn. Figuur~\ref{fig:pourbaix-zink} toont het resultaat. Een rekenblad kan hetzelfde zonder lijnen te zoeken: bereken voor elk punt $(E, \mathrm{pH})$ de Gibbsenergie van elke soort ten opzichte van het metaal en kleur het punt volgens de laagste waarde. Zo zijn alle diagrammen in dit hoofdstuk berekend.
+\emph{Schuine lijn: elektronen en \ce{H+}.} Tussen \ce{Zn(OH)2} en \ce{Zn}: $\ce{Zn(OH)2 + 2 H+ + 2 e- <=> Zn + 2 H2O}$, met
+\[
+\Delta_rG^\circ = 2(-237.1) - (-553.5) = \SI{79.3}{\kilo\joule\per\mole},
+\qquad
+E^\circ = -\frac{79\,300}{2F} = \SI{-0.41}{\volt}.
+\]
+Met $Q = 1/a_{\ce{H+}}^2$ wordt $E = -0.41 - \frac{0.0592}{2}\log_{10}\frac{1}{a_{\ce{H+}}^2} = -0.41 - 0.0592\,\mathrm{pH}$. Per \ce{H+} per elektron daalt de lijn met \SI{59}{\milli\volt} per pH-eenheid, net als de waterlijnen.
+
+\paragraph{Stap 4: teken en controleer.} De drie lijnen ontmoeten elkaar in \'e\'en punt: bij pH~8.9 geeft de schuine lijn $-0.41 - 0.0592 \times 8.9 = \SI{-0.94}{\volt}$, precies de horizontale lijn. Dat is geen toeval: in dat punt zijn \ce{Zn}, \ce{Zn^{2+}} en \ce{Zn(OH)2} samen in evenwicht, zoals drie fasen in een tripelpunt. Van elke lijn houd je enkel het stuk waar beide soorten ook echt de stabielste zijn. Figuur~\ref{fig:pourbaix-zink} toont het resultaat. Een rekenblad kan hetzelfde zonder lijnen te zoeken: bereken voor elk punt $(\mathrm{pH}, E)$ de Gibbs-energie van elke soort ten opzichte van het metaal, en kleur het punt volgens de laagste waarde. Zo zijn alle diagrammen in dit hoofdstuk berekend.
 
 \begin{figure}[htb]
     \centering
@@ -345,41 +674,34 @@ Per H$^+$ per elektron daalt de lijn met \SI{0.0592}{\volt} per pH-eenheid, net 
     \label{fig:pourbaix-zink}
 \end{figure}
 
-\begin{toepassing}{Waarom verzinkt staal zo goed werkt}
-Zink is \emph{amfoteer}: het lost op in zuur (Zn$^{2+}$) en in sterke base (ZnO$_2^{2-}$), maar tussen pH~9 en~12 vormt het een beschermende hydroxide- en carbonaatlaag. In regenwater en de meeste natuurlijke milieus ligt de pH daar niet ver vandaan, zodat een zinklaag maar traag verdwijnt (enkele \si{\micro\metre} per jaar). Raakt de laag beschadigd, dan wordt het blootgestelde staal kathodisch beschermd: zink ligt in het diagram veel lager dan ijzer en offert zich op. Daarom is verzinken (thermisch of galvanisch) de goedkoopste duurzame bescherming voor vangrails, bouwstaal en elektriciteitsmasten. In beton (pH~13) of in contact met kalk werkt zink veel minder goed, wat het diagram ook toont.
-\end{toepassing}
+Lees het diagram af. Het immuniteitsgebied ligt bij elke pH onder de onderste waterlijn: in contact met water is zink nergens stabiel als metaal. Zink is \emph{amfoteer}: het lost op in zuur (als \ce{Zn^{2+}}) en in sterke base (als \ce{ZnO2^{2-}}), maar tussen pH~9 en~12 vormt het een hydroxidelaag. In de buitenlucht wordt die laag een compacte zinkcarbonaatlaag, die maar enkele micrometer per jaar verdwijnt. Daarom is verzinken de goedkoopste duurzame bescherming voor vangrails, bouwstaal en elektriciteitsmasten. In zuur regenwater of in contact met vers beton (pH~13) werkt zink veel minder goed, wat het diagram ook toont.
 
-\subsection{Het Pourbaix-diagram van ijzer}
+\subsection{IJzer en staal}
 \label{sec:pourbaix-ijzer}
 
-Het diagram van ijzer (figuur~\ref{fig:pourbaix-ijzer}) toont:
-
+IJzer heeft twee oxidatietoestanden en meer oxiden, maar het diagram wordt op dezelfde manier opgesteld (figuur~\ref{fig:pourbaix-ijzer}). Het toont:
 \begin{itemize}
-\item Bij lage potentialen: immuniteit (metaal Fe stabiel), onder ongeveer \SI{-0.6}{\volt}.
-\item Bij lage pH: corrosie, als opgelost $\mathrm{Fe^{2+}}$ of, bij hoge potentiaal, $\mathrm{Fe^{3+}}$.
-\item Bij neutrale tot basische pH: passiviteit door de vaste oxiden magnetiet ($\mathrm{Fe_3O_4}$) en hematiet ($\mathrm{Fe_2O_3}$).
+\item bij lage potentiaal, onder \SI{-0.62}{\volt}: immuniteit. Die grens is horizontaal tot pH~9 en volgt uit $E^\circ = \SI{-0.44}{\volt}$ en $a_{\ce{Fe^{2+}}} = 10^{-6}$, zoals bij zink;
+\item bij lage en neutrale pH: corrosie, als opgelost \ce{Fe^{2+}} of, bij hoge potentiaal, \ce{Fe^{3+}};
+\item bij neutrale tot basische pH en hogere potentiaal: passiviteit, door de vaste oxiden magnetiet (\ce{Fe3O4}) en hematiet (\ce{Fe2O3}).
 \end{itemize}
-Een belangrijke vaststelling: de immuniteitsgrens van ijzer ligt bij elke pH \emph{onder} de onderste waterlijn. IJzer is dus nergens stabiel in contact met water. In zuur water (lage pH, lage potentiaal) corrodeert het zelfs zonder zuurstof, met H$^+$ als oxidator en waterstofgas als product.
+Ook hier ligt de immuniteitsgrens bij elke pH \emph{onder} de onderste waterlijn. IJzer is dus nergens stabiel in contact met water. In zuur water corrodeert het zelfs zonder zuurstof, met \ce{H+} als oxidator en waterstofgas als product.
 
 \begin{figure}[htb]
     \centering
     \includegraphics[width=0.75\linewidth]{Figuren/pourbaix_ijzer}
-    \caption{Pourbaix-diagram van ijzer bij \SI{25}{\celsius} en ionactiviteit $10^{-6}$ (berekend uit NBS-gegevens; Fe(OH)$_2$ en FeOOH zijn weggelaten). Bij neutrale pH en beluchting (bovenaan het watergebied) ligt ijzer in het gebied van Fe$_2$O$_3$; zonder lucht (onderaan) in dat van Fe$^{2+}$ of Fe$_3$O$_4$.}
+    \caption{Pourbaix-diagram van ijzer bij \SI{25}{\celsius} en ionactiviteit $10^{-6}$ (berekend uit gegevens van Pourbaix en NBS; \ce{Fe(OH)2} en \ce{FeOOH} zijn weggelaten). Bij neutrale pH en beluchting (bovenaan het watergebied) ligt ijzer in het gebied van \ce{Fe2O3}; zonder lucht (onderaan) in dat van \ce{Fe^{2+}} of \ce{Fe3O4}.}
     \label{fig:pourbaix-ijzer}
 \end{figure}
 
-Het diagram voorspelt dat ijzer in belucht neutraal water passief zou zijn. Toch roest een stalen balk. IJzeroxiden zijn echter poreus en weinig hechtend, zodat de bescherming onvolledig is; bovendien verschuiven chloride-ionen de grenzen in het nadeel van de passieve laag. Daarom wordt staal gecoat, geverfd of gelegeerd met chroom (roestvast staal), dat een veel compactere oxidefilm vormt.
+Waar zit de monopaal in dit diagram? Zeewater heeft pH~8.1. De potentiaal van vrij corroderend staal in zeewater meet men met een Ag/AgCl-elektrode; omgerekend naar de SHE is ze ongeveer \SI{-0.45}{\volt}. Dat punt (punt A in figuur~\ref{fig:pourbaix-werkpunt}) ligt in het corrosiegebied van \ce{Fe^{2+}}, net onder de grens met magnetiet. Het staal staat dus niet op de potentiaal van de zuurstofelektrode (\SI{0.75}{\volt}) en ook niet op die van ijzer (\SI{-0.62}{\volt}), maar ertussen. Het neemt vanzelf de potentiaal aan waarbij de oxidatie van ijzer en de reductie van zuurstof even snel gaan: de \emph{corrosiepotentiaal}. Omdat de zuurstofaanvoer traag is, ligt die dicht bij de ijzerkant.
 
-\section{Materiaalkeuze en corrosiebeheersing}
+Het diagram heeft beperkingen die je moet kennen. Het zegt welke toestand stabiel is, niet hoe snel die bereikt wordt. Een passief gebied belooft enkel dat er een oxide kan ontstaan, niet dat het oxide beschermt. IJzeroxiden zijn vaak poreus en hechten slecht, zodat staal ook in het passieve gebied blijft roesten. Bovendien gelden de lijnen voor zuiver water: chloride-ionen in zeewater breken passieve lagen plaatselijk af, waardoor kleine, diepe putjes ontstaan (\emph{putcorrosie}).
 
-\subsection{Materiaalkeuze op basis van Pourbaix-diagrammen}
+\subsection{Aluminium, koper en roestvast staal}
 \label{sec:materiaalkeuze}
 
-Een Pourbaix-diagram zegt welke toestand stabiel is, niet hoe snel die bereikt wordt. Een metaal in het corrosiegebied kan praktisch onaangetast blijven als de reactie traag is; een metaal in het passieve gebied kan toch corroderen als de oxidefilm lokaal beschadigd raakt. Materiaalkeuze combineert dus altijd thermodynamica en kinetiek.
-
-\begin{voorbeeld}{Aluminium: thermodynamisch reactief, praktisch inert}
-Aluminium bezit een sterk negatieve standaardpotentiaal ($E^\circ = \SI{-1.66}{\volt}$, tabel~\ref{tab:reductiepotentialen}), wat erop wijst dat oxidatie thermodynamisch zeer gunstig is. Toch behoort aluminium tot de meest corrosiebestendige constructiematerialen. De verklaring ligt in de vorming van een uiterst dunne, compacte en sterk hechtende laag aluminiumoxide, die het onderliggende metaal afschermt van de omgeving. Figuur~\ref{fig:pourbaix-al-cu} toont dat aluminium enkel passief is tussen pH~4.5 en~9. Daarbuiten lost het oxide op: in zuur als Al$^{3+}$, in base als aluminaat Al(OH)$_4^-$. Daarom mag een aluminium pan niet in de vaatwasmachine met een sterk alkalisch vaatwasmiddel, en ontkalkt men aluminium niet met sterk zuur.
-\end{voorbeeld}
+Pourbaix-diagrammen zijn een eerste hulpmiddel bij materiaalkeuze. Figuur~\ref{fig:pourbaix-al-cu} zet twee metalen naast elkaar die zich heel anders gedragen dan ijzer.
 
 \begin{figure}[htb]
     \centering
@@ -388,59 +710,88 @@ Aluminium bezit een sterk negatieve standaardpotentiaal ($E^\circ = \SI{-1.66}{\
     \label{fig:pourbaix-al-cu}
 \end{figure}
 
-\begin{voorbeeld}{Koper: een edel metaal in zuur zonder lucht}
-Bij koper ligt het immuniteitsgebied grotendeels \emph{boven} de onderste waterlijn (figuur~\ref{fig:pourbaix-al-cu}). In zuur water zonder opgeloste zuurstof is H$^+$ dus niet sterk genoeg om koper te oxideren: koper lost niet op in verdund zoutzuur, zink en ijzer wel. Met lucht erbij verschuift de potentiaal naar boven en komt koper in het Cu$^{2+}$-gebied terecht; daarom corrodeert koper wel in belucht zuur. Bij neutrale pH vormt koper een laagje Cu$_2$O en, buiten, op termijn het groene patina. Koperen waterleidingen gaan zo decennia mee, tenzij het water zuur en zuurstofrijk is.
-\end{voorbeeld}
+\paragraph{Aluminium} heeft een sterk negatieve standaardpotentiaal (\SI{-1.66}{\volt}): oxidatie is thermodynamisch zeer gunstig, en het immuniteitsgebied ligt ver onder de onderste waterlijn. Toch is aluminium een van de meest corrosiebestendige constructiematerialen. Het vormt een laagje aluminiumoxide van enkele nanometer dat compact is, sterk hecht en zichzelf herstelt als het beschadigd raakt. Het diagram toont dat die bescherming enkel werkt tussen pH~4.5 en~9. Daarbuiten lost het oxide op: in zuur als \ce{Al^{3+}}, in base als aluminaat \ce{Al(OH)4-}. Daarom mag een aluminium pan niet in de vaatwasmachine met een sterk alkalisch vaatwasmiddel, en ontkalkt men aluminium niet met sterk zuur.
 
-\begin{voorbeeld}{Roestvast staal}
-Roestvast staal bevat minstens \SI{12}{\percent} chroom. Chroom vormt een compacte oxidefilm ($\mathrm{Cr_2O_3}$) die het onderliggende staal afschermt. Volgens het Pourbaix-diagram bevindt chroom zich in een groot passiviteitsgebied, terwijl de kinetiek van de oxidevorming uiterst gunstig is. De combinatie van beide eigenschappen leidt tot de uitstekende corrosieweerstand die roestvast staal kenmerkt.
-\end{voorbeeld}
+\paragraph{Koper} gedraagt zich als een edel metaal: het immuniteitsgebied ligt grotendeels \emph{boven} de onderste waterlijn. In zuur water zonder opgeloste zuurstof is \ce{H+} niet sterk genoeg om koper te oxideren, zoals we in \S\ref{sec:standaardreductiepotentiaal} al vonden. Met lucht erbij verschuift de potentiaal naar boven, in het \ce{Cu^{2+}}-gebied: koper corrodeert wel in belucht zuur. Bij neutrale pH vormt het een laagje \ce{Cu2O} en buiten, op termijn, het groene patina van koperen daken. Koperen waterleidingen gaan zo decennia mee, tenzij het water zuur en zuurstofrijk is.
 
-\subsection{Het sturen van thermodynamische stabiliteit}
+\paragraph{Roestvast staal} bevat minstens \SI{12}{\percent} chroom. Chroom heeft een groot passiviteitsgebied, en zijn oxide \ce{Cr2O3} vormt in staal een film van enkele nanometer die, net als bij aluminium, compact is en zichzelf herstelt. Legeren verandert dus het Pourbaix-diagram van het materiaal zelf. In zeewater is gewoon roestvast staal (AISI 304) toch gevoelig voor putcorrosie door chloride; daarvoor voegt men molybdeen toe (AISI 316) of kiest men duplexstaal. Voor een monopaal zijn die legeringen veel te duur: duizend ton staal per paal laat enkel gewoon constructiestaal toe.
+
+%------------------------------------------------------------------------------
+\section{Corrosie beheersen}
 \label{sec:sturen-stabiliteit}
 
-Door de procesomstandigheden te wijzigen kan de ingenieur het werkpunt in het Pourbaix-diagram doelgericht verschuiven.
+\subsection{Het werkpunt verschuiven}
 
+Het Pourbaix-diagram toont meteen welke knoppen de ingenieur heeft. Hij kan het werkpunt van het metaal in het diagram verschuiven, of het diagram zelf veranderen:
 \begin{itemize}
-\item \textbf{pH-wijziging}: toevoegen van zuur of base verschuift het punt horizontaal. Voor vele metalen leidt een verhoging van de pH tot passiviteit.
-\item \textbf{Potentiaalwijziging}: een uitwendige spanning (kathodische bescherming) verschuift het punt verticaal naar het immuniteitsgebied.
-\item \textbf{Legeren}: toevoegen van chroom, nikkel of molybdeen verandert het Pourbaix-diagram zelf.
-\item \textbf{Inhibitors}: stoffen die de oxidefilm versterken of de corrosiekinetiek vertragen.
+\item \textbf{potentiaal omlaag}: een uitwendige stroom of een opofferingsanode duwt het werkpunt verticaal naar beneden, tot in het immuniteitsgebied. Dat is \emph{kathodische bescherming};
+\item \textbf{pH omhoog}: in basisch milieu komt ijzer in het passieve gebied. Ketelwater wordt daarom licht basisch gemaakt, en staal in beton is beschermd;
+\item \textbf{oxidator weg}: zonder zuurstof daalt de potentiaal en valt de kathodische reactie weg (ontgassen van ketelwater);
+\item \textbf{legeren}: chroom, nikkel of molybdeen veranderen het diagram zelf (\S\ref{sec:materiaalkeuze});
+\item \textbf{afschermen}: verf, coatings en metaallagen houden water en zuurstof weg van het metaal. Ze verschuiven niets in het diagram, maar halen het elektrolyt weg.
+\end{itemize}
+Figuur~\ref{fig:pourbaix-werkpunt} toont de eerste twee voor staal.
+
+\begin{figure}[htb]
+    \centering
+    \includegraphics[width=0.75\linewidth]{Figuren/pourbaix_ijzer_werkpunt}
+    \caption{Werkpunten van staal in het Pourbaix-diagram van ijzer. A: vrij corroderend staal in zeewater (pH~8.1, ongeveer \SI{-0.45}{\volt}), in het corrosiegebied. B: hetzelfde staal met kathodische bescherming, verschoven naar het immuniteitsgebied. C: wapeningsstaal in beton (pH~13), diep in het passieve gebied. Door carbonatatie daalt de pH van het beton naar ongeveer 9, en schuift het werkpunt naar de grens met het corrosiegebied.}
+    \label{fig:pourbaix-werkpunt}
+\end{figure}
+
+\paragraph{Staal in beton.} Vers beton bevat calciumhydroxide en heeft een pH rond 13. Het wapeningsstaal ligt daardoor diep in het passieve gebied (punt C) en vormt een dunne, beschermende oxidelaag. Na jaren dringt \ce{CO2} uit de lucht het beton binnen en reageert met het calciumhydroxide tot calciumcarbonaat: \emph{carbonatatie}. De pH daalt dan tot ongeveer 9. Het werkpunt schuift naar links, tot aan de rand van het corrosiegebied, en de oxidelaag verliest haar bescherming. Komt er dan ook chloride bij, van strooizout of zeewater, dan roest de wapening. Roest neemt meer plaats in dan het staal waaruit het ontstond, zodat het beton openbarst. Dat is de belangrijkste oorzaak van schade aan bruggen en parkeergarages, en de reden voor een minimale betondekking op de wapening.
+
+\subsection{Kathodische bescherming}
+
+Bij kathodische bescherming maak je van het hele stuk staal een kathode. Daarvoor zijn twee manieren.
+\begin{itemize}
+\item Een \emph{opofferingsanode} is een blok van een metaal dat lager staat in de galvanische reeks: zink, magnesium of een aluminiumlegering. Elektrisch verbonden met het staal vormt het een galvanisch koppel. Het blok lost op en levert de elektronen die de zuurstof aan het staaloppervlak reduceert. Het staal hoeft zelf geen elektronen meer te leveren, en zijn potentiaal zakt naar het immuniteitsgebied (punt B). Zink- en aluminiumanodes nemen in zeewater een potentiaal aan van ongeveer \SI{-0.8}{\volt} (SHE), ruim onder de immuniteitsgrens van ijzer bij \SI{-0.62}{\volt}.
+\item Bij \emph{opgedrukte stroom} levert een gelijkstroombron de elektronen, met een inerte anode (bijvoorbeeld geplatineerd titanium) in het water. Dat is gebruikelijk bij grote schepen en lange pijpleidingen, waar men de stroom kan bijregelen.
+\end{itemize}
+In de praktijk houdt men staal in zeewater onder \SI{-0.80}{\volt} ten opzichte van Ag/AgCl, ongeveer \SI{-0.55}{\volt} (SHE). Dat ligt iets boven de immuniteitsgrens van het diagram: de corrosie is daar nog niet thermodynamisch onmogelijk, maar al zo sterk vertraagd dat ze geen rol meer speelt (hoofdstuk~\ref{ch:kinetiek}).
+
+\begin{voorbeeld}{Hoeveel anodemateriaal heeft de monopaal nodig?}
+Het ondergedompelde deel van de monopaal (\SI{660}{\metre\squared}) moet 25 jaar beschermd worden met aluminiumanodes. Ontwerprichtlijnen voor de Noordzee rekenen met een gemiddelde beschermingsstroom van ongeveer \SI{0.1}{\ampere\per\metre\squared} kaal staal.
+
+\emph{Stap 1: waarom die stroom?} De anode moet de elektronen leveren die anders uit het ijzer kwamen: evenveel als de zuurstof aan het oppervlak verbruikt. Dat is dezelfde ordegrootte als de corrosiestroom van onbeschermd staal, \SI{0.08}{\ampere\per\metre\squared} (\S\ref{sec:corrosiesnelheid}). De beschermingsstroom is dus de corrosiestroom, verplaatst van het staal naar de anode.
+
+\emph{Stap 2: de totale lading.} De stroom is $660 \times 0.1 = \SI{66}{\ampere}$. Over 25 jaar ($25 \times 8766 = \SI{219000}{\hour}$) is dat
+\[
+Q_e = \SI{66}{\ampere} \times \SI{219000}{\hour} = \SI{1.45e7}{\ampere\hour} = \SI{5.2e10}{\coulomb}.
+\]
+\emph{Stap 3: aluminium met Faraday.} Met $n = 3$ en $M = \SI{26.98}{\gram\per\mole}$:
+\[
+m_{\ce{Al}} = \frac{Q_e\,M}{nF} = \frac{(\SI{5.2e10}{\coulomb})(\SI{26.98}{\gram\per\mole})}{3 \times \SI{96485}{\coulomb\per\mole}} = \SI{4.8e6}{\gram} \approx \SI{4.8}{\tonne}.
+\]
+Per kilogram levert aluminium dus theoretisch $3F/M = \SI{2980}{\ampere\hour\per\kilogram}$.
+
+\emph{Stap 4: de praktijk.} Echte anodes halen ongeveer \SI{2000}{\ampere\hour\per\kilogram}, omdat een deel van het aluminium corrodeert zonder stroom aan het staal te leveren. Bovendien mag een anode niet volledig opgebruikt worden, omdat ze dan te klein wordt om nog genoeg stroom te leveren; men rekent met \SI{90}{\percent}. De benodigde massa wordt
+\[
+m = \frac{\SI{1.45e7}{\ampere\hour}}{\SI{2000}{\ampere\hour\per\kilogram} \times 0.90} = \SI{8.0}{\tonne}.
+\]
+Met zink, dat theoretisch \SI{820}{} en in de praktijk ongeveer \SI{780}{\ampere\hour\per\kilogram} levert, zou dat \SI{21}{\tonne} zijn. Daarom kiest men offshore aluminium: drie elektronen per atoom van een licht element.
+
+\emph{Stap 5: waarom een legering?} Zuiver aluminium zou in zeewater (pH~8) in zijn passieve gebied liggen (figuur~\ref{fig:pourbaix-al-cu}): de oxidelaag zou de anode afsluiten, en ze zou geen stroom meer leveren. Anodes bevatten daarom enkele procent zink en een spoor indium, die de oxidelaag verstoren zodat het aluminium actief blijft oplossen. Wat bij een aluminium raamkozijn een voordeel is, is bij een anode een probleem.
+\end{voorbeeld}
+
+%------------------------------------------------------------------------------
+\section{De waterstoffabriek aan zee opnieuw bekeken}
+\label{sec:waterstof-zee-opnieuw}
+
+Met de begrippen uit dit hoofdstuk kan je de vragen uit het begin beantwoorden:
+\begin{itemize}
+\item \emph{De minimale spanning} (\S\ref{sec:elektrolyse}): water splitsen vraagt minstens $\Delta_rG^\circ/2F = \SI{1.23}{\volt}$. Zonder warmte van buiten is \SI{1.48}{\volt} nodig, $\Delta_rH^\circ/2F$. Een echte PEM-elektrolyser werkt rond \SI{1.9}{\volt}, door overspanning aan de elektroden, vooral aan de zuurstofkant, en door de weerstand van het membraan.
+\item \emph{De kilowattuur per kilogram} (\S\ref{sec:faraday}, \S\ref{sec:overspanning}): met Faraday is dat \SI{50}{\kilo\watt\hour\per\kilogram} bij \SI{1.9}{\volt}. Een windpark van \SI{100}{\mega\watt} maakt zo twee ton waterstof per uur, plus \SI{22}{\mega\watt} warmte.
+\item \emph{De hoge temperatuur} (\S\ref{sec:elektrolyse-temperatuur}): omdat de entropie bij het splitsen sterk stijgt, daalt $\Delta_rG$ met de temperatuur. Bij \SI{800}{\celsius} kan een deel van de energie als warmte binnenkomen in plaats van als elektriciteit, en verlopen de elektrodereacties sneller.
+\item \emph{Terug naar stroom} (\S\ref{sec:batterijen}): een brandstofcel bij \SI{0.7}{\volt} geeft samen met de elektrolyser maar ongeveer \SI{37}{\percent} van de stroom terug. Waterstof is zinvol voor lange opslag en als grondstof.
+\item \emph{Waarom staal roest} (\S\ref{sec:corrosie}): ijzer en zuurstof vormen in zeewater een cel van \SI{1.37}{\volt}. Onbeschermd staal verliest onder water ongeveer \SI{0.1}{\milli\metre} per jaar, \SI{2.5}{\milli\metre} in 25 jaar, en in de spatzone drie tot vier keer meer.
+\item \emph{Wanneer staal bestand is} (\S\ref{sec:pourbaix}): enkel bij een potentiaal onder ongeveer \SI{-0.6}{\volt}, of passief in sterk basisch milieu zoals beton. In zeewater ligt vrij corroderend staal in het corrosiegebied.
+\item \emph{De blokken op de paal} (\S\ref{sec:sturen-stabiliteit}): aluminiumanodes duwen het staal naar het immuniteitsgebied en lossen zelf op. Voor 25 jaar is ongeveer acht ton nodig.
 \end{itemize}
 
-\begin{toepassing}{Kathodische bescherming van ondergrondse leidingen}
-Aardgasleidingen en opslagtanks worden vaak kathodisch beschermd door een kleine gelijkstroom aan te leggen tussen het te beschermen staal en een ``opofferingsanode'' (magnesium of zink). Hierdoor wordt het staal tot een potentiaal gedwongen waar het zich in het immuniteitsgebied van zijn Pourbaix-diagram bevindt. De anode corrodeert langzaam en moet periodiek worden vervangen, maar de dure leiding blijft gespaard.
-\end{toepassing}
-
-\section{Samenvatting en reflectie}
-
-Batterijen, brandstofcellen, elektrolysers en corrosie lijken verschillende werelden, maar ze steunen op dezelfde thermodynamica: $\Delta_rG = -nFE$ verbindt de spanning met de Gibbsenergie van hoofdstuk~\ref{ch:spontaniteit} en het evenwicht van hoofdstuk~\ref{ch:reagerend}. Of je nu groene waterstof produceert, een batterij kiest of een leiding beschermt, je stelt telkens dezelfde vragen: welke spanning laat de thermodynamica toe, hoeveel lading is nodig (Faraday), en hoeveel gaat verloren aan kinetiek? Hoe snel elektrodereacties en corrosie verlopen, en waarom dat spanning kost, is het onderwerp van het volgende hoofdstuk, de kinetiek.
-
-\begin{samenvatting}{Elektrochemische thermodynamica}
-\begin{itemize}
-\item De maximale niet-expansiearbeid is $-\Delta G$; in een cel wordt die elektrische arbeid: $\Delta_rG = -nFE$ en $\Delta_rG^\circ = -nFE^\circ = -RT\ln K$.
-\item $E^\circ_\mathrm{cel} = E^\circ_\mathrm{kathode} - E^\circ_\mathrm{anode}$, met reductiepotentialen ten opzichte van de SHE.
-\item Nernst: $E = E^\circ - (RT/nF)\ln Q$; bij \SI{298}{\kelvin} \SI{0.0592}{\volt}/$n$ per decade.
-\item $(\partial E^\circ/\partial T)_p$ geeft $\Delta_rS^\circ$, en daarmee $\Delta_rH^\circ$, zonder calorimetrie.
-\item Faraday: $m = ItM/nF$; energie per kg product $nFU/(M\eta_F)$. Water splitsen vraagt minstens \SI{1.23}{\volt} (omkeerbaar) en \SI{1.48}{\volt} zonder warmtetoevoer (thermoneutraal).
-\item Overspanning (activering, ohmse verliezen, diffusie) maakt een elektrolyser duurder en een batterij zwakker. Een elektrokatalysator verkleint de activeringsoverspanning (kwantitatief in hoofdstuk~\ref{ch:kinetiek}).
-\item Corrosie is een galvanische cel op \'e\'en metaal. De snelheid volgt uit $i_\mathrm{corr}$ via Faraday: \SI{1}{\micro\ampere\per\centi\metre\squared} $\approx$ \SI{12}{\micro\metre} staal per jaar.
-\item Een Pourbaix-diagram toont de stabielste vorm als functie van $E$ en pH: immuniteit, corrosie, passiviteit. Het volgt volledig uit $\Delta_fG^\circ$ en Nernst, maar zegt niets over snelheid.
-\end{itemize}
-\end{samenvatting}
-
-\begin{reflectie}{Elektrochemische thermodynamica}
-\begin{enumerate}
-\item Waarom kan een brandstofcel in principe een hoger rendement halen dan een verbrandingsmotor die dezelfde waterstof verbrandt?
-\item Een batterij van \SI{1.5}{\volt} en een van \SI{3.7}{\volt} leveren dezelfde lading. Welke levert meer energie, en waarom?
-\item Waarom stijgt het elektriciteitsverbruik van een elektrolyser als je hem harder laat werken (meer kilogram per uur)?
-\item Hoe kan een elektrolyser warmte uit de omgeving opnemen? Onder welke spanning gebeurt dat?
-\item Waarom is het ontgassen van ketelvoedingswater een corrosiebeschermingsmaatregel?
-\item Waarom is een kleine stalen bout in een grote koperen plaat gevaarlijker dan het omgekeerde?
-\item Aluminium heeft een veel negatievere standaardpotentiaal dan ijzer. Waarom roest een aluminium fietskader dan niet weg?
-\item Een Pourbaix-diagram voorspelt dat ijzer in belucht neutraal water passief is. Waarom roest het toch?
-\end{enumerate}
-\end{reflectie}
+\begin{besluit}{Dezelfde thermodynamica, twee richtingen}
+Batterijen, brandstofcellen, elektrolysers en corrosie steunen op \'e\'en vergelijking: $\Delta_rG = -nFE$. Daarmee wordt de Gibbs-energie van hoofdstuk~\ref{ch:spontaniteit} een spanning, en het evenwicht van hoofdstuk~\ref{ch:reagerend} de vergelijking van Nernst. De wet van Faraday vertaalt stroom naar stof. De thermodynamica zegt welke spanning minstens nodig is en welke toestand stabiel is. Hoeveel spanning het kost om een reactie snel te laten verlopen, en hoe snel een metaal echt corrodeert, is een vraag naar snelheid: het onderwerp van hoofdstuk~\ref{ch:kinetiek}.
+\end{besluit}
 
 \newpage
 \section{Oefeningen}
