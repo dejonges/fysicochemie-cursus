@@ -182,7 +182,7 @@ De koper-zinkoxidekatalysator werkt pas goed boven ongeveer \SI{220}{\celsius}, 
 \end{casus}
 
 
-Hoe verandert $K$ met de temperatuur? We vertrekken van $\Delta_rG^\circ = -RT\ln K$ (vergelijking~\eqref{eq:K-uit-drG}) en leiden het af in drie stappen.
+Om te ontdekken hoe $K$ verandert in functie van de temperatuur, vertrekken we van $\Delta_rG^\circ = -RT\ln K$ (vergelijking~\eqref{eq:K-uit-drG}) en leiden het af in drie stappen.
 \begin{enumerate}
 \item \emph{Schrijf $\ln K$ uit.} Met $\Delta_rG^\circ = \Delta_rH^\circ - T\Delta_rS^\circ$ is
 \[
@@ -198,7 +198,7 @@ Hoe verandert $K$ met de temperatuur? We vertrekken van $\Delta_rG^\circ = -RT\l
 \boxed{\;\frac{\dd{\ln K}}{\dd T} = \frac{\Delta_r H^\circ}{RT^2}\;}
 \label{eq:vanthoff-diff}
 \end{equation}
-Dit is de \emph{vergelijking van Van 't Hoff} (Jacobus van 't Hoff, 1884; in 1901 de eerste Nobelprijs voor scheikunde). Ze zegt in \'e\'en lijn wat je met de temperatuur kan aanvangen:
+Dit is de \emph{vergelijking van Van 't Hoff}. De vergelijking leert ons in \'e\'en lijn wat je met de temperatuur kan aanvangen:
 \begin{itemize}
 \item een \emph{exotherme} reactie ($\Delta_rH^\circ < 0$) verliest $K$ als je opwarmt: hoe warmer, hoe minder product;
 \item een \emph{endotherme} reactie ($\Delta_rH^\circ > 0$) wint $K$ als je opwarmt;
@@ -206,14 +206,14 @@ Dit is de \emph{vergelijking van Van 't Hoff} (Jacobus van 't Hoff, 1884; in 190
 \end{itemize}
 Fysisch is dat logisch. Een exotherme reactie geeft warmte aan de omgeving, en die wint daarbij entropie $|\Delta_rH|/T$. Bij hoge $T$ levert dezelfde warmte minder entropie op, zodat de drijvende kracht van de enthalpie verzwakt.
 
-\paragraph{Integreren met constante $\Delta_rH^\circ$.} Over een beperkt temperatuurinterval mag je $\Delta_rH^\circ$ constant nemen. Scheid de variabelen, $\dd\ln K = (\Delta_rH^\circ/R)\,\dd T/T^2$, en integreer van $T_1$ tot $T_2$. Met $\int \dd T/T^2 = -1/T$:
+Over een beperkt temperatuurinterval mag je $\Delta_rH^\circ$ constant nemen. Scheid de variabelen, $\dd\ln K = (\Delta_rH^\circ/R)\,\dd T/T^2$, en integreer van $T_1$ tot $T_2$. Met $\int \dd T/T^2 = -1/T$:
 \begin{equation}
 \boxed{\;\ln\frac{K_2}{K_1} = -\frac{\Delta_rH^\circ}{R}\left(\frac{1}{T_2}-\frac{1}{T_1}\right)\;}
 \label{eq:vanthoff-int}
 \end{equation}
-Dezelfde vorm kwam al twee keer voor: als de vergelijking van Clausius--Clapeyron voor de dampdruk (hoofdstuk~\ref{ch:niet-reagerend}, vergelijking~\eqref{eq:clausius-clapeyron-int}), en verdampen is niets anders dan een ``reactie'' met $K = p^*/p^\circ$. Zet je $\ln K$ uit tegen $1/T$, dan krijg je een rechte met helling $-\Delta_rH^\circ/R$. Voor een exotherme reactie loopt die rechte omhoog naar rechts, naar lagere temperaturen (figuur~\ref{fig:methanol-vanthoff}).
+Zet je $\ln K$ uit tegen $1/T$, dan krijg je een rechte met helling $-\Delta_rH^\circ/R$. Voor een exotherme reactie loopt die rechte omhoog naar rechts, naar lagere temperaturen (figuur~\ref{fig:methanol-vanthoff}).
 
-\paragraph{Als $\Delta_rH^\circ$ niet constant is.} Over honderden graden verandert $\Delta_rH^\circ$ wel, volgens de wet van Kirchhoff (hoofdstuk~\ref{ch:energie}, vergelijking~\eqref{eq:kirchhoff-constant}): $\Delta_rH^\circ(T) = \Delta_rH^\circ(T_1) + \Delta_rC_p^\circ(T - T_1)$. Vul dat in in vergelijking~\eqref{eq:vanthoff-diff} en integreer opnieuw. De term met $\Delta_rC_p^\circ T$ geeft na deling door $T^2$ een integraal van $1/T$, dus een logaritme:
+Over honderden graden verandert $\Delta_rH^\circ$ wel, volgens de wet van Kirchhoff (hoofdstuk~\ref{ch:energie}, vergelijking~\eqref{eq:kirchhoff-constant}): $\Delta_rH^\circ(T) = \Delta_rH^\circ(T_1) + \Delta_rC_p^\circ(T - T_1)$. Vul dat in in vergelijking~\eqref{eq:vanthoff-diff} en integreer opnieuw. De term met $\Delta_rC_p^\circ T$ geeft na deling door $T^2$ een integraal van $1/T$, dus een logaritme:
 \begin{equation}
 \ln\frac{K_2}{K_1} = -\frac{\Delta_rH^\circ(T_1) - \Delta_rC_p^\circ T_1}{R}\left(\frac{1}{T_2}-\frac{1}{T_1}\right) + \frac{\Delta_rC_p^\circ}{R}\ln\frac{T_2}{T_1}.
 \label{eq:vanthoff-cp}
@@ -261,15 +261,18 @@ In de ammoniakfabriek van hoofdstuk~\ref{ch:energie} werkt de reactor bij 400 to
 \ln\frac{K_{700}}{K_{298}} = \frac{92\,000}{8.314}\left(\frac{1}{700}-\frac{1}{298.15}\right) = -21.3
 \quad\Rightarrow\quad K_{700} \approx 3\times10^{-4}.
 \]
-Tien grootteordes minder (figuur~\ref{fig:vanthoff}). Dat men toch zo warm werkt, is een keuze voor snelheid: de drievoudige binding van \ce{N2} is zo sterk dat de ijzerkatalysator pas boven \SI{400}{\celsius} voldoende actief is (hoofdstuk~\ref{ch:kinetiek}). Een hoge druk moet de opbrengst dan terugwinnen (\S\ref{sec:ice-tabel}). Bij de methanolsynthese is het compromis gunstiger, omdat de koperkatalysator al bij \SI{250}{\celsius} werkt.
-\end{voorbeeld}
 
-\begin{figure}[htb]
+
+\begin{figure}[H]
     \centering
     \includegraphics[width=0.65\linewidth]{Figuren/vanthoff_ammoniak}
     \caption{Van 't Hoff-diagram voor de ammoniaksynthese, met $\Delta_rH^\circ=\SI{-92}{\kilo\joule\per\mole}$ constant verondersteld en de twee punten uit het voorbeeld. Omdat de reactie exotherm is, stijgt $\ln K$ met $1/T$: de evenwichtsconstante daalt bij hogere temperatuur. De helling is $-\Delta_rH^\circ/R$ (vergelijking~\eqref{eq:vanthoff-int}).}
     \label{fig:vanthoff}
 \end{figure}
+
+Tien grootteordes minder (figuur~\ref{fig:vanthoff}). Dat men toch zo warm werkt, is een keuze voor snelheid: de drievoudige binding van \ce{N2} is zo sterk dat de ijzerkatalysator pas boven \SI{400}{\celsius} voldoende actief is (hoofdstuk~\ref{ch:kinetiek}). Een hoge druk moet de opbrengst dan terugwinnen (\S\ref{sec:ice-tabel}). Bij de methanolsynthese is het compromis gunstiger, omdat de koperkatalysator al bij \SI{250}{\celsius} werkt.
+\end{voorbeeld}
+
 
 \section{De druk en de samenstelling: de reactietabel}
 \label{sec:druk-samenstelling}
@@ -318,26 +321,15 @@ evenwicht (mol) & $5-\xi$ & $76-2\xi$ & $\xi$ & 5 & 14 & $100-2\xi$ \\
 De laatste kolom is belangrijk: het totale aantal mol verandert, want drie moleculen gas worden er \'e\'en. Elke molfractie is het aantal mol gedeeld door dat totaal. Zo wordt vergelijking~\eqref{eq:Kp-Kc-Kx-relatie} \'e\'en vergelijking in \'e\'en onbekende:
 \[
 K\left(\frac{P}{p^\circ}\right)^2
-= \frac{y_\ce{CH3OH}}{y_\ce{CO}\,y_\ce{H2}^2}
-= \frac{\xi\,(100-2\xi)^2}{(5-\xi)(76-2\xi)^2}.
+= \frac{y_{\ce{CH3OH}}}{y_{\ce{CO}}\,y_{\ce{H2}}^2}
+= \frac{\xi\,(100-2\xi)^2}{(5-\xi)(76-2\xi)^2}
 \]
-Zo'n vergelijking los je niet met de hand op, maar met Doelzoeken of de Oplosser in Excel, of door enkele waarden van $\xi$ te proberen. Kies $\xi$ altijd tussen nul en de waarde waarbij een reagens op is, hier \SI{5}{\mole}.
-
-\subsection{Druk, inerte gassen en een overmaat reagens}
-\label{sec:druk-inerte-gassen}
-
-Uit vergelijking~\eqref{eq:Kp-Kc-Kx-relatie} volgen drie regels die elke procesingenieur gebruikt.
-
-\paragraph{De druk.} Bij $\Delta\nu < 0$ (methanol, ammoniak) stijgt $K_x$ met de druk: hogere druk geeft meer product. Bij $\Delta\nu > 0$ (stoomreforming, \S\ref{sec:case-waterstof}) werkt druk tegen, bij $\Delta\nu = 0$ (watergasshift, de vorming van NO) maakt ze niets uit. Fysisch: in een mengsel met minder moleculen is de druk lager, en bij een opgelegde hoge druk is dat de kant die het minst ``tegenduwt''. In termen van hoofdstuk~\ref{ch:spontaniteit}: $(\partial G/\partial p)_T = V$, en de kant met het kleinste volume wint bij hoge druk.
-
-\paragraph{Inerte gassen.} Methaan, stikstof en argon reageren niet, maar ze tellen mee in het totaal $n_\text{tot}$ en verdunnen dus alle reagerende gassen. Bij een vaste totale druk verlagen ze alle parti\"ele drukken, wat hetzelfde effect heeft als een lagere druk. Bij $\Delta\nu < 0$ kost een inert gas dus opbrengst. Daarom moet de syntheselus voortdurend gespuid worden (\S\ref{sec:evenwicht-verschuiven}).
-
-\paragraph{Een overmaat reagens.} Meer \ce{H2} in de teller van $y_\ce{H2}^2$ dwingt $y_\ce{CO}$ omlaag. Een overmaat van het goedkope of makkelijk te recycleren reagens duwt dus het dure reagens verder naar product. In de methanollus is er veel meer waterstof dan nodig, en daardoor wordt bijna al het \ce{CO} omgezet.
+Zo'n vergelijking los je niet met de hand op, maar met Doelzoeken of de Oplosser in Excel, of door enkele waarden van $\xi$ te proberen. Kies $\xi$ altijd tussen nul en de waarde waarbij een reagens op is, hier \SI{5}{\mole}. Indien je vereenvoudigingen kan toepassen dan is het meestal wel oplosbaar.
 
 \subsection{Het principe van Le Ch\^atelier}
 \label{sec:le-chatelier-reagerend}\label{sec:le-chatelier}
 
-Al die regels vat men samen in het \emph{principe van Le Ch\^atelier} (1884): een evenwicht dat verstoord wordt, verschuift zo dat de verstoring gedeeltelijk wordt tegengewerkt. Warm je op, dan wint de endotherme richting, die warmte opslorpt. Verhoog je de druk, dan wint de kant met minder mol gas, die de druk verlaagt. Voeg je een reagens toe of neem je een product weg, dan schuift de reactie naar de productkant.
+Het \emph{principe van Le Ch\^atelier} (1884) zegt dat een evenwicht dat verstoord wordt, verschuift zo dat de verstoring gedeeltelijk wordt tegengewerkt. Warm je op, dan wint de endotherme richting, die warmte opslorpt. Verhoog je de druk, dan wint de kant met minder mol gas, die de druk verlaagt. Voeg je een reagens toe of neem je een product weg, dan schuift de reactie naar de productkant.
 
 Le Ch\^atelier is geen extra natuurwet en geen verklaring, maar een samenvatting van wat Van 't Hoff (vergelijking~\eqref{eq:vanthoff-diff}) en vergelijking~\eqref{eq:Kp-Kc-Kx-relatie} kwantitatief zeggen. Het principe geeft de richting, de vergelijkingen geven hoeveel. En waar het principe dubbelzinnig wordt, zoals bij een inert gas dat je bij constant \emph{volume} toevoegt, geven de vergelijkingen het juiste antwoord: dan veranderen de parti\"ele drukken niet, en verschuift het evenwicht niet.
 
@@ -368,23 +360,24 @@ Voor de ammoniaksynthese bij \SI{700}{\kelvin} is $K \approx 3\times10^{-4}$ en 
 \frac{\left(\dfrac{2\xi}{4-2\xi}\right)^2}{\left(\dfrac{1-\xi}{4-2\xi}\right)\left(\dfrac{3-3\xi}{4-2\xi}\right)^3} = K\left(\frac{P}{p^\circ}\right)^2 = 3
 \quad\Rightarrow\quad \xi \approx 0.445.
 \]
-Het evenwichtsmengsel bevat $y_\ce{NH3} = 0.891/3.109 = \SI{28.6}{\percent}$ ammoniak. Herhaal je dat voor andere drukken, dan krijg je figuur~\ref{fig:nh3-vs-druk}: bij \SI{1}{\bar} amper \SI{0.6}{\percent}, bij \SI{300}{\bar} bijna de helft. Omdat de ijzerkatalysator een hoge temperatuur en dus een kleine $K$ vraagt, werken ammoniakfabrieken bij 150 tot \SI{300}{\bar}, ongeveer dubbel zo hoog als methanolfabrieken.
-\end{voorbeeld}
+Het evenwichtsmengsel bevat $y_{\ce{NH3}} = 0.891/3.109 = \SI{28.6}{\percent}$ ammoniak. Herhaal je dat voor andere drukken, dan krijg je figuur~\ref{fig:nh3-vs-druk}: bij \SI{1}{\bar} amper \SI{0.6}{\percent}, bij \SI{300}{\bar} bijna de helft. Omdat de ijzerkatalysator een hoge temperatuur en dus een kleine $K$ vraagt, werken ammoniakfabrieken bij 150 tot \SI{300}{\bar}, ongeveer dubbel zo hoog als methanolfabrieken.
 
-\begin{figure}[htb]
+\begin{figure}[H]
     \centering
     \includegraphics[width=0.7\linewidth]{Figuren/nh3_druk}
     \caption{Evenwichtsmolfractie ammoniak bij \SI{700}{\kelvin} in functie van de totale druk, voor een stoichiometrische voeding, berekend met de reactietabel. De opbrengst stijgt eerst snel en vlakt daarna af; de band toont het industri\"ele drukbereik.}
     \label{fig:nh3-vs-druk}
 \end{figure}
 
+\end{voorbeeld}
+
+
+
 \section{Gekoppelde reacties}
 \label{sec:gekoppelde-reacties}
 
 \begin{casus}{helpt of hindert het \ce{CO2} in het synthesegas?}
 Het synthesegas bevat naast \ce{CO} ook \ce{CO2}. Op de koperkatalysator reageert dat met waterstof tot methanol en water, en tegelijk kan \ce{CO2} met waterstof \ce{CO} en water vormen. In \S\ref{sec:ice-tabel} deden we alsof het \ce{CO2} inert was, en vonden we \SI{4.8}{\percent} methanol.
-
-\emph{Schat eerst zelf:} wordt dat meer of minder als het \ce{CO2} meedoet? Het levert extra koolstof, maar het verbruikt ook waterstof, en het water dat ontstaat, verschijnt in de teller van een evenwicht.
 \end{casus}
 
 \subsection{Onafhankelijke reacties}
