@@ -149,7 +149,7 @@ Een spanningsmeting bij enkele temperaturen geeft dus $\Delta_rG^\circ$, $\Delta
 
 \section{Elektrolyse en de thermodynamische minimumspanning}
 
-Een niet-spontane reactie ($\Delta_r G > 0$) kan je afdwingen met een uitwendige spanning van minstens $\Delta_r G/nF$. In de praktijk is meer nodig, door overspanning aan de elektroden en weerstand in elektrolyt en membraan (\S~\ref{sec:elektrodekinetiek}).
+Een niet-spontane reactie ($\Delta_r G > 0$) kan je afdwingen met een uitwendige spanning van minstens $\Delta_r G/nF$. In de praktijk is meer nodig, door overspanning aan de elektroden en weerstand in elektrolyt en membraan (\S~\ref{sec:overspanning}).
 
 \begin{voorbeeld}{Elektrolyse van water}
 Voor $\mathrm{2\,H_2O(l) \rightarrow 2\,H_2(g) + O_2(g)}$ is $\Delta_r G^\circ = \SI{+474.4}{\kilo\joule\per\mole}$ en $n = 4$:
@@ -184,21 +184,16 @@ Voor lithium-ion ($\mathrm{LiC_6 + CoO_2 \rightarrow C_6 + LiCoO_2}$, $n = 1$, \
 
 Een \emph{brandstofcel} zet continu toegevoerde brandstof (meestal \ce{H2}) en zuurstof om in stroom: de omgekeerde waterelektrolyse, met $E^\circ = \SI{1.23}{\volt}$. Een PEM-cel levert in de praktijk \SIrange{0.6}{0.8}{\volt}, door dezelfde kinetische verliezen.
 
-\section{Elektrodekinetiek in het kort: waarom de spanning afwijkt}
-\label{sec:elektrodekinetiek}
+\section{Overspanning: waarom de spanning afwijkt}
+\label{sec:overspanning}
 
 Thermodynamica geeft de spanning bij stroom nul. Met stroom verliest een galvanische cel spanning en vraagt een elektrolyser er extra. Dat verschil met de evenwichtspotentiaal heet \emph{overspanning} $\eta$, met drie bronnen:
 \begin{itemize}
-\item \textbf{activering}: elektronenoverdracht heeft een activeringsenergie (hoofdstuk~\ref{ch:kinetiek});
+\item \textbf{activering}: de elektronenoverdracht aan de elektrode verloopt niet oneindig snel. Om ze sneller te laten gaan, is een extra spanning nodig, en die groeit met de stroom;
 \item \textbf{ohmse verliezen}: elektrolyt, membraan en contacten hebben weerstand, verlies $iR$;
 \item \textbf{concentratie}: bij hoge stroom raken de reagentia aan het oppervlak op; diffusie begrenst de stroom.
 \end{itemize}
-Voor de activeringsoverspanning geldt bij voldoende stroom de \emph{vergelijking van Tafel}:
-\begin{equation}
-\boxed{\;\eta = b\,\log_{10}\frac{i}{i_0}\;}
-\label{eq:tafel}
-\end{equation}
-met $i$ de stroomdichtheid, $b$ de \emph{Tafelhelling} (\SIrange{0.03}{0.12}{\volt} per decade) en $i_0$ de \emph{uitwisselingsstroomdichtheid}: hoe snel de reactie in evenwicht heen en terug gaat. Die hangt sterk af van het elektrodemateriaal: voor waterstofontwikkeling \SI{e-3}{\ampere\per\centi\metre\squared} op platina, \SI{e-12}{} op kwik. Een elektrokatalysator verhoogt $i_0$ zonder de evenwichtspotentiaal te veranderen, zoals elke katalysator.
+Hoe groot de activeringsoverspanning is, hangt sterk af van het elektrodemateriaal. Waterstof ontstaat op platina bij een kleine overspanning, op kwik pas bij meer dan een volt extra. Een \emph{elektrokatalysator} verkleint de overspanning zonder de evenwichtspotentiaal te veranderen, zoals elke katalysator. Hoe de overspanning precies van de stroom afhangt (de vergelijking van Tafel), volgt uit de reactiekinetiek: dat werken we uit in hoofdstuk~\ref{ch:kinetiek} (\S~\ref{sec:elektrodekinetiek}). Hier volstaat het beeld van figuur~\ref{fig:elektrolyser-polarisatie}.
 
 \begin{figure}[htb]
     \centering
@@ -211,7 +206,7 @@ met $i$ de stroomdichtheid, $b$ de \emph{Tafelhelling} (\SIrange{0.03}{0.12}{\vo
 Een PEM-elektrolyser bij \SI{2}{\ampere\per\centi\metre\squared} werkt rond \SI{1.9}{\volt} (figuur~\ref{fig:elektrolyser-polarisatie}): een rendement van $1.48/1.9 = \SI{78}{\percent}$ (HHV). Een brandstofcel bij \SI{0.7}{\volt} haalt $0.7/1.48 = \SI{47}{\percent}$. De keten stroom $\rightarrow$ waterstof $\rightarrow$ stroom verliest dus meer dan de helft. De ontwerper kiest telkens tussen een grote stroomdichtheid (kleine, goedkope stack) en een lage spanning (hoog rendement).
 \end{toepassing}
 
-Corrosie is ook een elektrodeproces, en daar komt dezelfde kinetiek terug (\S~\ref{sec:corrosiesnelheid}).
+Corrosie is ook een elektrodeproces, met dezelfde soorten verliezen (\S~\ref{sec:corrosiesnelheid}).
 
 \section{Corrosie en het Pourbaix-diagram}
 
@@ -257,21 +252,7 @@ v_\mathrm{corr} = \frac{(\SI{e-6}{\ampere\per\centi\metre\squared})(\SI{55.85}{\
 Een handige vuistregel: \SI{1}{\micro\ampere\per\centi\metre\squared} komt voor staal overeen met ongeveer \SI{12}{\micro\metre} per jaar. Onbeschermd staal in zeewater corrodeert met \SIrange{0.1}{0.2}{\milli\metre}/jaar, dus \SIrange{10}{20}{\micro\ampere\per\centi\metre\squared}. Daarom voorziet de ontwerper van een drukvat of leiding een \emph{corrosietoeslag}: typisch \SI{3}{\milli\metre} extra wanddikte voor twintig jaar dienst.
 \end{voorbeeld}
 
-Waar komt $i_\mathrm{corr}$ vandaan? Op een corroderend metaal lopen twee reacties tegelijk: de oxidatie van het metaal (anodisch) en de reductie van zuurstof of H$^+$ (kathodisch). Er loopt geen netto stroom naar buiten, dus beide stromen zijn even groot. Het metaal neemt vanzelf de potentiaal aan waar dat zo is: de \emph{corrosiepotentiaal} $E_\mathrm{corr}$. Een \emph{Evansdiagram} (figuur~\ref{fig:evans}) zet beide Tafellijnen uit tegen de logaritme van de stroom; hun snijpunt geeft $E_\mathrm{corr}$ en $i_\mathrm{corr}$.
-
-\begin{figure}[htb]
-    \centering
-    \includegraphics[width=0.75\linewidth]{Figuren/evans_diagram}
-    \caption{Evansdiagram van staal in belucht water (schematisch). Het snijpunt van de anodische en de kathodische lijn bepaalt de corrosiepotentiaal en de corrosiestroom. Hier wordt de kathodische stroom begrensd door de aanvoer van zuurstof.}
-    \label{fig:evans}
-\end{figure}
-
-Het Evansdiagram verklaart enkele vaststellingen uit de praktijk:
-\begin{itemize}
-\item In neutraal water is de aanvoer van opgeloste zuurstof meestal de traagste stap. Meer zuurstof, hogere temperatuur of sterkere stroming verschuift de diffusiegrens naar rechts en verhoogt $i_\mathrm{corr}$. Ontgassen van ketelvoedingswater (hoofdstuk~\ref{ch:niet-reagerend}) haalt precies die kathodische reactie weg.
-\item Twee verschillende metalen in contact vormen een \emph{galvanisch koppel}: het minst edele metaal wordt anode. De verhouding van de oppervlakken telt: een kleine anode tegenover een grote kathode concentreert de volledige kathodische stroom op een klein stuk metaal. Stalen klinknagels in een koperen plaat zijn dus een slecht idee, koperen klinknagels in een stalen plaat veel minder.
-\item Een opofferingsanode (zink, magnesium) of een uitwendige stroombron verschuift de potentiaal van het staal naar beneden, tot onder de evenwichtspotentiaal van ijzer: de anodische stroom van het staal valt weg (\S~\ref{sec:sturen-stabiliteit}).
-\end{itemize}
+De corrosiestroom zelf meet men met elektrochemische technieken, of men voorspelt ze met elektrodekinetiek (hoofdstuk~\ref{ch:kinetiek}, \S~\ref{sec:evans}). Kwalitatief kan je ze al begrijpen. Op een corroderend metaal lopen twee reacties tegelijk: de oxidatie van het metaal en de reductie van zuurstof of H$^+$, en beide moeten even snel gaan, want er loopt geen netto stroom naar buiten. De traagste van de twee bepaalt dus het tempo. In neutraal water is dat meestal de aanvoer van opgeloste zuurstof: daarom is het ontgassen van ketelvoedingswater (hoofdstuk~\ref{ch:niet-reagerend}) een corrosiebeschermingsmaatregel.
 
 \subsection{Het Pourbaix-diagram}
 \label{sec:pourbaix}
@@ -433,7 +414,7 @@ Aardgasleidingen en opslagtanks worden vaak kathodisch beschermd door een kleine
 
 \section{Samenvatting en reflectie}
 
-Batterijen, brandstofcellen, elektrolysers en corrosie lijken verschillende werelden, maar ze steunen op dezelfde thermodynamica: $\Delta_rG = -nFE$ verbindt de spanning met de Gibbsenergie van hoofdstuk~\ref{ch:spontaniteit} en het evenwicht van hoofdstuk~\ref{ch:reagerend}. Of je nu groene waterstof produceert, een batterij kiest of een leiding beschermt, je stelt telkens dezelfde vragen: welke spanning laat de thermodynamica toe, hoeveel lading is nodig (Faraday), en hoeveel gaat verloren aan kinetiek? In het volgende hoofdstuk kijken we naar wat er aan oppervlakken gebeurt, waar ook de elektrodereacties plaatsvinden.
+Batterijen, brandstofcellen, elektrolysers en corrosie lijken verschillende werelden, maar ze steunen op dezelfde thermodynamica: $\Delta_rG = -nFE$ verbindt de spanning met de Gibbsenergie van hoofdstuk~\ref{ch:spontaniteit} en het evenwicht van hoofdstuk~\ref{ch:reagerend}. Of je nu groene waterstof produceert, een batterij kiest of een leiding beschermt, je stelt telkens dezelfde vragen: welke spanning laat de thermodynamica toe, hoeveel lading is nodig (Faraday), en hoeveel gaat verloren aan kinetiek? Hoe snel elektrodereacties en corrosie verlopen, en waarom dat spanning kost, is het onderwerp van het volgende hoofdstuk, de kinetiek.
 
 \begin{samenvatting}{Elektrochemische thermodynamica}
 \begin{itemize}
@@ -442,7 +423,7 @@ Batterijen, brandstofcellen, elektrolysers en corrosie lijken verschillende were
 \item Nernst: $E = E^\circ - (RT/nF)\ln Q$; bij \SI{298}{\kelvin} \SI{0.0592}{\volt}/$n$ per decade.
 \item $(\partial E^\circ/\partial T)_p$ geeft $\Delta_rS^\circ$, en daarmee $\Delta_rH^\circ$, zonder calorimetrie.
 \item Faraday: $m = ItM/nF$; energie per kg product $nFU/(M\eta_F)$. Water splitsen vraagt minstens \SI{1.23}{\volt} (omkeerbaar) en \SI{1.48}{\volt} zonder warmtetoevoer (thermoneutraal).
-\item Overspanning (activering, ohmse verliezen, diffusie) maakt een elektrolyser duurder en een batterij zwakker. Tafel: $\eta = b\log(i/i_0)$; een katalysator verhoogt $i_0$.
+\item Overspanning (activering, ohmse verliezen, diffusie) maakt een elektrolyser duurder en een batterij zwakker. Een elektrokatalysator verkleint de activeringsoverspanning (kwantitatief in hoofdstuk~\ref{ch:kinetiek}).
 \item Corrosie is een galvanische cel op \'e\'en metaal. De snelheid volgt uit $i_\mathrm{corr}$ via Faraday: \SI{1}{\micro\ampere\per\centi\metre\squared} $\approx$ \SI{12}{\micro\metre} staal per jaar.
 \item Een Pourbaix-diagram toont de stabielste vorm als functie van $E$ en pH: immuniteit, corrosie, passiviteit. Het volgt volledig uit $\Delta_fG^\circ$ en Nernst, maar zegt niets over snelheid.
 \end{itemize}
