@@ -27,10 +27,6 @@ Het antwoord vraagt een nieuwe grootheid: de \emph{entropie}. Ze telt op hoeveel
 
 \section{Spontaniteit en de statistische oorsprong van entropie}
 
-\begin{casus}{waarom stroomt warmte enkel van warm naar koud?}
-Hoofdstuk~\ref{ch:energie} eindigde met een kop koffie. Ze koelt af tot kamertemperatuur, maar lauwe koffie warmt zichzelf nooit op door warmte uit de kamer te halen, hoewel de energie in beide richtingen behouden blijft. Waarom niet? Geen enkele kracht duwt de energie van warm naar koud. Voor de warmtepomp is het dezelfde vraag: waarom lekt de warmte vanzelf van de woning naar buiten, en nooit van buiten naar binnen?
-\end{casus}
-
 Hete koffie die afkoelt, parfum dat zich door een kamer verspreidt, melk die zich mengt met koffie, een ijsblokje dat smelt in een warm drankje: het zijn heel verschillende processen, gedreven door warmteoverdracht, diffusie of een faseovergang. Toch hebben ze \'e\'en ding gemeen: ze verlopen vanzelf in \'e\'en richting, en nooit in de omgekeerde. Lauwe koffie warmt zichzelf nooit op, een mengsel ontmengt nooit vanzelf, en een glas water vormt nooit spontaan een ijsblokje op kamertemperatuur.
 
 \subsection{Spontane processen: energie is niet het criterium}
@@ -182,13 +178,15 @@ Breng nu een warm en een koud voorwerp met elkaar in contact. Aan het grensvlak 
     \label{fig:warmte-porties}
 \end{figure}
 
-\begin{casusuitgewerkt}{waarom stroomt warmte enkel van warm naar koud?}
+\begin{voorbeeld}{Waarom stroomt warmte enkel van warm naar koud?}
+Hoofdstuk~\ref{ch:energie} eindigde met een kop koffie. Ze koelt af tot kamertemperatuur, maar lauwe koffie warmt zichzelf nooit op door warmte uit de kamer te halen, hoewel de energie in beide richtingen behouden blijft. Waarom niet? Geen enkele kracht duwt de energie van warm naar koud. Voor de warmtepomp is het dezelfde vraag: waarom lekt de warmte vanzelf van de woning naar buiten, en nooit van buiten naar binnen?
+
 Geen kracht duwt de energie van de hete koffie naar de kamer. De energieporties springen voortdurend over, in beide richtingen. Het systeem belandt daardoor bijna zeker in de verdeling met de meeste microtoestanden, en dat is de verdeling met dezelfde temperatuur aan beide kanten.
 
 Al bij twee kleine voorwerpen met samen 100 porties is het verschil enorm (figuur~\ref{fig:warmte-porties}). Voorwerp A bestaat uit 300 deeltjes, voorwerp B uit 200. Start A met 90 porties en B met 10. Per deeltje is dat 0.30 tegen 0.05 porties: A is het warme voorwerp. Er zijn dan $10^{106.6}$ microtoestanden. De meest waarschijnlijke verdeling is 60 porties in A en 40 in B, met aan beide kanten 0.20 porties per deeltje. Daar zijn er $10^{114.8}$ microtoestanden, $10^{8.2} \approx 1.7\times10^8$ keer meer dan bij de start. De terugweg naar 90 porties in A is dus 170 miljoen keer minder waarschijnlijk. Voor een kop koffie met $10^{25}$ moleculen is hij onmogelijk.
 
 \emph{Besluit.} Warmte stroomt van warm naar koud, niet omdat een kracht haar duwt, maar omdat er overweldigend veel meer manieren zijn om de energie gelijkmatig te verdelen. Hetzelfde geldt voor de woning en de buitenlucht: de warmte lekt vanzelf naar buiten, nooit naar binnen. In \S\ref{sec:tweedehoofdwet} zetten we dit om in getallen.
-\end{casusuitgewerkt}
+\end{voorbeeld}
 
 \section{De tweede hoofdwet en entropie uit warmte}
 \label{sec:tweedehoofdwet}
@@ -234,7 +232,7 @@ De temperatuur zegt dus hoeveel entropie een voorwerp wint per joule die het opn
 \item \emph{Waarom reversibel?} In de formule staat de temperatuur van het systeem zelf. Die is enkel goed bepaald als de warmte over een oneindig klein temperatuurverschil stroomt, zo langzaam dat het systeem op elk ogenblik in evenwicht is: de reversibele weg uit hoofdstuk~\ref{ch:energie}, waar we korrel per korrel zand van de zuiger namen.
 \end{enumerate}
 
-\paragraph{Toets 1: warmte van warm naar koud.} Laat \SI{1000}{\joule} warmte stromen van koffie van \SI{80}{\celsius} naar een kamer van \SI{20}{\celsius} (figuur~\ref{fig:warmtestroom-entropie}). Beide zijn zo groot dat hun temperatuur nauwelijks verandert. De koffie verliest $1000/353 = \SI{2.83}{\joule\per\kelvin}$ entropie, de kamer wint $1000/293 = \SI{3.41}{\joule\per\kelvin}$. Samen is $\Delta S_\text{univ} = \SI{+0.58}{\joule\per\kelvin}$: het proces verloopt vanzelf. De omgekeerde richting zou $\SI{-0.58}{\joule\per\kelvin}$ geven, en is dus onmogelijk. De definitie van Clausius levert zo precies de uitspraak van Clausius op, en het besluit van de casus (\S\ref{sec:warmte-verdelen}) in getallen.
+\paragraph{Toets 1: warmte van warm naar koud.} Laat \SI{1000}{\joule} warmte stromen van koffie van \SI{80}{\celsius} naar een kamer van \SI{20}{\celsius} (figuur~\ref{fig:warmtestroom-entropie}). Beide zijn zo groot dat hun temperatuur nauwelijks verandert. De koffie verliest $1000/353 = \SI{2.83}{\joule\per\kelvin}$ entropie, de kamer wint $1000/293 = \SI{3.41}{\joule\per\kelvin}$. Samen is $\Delta S_\text{univ} = \SI{+0.58}{\joule\per\kelvin}$: het proces verloopt vanzelf. De omgekeerde richting zou $\SI{-0.58}{\joule\per\kelvin}$ geven, en is dus onmogelijk. De definitie van Clausius levert zo precies de uitspraak van Clausius op, en het besluit van het voorbeeld in \S\ref{sec:warmte-verdelen} in getallen.
 
 \begin{figure}[htb]
     \centering
@@ -297,7 +295,6 @@ Figuur~\ref{fig:entropie-opwarming-n2} toont het verschil voor \SI{1}{\mole} sti
 \end{figure}
 
 Over een traject met faseovergangen tel je de stukken gewoon op: opwarmen met vergelijking~\eqref{eq:dS-opwarming}, faseovergangen met vergelijking~\eqref{eq:entropie_fase}. Het voorbeeld hieronder doet dat voor water.
-
 
 \begin{voorbeeld}{Van ijs bij $-10\,^\circ$C tot stoom bij $120\,^\circ$C}
 We berekenen de entropieverandering wanneer \SI{1}{\mole} water bij \SI{1}{\bar} wordt opgewarmd van ijs bij \SI{263.15}{\kelvin} tot stoom bij \SI{393.15}{\kelvin}. 
@@ -368,12 +365,6 @@ Hetzelfde principe verklaart een koelkast of warmtepomp: ze maakt een ruimte kou
 \section{Warmtepompen, koelmachines en warmtemachines}
 \label{sec:carnot}
 
-\begin{casus}{hoeveel stroom vraagt een warmtepomp?}
-Een warmtepomp levert \SI{10}{\kilo\watt} warmte aan een vloerverwarming van \SI{35}{\celsius}, terwijl het buiten \SI{5}{\celsius} is. Hoeveel elektrisch vermogen heeft de compressor daar minstens voor nodig? En hoeveel als de woning radiatoren van \SI{55}{\celsius} heeft?
-
-\emph{Schat eerst zelf:} moet de compressor evenveel arbeid leveren als de warmte die binnenkomt, meer, of veel minder? Waarom zou de afgiftetemperatuur ertoe doen?
-\end{casus}
-
 \subsection{De grens uit de entropiebalans}
 
 Met de entropie kunnen we nu de grens berekenen voor elk toestel dat warmte en arbeid omzet. Bekijk een warmtepomp die in stationaire werking per cyclus warmte $Q_\mathrm{c}$ opneemt bij de lage temperatuur $T_\mathrm{c}$, arbeid $W$ ontvangt en warmte $Q_\mathrm{h} = Q_\mathrm{c} + W$ afgeeft bij de hoge temperatuur $T_\mathrm{h}$ (figuur~\ref{fig:warmtepomp}). Het koelmiddel doorloopt een kringloop en keert telkens terug naar dezelfde toestand: net als zijn interne energie verandert zijn entropie over een cyclus niet. Enkel de twee warmtereservoirs veranderen van entropie: de buitenlucht verliest $Q_\mathrm{c}/T_\mathrm{c}$, de woning wint $Q_\mathrm{h}/T_\mathrm{h}$. De tweede hoofdwet eist
@@ -427,7 +418,11 @@ Een koelmachine is dezelfde kringloop, maar het nuttige effect is de warmte die 
     \label{fig:cop}
 \end{figure}
 
-\begin{casusuitgewerkt}{hoeveel stroom vraagt een warmtepomp?}
+\begin{voorbeeld}{Hoeveel stroom vraagt een warmtepomp?}
+Een warmtepomp levert \SI{10}{\kilo\watt} warmte aan een vloerverwarming van \SI{35}{\celsius}, terwijl het buiten \SI{5}{\celsius} is. Hoeveel elektrisch vermogen heeft de compressor daar minstens voor nodig? En hoeveel als de woning radiatoren van \SI{55}{\celsius} heeft?
+
+\emph{Schat eerst zelf:} moet de compressor evenveel arbeid leveren als de warmte die binnenkomt, meer, of veel minder? Waarom zou de afgiftetemperatuur ertoe doen?
+
 \emph{Stap 1: vloerverwarming.} Met $T_\mathrm{h} = \SI{308}{\kelvin}$ en $T_\mathrm{c} = \SI{278}{\kelvin}$:
 \[
 \mathrm{COP}_\text{max} = \frac{308}{308 - 278} = 10.3, \qquad W_\text{min} = \frac{\SI{10}{\kilo\watt}}{10.3} = \SI{0.97}{\kilo\watt}.
@@ -441,8 +436,7 @@ In theorie volstaat dus minder dan een tiende van de warmte als elektriciteit. H
 \mathrm{COP}_\text{koel,max} = \frac{263}{303 - 263} = 6.6, \qquad W_\text{min} = \frac{\SI{15}{\mega\watt}}{6.6} = \SI{2.3}{\mega\watt}.
 \]
 Dat is de vraag uit hoofdstuk~\ref{ch:energie}: waarom de condensor een koelmachine nodig heeft die zelf energie verbruikt. Warmte gaat niet vanzelf van \SI{-10}{\celsius} naar \SI{30}{\celsius}; daarvoor is minstens \SI{2.3}{\mega\watt} arbeid nodig, in de praktijk het dubbele.
-
-\end{casusuitgewerkt}
+\end{voorbeeld}
 
 \section{De derde hoofdwet van de thermodynamica}
 \label{sec:derde-hoofdwet}
@@ -492,11 +486,6 @@ Voor \ce{N2(g) + 3 H2(g) <=> 2 NH3(g)} geeft tabel~\ref{tab:standaardentropie}:
 
 \section{De Gibbs-vrije energie en het thermodynamisch evenwicht}
 \label{sec:gibbs}
-
-\begin{casus}{bij welke temperatuur kookt het koelmiddel?}
-Moderne warmtepompen gebruiken propaan (R290) als koelmiddel. Bij \SI{1}{\bar} is de verdampingsenthalpie van propaan \SI{19.0}{\kilo\joule\per\mole} en de verdampingsentropie \SI{82}{\joule\per\mole\per\kelvin}. Bij welke temperatuur kookt het? En is dat geschikt om warmte op te nemen uit buitenlucht van \SI{5}{\celsius}?
-
-\end{casus}
 
 \subsection{De ingenieursvisie: het systeem en zijn omgeving}
 
@@ -616,7 +605,9 @@ Spontaniteit zegt iets over de \emph{richting}, niet over de \emph{snelheid}. Di
 
 Een systeem bij constante $T$ en $p$ evolueert zoals een bal in een berglandschap: bergaf in $G$, tot in de vallei. In dat minimum is er geen drijvende kracht meer: het systeem is in evenwicht. Voor fase-evenwichten en mengsels werken we dat uit in hoofdstuk~\ref{ch:niet-reagerend}, voor chemische reacties in hoofdstuk~\ref{ch:reagerend}.
 
-\begin{casusuitgewerkt}{bij welke temperatuur kookt het koelmiddel?}
+\begin{voorbeeld}{Bij welke temperatuur kookt het koelmiddel van een warmtepomp?}
+Moderne warmtepompen gebruiken propaan (R290) als koelmiddel. Bij \SI{1}{\bar} is de verdampingsenthalpie van propaan \SI{19.0}{\kilo\joule\per\mole} en de verdampingsentropie \SI{82}{\joule\per\mole\per\kelvin}. Bij welke temperatuur kookt het? En is dat geschikt om warmte op te nemen uit buitenlucht van \SI{5}{\celsius}?
+
 Verdampen is spontaan zodra $\Delta G_\text{vap} = \Delta H_\text{vap} - T\Delta S_\text{vap} < 0$. Het kookpunt is de temperatuur waarbij beide termen elkaar opheffen:
 \[
 T_b = \frac{\Delta H_\text{vap}}{\Delta S_\text{vap}} = \frac{19\,000}{82} = \SI{232}{\kelvin} = \SI{-41}{\celsius}.
@@ -624,7 +615,7 @@ T_b = \frac{\Delta H_\text{vap}}{\Delta S_\text{vap}} = \frac{19\,000}{82} = \SI
 Gemeten: \SI{-42}{\celsius}. Bij \SI{1}{\bar} kookt propaan dus ruim onder de buitentemperatuur: het neemt gretig warmte op uit lucht van \SI{5}{\celsius}, zelfs uit lucht van \SI{-20}{\celsius}. In de buitenunit werkt men bij een iets hogere druk, ongeveer \SI{4}{\bar}, zodat het kookpunt naar \SI{-5}{\celsius} schuift; hoe het kookpunt met de druk verandert, volgt in hoofdstuk~\ref{ch:niet-reagerend}. In de condensor perst de compressor het koelmiddel tot ongeveer \SI{12}{\bar}, waar het pas bij zo'n \SI{35}{\celsius} condenseert en zijn warmte aan de vloerverwarming afgeeft.
 
 De verdampingsentropie van \SI{82}{\joule\per\mole\per\kelvin} is geen toeval: bijna alle vloeistoffen winnen bij verdampen ongeveer evenveel microtoestanden (regel van Trouton, hoofdstuk~\ref{ch:intermoleculair}). Een koelmiddel kies je dus vooral via zijn verdampingsenthalpie, dus via de sterkte van de krachten tussen zijn moleculen.
-\end{casusuitgewerkt}
+\end{voorbeeld}
 
 \section{De chemische potentiaal}
 \label{sec:chemische-potentiaal}

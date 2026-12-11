@@ -5,7 +5,7 @@
 
 \section{Thermodynamica bepaalt, kinetiek levert}
 
-De thermodynamica vertelt \emph{wat} mogelijk is: of een reactie spontaan verloopt en waar het evenwicht ligt. Ze zegt niets over \emph{hoe snel}. Diamant zou spontaan moeten omzetten in grafiet, maar dat gebeurt in geen mensenleven (hoofdstuk~\ref{ch:spontaniteit}). Een methanolfabriek werkt bij \SIrange{200}{300}{\celsius}, hoewel het evenwicht een lagere temperatuur zou verkiezen. En een katalysator versnelt een reactie zonder het evenwicht te verschuiven. Dat alles is het domein van de \emph{chemische kinetiek}: de snelheid van reacties en het mechanisme waarlangs ze verlopen. De Boltzmannverdeling uit hoofdstuk~\ref{ch:kwantum} (\S~\ref{sec:boltzmannverdeling}) is het vertrekpunt.
+De thermodynamica vertelt \emph{wat} mogelijk is: of een reactie spontaan verloopt en waar het evenwicht ligt. Ze zegt niets over \emph{hoe snel}. Diamant zou spontaan moeten omzetten in grafiet, maar dat gebeurt in geen mensenleven (hoofdstuk~\ref{ch:spontaniteit}). Een methanolfabriek werkt bij \SIrange{200}{300}{\celsius}, hoewel het evenwicht een lagere temperatuur zou verkiezen. En een katalysator versnelt een reactie zonder het evenwicht te verschuiven. Dat alles is het domein van de \emph{chemische kinetiek}: de snelheid van reacties en het mechanisme waarlangs ze verlopen. De Maxwell--Boltzmannverdeling en de Boltzmannfactor uit hoofdstuk~\ref{ch:energie} (\S~\ref{sec:maxwell-boltzmann}) zijn het vertrekpunt.
 
 We bouwen op van snelheidswet en Arrhenius, via de botsingstheorie, naar wat de ingenieur het meest nodig heeft: selectiviteit, mechanismen, katalyse en de koppeling tussen reactiewarmte en snelheid. Het eigenlijke reactorontwerp volgt in Reactorentechnologie.
 
@@ -605,6 +605,45 @@ Bij elk proces zoekt de ingenieur een compromis tussen evenwicht (thermodynamica
 \end{itemize}
 \end{toepassing}
 
+\section{De snelheid van elektrodereacties}
+\label{sec:elektrodekinetiek}
+
+In hoofdstuk~\ref{ch:elektrochemie} gaf de thermodynamica de spanning van een cel bij stroom nul. Een elektrolyser die water splitst, werkt echter bij \SIrange{1.7}{2.2}{\volt} in plaats van \SI{1.23}{\volt}, en een brandstofcel levert maar \SIrange{0.6}{0.8}{\volt} (\S~\ref{sec:overspanning}). Een deel van dat verschil is gewone ohmse weerstand. Het belangrijkste deel bij kleine en matige stroom is de \emph{activeringsoverspanning}: de elektronenoverdracht aan de elektrode heeft, zoals elke reactie, een activeringsenergie. Met Arrhenius kunnen we dat nu kwantitatief maken.
+
+\subsection{De vergelijking van Tafel}
+
+Aan een elektrode in evenwicht lopen oxidatie en reductie even snel. In beide richtingen stroomt een stroomdichtheid $i_0$, de \emph{uitwisselingsstroomdichtheid}, maar netto stroomt er niets: het elektrochemische tegenstuk van het dynamisch evenwicht van \S~\ref{sec:omkeerbare-reacties}. Leg je een overspanning $\eta$ aan, dan verandert de energie van de elektronen in de elektrode met $nF\eta$ per mol. Een fractie $\alpha$ daarvan, de \emph{overdrachtsco\"effici\"ent} (meestal ongeveer 0.5), verlaagt de activeringsbarri\`ere in de gewenste richting; de rest verhoogt de barri\`ere in de omgekeerde richting. Volgens Arrhenius (vergelijking~\eqref{eq:arrhenius}) stijgt de stroom in de gewenste richting dan exponentieel:
+\[
+i = i_0 \exp\!\left(\frac{\alpha nF\eta}{RT}\right).
+\]
+Dit is de dominante term van de \emph{vergelijking van Butler--Volmer}. De volledige vergelijking trekt er de stroom in de omgekeerde richting van af, $i_0\exp[-(1-\alpha)nF\eta/RT]$, maar die is vanaf ongeveer \SI{0.1}{\volt} overspanning verwaarloosbaar. Neem je de logaritme, dan krijg je de \emph{vergelijking van Tafel}:
+\begin{equation}
+\boxed{\;\eta = b\,\log_{10}\frac{i}{i_0}, \qquad b = \frac{2.303\,RT}{\alpha nF}\;}
+\label{eq:tafel}
+\end{equation}
+De \emph{Tafelhelling} $b$ is de extra spanning per tienvoudige stroom. Voor $\alpha = 0.5$ en $n = 1$ is ze bij \SI{298}{\kelvin} gelijk aan $2.303 \times 8.314 \times 298/(0.5 \times 96485) = \SI{0.118}{\volt}$ per decade; gemeten waarden liggen tussen \SIrange{0.03}{0.12}{\volt} per decade. Uitgezet als $\eta$ tegen $\log_{10} i$ is Tafel een rechte: zo bepaalt men $b$ en $i_0$ uit metingen, net zoals $E_a$ uit een Arrheniusgrafiek.
+
+De uitwisselingsstroomdichtheid $i_0$ zegt hoe snel de reactie in evenwicht heen en terug gaat, en hangt sterk af van het elektrodemateriaal: voor waterstofontwikkeling \SI{e-3}{\ampere\per\centi\metre\squared} op platina, \SI{e-12}{} op kwik. Een elektrokatalysator verhoogt $i_0$ zonder de evenwichtspotentiaal te veranderen, zoals elke katalysator de activeringsenergie verlaagt zonder $K$ te veranderen (\S~\ref{sec:katalyse}). Uit vergelijking~\eqref{eq:tafel} volgt dat elke decade hogere $i_0$ precies \'e\'en Tafelhelling spanning wint, bij elke stroomdichtheid. In figuur~\ref{fig:elektrolyser-polarisatie} (hoofdstuk~\ref{ch:elektrochemie}) zijn de steile beginstukken van de anode- en kathodeverliezen precies zulke Tafelcurven; de zuurstofelektrode heeft de laagste $i_0$ en is daarom de grootste rem.
+
+\subsection{Hoe snel corrodeert een metaal? Het Evansdiagram}
+\label{sec:evans}
+
+In hoofdstuk~\ref{ch:elektrochemie} (\S~\ref{sec:corrosiesnelheid}) vertaalden we een corrosiestroom $i_\mathrm{corr}$ met de wet van Faraday naar millimeter per jaar. Waar komt die stroom vandaan? Op een corroderend metaal lopen twee reacties tegelijk: de oxidatie van het metaal (anodisch) en de reductie van zuurstof of H$^+$ (kathodisch). Er loopt geen netto stroom naar buiten, dus beide stromen zijn even groot. Het metaal neemt vanzelf de potentiaal aan waar dat zo is: de \emph{corrosiepotentiaal} $E_\mathrm{corr}$. Een \emph{Evansdiagram} (figuur~\ref{fig:evans}) zet beide Tafellijnen (vergelijking~\eqref{eq:tafel}) uit tegen de logaritme van de stroom; hun snijpunt geeft $E_\mathrm{corr}$ en $i_\mathrm{corr}$.
+
+\begin{figure}[htb]
+    \centering
+    \includegraphics[width=0.75\linewidth]{Figuren/evans_diagram}
+    \caption{Evansdiagram van staal in belucht water (schematisch). Het snijpunt van de anodische en de kathodische lijn bepaalt de corrosiepotentiaal en de corrosiestroom. Hier wordt de kathodische stroom begrensd door de aanvoer van zuurstof.}
+    \label{fig:evans}
+\end{figure}
+
+Het Evansdiagram verklaart enkele vaststellingen uit de praktijk:
+\begin{itemize}
+\item In neutraal water is de aanvoer van opgeloste zuurstof meestal de traagste stap. Meer zuurstof, hogere temperatuur of sterkere stroming verschuift de diffusiegrens naar rechts en verhoogt $i_\mathrm{corr}$. Ontgassen van ketelvoedingswater (hoofdstuk~\ref{ch:niet-reagerend}) haalt precies die kathodische reactie weg.
+\item Twee verschillende metalen in contact vormen een \emph{galvanisch koppel}: het minst edele metaal wordt anode. De verhouding van de oppervlakken telt: een kleine anode tegenover een grote kathode concentreert de volledige kathodische stroom op een klein stuk metaal. Stalen klinknagels in een koperen plaat zijn dus een slecht idee, koperen klinknagels in een stalen plaat veel minder.
+\item Een opofferingsanode (zink, magnesium) of een uitwendige stroombron verschuift de potentiaal van het staal naar beneden, tot onder de evenwichtspotentiaal van ijzer: de anodische stroom van het staal valt weg (\S~\ref{sec:sturen-stabiliteit}).
+\end{itemize}
+
 \section{Samenvatting en reflectie}
 
 Met dit hoofdstuk is de cirkel rond. De thermodynamica (hoofdstukken~\ref{ch:energie} tot~\ref{ch:elektrochemie}) zegt welke toestand bereikbaar is; de kinetiek zegt hoe snel en via welke weg. Selectiviteit, katalyse en reactorveiligheid zijn telkens het resultaat van beide samen.
@@ -619,6 +658,7 @@ Met dit hoofdstuk is de cirkel rond. De thermodynamica (hoofdstukken~\ref{ch:ene
 \item $E_{a,\mathrm{heen}} - E_{a,\mathrm{terug}} \approx \Delta_rH^\circ$: daarom verliest een exotherm evenwicht opbrengst bij hoge temperatuur.
 \item Parallelle reacties: hoge $T$ bevoordeelt de reactie met de hoogste $E_a$. Reacties in serie: het tussenproduct heeft een optimale reactietijd.
 \item Mechanismen: de steady-state-benadering en de snelheidsbepalende stap leveren de snelheidswet (ozon, Lindemann, Michaelis--Menten).
+\item Elektrodereacties: Tafel $\eta = b\log_{10}(i/i_0)$ met $b = 2.303RT/\alpha nF$; een elektrokatalysator verhoogt $i_0$. Het Evansdiagram geeft de corrosiestroom.
 \item Een katalysator verlaagt $E_a$ in beide richtingen en verandert $K$ niet. Heterogene kinetiek bouwt op de Langmuir-isotherme (Langmuir--Hinshelwood, Eley--Rideal); transport door diffusie kan de snelheid beperken.
 \end{itemize}
 \end{samenvatting}

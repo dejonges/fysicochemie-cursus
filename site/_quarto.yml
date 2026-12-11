@@ -26,8 +26,8 @@ book:
           - spontaniteit.qmd
           - niet-reagerend-evenwicht.qmd
           - reagerend-evenwicht.qmd
-          - kinetica.qmd
           - elektrochemie.qmd
+          - kinetica.qmd
           - kwantum.qmd
           - intermoleculair.qmd
           - tabellen.qmd
@@ -44,8 +44,8 @@ book:
     - spontaniteit.qmd
     - niet-reagerend-evenwicht.qmd
     - reagerend-evenwicht.qmd
-    - kinetica.qmd
     - elektrochemie.qmd
+    - kinetica.qmd
     - kwantum.qmd
     - intermoleculair.qmd
   appendices:
