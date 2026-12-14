@@ -243,7 +243,55 @@ Koper staat boven waterstof in de tabel. Toch lost koper op in salpeterzuur: daa
 
 \subsection{Halfreacties combineren}
 
-Omdat $E$ een Gibbs-energie per lading is, mag je potentialen enkel optellen als ze bij hetzelfde aantal elektronen horen, zoals in vergelijking~\eqref{eq:Ecel}, waar de elektronen van beide halfreacties tegen elkaar wegvallen. Combineer je twee halfreacties tot een nieuwe \emph{halfreactie}, dan blijven er elektronen over, en moet je langs $\Delta G$ rekenen.
+Halfreacties combineer je op twee manieren. Je kan een reductie en een oxidatie samenvoegen tot een volledige celreactie, zoals bij elke galvanische cel. Dan moeten de elektronen die de anode afgeeft, precies gelijk zijn aan de elektronen die de kathode opneemt: de ladingen moeten in balans zijn. Of je kan twee reducties optellen tot een nieuwe halfreactie, waarin wel elektronen overblijven. In beide gevallen tellen de Gibbs-energie\"en gewoon op, want $G$ is een toestandsfunctie. De potentialen niet: $E$ is een Gibbs-energie \emph{per lading}, en hoe je ermee rekent, hangt ervan af of de elektronen wegvallen.
+
+\begin{voorbeeld}{Aluminium in kopersulfaat}
+Een aluminium plaatje in een kopersulfaatoplossing kan een galvanische cel vormen met de halfreacties
+\[
+\ce{Cu^{2+} + 2 e- -> Cu}\quad E^\circ = \SI{+0.34}{\volt},
+\qquad
+\ce{Al^{3+} + 3 e- -> Al}\quad E^\circ = \SI{-1.66}{\volt}.
+\]
+Wat is de celreactie, haar standaardcelpotentiaal en haar $\Delta_rG^\circ$?
+
+\emph{Stap 1: kies anode en kathode.} Koper staat hoger in tabel~\ref{tab:reductiepotentialen}: \ce{Cu^{2+}} is de oxidator en wordt gereduceerd aan de kathode. Aluminium wordt geoxideerd aan de anode, dus die halfreactie keren we om: $\ce{Al -> Al^{3+} + 3 e-}$.
+
+\emph{Stap 2: breng de ladingen in balans.} Elk aluminiumatoom geeft drie elektronen af, elk koperion neemt er twee op. Het kleinste gemeenschappelijke veelvoud is zes. Vermenigvuldig de reductie met 3 en de oxidatie met 2:
+\[
+\begin{array}{rcl}
+\ce{3 Cu^{2+} + 6 e-} & \ce{->} & \ce{3 Cu}\\
+\ce{2 Al} & \ce{->} & \ce{2 Al^{3+} + 6 e-}\\
+\hline
+\ce{2 Al + 3 Cu^{2+}} & \ce{->} & \ce{2 Al^{3+} + 3 Cu}
+\end{array}
+\]
+De zes elektronen vallen tegen elkaar weg, en $n = 6$. Ook de lading klopt: links $3 \times (+2) = +6$, rechts $2 \times (+3) = +6$.
+
+\emph{Stap 3: de standaardcelpotentiaal.} Met vergelijking~\eqref{eq:Ecel}:
+\[
+E^\circ_\text{cel} = E^\circ_\text{kathode} - E^\circ_\text{anode} = 0.34 - (-1.66) = \SI{2.00}{\volt}.
+\]
+De factoren 3 en 2 komen er niet in voor. Zoals in het voorbeeld ``De reactie anders opschrijven'' is $E^\circ$ een energie per lading: drie keer zoveel koperionen reduceren levert drie keer zoveel energie, maar ook drie keer zoveel lading, en de spanning blijft \SI{0.34}{\volt} ten opzichte van de SHE.
+
+\emph{Stap 4: de Gibbs-energie.} Nu telt $n$ wel:
+\[
+\Delta_rG^\circ = -nFE^\circ_\text{cel} = -6 \times 96485 \times 2.00 = \SI{-1158}{\kilo\joule\per\mole}.
+\]
+Ter controle tellen we de Gibbs-energie\"en van de twee halfreacties op, elk met $\Delta G^\circ = -nFE^\circ$ en vermenigvuldigd met hun factor uit stap~2:
+\[
+\begin{array}{lr}
+\ce{3 Cu^{2+} + 6 e- -> 3 Cu} & 3 \times \left[-2F(+0.34)\right] = -2.04\,F\\
+\ce{2 Al -> 2 Al^{3+} + 6 e-} & 2 \times \left[+3F(-1.66)\right] = -9.96\,F\\
+\hline
+\ce{2 Al + 3 Cu^{2+} -> 2 Al^{3+} + 3 Cu} & -12.00\,F
+\end{array}
+\]
+Voor de oxidatie keert het teken van $\Delta G^\circ$ om, omdat de reactie omgekeerd verloopt. De som, $-12.00 \times 96485 = \SI{-1158}{\kilo\joule\per\mole}$, is dezelfde. De Gibbs-energie\"en worden wel met de factoren vermenigvuldigd, want ze zijn extensief.
+
+\emph{Stap 5: wat betekent dat?} Met $\ln K = 1\,158\,000/(8.314 \times 298) = 467$ is $K \approx 10^{203}$: de reactie loopt volledig af. Toch zie je weinig gebeuren als je aluminiumfolie in kopersulfaat legt. De oxidelaag op het aluminium houdt de reactie tegen (\S\ref{sec:materiaalkeuze}). Voeg je keukenzout toe, dan tasten de chloride-ionen die laag aan: de folie wordt in enkele minuten bruin van het koper, er borrelt waterstof en de oplossing wordt warm. De thermodynamica zegt dat de reactie kan verlopen; of ze het ook doet, hangt af van de snelheid.
+\end{voorbeeld}
+
+Bij een volledige celreactie vallen de elektronen dus altijd weg, en trek je de potentialen van elkaar af zonder ze te vermenigvuldigen. Combineer je echter twee halfreacties tot een nieuwe \emph{halfreactie}, dan blijven er elektronen over. Dan geldt die eenvoudige regel niet meer, en moet je langs $\Delta G$ rekenen.
 
 Neem de reductie van \ce{Fe^{3+}} tot metallisch ijzer. Die is de som van twee halfreacties uit de tabel:
 \[
