@@ -424,39 +424,3 @@ def pourbaix_ijzer_werkpunt():
     pijl(ax, (12.6, -0.05), (9.3, -0.2), K.oker, lw=2.0)
     label(ax, 10.9, -0.30, "carbonatatie", K.oker, ha="center", va="top", fontsize=10, bbox=achter())
     return kader(fig)
-
-
-def daniell_ontladen():
-    """Celspanning van een Daniell-cel tijdens het ontladen (start 1.00 mol/l Cu2+, 0.010 mol/l Zn2+)."""
-    fig, (a1, a2) = figuur(9.6, 4.2, ncols=2, sharey=True)
-    E0, k = 1.10, _R * _T / (2 * _F)
-    # links: lineair in de omzetting
-    r = np.concatenate([np.linspace(1, 1e-3, 400), np.logspace(-3, -37.2, 400)])  # overblijvend Cu2+
-    E = E0 - k * np.log((1.010 - r) / r)
-    a1.plot(1 - r, E, color=K.accent, lw=2.4)
-    for x, t, dy in [(0.0, "start", 0.06), (0.5, "halfweg", 0.06), (0.999, "99.9 %", -0.12)]:
-        e = E0 - k * np.log((0.010 + x) / (1 - x))
-        a1.plot(x, e, "o", color=K.rood, ms=6, zorder=5)
-        label(a1, x - 0.02 if x > 0.9 else x + 0.02, e + dy, f"{t}: {e:.2f} V", K.rood, fontsize=9.5,
-              ha="right" if x > 0.9 else "left")
-    a1.axhline(0, color=K.zacht, lw=1)
-    a1.set_xlim(0, 1)
-    a1.set_xlabel("omgezet deel van het Cu$^{2+}$")
-    a1.set_ylabel("celspanning $E$ (V)")
-    # rechts: logaritmisch in het overblijvende Cu2+
-    lc = np.linspace(0, -42, 400)
-    cu = 10 ** lc
-    E2 = E0 - k * np.log((1.010 - cu) / cu)
-    lK = 2 * E0 * _F / (_R * _T * np.log(10))
-    lcu_eq = np.log10(1.010) - lK
-    a2.axvspan(lcu_eq, -42, color=K.vlak_rood, lw=0)
-    a2.plot(lc, E2, color=K.accent, lw=2.4)
-    a2.axhline(0, color=K.zacht, lw=1)
-    a2.plot(lcu_eq, 0, "o", color=K.tekst, ms=7, zorder=5)
-    label(a2, lcu_eq + 0.8, 0.07, "evenwicht: $E = 0$\nlege batterij", K.tekst, fontsize=9.5, ha="right", va="bottom")
-    label(a2, -39.6, 0.6, "$E < 0$:\nreactie\nkeert om", K.rood, fontsize=9.5, ha="center", va="center")
-    label(a2, -22, 0.95, "$E$ daalt 30 mV per\nfactor tien minder Cu$^{2+}$", K.accent, fontsize=9.5, ha="center")
-    a2.set_xlim(0, -42)
-    a2.set_xlabel("log$_{10}$ [Cu$^{2+}$] (mol/l)")
-    a2.set_ylim(-0.25, 1.3)
-    return kader(fig)
