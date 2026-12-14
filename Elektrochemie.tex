@@ -128,6 +128,46 @@ E^\circ = -\frac{\Delta_r G^\circ}{nF} = \frac{212\,600}{2 \times 96485} = \SI{1
 precies wat de voltmeter aangeeft. Per mol zink kan de cel dus hoogstens \SI{212.6}{\kilo\joule} elektrische arbeid leveren. Leg je het zink rechtstreeks in de kopersulfaatoplossing, dan wordt diezelfde energie (plus $T\Delta_rS^\circ$, \S\ref{sec:temperatuur-E}) warmte.
 \end{voorbeeld}
 
+\begin{voorbeeld}{Een Daniell-cel ontladen en weer opladen}
+Wat betekenen de drie gevallen $E > 0$, $E = 0$ en $E < 0$ concreet? Volg een Daniell-cel van het begin tot het einde. Beide bekers bevatten \SI{1.0}{\litre}: links \SI{0.010}{\mole\per\litre} \ce{ZnSO4}, rechts \SI{1.00}{\mole\per\litre} \ce{CuSO4}. Met de cel uit het vorige voorbeeld ($\Delta_rG^\circ = \SI{-212.6}{\kilo\joule\per\mole}$, $n = 2$, $E^\circ = \SI{1.10}{\volt}$) en $\Delta_rG = \Delta_rG^\circ + RT\ln Q$ uit hoofdstuk~\ref{ch:reagerend} kunnen we bij elke samenstelling $\Delta_rG$ en dus $E = -\Delta_rG/nF$ berekenen. De metalen zijn vaste stoffen met activiteit 1, en voor de ionen nemen we de activiteit gelijk aan de concentratie in mol per liter, zodat
+\[
+Q = \frac{a_{\ce{Zn^{2+}}}}{a_{\ce{Cu^{2+}}}}.
+\]
+
+\emph{Stap 1: de start, $E > 0$.} $Q = 0.010/1.00 = 0.010$, en met $RT = \SI{2.479}{\kilo\joule\per\mole}$:
+\[
+\Delta_rG = -212.6 + 2.479 \ln 0.010 = -212.6 - 11.4 = \SI{-224.0}{\kilo\joule\per\mole},
+\qquad
+E = \frac{224\,000}{2 \times 96485} = \SI{1.16}{\volt}.
+\]
+$\Delta_rG$ is negatief, dus de reactie loopt vanzelf in de geschreven richting: een galvanische cel. Sluit je een lampje aan, dan lossen zinkatomen op aan de anode en slaat koper neer aan de kathode. Omdat er weinig \ce{Zn^{2+}} is, ligt $E$ zelfs iets boven $E^\circ$.
+
+\emph{Stap 2: tijdens het ontladen.} Per mol omgezet koper verdwijnt \SI{1}{\mole} \ce{Cu^{2+}} en ontstaat \SI{1}{\mole} \ce{Zn^{2+}}. Na de helft is $Q = 0.51/0.50 \approx 1$ en $E = \SI{1.10}{\volt}$. Na \SI{99.9}{\percent} is $Q = 1.009/0.001 = 1009$:
+\[
+\Delta_rG = -212.6 + 2.479 \ln 1009 = -212.6 + 17.1 = \SI{-195.5}{\kilo\joule\per\mole},
+\qquad
+E = \SI{1.01}{\volt}.
+\]
+Bijna al het koper is op, en toch is de spanning nauwelijks gedaald: $\ln Q$ groeit maar langzaam. De linkerkant van figuur~\ref{fig:daniell-ontladen} toont dat vlakke verloop, met een steile val helemaal op het einde. Daarom houdt een batterij lang een bijna constante spanning, en valt ze plots uit.
+
+\emph{Stap 3: het einde, $E = 0$.} De spanning wordt pas nul als $\Delta_rG = 0$, dus als $Q = K$. Met $\ln K = nFE^\circ/RT = (2 \times 96485 \times 1.10)/(8.314 \times 298) = 85.7$ is $K = 10^{37.2}$. Er is dan nog
+\[
+a_{\ce{Cu^{2+}}} = \frac{1.01}{10^{37.2}} \approx \num{6e-38}\ \si{\mole\per\litre}
+\]
+over: minder dan \'e\'en ion in de hele beker. De rechterkant van figuur~\ref{fig:daniell-ontladen} toont hoe $E$ per factor tien minder koperionen met $RT\ln 10/2F = \SI{30}{\milli\volt}$ daalt, tot nul in het evenwicht. De reactie staat er niet stil: koper en zink wisselen nog voortdurend ionen uit, maar heen en terug even snel, zodat er netto geen stroom meer loopt. Dat is een lege batterij. In de praktijk noemt men een batterij al leeg als de spanning onder een bruikbare waarde zakt, lang v\'o\'or het evenwicht.
+
+\emph{Stap 4: de omgekeerde reactie, $E < 0$.} Bekijk dezelfde cel nu met de reactie andersom geschreven, $\ce{Cu + Zn^{2+} -> Cu^{2+} + Zn}$. Alle tekens keren om: $\Delta_rG^\circ = \SI{+212.6}{\kilo\joule\per\mole}$ en $E^\circ = \SI{-1.10}{\volt}$. Bij de samenstelling van stap~2 (\SI{99.9}{\percent} ontladen) is $E = \SI{-1.01}{\volt}$. Een negatieve $E$ betekent dat deze reactie niet vanzelf verloopt: koper lost niet op in zinksulfaat. Wat wel vanzelf zou lopen, is de reactie van stap~1, in de andere richting.
+
+\emph{Stap 5: opladen in een elektrolysecel.} Om de omgekeerde reactie toch te laten lopen, sluit je een uitwendige spanningsbron aan die groter is dan de spanning van de cel, met de plus aan het koper. De bron duwt elektronen in de zinkelektrode, waar \ce{Zn^{2+}} gereduceerd wordt tot zink: het zink is nu de \emph{kathode}. Aan het koper, nu de \emph{anode}, wordt koper geoxideerd tot \ce{Cu^{2+}}. De namen anode en kathode wisselen dus van elektrode, omdat ze bij de reactie horen en niet bij het metaal. De bron moet per mol minstens $-\Delta_rG$ van stap~2 leveren, \SI{195.5}{\kilo\joule}, of bij die samenstelling minstens \SI{1.01}{\volt}: precies de arbeid die de cel bij het ontladen reversibel had kunnen leveren. Elke volt erboven is verlies (\S\ref{sec:overspanning}). Zo werkt elke herlaadbare batterij; bij een Daniell-cel lukt het in de praktijk slecht, omdat de ionen zich door de zoutbrug mengen en het zink ongelijkmatig neerslaat.
+\end{voorbeeld}
+
+\begin{figure}[htb]
+    \centering
+    \includegraphics[width=\linewidth]{Figuren/daniell_ontladen}
+    \caption{Celspanning van een Daniell-cel tijdens het ontladen, met \SI{1.00}{\mole\per\litre} \ce{Cu^{2+}} en \SI{0.010}{\mole\per\litre} \ce{Zn^{2+}} bij de start (berekend met $\Delta_rG = \Delta_rG^\circ + RT\ln Q$). Links: tegen het omgezette deel van het koper. De spanning blijft lang bijna constant en valt pas op het einde. Rechts: tegen de logaritme van de overblijvende koperconcentratie. $E$ wordt nul in het evenwicht, bij \num{6e-38} mol/l; voorbij dat punt zou de reactie vanzelf in de omgekeerde richting lopen.}
+    \label{fig:daniell-ontladen}
+\end{figure}
+
 \subsection{De wet van Faraday}
 \label{sec:faraday}
 
@@ -255,7 +295,7 @@ zodat
 E = E^\circ - \frac{0.0592\ \text{V}}{n} \log_{10} Q \qquad (\SI{298}{\kelvin}).
 \label{eq:nernst-log10}
 \end{equation}
-Een factor tien in $Q$ verschuift de spanning dus maar met $59/n$ millivolt. Een cel die een factor honderd verder van de standaardtoestand zit, levert bij $n = 2$ slechts \SI{59}{\milli\volt} minder. Daarom blijft de spanning van een batterij lang bijna constant, en zakt ze pas op het einde, als een van de reagentia bijna op is en $\ln Q$ steil stijgt.
+Een factor tien in $Q$ verschuift de spanning dus maar met $59/n$ millivolt. Een cel die een factor honderd verder van de standaardtoestand zit, levert bij $n = 2$ slechts \SI{59}{\milli\volt} minder. Daarom blijft de spanning van een batterij lang bijna constant, en zakt ze pas op het einde, als een van de reagentia bijna op is en $\ln Q$ steil stijgt, zoals bij de Daniell-cel van figuur~\ref{fig:daniell-ontladen}.
 
 \paragraph{Nernst voor \'e\'en elektrode.} Dezelfde vergelijking geldt voor een halfreactie, als je ze leest als een cel met de SHE als anode. De SHE draagt niets bij aan $Q$, omdat $a_{\ce{H+}} = 1$ en $p_{\ce{H2}} = \SI{1}{\bar}$. Voor $\ce{Zn^{2+} + 2 e- -> Zn}$ is dan $Q = 1/a_{\ce{Zn^{2+}}}$ (vaste stoffen hebben activiteit 1), zodat
 \[
