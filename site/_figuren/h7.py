@@ -424,3 +424,79 @@ def pourbaix_ijzer_werkpunt():
     pijl(ax, (12.6, -0.05), (9.3, -0.2), K.oker, lw=2.0)
     label(ax, 10.9, -0.30, "carbonatatie", K.oker, ha="center", va="top", fontsize=10, bbox=achter())
     return kader(fig)
+
+
+# --------------------------------------------------- elektrolyser: schema en energie
+def elektrolyser_schema():
+    """Schema van een PEM-elektrolyser: twee elektroden, een membraan dat H+ geleidt, een uitwendige stroombron."""
+    fig, ax = figuur(8.0, 4.8)
+    schema(fig, ax)
+    # compartimenten
+    ax.add_patch(Rectangle((0.5, 0.5), 3.6, 3.4, fc=K.vlak_rood, ec=K.as_, lw=1.4))
+    ax.add_patch(Rectangle((4.9, 0.5), 3.6, 3.4, fc=K.vlak_blauw, ec=K.as_, lw=1.4))
+    # membraan en elektroden
+    ax.add_patch(Rectangle((4.1, 0.5), 0.8, 3.4, fc=K.vlak_oker, ec=K.as_, lw=1.2))
+    ax.add_patch(Rectangle((3.85, 0.5), 0.25, 3.4, fc=K.rood, ec=K.as_, lw=1.0))
+    ax.add_patch(Rectangle((4.9, 0.5), 0.25, 3.4, fc=K.blauw, ec=K.as_, lw=1.0))
+    label(ax, 4.5, 0.25, "membraan", K.oker, ha="center", va="top", fontsize=10)
+    label(ax, 2.3, 3.6, "anode (+)", K.rood, ha="center", va="top", fontsize=11, weight="bold")
+    label(ax, 6.7, 3.6, "kathode (−)", K.blauw, ha="center", va="top", fontsize=11, weight="bold")
+    label(ax, 3.7, 2.2, "IrO$_2$", K.rood, ha="right", va="center", fontsize=9.5)
+    label(ax, 5.3, 2.2, "Pt", K.blauw, ha="left", va="center", fontsize=9.5)
+    # H+ door het membraan
+    for y in (1.3, 2.0, 2.7):
+        pijl(ax, (4.15, y), (4.85, y), K.oker, lw=1.6)
+    label(ax, 4.5, 3.05, "H$^+$", K.oker, ha="center", va="bottom", fontsize=10.5)
+    # halfreacties
+    label(ax, 2.1, 1.4, "H$_2$O → ½ O$_2$\n+ 2 H$^+$ + 2 e$^-$", K.rood, ha="center", va="center", fontsize=10)
+    label(ax, 6.9, 1.4, "2 H$^+$ + 2 e$^-$\n→ H$_2$", K.blauw, ha="center", va="center", fontsize=10)
+    # in- en uitgangen
+    pijl(ax, (-0.4, 0.9), (0.5, 0.9), K.blauw, lw=1.8)
+    label(ax, -0.45, 0.9, "water", K.blauw, ha="right", va="center", fontsize=10)
+    pijl(ax, (1.4, 3.9), (1.4, 4.6), K.zacht, lw=1.8)
+    label(ax, 1.4, 4.65, "O$_2$ (+ water)", K.zacht, ha="center", va="bottom", fontsize=10)
+    pijl(ax, (7.6, 3.9), (7.6, 4.6), K.groen, lw=1.8)
+    label(ax, 7.6, 4.65, "H$_2$", K.groen, ha="center", va="bottom", fontsize=11)
+    # stroombron en draden
+    ax.plot([3.97, 3.97], [3.9, 4.95], color=K.as_, lw=1.6)
+    ax.plot([5.03, 5.03], [3.9, 4.95], color=K.as_, lw=1.6)
+    ax.add_patch(FancyBboxPatch((3.5, 4.95), 2.0, 0.75, boxstyle="round,pad=0.02,rounding_size=0.12",
+                                fc=K.achtergrond, ec=K.as_, lw=1.4))
+    label(ax, 4.5, 5.47, "stroombron $U$", K.tekst, ha="center", va="center", fontsize=10.5)
+    label(ax, 3.97, 5.13, "+", K.rood, ha="center", va="center", fontsize=13, weight="bold")
+    label(ax, 5.03, 5.13, "−", K.blauw, ha="center", va="center", fontsize=13, weight="bold")
+    pijl(ax, (3.75, 4.35), (3.75, 4.85), K.accent, lw=1.4)
+    pijl(ax, (5.25, 4.85), (5.25, 4.35), K.accent, lw=1.4)
+    label(ax, 3.65, 4.6, "e$^-$", K.accent, ha="right", va="center", fontsize=10.5)
+    label(ax, 5.35, 4.6, "e$^-$", K.accent, ha="left", va="center", fontsize=10.5)
+    ax.set_xlim(-1.6, 9.0)
+    ax.set_ylim(0.0, 5.9)
+    return kader(fig)
+
+
+def elektrolyse_energie():
+    """Energiebalans per mol H2 bij drie celspanningen: elektrische energie, warmte in of uit."""
+    fig, ax = figuur(6.8, 4.4)
+    F, dG, dH = 96485.0, 237.1, 285.8
+    x = np.array([0, 1, 2])
+    U = [1.23, 1.48, 1.90]
+    w = 0.5
+    for xi, u in zip(x, U):
+        el = 2 * F * u / 1000
+        ax.bar(xi, min(el, dH), w, color=K.vlak_accent, ec=K.accent, lw=1.6)
+        if el < dH - 0.5:
+            ax.bar(xi, dH - el, w, bottom=el, color=K.vlak_blauw, ec=K.blauw, lw=1.6, hatch="//")
+            label(ax, xi, (el + dH) / 2, f"warmte in\n{dH - el:.0f} kJ", K.blauw, ha="center", va="center", fontsize=9.5, bbox=achter())
+        elif el > dH + 0.5:
+            ax.bar(xi, el - dH, w, bottom=dH, color=K.vlak_rood, ec=K.rood, lw=1.6, hatch="\\\\")
+            label(ax, xi + 0.3, (el + dH) / 2, f"warmte uit\n{el - dH:.0f} kJ", K.rood, ha="left", va="center", fontsize=9.5)
+        label(ax, xi, min(el, dH) / 2, f"stroom\n$2FU$ =\n{el:.0f} kJ", K.accent, ha="center", va="center", fontsize=9.5)
+    ax.axhline(dH, color=K.oker, lw=1.6, ls=(0, (5, 3)))
+    ax.axhline(dG, color=K.groen, lw=1.6, ls=(0, (5, 3)))
+    label(ax, 2.32, dH - 5, "$\\Delta_rH^\\circ$ = 286 kJ", K.oker, ha="left", va="top", fontsize=10)
+    label(ax, 2.32, dG - 5, "$\\Delta_rG^\\circ$ = 237 kJ", K.groen, ha="left", va="top", fontsize=10)
+    ax.set_xticks(x, ["1.23 V\nomkeerbaar", "1.48 V\nthermoneutraal", "1.90 V\nPEM bij 2 A/cm²"])
+    ax.set_xlim(-0.5, 3.25)
+    ax.set_ylim(0, 400)
+    ax.set_ylabel("energie per mol H$_2$ (kJ)")
+    return kader(fig)

@@ -405,9 +405,7 @@ De spanning van een Daniell-cel daalt met \SI{0.11}{\milli\volt} per kelvin: $\p
 \section{Elektrolyse: waterstof uit water}
 \label{sec:elektrolyse}
 
-\subsection{De omkeerbare spanning}
-
-Water splitsen is het omgekeerde van waterstof verbranden, en verloopt niet vanzelf. Per mol waterstof is
+In een batterij verloopt een spontane reactie, en de cel levert elektrische arbeid. Bij \emph{elektrolyse} is het omgekeerd: een uitwendige stroombron duwt elektronen door een cel en dwingt zo een reactie die niet vanzelf verloopt. De belangrijkste toepassing voor de energietransitie is water splitsen. Per mol waterstof is
 \[
 \ce{H2O(l) -> H2(g) + 1/2 O2(g)}\]
 
@@ -415,34 +413,117 @@ Water splitsen is het omgekeerde van waterstof verbranden, en verloopt niet vanz
 \Delta_rH^\circ = \SI{+285.8}{\kilo\joule\per\mole},
 \Delta_rS^\circ = \SI{+163.3}{\joule\per\mole\per\kelvin}
 \]
-In een elektrolyser zijn de twee halfreacties gescheiden, net als in een batterij. Aan de kathode ontstaat waterstof, aan de anode zuurstof; ertussen zit een membraan dat ionen doorlaat maar de gassen gescheiden houdt. In een PEM-elektrolyser (\emph{proton exchange membrane}) is dat een zuur polymeermembraan waardoor \ce{H+} beweegt:
+Het is het omgekeerde van waterstof verbranden. Deze sectie beantwoordt \'e\'en vraag: welke spanning moet de stroombron aanleggen, en waar gaat de energie heen? Het antwoord bestaat uit drie spanningen, die we na elkaar opbouwen:
+\begin{itemize}
+\item de \emph{omkeerbare spanning} $E_\text{rev} = \SI{1.23}{\volt}$: het absolute minimum, als de cel oneindig traag werkt (\S\ref{sec:e-rev});
+\item de \emph{thermoneutrale spanning} $U_\mathrm{tn} = \SI{1.48}{\volt}$: de spanning waarbij de cel geen warmte opneemt of afgeeft (\S\ref{sec:thermoneutraal});
+\item de \emph{werkelijke celspanning} $U \approx \SI{1.9}{\volt}$ van een elektrolyser die waterstof aan een nuttig tempo maakt (\S\ref{sec:overspanning}).
+\end{itemize}
+Over de notatie: met $E$ bedoelen we, zoals in de vorige secties, een \emph{evenwichtsspanning}. Die volgt uit de thermodynamica en geldt als er geen stroom loopt. Met $U$ bedoelen we de spanning die je werkelijk over \'e\'en cel meet terwijl er stroom loopt, de \emph{klemspanning}. Het verschil tussen beide is het verlies.
+
+\subsection{Hoe een elektrolyser werkt}
+\label{sec:elektrolyser-bouw}
+
+Figuur~\ref{fig:elektrolyser-schema} toont de opbouw van \'e\'en cel. Net als in de Daniell-cel zijn de twee halfreacties ruimtelijk gescheiden. Water komt binnen aan de linkerkant. Aan de linkerelektrode wordt water geoxideerd tot zuurstof; dat is dus de \emph{anode}, want de naam hangt aan de reactie (\S\ref{sec:cel}). Aan de rechterelektrode, de \emph{kathode}, worden protonen gereduceerd tot waterstof. In een \emph{PEM-elektrolyser} (\emph{proton exchange membrane}) zijn dat de halfreacties
 \[
 \text{anode: } \ce{H2O -> 1/2 O2 + 2 H+ + 2 e-},
 \qquad
-\text{kathode: } \ce{2 H+ + 2 e- -> H2},
+\text{kathode: } \ce{2 H+ + 2 e- -> H2}.
 \]
-met $n = 2$ per mol waterstof. Volgens vergelijking~\eqref{eq:wmax} moet de stroombron minstens $\Delta_rG^\circ$ aan elektrische arbeid leveren, dus een spanning van minstens
+Opgeteld geven ze precies de splitsing van water; per mol waterstof gaan er $n = 2$ mol elektronen door de kring.
+
+\begin{figure}[htb]
+    \centering
+    \includegraphics[width=0.75\linewidth]{Figuren/elektrolyser_schema}
+    \caption{E\'en cel van een PEM-elektrolyser. Aan de anode (links) wordt water geoxideerd tot zuurstof; de protonen gaan door het membraan, de elektronen door de uitwendige kring. De stroombron trekt elektronen weg uit de anode en duwt ze in de kathode, waar ze met de protonen waterstof vormen. De elektroden zijn bekleed met een katalysator: iridiumoxide aan de zuurstofkant, platina aan de waterstofkant.}
+    \label{fig:elektrolyser-schema}
+\end{figure}
+
+Volg de lading rond in de figuur. De anode maakt elektronen vrij; de stroombron trekt ze weg en duwt ze aan de andere kant in de kathode. De anode hangt daarom aan de \emph{pluspool} van de bron, de kathode aan de minpool. Dat is omgekeerd aan een batterij, waar de anode de minpool is: ook dat toont dat de namen anode en kathode aan oxidatie en reductie hangen, niet aan het teken. De protonen die aan de anode ontstaan, wandelen door het \emph{membraan} naar de kathode, waar ze de elektronen weer ontmoeten. Het membraan is een zuur polymeer dat wel ionen doorlaat, maar geen elektronen en geen gas. Dat laatste is essentieel: een mengsel van waterstof en zuurstof is explosief.
+
+Er bestaan drie soorten elektrolysers. Ze verschillen in het ion dat door het membraan beweegt (de eerste rij), en daardoor in de halfreacties en de werktemperatuur (tabel~\ref{tab:elektrolysers}). Bij alle drie is de totale reactie dezelfde, en dus ook $\Delta_rG$ en $\Delta_rH$. Wat volgt over spanningen geldt daarom voor elk type.
+
+\begin{table}[htb]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llll}
+\toprule
+ & alkalisch & PEM & vaste oxide (SOEC) \\
+\midrule
+ion & \ce{OH-} naar anode & \ce{H+} naar kathode & \ce{O^{2-}} naar anode \\
+elektrolyt & KOH-oplossing & zuur polymeer & keramiek \\
+kathode & \ce{2 H2O + 2 e- -> H2 + 2 OH-} & \ce{2 H+ + 2 e- -> H2} & \ce{H2O + 2 e- -> H2 + O^{2-}} \\
+anode & \ce{2 OH- -> 1/2 O2 + H2O + 2 e-} & \ce{H2O -> 1/2 O2 + 2 H+ + 2 e-} & \ce{O^{2-} -> 1/2 O2 + 2 e-} \\
+temperatuur & \SIrange{60}{90}{\celsius} & \SIrange{50}{80}{\celsius} & \SIrange{700}{850}{\celsius} (stoom) \\
+\bottomrule
+\end{tabular}
+\caption{De drie soorten elektrolysers. Telkens is de totale reactie $\ce{H2O -> H2 + 1/2 O2}$ met $n = 2$.}
+\label{tab:elektrolysers}
+\end{table}
+
+\subsection{De omkeerbare spanning}
+\label{sec:e-rev}
+
+Hoeveel spanning is minstens nodig? We redeneren in drie stappen.
+
+\emph{Stap 1: de minimale arbeid.} Volgens vergelijking~\eqref{eq:wmax} moet de stroombron minstens $\Delta_rG$ aan elektrische arbeid leveren om de reactie te laten verlopen. Dat minimum geldt enkel als de cel reversibel werkt: oneindig traag, zonder stroom en dus zonder verlies.
+
+\emph{Stap 2: de elektrische arbeid per mol.} Per mol waterstof gaat er een lading $nF$ door de cel. Wie een lading $nF$ door een spanning $E$ duwt, levert een arbeid $nFE$.
+
+\emph{Stap 3: gelijkstellen.} De kleinste spanning waarbij $nFE = \Delta_rG$ is
 \[
 E_\text{rev} = \frac{\Delta_rG^\circ}{nF} = \frac{237\,100}{2 \times 96485} = \SI{1.23}{\volt}.
 \]
-Dat is de \emph{omkeerbare spanning}. Ze is gelijk aan $E^\circ$ van de zuurstofelektrode in tabel~\ref{tab:reductiepotentialen}, omdat de waterstofelektrode \SI{0}{\volt} is. Ze hangt niet af van de pH: beide elektroden verschuiven met \SI{59}{\milli\volt} per pH-eenheid in dezelfde richting (\S\ref{sec:nernst-pH}). Een alkalische elektrolyser, waarin \ce{OH-} door een loog beweegt, heeft dus dezelfde \SI{1.23}{\volt}.
+De index ``rev'' staat voor reversibel. Let op het teken. Voor een batterij schreven we $\Delta_rG = -nFE$, met een positieve $E$ voor een spontane reactie. Lees je de splitsing van water als galvanische cel, met de zuurstofelektrode als anode en de waterstofelektrode als kathode, dan geeft tabel~\ref{tab:reductiepotentialen} $E^\circ_\text{cel} = E^\circ_\text{kathode} - E^\circ_\text{anode} = 0 - 1.23 = \SI{-1.23}{\volt}$. De reactie loopt in die richting dus niet vanzelf, maar in omgekeerde richting wel, in een brandstofcel (\S\ref{sec:batterijen}). Bij elektrolyse noteren we $E_\text{rev}$ als positief getal: de spanning die de bron tegen de cel in moet aanleggen.
 
-\subsection{De thermoneutrale spanning}
+Hangt ze af van de pH? Volgens \S\ref{sec:nernst-pH} dalen beide elektrodepotentialen met \SI{59}{\milli\volt} per pH-eenheid. Bij pH 7 is de zuurstofelektrode $1.23 - 7 \times 0.059 = \SI{0.82}{\volt}$ en de waterstofelektrode $0 - 7 \times 0.059 = \SI{-0.41}{\volt}$; het verschil blijft \SI{1.23}{\volt}. Bij pH 14 vind je \SI{0.40}{\volt} en \SI{-0.83}{\volt}, opnieuw \SI{1.23}{\volt} verschil. Een alkalische elektrolyser heeft dus dezelfde omkeerbare spanning als een zure PEM-elektrolyser.
 
-De omkeerbare spanning dekt enkel $\Delta_rG^\circ$. De reactie vraagt in totaal $\Delta_rH^\circ = \SI{285.8}{\kilo\joule}$ per mol: het verschil, $T\Delta_rS^\circ = \SI{48.7}{\kilo\joule}$, moet als warmte binnenkomen. Een ideale elektrolyser bij \SI{1.23}{\volt} koelt dus af, en moet warmte opnemen uit de omgeving. Dat is geen schending van de eerste hoofdwet: bij een reversibel proces is de opgenomen warmte $T\Delta S$, en de entropie van het systeem stijgt sterk omdat er uit een vloeistof anderhalve mol gas ontstaat.
+\subsection{Waar de energie heen gaat: de thermoneutrale spanning}
+\label{sec:thermoneutraal}
 
-Werkt de elektrolyser bij een hogere spanning $U$, dan levert de stroom meer energie dan $\Delta_rG$. Per mol waterstof bedraagt de elektrische energie $nFU$, en de energiebalans (eerste hoofdwet bij constante druk) wordt
+De omkeerbare spanning dekt enkel $\Delta_rG^\circ$. De reactie vraagt in totaal $\Delta_rH^\circ = \SI{285.8}{\kilo\joule}$ per mol. Waar komt de rest vandaan, en wat gebeurt er als de bron een hogere spanning aanlegt? Dat zegt de eerste hoofdwet. We beschouwen een cel die op constante temperatuur en druk blijft, en tellen per mol waterstof wat er binnenkomt:
+\begin{itemize}
+\item elektrische energie van de bron: lading maal spanning, $W_\text{el} = nFU$;
+\item warmte $Q$ uit de omgeving, positief als ze binnenkomt.
+\end{itemize}
+Bij constante druk is de som gelijk aan de enthalpietoename van de inhoud (hoofdstuk~\ref{ch:energie}):
 \[
-nFU = \Delta_rH^\circ + Q_\text{af},
-\qquad
-Q_\text{af} = nF\left(U - \frac{\Delta_rH^\circ}{nF}\right),
+nFU + Q = \Delta_rH^\circ
+\qquad\Longrightarrow\qquad
+Q = \Delta_rH^\circ - nFU.
 \]
-met $Q_\text{af}$ de warmte die de cel afgeeft. Bij
+Figuur~\ref{fig:elektrolyse-energie} zet die balans uit voor drie spanningen.
+
+\begin{figure}[htb]
+    \centering
+    \includegraphics[width=0.72\linewidth]{Figuren/elektrolyse_energie}
+    \caption{Energiebalans per mol waterstof bij drie celspanningen. De stroom levert $2FU$ (petrol). Bij \SI{1.23}{\volt} komt de rest van $\Delta_rH^\circ$ als warmte uit de omgeving binnen (blauw); bij \SI{1.48}{\volt} levert de stroom precies $\Delta_rH^\circ$; bij \SI{1.90}{\volt} wordt het overschot als warmte afgegeven (rood).}
+    \label{fig:elektrolyse-energie}
+\end{figure}
+
+\emph{Bij $U = \SI{1.23}{\volt}$.} De stroom levert $2 \times 96485 \times 1.23 = \SI{237}{\kilo\joule}$, en $Q = 285.8 - 237.1 = \SI{+48.7}{\kilo\joule}$ moet als warmte binnenkomen. Dat is precies $T\Delta_rS^\circ = 298 \times 0.1633$, zoals het hoort: bij een reversibel proces is de opgenomen warmte $T\Delta S$ (hoofdstuk~\ref{ch:spontaniteit}). De entropie stijgt sterk omdat er uit een vloeistof anderhalve mol gas ontstaat. Een ideale elektrolyser bij \SI{1.23}{\volt} koelt dus af als je hem isoleert.
+
+\emph{Bij $U = \SI{1.48}{\volt}$.} Nu is $Q = 0$: de stroom levert precies de reactie-enthalpie. Die spanning heet de \emph{thermoneutrale spanning} (index ``tn''):
 \begin{equation}
-U_\mathrm{tn} = \frac{\Delta_rH^\circ}{nF} = \frac{285\,800}{2 \times 96485} = \SI{1.48}{\volt}
+U_\mathrm{tn} = \frac{\Delta_rH^\circ}{nF} = \frac{285\,800}{2 \times 96485} = \SI{1.48}{\volt}.
 \label{eq:thermoneutraal}
 \end{equation}
-is $Q_\text{af} = 0$: de stroom levert precies de reactie-enthalpie, en de cel blijft op temperatuur zonder koeling of verwarming. Dat is de \emph{thermoneutrale spanning}. Onder \SI{1.48}{\volt} koelt de cel af, erboven warmt ze op en moet ze gekoeld worden. Figuur~\ref{fig:waterstof-spanning} vertaalt elke spanning met vergelijking~\eqref{eq:energie-per-kg} naar elektriciteit per kilogram waterstof. Bij \SI{1.48}{\volt} is dat \SI{39.4}{\kilo\watt\hour\per\kilogram}, precies de verbrandingswarmte van waterstof (de \emph{bovenste verbrandingswaarde}, HHV, met condensatie van het gevormde water). Het rendement van een elektrolyser drukt men daarom uit als $U_\mathrm{tn}/U$.
+Een cel op deze spanning blijft vanzelf op temperatuur, zonder koeling of verwarming.
+
+\emph{Bij $U = \SI{1.90}{\volt}$}, typisch voor een PEM-elektrolyser in bedrijf. De stroom levert \SI{367}{\kilo\joule}, \SI{81}{\kilo\joule} meer dan de reactie nodig heeft. $Q$ is negatief: de cel geeft warmte af en moet gekoeld worden. Die afgegeven warmte noemen we $Q_\text{af} = -Q$, en met vergelijking~\eqref{eq:thermoneutraal}:
+\[
+Q_\text{af} = nFU - \Delta_rH^\circ = nF\,(U - U_\mathrm{tn}).
+\]
+Elke volt boven de thermoneutrale spanning is dus zuiver warmte.
+
+Wat kost een kilogram waterstof aan elektriciteit? Vergelijking~\eqref{eq:energie-per-kg} met $n = 2$ en $M = \SI{2.016}{\gram\per\mole}$ vertaalt elke spanning naar kilowattuur per kilogram (figuur~\ref{fig:waterstof-spanning}). Bij \SI{1.48}{\volt} is dat \SI{39.4}{\kilo\watt\hour\per\kilogram}. Dat getal is geen toeval: het is $\Delta_rH^\circ$ per kilogram, dus de warmte die vrijkomt als je de waterstof weer verbrandt en het gevormde water condenseert. Die verbrandingswarmte heet de \emph{bovenste verbrandingswaarde} (HHV, \emph{higher heating value}). Laat je het water als damp ontsnappen, zoals in een motor, dan krijg je de \emph{onderste verbrandingswaarde} (LHV), \SI{241.8}{\kilo\joule\per\mole} of \SI{33.3}{\kilo\watt\hour\per\kilogram}.
+
+Het \emph{rendement} van een elektrolyser is de energie die in de waterstof zit, gedeeld door de elektriciteit die erin ging. Met de HHV is dat
+\[
+\text{rendement} = \frac{\Delta_rH^\circ}{nFU} = \frac{U_\mathrm{tn}}{U},
+\]
+bij \SI{1.9}{\volt} dus $1.48/1.9 = \SI{78}{\percent}$. Fabrikanten rekenen soms met de LHV, wat bij dezelfde cel maar \SI{66}{\percent} geeft; bij een vergelijking moet je dus nagaan welke waarde gebruikt is.
 
 \begin{figure}[htb]
     \centering
@@ -454,13 +535,13 @@ is $Q_\text{af} = 0$: de stroom levert precies de reactie-enthalpie, en de cel b
 \subsection{Temperatuur en druk}
 \label{sec:elektrolyse-temperatuur}
 
-\paragraph{De temperatuur.} Met vergelijking~\eqref{eq:dSdE} is
+\paragraph{De temperatuur.} De omkeerbare spanning is $E_\text{rev} = \Delta_rG/nF$, dus ze verandert met de temperatuur zoals $\Delta_rG$. Uit de fundamentele vergelijking $\dd G = V\,\dd p - S\,\dd T$ (hoofdstuk~\ref{ch:spontaniteit}, vergelijking~\eqref{eq:fundG}) volgt $(\partial \Delta_rG/\partial T)_p = -\Delta_rS$, en dus
 \[
 \left(\frac{\partial E_\text{rev}}{\partial T}\right)_p = -\frac{\Delta_rS^\circ}{nF} = -\frac{163.3}{2 \times 96485} = \SI{-0.85}{\milli\volt\per\kelvin}.
 \]
-Het minus komt van de richting: bij elektrolyse lezen we $E_\text{rev} = +\Delta_rG/nF$ als de spanning die je moet aanleggen. Omdat de entropie bij het splitsen sterk stijgt, daalt de benodigde spanning met de temperatuur. Een PEM-elektrolyser bij \SI{80}{\celsius} heeft een omkeerbare spanning van \SI{1.18}{\volt}. De thermoneutrale spanning verandert nauwelijks, omdat $\Delta_rH$ weinig van de temperatuur afhangt (hoofdstuk~\ref{ch:energie}, wet van Kirchhoff).
+Omdat de entropie bij het splitsen sterk stijgt, wordt de reactie bij hogere temperatuur minder ongunstig, en daalt de benodigde spanning. Een PEM-elektrolyser bij \SI{80}{\celsius}, \SI{55}{\kelvin} warmer dan de standaardtemperatuur, heeft een omkeerbare spanning van $1.229 - 55 \times 0.00085 = \SI{1.18}{\volt}$. De thermoneutrale spanning verandert nauwelijks, omdat $\Delta_rH$ weinig van de temperatuur afhangt (hoofdstuk~\ref{ch:energie}, wet van Kirchhoff).
 
-Boven \SI{100}{\celsius} splitst men waterdamp in plaats van vloeibaar water. Figuur~\ref{fig:e-rev-temperatuur} toont wat er dan gebeurt. De thermoneutrale spanning springt omlaag, van \SI{1.47}{} naar \SI{1.26}{\volt}: de verdampingswarmte (\SI{41}{\kilo\joule\per\mole} bij \SI{100}{\celsius}) hoeft niet meer door de cel geleverd te worden, maar wordt vooraf in een stoomketel toegevoerd. De omkeerbare spanning loopt door zonder sprong, omdat water en stoom bij \SI{100}{\celsius} en \SI{1}{\bar} met elkaar in evenwicht zijn en dus dezelfde Gibbs-energie hebben (hoofdstuk~\ref{ch:niet-reagerend}). Daarna blijft ze dalen. Bij \SI{800}{\celsius}, de werktemperatuur van een \emph{vaste-oxide-elektrolyser} (SOEC, met een keramisch membraan dat \ce{O^{2-}} geleidt), is ze nog \SI{0.98}{\volt}, en de thermoneutrale spanning \SI{1.29}{\volt}.
+Boven \SI{100}{\celsius} splitst men waterdamp in plaats van vloeibaar water. Figuur~\ref{fig:e-rev-temperatuur} toont wat er dan gebeurt. De thermoneutrale spanning springt omlaag, van \SI{1.47}{} naar \SI{1.26}{\volt}. Het verschil is de verdampingswarmte, \SI{40.7}{\kilo\joule\per\mole} bij \SI{100}{\celsius}, gedeeld door $2F$: \SI{0.21}{\volt}. Die warmte hoeft niet meer door de cel geleverd te worden, maar wordt vooraf in een stoomketel toegevoerd. De omkeerbare spanning loopt door zonder sprong, omdat water en stoom bij \SI{100}{\celsius} en \SI{1}{\bar} met elkaar in evenwicht zijn en dus dezelfde Gibbs-energie hebben (hoofdstuk~\ref{ch:niet-reagerend}). Daarna blijft ze dalen. Bij \SI{800}{\celsius}, de werktemperatuur van een vaste-oxide-elektrolyser (tabel~\ref{tab:elektrolysers}), is ze nog \SI{0.98}{\volt}, en de thermoneutrale spanning \SI{1.29}{\volt}.
 
 \begin{figure}[htb]
     \centering
@@ -471,58 +552,76 @@ Boven \SI{100}{\celsius} splitst men waterdamp in plaats van vloeibaar water. Fi
 
 Wat win je daarmee? Bij \SI{800}{\celsius} kan de elektrolyser thermoneutraal werken met \SI{1.29}{\volt}, wat met vergelijking~\eqref{eq:energie-per-kg} \SI{34}{\kilo\watt\hour} elektriciteit per kilogram waterstof is. Een PEM-elektrolyser bij \SI{80}{\celsius} heeft in de praktijk ongeveer \SI{50}{\kilo\watt\hour\per\kilogram} nodig (\S\ref{sec:overspanning}). Het verschil wordt niet gratis: de energie komt nu voor een deel als warmte binnen, onder meer om het water te verdampen. Maar warmte is goedkoper dan elektriciteit, zeker als er restwarmte van een chemische fabriek in de buurt is. Dat is hetzelfde inzicht als in hoofdstuk~\ref{ch:spontaniteit}: niet elke joule is evenveel waard. Bovendien verlopen de elektrodereacties bij hoge temperatuur veel sneller, zodat de verliezen kleiner zijn. Het nadeel is het materiaal: keramiek dat honderden keren opgewarmd en afgekoeld wordt, barst.
 
-\paragraph{De druk.} Waterstof moet voor transport of opslag onder druk. Een elektrolyser kan het gas meteen onder druk maken, door de kathodezijde onder druk te houden. Dat kost spanning, en Nernst zegt hoeveel. Met $p_{\ce{O2}} = \SI{1}{\bar}$ en $Q = p_{\ce{H2}}/p^\circ$ is
+\paragraph{De druk.} Waterstof moet voor transport of opslag onder druk. Een elektrolyser kan het gas meteen onder druk maken, door de kathodezijde onder druk te houden. Dat kost spanning, en de vergelijking van Nernst zegt hoeveel. Uit hoofdstuk~\ref{ch:reagerend} (vergelijking~\eqref{eq:drG-Q}) is $\Delta_rG = \Delta_rG^\circ + RT\ln Q$, met voor de splitsing van water het reactiequoti\"ent
 \[
-E_\text{rev}(p_{\ce{H2}}) = E^\circ + \frac{RT}{2F}\ln\frac{p_{\ce{H2}}}{p^\circ}.
+Q = \frac{(p_{\ce{H2}}/p^\circ)\,(p_{\ce{O2}}/p^\circ)^{1/2}}{a_{\ce{H2O}}}.
 \]
-Bij \SI{30}{\bar} waterstof is dat $\frac{(8.314)(298)}{2 \times 96485}\ln 30 = \SI{0.044}{\volt}$ extra, of $2F \times 0.044 = \SI{8.4}{\kilo\joule\per\mole}$. Dat is precies $RT\ln 30$, de minimale arbeid om een mol ideaal gas isotherm samen te drukken van \SI{1}{} naar \SI{30}{\bar} (hoofdstuk~\ref{ch:niet-reagerend}, vergelijking~\eqref{eq:mu-ideaalgas}). Zo moet het ook: de thermodynamica laat geen goedkopere weg toe. Het voordeel van de elektrochemische compressie is dat ze zonder bewegende delen en bijna reversibel verloopt, terwijl een mechanische compressor het gas opwarmt (hoofdstuk~\ref{ch:energie}, \S\ref{sec:compressor}) en dus meer arbeid vraagt.
+Zuiver vloeibaar water heeft $a_{\ce{H2O}} = 1$. Delen door $nF$ geeft
+\[
+E_\text{rev} = \frac{\Delta_rG^\circ}{nF} + \frac{RT}{nF}\ln Q.
+\]
+Het plusteken is logisch: hoe hoger de druk van de producten, hoe moeilijker het is om er nog meer van te maken. Met zuurstof op \SI{1}{\bar} en waterstof op \SI{30}{\bar} is $Q = 30$, en de extra spanning
+\[
+\frac{RT}{2F}\ln 30 = \frac{(8.314)(298)}{2 \times 96485}\ln 30 = \SI{0.044}{\volt},
+\]
+of $2F \times 0.044 = \SI{8.4}{\kilo\joule\per\mole}$. Dat is precies $RT\ln 30$, de minimale arbeid om een mol ideaal gas isotherm samen te drukken van \SI{1}{} naar \SI{30}{\bar} (hoofdstuk~\ref{ch:niet-reagerend}, vergelijking~\eqref{eq:mu-ideaalgas}). Zo moet het ook: de thermodynamica laat geen goedkopere weg toe. Het voordeel van de elektrochemische compressie is dat ze zonder bewegende delen en bijna reversibel verloopt, terwijl een mechanische compressor het gas opwarmt (hoofdstuk~\ref{ch:energie}, \S\ref{sec:compressor}) en dus meer arbeid vraagt.
 
 \subsection{Overspanning: waarom de spanning afwijkt}
 \label{sec:overspanning}
 
-Tot hier rekenden we met de reversibele limiet: geen stroom, geen verlies. Een elektrolyser moet echter waterstof \emph{maken}, en daarvoor moet er stroom lopen. Hoe meer stroom per vierkante centimeter elektrode, hoe meer waterstof per uur, maar hoe hoger de spanning die nodig is. Het verschil tussen de werkelijke elektrodepotentiaal en de evenwichtspotentiaal heet de \emph{overspanning} $\eta$. Ze heeft drie oorzaken:
+Tot hier rekenden we met de reversibele limiet: geen stroom, geen verlies. Een elektrolyser moet echter waterstof \emph{maken}, en daarvoor moet er stroom lopen. Hoeveel stroom, hangt af van de grootte van de cel: een cel met twee keer zoveel elektrodeoppervlak geeft bij dezelfde spanning twee keer zoveel stroom. Om cellen te vergelijken, gebruiken we daarom de \emph{stroomdichtheid}, de stroom per oppervlakte-eenheid elektrode:
+\[
+i = \frac{I}{A}, \qquad \text{meestal in } \si{\ampere\per\centi\metre\squared}.
+\]
+Volgens Faraday is $i$ meteen ook de productie: \SI{1}{\ampere\per\centi\metre\squared} maakt $1/(2F) = \SI{5.2e-6}{\mole}$ waterstof per seconde en per vierkante centimeter.
+
+Hoe groter $i$, hoe hoger de spanning die nodig is. Elke elektrode moet verder van haar evenwichtspotentiaal geduwd worden naarmate er meer stroom door moet. Dat extra stuk heet de \emph{overspanning} $\eta$ van die elektrode (Griekse eta; niet te verwarren met het stroomrendement $\eta_F$). Bovendien gaat er spanning verloren in de weerstand van membraan en contacten. De celspanning is de som:
+\[
+U = E_\text{rev} + \eta_\text{anode} + \eta_\text{kathode} + iR_A .
+\]
+Hier is $R_A$ de weerstand van de cel maal haar oppervlak, in \si{\ohm\centi\metre\squared}, zodat $iR_A$ in volt uitkomt; het is de wet van Ohm per vierkante centimeter. De overspanningen schrijven we hier als positieve getallen: de extra spanning die elke elektrode kost. Er zijn drie soorten verlies:
 \begin{itemize}
-\item \textbf{activering}: de elektronenoverdracht aan het elektrodeoppervlak verloopt niet oneindig snel. Om een reactie sneller te laten gaan dan haar terugreactie, moet je de potentiaal wat verder van het evenwicht duwen, en hoe groter de gewenste stroom, hoe verder;
-\item \textbf{ohmse verliezen}: membraan, elektrolyt en contacten hebben elektrische weerstand $R$, die een spanningsval $IR$ veroorzaakt, evenredig met de stroom;
-\item \textbf{concentratie}: bij zeer hoge stroom worden de reagentia aan het oppervlak sneller verbruikt dan ze worden aangevoerd, of kunnen gasbellen niet snel genoeg weg.
+\item \textbf{activering}: de elektronenoverdracht aan het elektrodeoppervlak verloopt niet oneindig snel. Om een reactie sneller te laten gaan dan haar terugreactie, moet je de potentiaal wat verder van het evenwicht duwen, en hoe groter de gewenste stroom, hoe verder. Dat zijn $\eta_\text{anode}$ en $\eta_\text{kathode}$;
+\item \textbf{ohmse verliezen}: membraan, elektrolyt en contacten hebben elektrische weerstand, die een spanningsval $iR_A$ veroorzaakt, evenredig met de stroomdichtheid;
+\item \textbf{concentratie}: bij zeer hoge stroom worden de reagentia aan het oppervlak sneller verbruikt dan ze worden aangevoerd, of kunnen gasbellen niet snel genoeg weg. Dat verlies speelt pas boven het normale werkgebied.
 \end{itemize}
-Figuur~\ref{fig:elektrolyser-polarisatie} toont hoe die bijdragen samen de \emph{polarisatiecurve} van een PEM-elektrolyser vormen: de celspanning in functie van de stroomdichtheid. De zuurstofelektrode is de grootste kinetische rem. Zuurstof vormen vraagt vier elektronen en het breken van vier O--H-bindingen per molecule, en dat verloopt in verschillende stappen, elk met een eigen drempel.
+De grafiek van de celspanning $U$ tegen de stroomdichtheid $i$ heet de \emph{polarisatiecurve}. Figuur~\ref{fig:elektrolyser-polarisatie} toont ze voor een PEM-elektrolyser, met de bijdragen als lagen boven op $E_\text{rev}$. Lees ze af bij \SI{2}{\ampere\per\centi\metre\squared}: ongeveer \SI{0.32}{\volt} aan de anode, \SI{0.10}{\volt} aan de kathode en \SI{0.30}{\volt} ohms verlies ($R_A = \SI{0.15}{\ohm\centi\metre\squared}$), samen met \SI{1.23}{\volt} zowat \SI{1.9}{\volt}. De zuurstofelektrode is de grootste kinetische rem. Zuurstof vormen vraagt vier elektronen en het breken van vier O--H-bindingen per molecule, en dat verloopt in verschillende stappen, elk met een eigen drempel.
 
 \begin{figure}[htb]
     \centering
     \includegraphics[width=0.75\linewidth]{Figuren/elektrolyser_polarisatie}
-    \caption{Celspanning van een PEM-elektrolyser als functie van de stroomdichtheid, opgesplitst in de omkeerbare spanning en de verliezen (illustratieve parameters). De zuurstofelektrode is de grootste kinetische rem; bij hoge stroom wegen de ohmse verliezen door.}
+    \caption{Polarisatiecurve van een PEM-elektrolyser: de celspanning als functie van de stroomdichtheid, opgesplitst in de omkeerbare spanning en de verliezen (illustratieve parameters). De zuurstofelektrode is de grootste kinetische rem; bij hoge stroom wegen de ohmse verliezen door.}
     \label{fig:elektrolyser-polarisatie}
 \end{figure}
 
-Hoe groot de activeringsoverspanning is, hangt sterk af van het elektrodemateriaal. Waterstof ontstaat op platina bij een kleine overspanning, op kwik pas bij meer dan een volt extra. Een \emph{elektrokatalysator} verkleint de overspanning zonder de evenwichtspotentiaal te veranderen, zoals elke katalysator de snelheid verandert maar niet het evenwicht (hoofdstuk~\ref{ch:reagerend}). In PEM-elektrolysers is dat platina aan de waterstofkant en iridiumoxide aan de zuurstofkant, twee van de zeldzaamste metalen op aarde. Hoe de overspanning precies van de stroom afhangt, is een kwestie van reactiesnelheid; dat werken we uit in hoofdstuk~\ref{ch:kinetiek} (\S\ref{sec:elektrodekinetiek}).
+Hoe groot de activeringsoverspanning is, hangt sterk af van het elektrodemateriaal. Waterstof ontstaat op platina bij een kleine overspanning, op kwik pas bij meer dan een volt extra. Een \emph{elektrokatalysator} verkleint de overspanning zonder de evenwichtspotentiaal te veranderen, zoals elke katalysator de snelheid verandert maar niet het evenwicht (hoofdstuk~\ref{ch:reagerend}). In PEM-elektrolysers is dat platina aan de waterstofkant en iridiumoxide aan de zuurstofkant (figuur~\ref{fig:elektrolyser-schema}), twee van de zeldzaamste metalen op aarde. Hoe de overspanning precies van de stroom afhangt, is een kwestie van reactiesnelheid; dat werken we uit in hoofdstuk~\ref{ch:kinetiek} (\S\ref{sec:elektrodekinetiek}).
 
 Voor de ontwerper is de polarisatiecurve een economische afweging. Bij een lage stroomdichtheid is de spanning laag en het rendement hoog, maar heb je veel membraanoppervlak nodig, met veel dure katalysator. Bij een hoge stroomdichtheid is de installatie klein en goedkoop, maar het elektriciteitsverbruik hoog. Commerci\"ele PEM-elektrolysers werken rond \SI{2}{\ampere\per\centi\metre\squared} en \SI{1.9}{\volt}.
 
 \begin{voorbeeld}{Hoeveel waterstof maakt een windpark van 100 MW?}
-Een windpark levert \SI{100}{\mega\watt} aan een PEM-elektrolyser die werkt bij \SI{1.9}{\volt} per cel en \SI{2}{\ampere\per\centi\metre\squared}, met een stroomrendement van praktisch \SI{100}{\percent}.
+Een windpark levert \SI{100}{\mega\watt} aan een PEM-elektrolyser. Elke cel heeft een elektrodeoppervlak van \SI{1000}{\centi\metre\squared} en werkt bij \SI{2}{\ampere\per\centi\metre\squared} en \SI{1.9}{\volt}. Het stroomrendement is praktisch \SI{100}{\percent}. Hoeveel cellen zijn er nodig, hoeveel waterstof, water en warmte?
 
-\emph{Stap 1: de stroom.} De cellen staan elektrisch in serie in stapels, maar voor de stoffenbalans telt enkel de totale lading die door alle cellen samen loopt. Bij \SI{1.9}{\volt} per cel is dat
+\emph{Stap 1: \'e\'en cel.} De stroom door een cel is $I = iA = 2 \times 1000 = \SI{2000}{\ampere}$, het vermogen $P = UI = 1.9 \times 2000 = \SI{3.8}{\kilo\watt}$.
+
+\emph{Stap 2: het aantal cellen.} Voor \SI{100}{\mega\watt} zijn $\SI{100e6}{}/3800 \approx \SI{26300}{}$ cellen nodig, samen \SI{2600}{\metre\squared} membraan. Je kan ze niet allemaal parallel schakelen: \SI{1.9}{\volt} bij miljoenen ampère vraagt onmogelijk dikke kabels. Daarom zet men zo'n honderd cellen in serie tot een \emph{stapel} (\emph{stack}). Door elke cel van een stapel loopt dezelfde \SI{2000}{\ampere}, en de spanningen tellen op tot \SI{190}{\volt}. Het park heeft dan ongeveer 260 stapels nodig.
+
+\emph{Stap 3: waterstof met Faraday.} Per cel is
 \[
-I = \frac{P}{U} = \frac{\SI{100e6}{\watt}}{\SI{1.9}{\volt}} = \SI{5.3e7}{\ampere}.
+\dot n_{\ce{H2}} = \frac{I}{2F} = \frac{2000}{2 \times 96485} = \SI{0.0104}{\mole\per\second},
 \]
-\emph{Stap 2: waterstof met Faraday.} Per mol waterstof zijn twee mol elektronen nodig:
+en voor alle cellen samen $0.0104 \times 26300 = \SI{273}{\mole\per\second}$, of $273 \times \SI{2.016}{\gram\per\mole} = \SI{0.55}{\kilo\gram\per\second} \approx \SI{2.0}{\tonne\per\hour}$. Dat komt overeen met \SI{50.5}{\kilo\watt\hour} per kilogram (figuur~\ref{fig:waterstof-spanning}). In de praktijk komen er nog pompen, gelijkrichters en de droging van het gas bij, samen ongeveer \SI{10}{\percent}.
+
+\emph{Stap 4: water.} Per kilogram waterstof wordt $18.02/2.016 = \SI{8.9}{\kilo\gram}$ water gesplitst, dus \SI{18}{\tonne} zuiver water per uur. Aan zee wordt dat ontzout zeewater: het zout zou aan de anode chloor vormen. Volgens tabel~\ref{tab:reductiepotentialen} zou zuurstof eerst moeten ontstaan (\SI{1.23}{\volt} tegenover \SI{1.36}{\volt}), maar chloor vormen vraagt veel minder overspanning, zodat het in de praktijk toch gebeurt.
+
+\emph{Stap 5: warmte.} Per mol waterstof is de afgegeven warmte $nF(U - U_\mathrm{tn})$. Per seconde gaan er $I/nF$ mol door een cel, zodat het warmtevermogen per cel $I\,(U - U_\mathrm{tn})$ wordt:
 \[
-\dot n_{\ce{H2}} = \frac{I}{2F} = \frac{\SI{5.3e7}{}}{2 \times 96485} = \SI{273}{\mole\per\second},
+\dot Q_\text{af} = \SI{2000}{\ampere} \times (1.9 - 1.48)\ \si{\volt} = \SI{840}{\watt} \text{ per cel},
 \qquad
-\dot m_{\ce{H2}} = 273 \times \SI{2.016}{\gram\per\mole} = \SI{0.55}{\kilo\gram\per\second} \approx \SI{2.0}{\tonne\per\hour}.
-\]
-Dat komt overeen met \SI{50.5}{\kilo\watt\hour} per kilogram (figuur~\ref{fig:waterstof-spanning}). In de praktijk komen er nog pompen, gelijkrichters en de droging van het gas bij, samen ongeveer \SI{10}{\percent}.
-
-\emph{Stap 3: membraanoppervlak.} Bij \SI{2}{\ampere\per\centi\metre\squared} is $\SI{5.3e7}{}/2 = \SI{2.6e7}{\centi\metre\squared}$ of ongeveer \SI{2600}{\metre\squared} membraan nodig, verdeeld over duizenden cellen.
-
-\emph{Stap 4: water en warmte.} Per kilogram waterstof wordt $18.02/2.016 = \SI{8.9}{\kilo\gram}$ water gesplitst, dus \SI{18}{\tonne} zuiver water per uur. Aan zee wordt dat ontzout zeewater: het zout zou aan de anode chloor vormen. Volgens tabel~\ref{tab:reductiepotentialen} zou zuurstof eerst moeten ontstaan (\SI{1.23}{\volt} tegenover \SI{1.36}{\volt}), maar chloor vormen vraagt veel minder overspanning, zodat het in de praktijk toch gebeurt. De warmte die de cel afgeeft, is
-\[
-\dot Q_\text{af} = I\,(U - U_\mathrm{tn}) = \SI{5.3e7}{\ampere} \times (1.9 - 1.48)\ \si{\volt} = \SI{22}{\mega\watt}.
+840 \times 26300 = \SI{22}{\mega\watt}.
 \]
 Meer dan een vijfde van de windstroom wordt dus warmte van ongeveer \SI{80}{\celsius}, goed voor een warmtenet. Het rendement van de elektrolyser zelf is $1.48/1.9 = \SI{78}{\percent}$.
 
-\emph{Stap 5: per jaar.} Een windpark op zee draait gemiddeld op ongeveer \SI{45}{\percent} van zijn vermogen. Per jaar levert het park dan $1.98 \times 8760 \times 0.45 \approx \SI{7800}{\tonne}$ waterstof. Een ammoniakfabriek van \SI{1000}{\tonne} per dag (hoofdstuk~\ref{ch:energie}) heeft per jaar ongeveer \SI{65000}{\tonne} waterstof nodig: acht zulke windparken, en een buffer voor windstille dagen.
+\emph{Stap 6: per jaar.} Een windpark op zee draait gemiddeld op ongeveer \SI{45}{\percent} van zijn vermogen. Per jaar levert het park dan $1.98 \times 8760 \times 0.45 \approx \SI{7800}{\tonne}$ waterstof. Een ammoniakfabriek van \SI{1000}{\tonne} per dag (hoofdstuk~\ref{ch:energie}) heeft per jaar ongeveer \SI{65000}{\tonne} waterstof nodig: acht zulke windparken, en een buffer voor windstille dagen.
 \end{voorbeeld}
 
 %------------------------------------------------------------------------------
