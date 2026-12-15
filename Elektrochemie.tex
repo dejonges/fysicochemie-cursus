@@ -331,7 +331,7 @@ E = E^\circ - \frac{0.0592\ \text{V}}{n} \log_{10} Q \qquad (\SI{298}{\kelvin}).
 \end{equation}
 Een factor tien in $Q$ verschuift de spanning dus maar met $59/n$ millivolt. Een cel die een factor honderd verder van de standaardtoestand zit, levert bij $n = 2$ slechts \SI{59}{\milli\volt} minder. Daarom blijft de spanning van een batterij lang bijna constant, en zakt ze pas op het einde, als een van de reagentia bijna op is en $\ln Q$ steil stijgt.
 
-\paragraph{Nernst voor \'e\'en elektrode.} Dezelfde vergelijking geldt voor een halfreactie, als je ze leest als een cel met de SHE als anode. De SHE draagt niets bij aan $Q$, omdat $a_{\ce{H+}} = 1$ en $p_{\ce{H2}} = \SI{1}{\bar}$. Voor $\ce{Zn^{2+} + 2 e- -> Zn}$ is dan $Q = 1/a_{\ce{Zn^{2+}}}$ (vaste stoffen hebben activiteit 1), zodat
+Dezelfde vergelijking geldt voor een halfreactie, als je ze leest als een cel met de SHE als anode. De SHE draagt niets bij aan $Q$, omdat $a_{\ce{H+}} = 1$ en $p_{\ce{H2}} = \SI{1}{\bar}$. Voor $\ce{Zn^{2+} + 2 e- -> Zn}$ is dan $Q = 1/a_{\ce{Zn^{2+}}}$ (vaste stoffen hebben activiteit 1), zodat
 \[
 E_{\ce{Zn^{2+}/Zn}} = -0.76 + \frac{0.0592}{2}\log_{10} a_{\ce{Zn^{2+}}}.
 \]
@@ -382,7 +382,7 @@ De reactie loopt volledig af: in evenwicht blijft er geen meetbare hoeveelheid z
 \subsection{De temperatuur: \texorpdfstring{$\Delta_rS^\circ$}{ΔS°} en \texorpdfstring{$\Delta_rH^\circ$}{ΔH°} uit een spanningsmeting}
 \label{sec:temperatuur-E}
 
-Hoe verandert de celpotentiaal met de temperatuur? Uit de fundamentele vergelijking $\dd G = V\,\dd p - S\,\dd T$ (hoofdstuk~\ref{ch:spontaniteit}, vergelijking~\eqref{eq:fundG}) volgt voor een reactie $(\partial \Delta_rG^\circ/\partial T)_p = -\Delta_rS^\circ$. Met $\Delta_rG^\circ = -nFE^\circ$:
+Uit de fundamentele vergelijking $\dd G = V\,\dd p - S\,\dd T$ (hoofdstuk~\ref{ch:spontaniteit}, vergelijking~\eqref{eq:fundG}) volgt voor een reactie $(\partial \Delta_rG^\circ/\partial T)_p = -\Delta_rS^\circ$. Met $\Delta_rG^\circ = -nFE^\circ$:
 \begin{gather}
 \boxed{\;\Delta_rS^\circ = nF\left(\frac{\partial E^\circ}{\partial T}\right)_p\;}
 \label{eq:dSdE}\\
@@ -409,13 +409,11 @@ De spanning van een Daniell-cel daalt met \SI{0.11}{\milli\volt} per kelvin: $\p
 
 Water splitsen is het omgekeerde van waterstof verbranden, en verloopt niet vanzelf. Per mol waterstof is
 \[
-\ce{H2O(l) -> H2(g) + 1/2 O2(g)},
-\qquad
-\Delta_rG^\circ = \SI{+237.1}{\kilo\joule\per\mole},
-\quad
+\ce{H2O(l) -> H2(g) + 1/2 O2(g)}\]
+
+\[\Delta_rG^\circ = \SI{+237.1}{\kilo\joule\per\mole},
 \Delta_rH^\circ = \SI{+285.8}{\kilo\joule\per\mole},
-\quad
-\Delta_rS^\circ = \SI{+163.3}{\joule\per\mole\per\kelvin}.
+\Delta_rS^\circ = \SI{+163.3}{\joule\per\mole\per\kelvin}
 \]
 In een elektrolyser zijn de twee halfreacties gescheiden, net als in een batterij. Aan de kathode ontstaat waterstof, aan de anode zuurstof; ertussen zit een membraan dat ionen doorlaat maar de gassen gescheiden houdt. In een PEM-elektrolyser (\emph{proton exchange membrane}) is dat een zuur polymeermembraan waardoor \ce{H+} beweegt:
 \[
