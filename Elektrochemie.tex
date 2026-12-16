@@ -424,12 +424,12 @@ Over de notatie: met $E$ bedoelen we, zoals in de vorige secties, een \emph{even
 \subsection{Hoe een elektrolyser werkt}
 \label{sec:elektrolyser-bouw}
 
-Figuur~\ref{fig:elektrolyser-schema} toont de opbouw van \'e\'en cel. Net als in de Daniell-cel zijn de twee halfreacties ruimtelijk gescheiden. Water komt binnen aan de linkerkant. Aan de linkerelektrode wordt water geoxideerd tot zuurstof; dat is dus de \emph{anode}, want de naam hangt aan de reactie (\S\ref{sec:cel}). Aan de rechterelektrode, de \emph{kathode}, worden protonen gereduceerd tot waterstof. In een \emph{PEM-elektrolyser} (\emph{proton exchange membrane}) zijn dat de halfreacties
-\[
-\text{anode: } \ce{H2O -> 1/2 O2 + 2 H+ + 2 e-},
-\qquad
-\text{kathode: } \ce{2 H+ + 2 e- -> H2}.
-\]
+Figuur~\ref{fig:elektrolyser-schema} toont de opbouw van \'e\'en cel. Net als in de Daniell-cel zijn de twee halfreacties ruimtelijk gescheiden. Water komt binnen aan de linkerkant. Aan de linkerelektrode wordt water geoxideerd tot zuurstof; de \emph{anode}. Aan de rechterelektrode, de \emph{kathode}, worden protonen gereduceerd tot waterstof. In een \emph{PEM-elektrolyser} (\emph{proton exchange membrane}) zijn dat de halfreacties
+\begin{align*}
+\ce{H2O &-> 1/2 O2 + 2 H+ + 2 e-},
+\\
+\ce{2 H+ + 2 e- &-> H2}.
+\end{align*}
 Opgeteld geven ze precies de splitsing van water; per mol waterstof gaan er $n = 2$ mol elektronen door de kring.
 
 \begin{figure}[htb]
@@ -439,7 +439,7 @@ Opgeteld geven ze precies de splitsing van water; per mol waterstof gaan er $n =
     \label{fig:elektrolyser-schema}
 \end{figure}
 
-Volg de lading rond in de figuur. De anode maakt elektronen vrij; de stroombron trekt ze weg en duwt ze aan de andere kant in de kathode. De anode hangt daarom aan de \emph{pluspool} van de bron, de kathode aan de minpool. Dat is omgekeerd aan een batterij, waar de anode de minpool is: ook dat toont dat de namen anode en kathode aan oxidatie en reductie hangen, niet aan het teken. De protonen die aan de anode ontstaan, wandelen door het \emph{membraan} naar de kathode, waar ze de elektronen weer ontmoeten. Het membraan is een zuur polymeer dat wel ionen doorlaat, maar geen elektronen en geen gas. Dat laatste is essentieel: een mengsel van waterstof en zuurstof is explosief.
+De anode maakt elektronen vrij; de stroombron trekt ze weg en duwt ze aan de andere kant in de kathode. De protonen die aan de anode ontstaan, bewegen door het \emph{membraan} naar de kathode, waar ze de elektronen weer ontmoeten. Het membraan is een zuur polymeer dat wel ionen doorlaat, maar geen elektronen en geen gas. Dat laatste is essentieel: een mengsel van waterstof en zuurstof is explosief.
 
 Er bestaan drie soorten elektrolysers. Ze verschillen in het ion dat door het membraan beweegt (de eerste rij), en daardoor in de halfreacties en de werktemperatuur (tabel~\ref{tab:elektrolysers}). Bij alle drie is de totale reactie dezelfde, en dus ook $\Delta_rG$ en $\Delta_rH$. Wat volgt over spanningen geldt daarom voor elk type.
 
@@ -465,7 +465,7 @@ temperatuur & \SIrange{60}{90}{\celsius} & \SIrange{50}{80}{\celsius} & \SIrange
 \subsection{De omkeerbare spanning}
 \label{sec:e-rev}
 
-Hoeveel spanning is minstens nodig? We redeneren in drie stappen.
+De hoeveelheid spanning die nodig is om de elektrolyse uit te voeren kan berekend worden in drie stappen.
 
 \emph{Stap 1: de minimale arbeid.} Volgens vergelijking~\eqref{eq:wmax} moet de stroombron minstens $\Delta_rG$ aan elektrische arbeid leveren om de reactie te laten verlopen. Dat minimum geldt enkel als de cel reversibel werkt: oneindig traag, zonder stroom en dus zonder verlies.
 
@@ -477,12 +477,12 @@ E_\text{rev} = \frac{\Delta_rG^\circ}{nF} = \frac{237\,100}{2 \times 96485} = \S
 \]
 De index ``rev'' staat voor reversibel. Let op het teken. Voor een batterij schreven we $\Delta_rG = -nFE$, met een positieve $E$ voor een spontane reactie. Lees je de splitsing van water als galvanische cel, met de zuurstofelektrode als anode en de waterstofelektrode als kathode, dan geeft tabel~\ref{tab:reductiepotentialen} $E^\circ_\text{cel} = E^\circ_\text{kathode} - E^\circ_\text{anode} = 0 - 1.23 = \SI{-1.23}{\volt}$. De reactie loopt in die richting dus niet vanzelf, maar in omgekeerde richting wel, in een brandstofcel (\S\ref{sec:batterijen}). Bij elektrolyse noteren we $E_\text{rev}$ als positief getal: de spanning die de bron tegen de cel in moet aanleggen.
 
-Hangt ze af van de pH? Volgens \S\ref{sec:nernst-pH} dalen beide elektrodepotentialen met \SI{59}{\milli\volt} per pH-eenheid. Bij pH 7 is de zuurstofelektrode $1.23 - 7 \times 0.059 = \SI{0.82}{\volt}$ en de waterstofelektrode $0 - 7 \times 0.059 = \SI{-0.41}{\volt}$; het verschil blijft \SI{1.23}{\volt}. Bij pH 14 vind je \SI{0.40}{\volt} en \SI{-0.83}{\volt}, opnieuw \SI{1.23}{\volt} verschil. Een alkalische elektrolyser heeft dus dezelfde omkeerbare spanning als een zure PEM-elektrolyser.
+Volgens \S\ref{sec:nernst-pH} dalen beide elektrodepotentialen met \SI{59}{\milli\volt} per pH-eenheid. Bij pH 7 is de zuurstofelektrode $1.23 - 7 \times 0.059 = \SI{0.82}{\volt}$ en de waterstofelektrode $0 - 7 \times 0.059 = \SI{-0.41}{\volt}$; het verschil blijft \SI{1.23}{\volt}. Bij pH 14 vind je \SI{0.40}{\volt} en \SI{-0.83}{\volt}, opnieuw \SI{1.23}{\volt} verschil. Een alkalische elektrolyser heeft dus dezelfde omkeerbare spanning als een zure PEM-elektrolyser.
 
-\subsection{Waar de energie heen gaat: de thermoneutrale spanning}
+\subsection{De thermoneutrale spanning}
 \label{sec:thermoneutraal}
 
-De omkeerbare spanning dekt enkel $\Delta_rG^\circ$. De reactie vraagt in totaal $\Delta_rH^\circ = \SI{285.8}{\kilo\joule}$ per mol. Waar komt de rest vandaan, en wat gebeurt er als de bron een hogere spanning aanlegt? Dat zegt de eerste hoofdwet. We beschouwen een cel die op constante temperatuur en druk blijft, en tellen per mol waterstof wat er binnenkomt:
+De omkeerbare spanning dekt enkel $\Delta_rG^\circ$. De reactie vraagt in totaal $\Delta_rH^\circ = \SI{285.8}{\kilo\joule}$ per mol. De eerste hoofdwet geeft de verklaring van waar de rest komt. We beschouwen een cel die op constante temperatuur en druk blijft, en tellen per mol waterstof wat er binnenkomt:
 \begin{itemize}
 \item elektrische energie van de bron: lading maal spanning, $W_\text{el} = nFU$;
 \item warmte $Q$ uit de omgeving, positief als ze binnenkomt.
@@ -517,7 +517,7 @@ Q_\text{af} = nFU - \Delta_rH^\circ = nF\,(U - U_\mathrm{tn}).
 \]
 Elke volt boven de thermoneutrale spanning is dus zuiver warmte.
 
-Wat kost een kilogram waterstof aan elektriciteit? Vergelijking~\eqref{eq:energie-per-kg} met $n = 2$ en $M = \SI{2.016}{\gram\per\mole}$ vertaalt elke spanning naar kilowattuur per kilogram (figuur~\ref{fig:waterstof-spanning}). Bij \SI{1.48}{\volt} is dat \SI{39.4}{\kilo\watt\hour\per\kilogram}. Dat getal is geen toeval: het is $\Delta_rH^\circ$ per kilogram, dus de warmte die vrijkomt als je de waterstof weer verbrandt en het gevormde water condenseert. Die verbrandingswarmte heet de \emph{bovenste verbrandingswaarde} (HHV, \emph{higher heating value}). Laat je het water als damp ontsnappen, zoals in een motor, dan krijg je de \emph{onderste verbrandingswaarde} (LHV), \SI{241.8}{\kilo\joule\per\mole} of \SI{33.3}{\kilo\watt\hour\per\kilogram}.
+Vergelijking~\eqref{eq:energie-per-kg} met $n = 2$ en $M = \SI{2.016}{\gram\per\mole}$ vertaalt elke spanning naar kilowattuur per kilogram (figuur~\ref{fig:waterstof-spanning}). Bij \SI{1.48}{\volt} is dat \SI{39.4}{\kilo\watt\hour\per\kilogram}. Dat getal is geen toeval: het is $\Delta_rH^\circ$ per kilogram, dus de warmte die vrijkomt als je de waterstof weer verbrandt en het gevormde water condenseert. Die verbrandingswarmte heet de \emph{bovenste verbrandingswaarde} (HHV, \emph{higher heating value}). Laat je het water als damp ontsnappen, zoals in een motor, dan krijg je de \emph{onderste verbrandingswaarde} (LHV), \SI{241.8}{\kilo\joule\per\mole} of \SI{33.3}{\kilo\watt\hour\per\kilogram}.
 
 Het \emph{rendement} van een elektrolyser is de energie die in de waterstof zit, gedeeld door de elektriciteit die erin ging. Met de HHV is dat
 \[
@@ -550,7 +550,7 @@ Boven \SI{100}{\celsius} splitst men waterdamp in plaats van vloeibaar water. Fi
     \label{fig:e-rev-temperatuur}
 \end{figure}
 
-Wat win je daarmee? Bij \SI{800}{\celsius} kan de elektrolyser thermoneutraal werken met \SI{1.29}{\volt}, wat met vergelijking~\eqref{eq:energie-per-kg} \SI{34}{\kilo\watt\hour} elektriciteit per kilogram waterstof is. Een PEM-elektrolyser bij \SI{80}{\celsius} heeft in de praktijk ongeveer \SI{50}{\kilo\watt\hour\per\kilogram} nodig (\S\ref{sec:overspanning}). Het verschil wordt niet gratis: de energie komt nu voor een deel als warmte binnen, onder meer om het water te verdampen. Maar warmte is goedkoper dan elektriciteit, zeker als er restwarmte van een chemische fabriek in de buurt is. Dat is hetzelfde inzicht als in hoofdstuk~\ref{ch:spontaniteit}: niet elke joule is evenveel waard. Bovendien verlopen de elektrodereacties bij hoge temperatuur veel sneller, zodat de verliezen kleiner zijn. Het nadeel is het materiaal: keramiek dat honderden keren opgewarmd en afgekoeld wordt, barst.
+Bij \SI{800}{\celsius} kan de elektrolyser thermoneutraal werken met \SI{1.29}{\volt}, wat met vergelijking~\eqref{eq:energie-per-kg} \SI{34}{\kilo\watt\hour} elektriciteit per kilogram waterstof is. Een PEM-elektrolyser bij \SI{80}{\celsius} heeft in de praktijk ongeveer \SI{50}{\kilo\watt\hour\per\kilogram} nodig (\S\ref{sec:overspanning}). Het verschil wordt niet gratis: de energie komt nu voor een deel als warmte binnen, onder meer om het water te verdampen. Maar warmte is goedkoper dan elektriciteit, zeker als er restwarmte van een chemische fabriek in de buurt is. Dat is hetzelfde inzicht als in hoofdstuk~\ref{ch:spontaniteit}: niet elke joule is evenveel waard. Bovendien verlopen de elektrodereacties bij hoge temperatuur veel sneller, zodat de verliezen kleiner zijn. Het nadeel is het materiaal: keramiek dat honderden keren opgewarmd en afgekoeld wordt, barst.
 
 \paragraph{De druk.} Waterstof moet voor transport of opslag onder druk. Een elektrolyser kan het gas meteen onder druk maken, door de kathodezijde onder druk te houden. Dat kost spanning, en de vergelijking van Nernst zegt hoeveel. Uit hoofdstuk~\ref{ch:reagerend} (vergelijking~\eqref{eq:drG-Q}) is $\Delta_rG = \Delta_rG^\circ + RT\ln Q$, met voor de splitsing van water het reactiequoti\"ent
 \[
@@ -624,43 +624,6 @@ Meer dan een vijfde van de windstroom wordt dus warmte van ongeveer \SI{80}{\cel
 \emph{Stap 6: per jaar.} Een windpark op zee draait gemiddeld op ongeveer \SI{45}{\percent} van zijn vermogen. Per jaar levert het park dan $1.98 \times 8760 \times 0.45 \approx \SI{7800}{\tonne}$ waterstof. Een ammoniakfabriek van \SI{1000}{\tonne} per dag (hoofdstuk~\ref{ch:energie}) heeft per jaar ongeveer \SI{65000}{\tonne} waterstof nodig: acht zulke windparken, en een buffer voor windstille dagen.
 \end{voorbeeld}
 
-%------------------------------------------------------------------------------
-\section{Batterijen en brandstofcellen}
-\label{sec:batterijen}
-
-Een batterij is een galvanische cel die gebouwd is om energie op te slaan. Primaire batterijen, zoals de alkalische zink-mangaandioxidecel van een afstandsbediening, ontlaad je \'e\'en keer. Secundaire batterijen, zoals de loodaccu van een auto of de lithium-ionbatterij van een smartphone, laad je opnieuw op door er stroom in de omgekeerde richting door te sturen: elektrolyse, die de ontlaadreactie ongedaan maakt. Dat lukt enkel als de producten van het ontladen op de elektroden blijven zitten, als vaste stof of opgeslagen in het elektrodemateriaal.
-
-Hoeveel energie past er theoretisch in een kilogram batterij? Per mol reactie levert de cel $nFE$ arbeid, en de reagentia wegen samen $\sum M$ (in kilogram per mol reactie). De \emph{theoretische specifieke energie} is dus
-\[
-\frac{W}{m} = \frac{nFE}{\sum M}.
-\]
-Een goede batterij combineert een hoge spanning, dus een sterke oxidator en een sterke reductor ver uit elkaar in tabel~\ref{tab:reductiepotentialen}, met lichte reagentia.
-
-\begin{voorbeeld}{Loodaccu tegenover lithium-ion}
-\emph{Loodaccu.} De celreactie is $\ce{Pb + PbO2 + 2 H2SO4 <=> 2 PbSO4 + 2 H2O}$, met $E^\circ = \SI{2.04}{\volt}$ en $n = 2$; zes cellen in serie geven \SI{12}{\volt}. Het vaste \ce{PbSO4} blijft op beide elektroden zitten, daarom is de accu herlaadbaar. De reagentia wegen $207.2 + 239.2 + 2 \times 98.1 = \SI{642.6}{\gram}$ per mol reactie:
-\[
-\frac{W}{m} = \frac{2 \times 96485 \times 2.04}{0.6426} = \SI{6.1e5}{\joule\per\kilogram} = \SI{170}{\watt\hour\per\kilogram}.
-\]
-\emph{Lithium-ion.} Bij het ontladen verhuist lithium van grafiet naar kobaltoxide: $\ce{LiC6 + CoO2 -> C6 + LiCoO2}$, met $n = 1$ en ongeveer \SI{3.7}{\volt}. De reagentia wegen $79.0 + 90.9 = \SI{169.9}{\gram}$:
-\[
-\frac{W}{m} = \frac{1 \times 96485 \times 3.7}{0.1699} = \SI{2.1e6}{\joule\per\kilogram} = \SI{580}{\watt\hour\per\kilogram}.
-\]
-\emph{Vergelijking.} Lithium-ion wint door een bijna dubbele spanning en veel lichtere reagentia. Echte cellen halen een kwart (lood: \SIrange{30}{40}{\watt\hour\per\kilogram}) tot de helft (lithium-ion: \SIrange{150}{270}{\watt\hour\per\kilogram}) van de theoretische waarde, door de behuizing, de stroomcollectoren, het elektrolyt en de overmaat materiaal die nodig is voor een lange levensduur. Een liter benzine bevat \SI{12000}{\watt\hour\per\kilogram} chemische energie. Dat lijkt veel meer, maar een verbrandingsmotor zet er maar een kwart tot een derde van om in arbeid, en de zuurstof komt gratis uit de lucht.
-\end{voorbeeld}
-
-Een \emph{brandstofcel} is een batterij waarvan de reagentia continu worden aangevoerd: meestal waterstof aan de anode en zuurstof uit de lucht aan de kathode. Ze werkt als een elektrolyser in omgekeerde richting, met dezelfde omkeerbare spanning van \SI{1.23}{\volt} en dezelfde soorten verliezen. Bij stroom zakt de spanning daardoor onder \SI{1.23}{\volt}, terwijl ze bij de elektrolyser erboven stijgt. Een PEM-brandstofcel in een waterstofbus levert ongeveer \SI{0.7}{\volt} per cel.
-
-\begin{voorbeeld}{Van stroom naar waterstof en terug}
-Hoeveel van de windstroom krijg je terug als je de waterstof later in een brandstofcel omzet?
-
-\emph{Stap 1: elektrolyse.} Bij \SI{1.9}{\volt} kost een mol waterstof $2F \times 1.9 = \SI{367}{\kilo\joule}$ elektriciteit.
-
-\emph{Stap 2: brandstofcel.} Bij \SI{0.7}{\volt} levert dezelfde mol $2F \times 0.7 = \SI{135}{\kilo\joule}$ terug. Het rendement van de keten is $0.7/1.9 = \SI{37}{\percent}$, en met compressie en opslag nog minder. Het verlies van \SI{232}{\kilo\joule} per mol bestaat volledig uit overspanningen en ohmse verliezen in beide toestellen, en verschijnt als warmte.
-
-\emph{Stap 3: de les.} De omkeerbare spanning is aan beide kanten dezelfde \SI{1.23}{\volt}: een ideale keten zou alles terug geven. Elke elektrochemische omzetting die snel moet gaan, verliest spanning. Waar een batterij volstaat, is ze daarom de betere keuze (rendement heen en terug ongeveer \SI{90}{\percent}). Waterstof is zinvol voor opslag over weken of seizoenen, en als grondstof voor de chemie, waar de omzetting naar stroom niet nodig is.
-\end{voorbeeld}
-
-%------------------------------------------------------------------------------
 \section{Corrosie}
 \label{sec:corrosie}
 
@@ -685,33 +648,15 @@ Figuur~\ref{fig:corrosie-druppel} toont wat er gebeurt onder een druppel zout wa
     \label{fig:corrosie-druppel}
 \end{figure}
 
-\begin{voorbeeld}{De drijvende kracht voor roest in zeewater}
-Hoe groot is de drijvende kracht voor het roesten van de monopaal? Zeewater heeft een pH van ongeveer 8, bevat zuurstof uit de lucht ($p_{\ce{O2}} \approx \SI{0.21}{\bar}$), en er is nog nauwelijks ijzer opgelost; neem $a_{\ce{Fe^{2+}}} = 10^{-6}$. We berekenen de potentiaal van elke elektrode apart met Nernst, en trekken ze van elkaar af.
-
-\emph{Stap 1: de zuurstofelektrode.} We schrijven ze in de zure vorm uit de tabel, $\ce{O2 + 4 H+ + 4 e- -> 2 H2O}$, met $E^\circ = \SI{1.23}{\volt}$ en $n = 4$. De basische vorm met \ce{OH-} geeft hetzelfde resultaat, omdat \ce{H+} en \ce{OH-} via het waterevenwicht aan elkaar vastliggen. Met $Q = 1/(p_{\ce{O2}}\,a_{\ce{H+}}^4)$ is
-\[
-E_\text{kathode} = 1.23 - \frac{0.0592}{4}\log_{10}\frac{1}{0.21 \times (10^{-8})^4}
-= 1.23 - \frac{0.0592}{4}(32 + 0.68) = 1.23 - 0.48 = \SI{0.75}{\volt}.
-\]
-\emph{Stap 2: de ijzerelektrode.} Voor $\ce{Fe^{2+} + 2 e- -> Fe}$ is $Q = 1/a_{\ce{Fe^{2+}}}$:
-\[
-E_\text{anode} = -0.44 + \frac{0.0592}{2}\log_{10}(10^{-6}) = -0.44 - 0.18 = \SI{-0.62}{\volt}.
-\]
-\emph{Stap 3: de cel.} $E = 0.75 - (-0.62) = \SI{1.37}{\volt}$, en voor de reactie $\ce{2 Fe + O2 + 4 H+ -> 2 Fe^{2+} + 2 H2O}$ met $n = 4$:
-\[
-\Delta_rG = -4 \times 96485 \times 1.37 = \SI{-529}{\kilo\joule\per\mole}.
-\]
-\emph{Stap 4: besluit.} Zelfs in licht basisch water, met weinig zuurstof en zonder zuur, is de drijvende kracht enorm. Opgelost ijzer dat zich ophoopt, verandert er weinig aan: een factor tien meer \ce{Fe^{2+}} kost maar \SI{30}{\milli\volt}. De thermodynamica biedt geen enkele rem. Of en hoe snel de paal roest, hangt af van wat de reactie afremt: de aanvoer van zuurstof, een beschermende laag, of een opgelegde potentiaal (\S\ref{sec:sturen-stabiliteit}).
-\end{voorbeeld}
 
 \subsection{Beluchtingscellen en galvanische koppels}
 \label{sec:beluchting}
 
 De druppel van figuur~\ref{fig:corrosie-druppel} is een voorbeeld van een \emph{beluchtingscel}: een concentratiecel (\S\ref{sec:nernst-elektrochemie}) waarin de zuurstofconcentratie verschilt van plaats tot plaats. Waar meer zuurstof is, ligt de potentiaal van de zuurstofelektrode hoger, en daar ligt de kathode. Hetzelfde gebeurt in spleten onder bouten en pakkingen, onder vuil of aangroei, en vlak onder de waterlijn van een paal of een schip: overal waar het metaal deels van zuurstof is afgeschermd, corrodeert het afgeschermde deel. Daarom ontwerpt men constructies zonder spleten en waar water niet kan blijven staan.
 
-Een tweede soort cel ontstaat als twee verschillende metalen elektrisch contact maken in een elektrolyt: een \emph{galvanisch koppel}. Het metaal met de laagste potentiaal wordt anode en corrodeert sneller dan alleen; het andere wordt kathode en is beschermd. Een stalen bout in een koperen plaat in zeewater corrodeert dus snel. Voor de rangorde gebruikt men in de praktijk niet de standaardpotentialen van tabel~\ref{tab:reductiepotentialen}, maar een \emph{galvanische reeks}: de gemeten potentialen van legeringen in zeewater, met hun oxidelaag en al. Daarin staan magnesium, zink en aluminiumlegeringen onderaan, dan staal en gietijzer, en hoger koper, brons en passief roestvast staal. Hoe sterk een koppel corrodeert, hangt ook af van de verhouding van de oppervlakken, en dat is een kwestie van snelheid (hoofdstuk~\ref{ch:kinetiek}, \S\ref{sec:evans}). Een galvanisch koppel kan ook nuttig zijn: een metaal dat lager staat dan staal, beschermt het staal door zelf op te lossen. Dat is het principe van de blokken op de monopaal (\S\ref{sec:sturen-stabiliteit}).
+Een tweede soort cel ontstaat als twee verschillende metalen elektrisch contact maken in een elektrolyt: een \emph{galvanisch koppel}. Het metaal met de laagste potentiaal wordt anode en corrodeert sneller dan alleen; het andere wordt kathode en is beschermd. Een stalen bout in een koperen plaat in zeewater corrodeert dus snel. Een galvanisch koppel kan ook nuttig zijn: een metaal dat lager staat dan staal, beschermt het staal door zelf op te lossen. Dat is het principe van de blokken op de monopaal (\S\ref{sec:sturen-stabiliteit}).
 
-\subsection{Hoe snel corrodeert een metaal?}
+\subsection{Corrosiesnelheid}
 \label{sec:corrosiesnelheid}
 
 De thermodynamica zegt \emph{of} een metaal corrodeert. De ingenieur wil weten \emph{hoeveel millimeter per jaar}, want daarop baseert hij de wanddikte. Omdat corrosie een elektrochemische reactie is, volgt de snelheid uit de stroom. De anodische stroom per vierkante meter metaal heet de \emph{corrosiestroomdichtheid} $i_\mathrm{corr}$. We vertalen ze in drie stappen naar een dikte.
