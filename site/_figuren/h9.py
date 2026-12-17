@@ -507,3 +507,37 @@ def tafel():
     ax.set_xlabel("$\\log_{10}\\,i$ ($i$ in A/cm$^2$)")
     ax.set_ylabel("overspanning $\\eta$ (V)")
     return kader(fig)
+
+
+# --------------------------------------- evenwicht en temperatuur: exo en endo
+def evenwicht_arrhenius():
+    """ln k heen en terug tegen 1/T, voor een exotherme en een endotherme reactie.
+    De verticale afstand tussen beide rechten is ln K."""
+    import matplotlib.pyplot as plt
+    fig, axs = plt.subplots(1, 2, figsize=(9.6, 4.0), sharey=True)
+    x = np.linspace(1.6, 3.4, 100)  # 1000/T
+    xs = 2.5  # hier is K = 1
+    gevallen = [
+        (axs[0], "exotherm: $E_{a,\\mathrm{heen}} < E_{a,\\mathrm{terug}}$", 80e3, 130e3),
+        (axs[1], "endotherm: $E_{a,\\mathrm{heen}} > E_{a,\\mathrm{terug}}$", 130e3, 80e3),
+    ]
+    for ax, titel, Eh, Et in gevallen:
+        lh = -Eh / _R * (x - xs) / 1e3
+        lt = -Et / _R * (x - xs) / 1e3
+        ax.plot(x, lh, color=K.blauw, lw=2.4)
+        ax.plot(x, lt, color=K.rood, lw=2.4)
+        ax.set_title(titel, fontsize=11)
+        ax.set_xlabel("$1000/T$ (K$^{-1}$)  ← warmer")
+        for xx in (1.95, 3.05):
+            a, b = -Eh / _R * (xx - xs) / 1e3, -Et / _R * (xx - xs) / 1e3
+            ax.annotate("", xy=(xx, a), xytext=(xx, b), arrowprops=dict(arrowstyle="<->", color=K.accent, lw=1.3))
+            K_ = "K > 1" if a > b else "K < 1"
+            label(ax, xx + 0.05, (a + b) / 2, f"$\\ln K$, {K_}", K.accent, fontsize=9.5, va="center")
+        ax.set_xlim(1.6, 3.4)
+        ax.set_ylim(-12, 12)
+    label(axs[0], 2.25, 4.6, "terug (steiler)", K.rood, fontsize=10.5)
+    label(axs[0], 2.1, -0.6, "heen", K.blauw, fontsize=10.5, va="top")
+    label(axs[1], 2.25, 4.6, "heen (steiler)", K.blauw, fontsize=10.5)
+    label(axs[1], 2.1, -0.6, "terug", K.rood, fontsize=10.5, va="top")
+    axs[0].set_ylabel("$\\ln k$ (relatief)")
+    return kader(fig)

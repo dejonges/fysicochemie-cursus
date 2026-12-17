@@ -372,10 +372,34 @@ De vergelijking van Van 't Hoff (hoofdstuk~\ref{ch:reagerend}, vergelijking~\eqr
 \end{equation}
 In figuur~\ref{fig:energieprofiel} zie je het meteen: de drempel vanaf de producten is hoger dan die vanaf de reagentia, precies met het hoogteverschil tussen reagentia en producten. Een exotherme reactie heeft dus altijd een lagere drempel heen dan terug.
 
-\subsection{Exotherme evenwichten en de temperatuur}
+\subsection{Exotherme en endotherme evenwichten en de temperatuur}
 \label{sec:temperatuursgevoeligheid}
 
-Volgens vergelijking~\eqref{eq:arrhenius-diff} reageert een snelheidsconstante sterker op de temperatuur naarmate haar activeringsenergie groter is. Bij een exotherme reactie heeft de terugreactie de grootste activeringsenergie. Opwarmen versnelt dus beide richtingen, maar de terugreactie het meest, en daarom daalt $K$. Dat is de kinetische kant van wat Van 't Hoff zegt.
+Bij opwarmen versnellen heen- en terugreactie allebei. Ze versnellen echter niet even sterk, want volgens vergelijking~\eqref{eq:arrhenius-diff} reageert een snelheidsconstante sterker op de temperatuur naarmate haar activeringsenergie groter is. De richting met de hoogste drempel wint het meest bij opwarmen, en het evenwicht verschuift in haar voordeel. Welke richting dat is, zegt het energieprofiel (figuur~\ref{fig:energieprofiel}) en vergelijking~\eqref{eq:Ea-verschil-drH}:
+\begin{itemize}
+\item \emph{Exotherme reactie} ($\Delta_rH^\circ < 0$): de terugreactie heeft de hoogste drempel, $E_{a,\text{terug}} = E_{a,\text{heen}} + |\Delta_rH^\circ|$. Bij opwarmen versnelt de terugreactie het sterkst, $K = k_\text{heen}/k_\text{terug}$ daalt en het evenwicht schuift naar de reagentia.
+\item \emph{Endotherme reactie} ($\Delta_rH^\circ > 0$): nu heeft de heenreactie de hoogste drempel. Bij opwarmen versnelt zij het sterkst, $K$ stijgt en het evenwicht schuift naar de producten.
+\end{itemize}
+Figuur~\ref{fig:evenwicht-arrhenius} toont dat in een Arrheniusgrafiek. Elke snelheidsconstante is een rechte met helling $-E_a/R$, en omdat $\ln K = \ln k_\text{heen} - \ln k_\text{terug}$, is de verticale afstand tussen beide rechten precies $\ln K$. Bij een exotherme reactie is de rechte van de terugreactie de steilste: naar links, naar hogere temperatuur, haalt ze de heenreactie in en steekt ze haar voorbij, zodat $K$ van groter dan 1 naar kleiner dan 1 gaat. Bij een endotherme reactie is het omgekeerd. Hoe groter $|\Delta_rH^\circ|$, hoe groter het verschil in helling, en hoe gevoeliger het evenwicht voor de temperatuur. Een reactie met $\Delta_rH^\circ \approx 0$ heeft twee evenwijdige rechten: ze versnelt bij opwarmen, maar haar evenwicht verschuift niet.
+
+\begin{figure}[htb]
+    \centering
+    \includegraphics[width=\linewidth]{Figuren/evenwicht_arrhenius}
+    \caption{Arrheniusgrafiek van heen- en terugreactie voor een exotherme (links) en een endotherme reactie (rechts), met activeringsenergie\"en van 80 en \SI{130}{\kilo\joule\per\mole}. De warmste temperaturen liggen links. De verticale afstand tussen beide rechten is $\ln K$. De steilste rechte hoort bij de richting met de hoogste activeringsenergie, en die wint bij opwarmen.}
+    \label{fig:evenwicht-arrhenius}
+\end{figure}
+
+Voor de ingenieur volgt daaruit een belangrijk verschil. Bij een endotherme reactie werken snelheid en evenwicht samen: warmer is sneller \'en gunstiger. Stoomreforming van methaan en de kalkoven van hoofdstuk~\ref{ch:reagerend} werken daarom heet, beperkt door het materiaal en de energiekost. Bij een exotherme reactie werken ze tegen elkaar: warmer is sneller maar ongunstiger. De synthese van ammoniak en methanol is daarom altijd een compromis, en een katalysator die een lagere temperatuur toelaat, is er goud waard (\S\ref{sec:katalyse}).
+
+\begin{voorbeeld}{Een bruin gas dat donkerder wordt bij opwarmen}
+Distikstoftetroxide is kleurloos, stikstofdioxide bruin. In een gesloten glazen buis stelt zich het evenwicht $\ce{N2O4 <=> 2 NO2}$ in, met $\Delta_rH^\circ = \SI{+57}{\kilo\joule\per\mole}$. Leg je de buis in warm water, dan wordt het gas donkerder; in ijswater wordt het bleker. Hoe sterk verschuift het evenwicht tussen 25 en \SI{75}{\celsius}?
+
+\emph{Stap 1: de drempels.} De terugreactie is het samenkomen van twee radicalen \ce{NO2}, die zonder drempel aan elkaar binden: $E_{a,\text{terug}} \approx 0$. Volgens vergelijking~\eqref{eq:Ea-verschil-drH} is dan $E_{a,\text{heen}} \approx \SI{57}{\kilo\joule\per\mole}$.
+
+\emph{Stap 2: beide versnellingen.} Met $1/298 - 1/348 = \SI{4.82e-4}{\per\kelvin}$ versnelt de heenreactie met $\exp(57\,000/8.314 \times 4.82\times10^{-4}) = 27$. De terugreactie versnelt nauwelijks.
+
+\emph{Stap 3: besluit.} $K$ wordt ongeveer 27 keer groter, en er valt meer \ce{N2O4} uiteen: het gas kleurt donkerder. Hetzelfde resultaat volgt uit Van 't Hoff, zoals het moet.
+\end{voorbeeld}
 
 \begin{voorbeeld}{Ammoniak: heen- en terugreactie}
 In hoofdstuk~\ref{ch:reagerend} (\S\ref{sec:haber-bosch-integraal}) daalde $K$ voor de ammoniaksynthese van $6\times10^5$ bij \SI{298}{\kelvin} tot $3\times10^{-4}$ bij \SI{700}{\kelvin}. Bekijk dat vanuit de snelheden, met een activeringsenergie van \SI{230}{\kilo\joule\per\mole} voor de heenreactie (een ruwe schatting voor de reactie in de gasfase, zonder katalysator).
@@ -390,7 +414,7 @@ In hoofdstuk~\ref{ch:reagerend} (\S\ref{sec:haber-bosch-integraal}) daalde $K$ v
 \]
 \emph{Stap 3: de verhouding.} $K$ verandert met $1.4\times10^{23}/2.4\times10^{32} = 6\times10^{-10}$, van $6\times10^5$ naar $3\times10^{-4}$: hetzelfde resultaat als met Van 't Hoff.
 
-\emph{Stap 4: besluit.} Bij opwarmen versnelt de heenreactie met een onvoorstelbare factor $10^{23}$, en daarom werkt de reactor heet: bij kamertemperatuur zou er nooit ammoniak ontstaan. Maar de terugreactie versnelt nog tien grootteordes meer. Thermodynamica en kinetiek vertellen hetzelfde verhaal, vanuit een andere hoek.
+\emph{Stap 4: besluit.} Bij opwarmen versnelt de heenreactie met een onvoorstelbare factor $10^{23}$, en daarom werkt de reactor heet: bij kamertemperatuur zou er nooit ammoniak ontstaan. Maar de terugreactie, met de hogere drempel, versnelt nog tien grootteordes meer. Dat is het compromis van een exotherme reactie, in getallen.
 \end{voorbeeld}
 
 %------------------------------------------------------------------------------
