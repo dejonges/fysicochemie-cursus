@@ -127,13 +127,6 @@ Omdat de orde niet uit de reactievergelijking volgt, moet ze gemeten worden. Dri
 \end{itemize}
 In de ethyleenoxidereactor zit iets van die laatste methode: omdat per doorgang maar \SI{10}{\percent} van het ethyleen reageert, verandert de ethyleenconcentratie onderweg weinig, en hangt de snelheid langs de buis vooral af van hoeveel zuurstof er nog is.
 
-\begin{figure}[htb]
-    \centering
-    \includegraphics[width=\linewidth]{Figuren/ordes_lineair}
-    \caption{De metingen van het voorbeeld hieronder (\ce{N2O5} bij \SI{298}{\kelvin}) op drie manieren uitgezet. Enkel $\ln[A]$ ligt op een rechte: de reactie is van eerste orde. De stippellijnen zijn de best passende rechten.}
-    \label{fig:ordes-lineair}
-\end{figure}
-
 \begin{voorbeeld}{Welke orde heeft de ontleding van \ce{N2O5}?}
 Distikstofpentoxide ontleedt bij kamertemperatuur volgens $\ce{2 N2O5(g) -> 4 NO2(g) + O2(g)}$. Bij \SI{298}{\kelvin} meet men de concentratie:
 \begin{center}
@@ -148,27 +141,16 @@ Wat is de orde, de snelheidsconstante en de halfwaardetijd?
 
 \emph{Stap 1: drie grafieken.} Zet $[A]$, $\ln[A]$ en $1/[A]$ uit tegen $t$ (figuur~\ref{fig:ordes-lineair}). De eerste buigt naar boven af, de derde buigt naar boven op; enkel $\ln[A]$ ligt op een rechte. De reactie is van eerste orde in \ce{N2O5}, hoewel er twee moleculen in de reactievergelijking staan.
 
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{Figuren/ordes_lineair}
+    \caption{De metingen van het voorbeeld hieronder (\ce{N2O5} bij \SI{298}{\kelvin}) op drie manieren uitgezet. Enkel $\ln[A]$ ligt op een rechte: de reactie is van eerste orde. De stippellijnen zijn de best passende rechten.}
+    \label{fig:ordes-lineair}
+\end{figure}
+
 \emph{Stap 2: de helling.} Tussen $t = 0$ en $t = \SI{10}{\hour}$ daalt $\ln[A]$ van $\ln 0.0200 = -3.91$ tot $\ln 0.00592 = -5.13$. De helling is $-1.22/10 = \SI{-0.122}{\per\hour}$, dus $k = \SI{0.122}{\per\hour} = \SI{3.4e-5}{\per\second}$. Met $a = 2$ in de reactievergelijking geldt strikt $r = -\tfrac12\dd{[\ce{N2O5}]}/\dd t$; de gemeten $k$ hoort hier bij de verdwijnsnelheid van \ce{N2O5}.
 
 \emph{Stap 3: halfwaardetijd.} $t_{1/2} = \ln 2/k = 0.693/0.122 = \SI{5.7}{\hour}$. Na \SI{5.7}{\hour} is de helft over, na \SI{11.4}{\hour} een kwart, ongeacht de beginconcentratie.
-\end{voorbeeld}
-
-\begin{voorbeeld}{Hoe groot moet een reactor zijn?}
-Een vloeistof stroomt continu door een reactor, waarin een eerste-ordereactie verloopt met $k = \SI{0.05}{\per\second}$. Men wil \SI{90}{\percent} omzetting. Hoe lang moet de vloeistof in de reactor blijven? Vergelijk een buisreactor met een geroerde tank.
-
-\emph{Stap 1: begrippen.} De \emph{verblijftijd} $\tau$ is het reactorvolume gedeeld door het debiet: de tijd die een pakketje vloeistof gemiddeld in de reactor doorbrengt. De \emph{omzetting} $X$ is de fractie van het reagens die reageert, $X = 1 - [A]/[A]_0$. Hier is $X = 0.90$.
-
-\emph{Stap 2: buisreactor.} In een lange buis (een \emph{propstroomreactor}, PFR) schuift elk pakketje door zonder te mengen met zijn buren. Het gedraagt zich als een kleine batchreactor die $\tau$ seconden reageert. Vergelijking~\eqref{eq:eerste-orde} met $[A]/[A]_0 = 1-X$ geeft
-\[
-\tau_\text{PFR} = \frac{1}{k}\ln\frac{1}{1-X} = \frac{\ln 10}{0.05} = \SI{46}{\second}.
-\]
-\emph{Stap 3: geroerde tank.} In een ideaal geroerde tank (CSTR) is de inhoud overal gelijk aan de uitstroom, dus overal is de concentratie al de lage eindwaarde $[A] = [A]_0(1-X)$. Een massabalans voor $A$ per volume en per tijd zegt: wat binnenkomt min wat buitengaat, is wat reageert:
-\[
-\frac{[A]_0 - [A]}{\tau} = k[A]
-\quad\Longrightarrow\quad
-\tau_\text{CSTR} = \frac{1}{k}\,\frac{X}{1-X} = \frac{9}{0.05} = \SI{180}{\second}.
-\]
-\emph{Stap 4: besluit.} De tank moet bijna vier keer groter zijn, omdat de reactie er overal bij de lage eindconcentratie verloopt, dus traag. Reactorentechnologie werkt dit verder uit voor andere ordes en combinaties van reactoren.
 \end{voorbeeld}
 
 %------------------------------------------------------------------------------
@@ -220,10 +202,7 @@ Activeringsenergie\"en tussen 50 en \SI{150}{\kilo\joule\per\mole} zijn typisch 
 
 \interactief{arrhenius}
 
-\subsection{Hoe gevoelig is een reactie voor de temperatuur?}
-\label{sec:arrhenius-gevoeligheid}
-
-Leid $\ln k$ af naar de temperatuur:
+Als we $\ln k$ afleiden naar de temperatuur, krijgen we:
 \begin{equation}
 \frac{\dd{\ln k}}{\dd{T}} = \frac{E_a}{RT^2}.
 \label{eq:arrhenius-diff}
