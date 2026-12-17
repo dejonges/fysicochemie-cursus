@@ -436,16 +436,24 @@ Bij twee \emph{parallelle} reacties uit dezelfde grondstof,
 \[
 A \xrightarrow{k_1} B \ \text{(gewenst)}, \qquad A \xrightarrow{k_2} C \ \text{(ongewenst)},
 \]
-met dezelfde orde in $A$, zijn de vormingssnelheden $r_1 = k_1[A]^m$ en $r_2 = k_2[A]^m$. Hun verhouding $k_1/k_2$ hangt niet af van de concentratie, en de selectiviteit is
+zijn de vormingssnelheden $r_1 = k_1[A]^m$ en $r_2 = k_2[A]^n$, met $m$ en $n$ de ordes van beide reacties in $A$. De selectiviteit is het deel van de omgezette $A$ dat naar $B$ gaat:
 \begin{equation}
-S = \frac{r_1}{r_1 + r_2} = \frac{k_1}{k_1 + k_2} = \frac{1}{1 + \dfrac{A_2}{A_1}\exp\!\left(-\dfrac{E_{a,2} - E_{a,1}}{RT}\right)}.
+S = \frac{r_1}{r_1 + r_2} = \frac{1}{1 + \dfrac{r_2}{r_1}},
+\qquad
+\frac{r_2}{r_1} = \frac{k_2}{k_1}\,[A]^{\,n-m}.
+\label{eq:selectiviteit-algemeen}
+\end{equation}
+Omdat $[A]$ verandert naarmate de reactie vordert, is dit de selectiviteit op \'e\'en plaats of \'e\'en ogenblik in de reactor. De verhouding $r_2/r_1$ toont de twee knoppen die de ingenieur heeft.
+
+\paragraph{De concentratie.} De factor $[A]^{n-m}$ zegt dat ook de concentratie de selectiviteit stuurt, zodra de ordes verschillen. Een lage $[A]$ bevoordeelt de reactie met de laagste orde, een hoge $[A]$ die met de hoogste orde. Is de gewenste reactie van hogere orde ($m > n$), dan houdt men $[A]$ hoog, in een buisreactor of batchreactor, waar de concentratie pas geleidelijk daalt. Is ze van lagere orde ($m < n$), dan werkt men bij lage concentratie, bijvoorbeeld in een geroerde tank, waar overal de lage eindconcentratie heerst (\S\ref{sec:geintegreerd}), of door $A$ geleidelijk toe te voegen.
+
+\paragraph{De temperatuur.} De factor $k_2/k_1$ hangt via Arrhenius af van de temperatuur. Dat is het enige wat overblijft in het bijzondere geval $m = n$: de concentratie valt dan weg, en de selectiviteit hangt enkel nog van de temperatuur af. Met de vergelijking van Arrhenius voor $k_1$ en $k_2$:
+\begin{equation}
+S = \frac{k_1}{k_1 + k_2} = \frac{1}{1 + \dfrac{A_2}{A_1}\exp\!\left(-\dfrac{E_{a,2} - E_{a,1}}{RT}\right)}
+\qquad (m = n).
 \label{eq:selectiviteit}
 \end{equation}
-In de laatste stap is de vergelijking van Arrhenius ingevuld voor $k_1$ en $k_2$. Is $E_{a,2} > E_{a,1}$, dan wordt de exponenti\"ele factor groter bij hogere temperatuur, en daalt $S$. De temperatuur bevoordeelt altijd de reactie met de \emph{hoogste} activeringsenergie. Daaruit volgen twee ontwerpregels:
-\begin{itemize}
-\item Heeft de gewenste reactie de laagste activeringsenergie, dan geeft een lagere temperatuur een betere selectiviteit, maar een tragere reactie. De ingenieur zoekt een compromis, of een katalysator die vooral $E_{a,1}$ verlaagt (\S\ref{sec:katalyse}).
-\item Verschillen de ordes, dan speelt ook de concentratie mee. Is de gewenste reactie van hogere orde in $A$, dan houdt men $[A]$ hoog, in een buisreactor of batchreactor. Is ze van lagere orde, dan werkt men bij lage concentratie, in een geroerde tank.
-\end{itemize}
+Is $E_{a,2} > E_{a,1}$, dan wordt de exponenti\"ele factor groter bij hogere temperatuur, en daalt $S$. De temperatuur bevoordeelt altijd de reactie met de \emph{hoogste} activeringsenergie, ook als de ordes verschillen. Heeft de gewenste reactie de laagste activeringsenergie, dan geeft een lagere temperatuur een betere selectiviteit, maar een tragere reactie. De ingenieur zoekt dan een compromis, of een katalysator die vooral $E_{a,1}$ verlaagt (\S\ref{sec:katalyse}).
 
 \begin{figure}[htb]
     \centering
@@ -455,7 +463,7 @@ In de laatste stap is de vergelijking van Arrhenius ingevuld voor $k_1$ en $k_2$
 \end{figure}
 
 \begin{voorbeeld}{Selectiviteit en warmte in de ethyleenoxidereactor}
-Neem $E_{a,1} = \SI{60}{\kilo\joule\per\mole}$ voor de epoxidering, $E_{a,2} = \SI{80}{\kilo\joule\per\mole}$ voor de verbranding en een selectiviteit van \SI{85}{\percent} bij \SI{250}{\celsius}. Hoe verandert de selectiviteit tussen 230 en \SI{270}{\celsius}, en hoeveel warmte komt er vrij per mol omgezet ethyleen?
+Neem $E_{a,1} = \SI{60}{\kilo\joule\per\mole}$ voor de epoxidering, $E_{a,2} = \SI{80}{\kilo\joule\per\mole}$ voor de verbranding, voor beide reacties dezelfde orde, en een selectiviteit van \SI{85}{\percent} bij \SI{250}{\celsius}. Hoe verandert de selectiviteit tussen 230 en \SI{270}{\celsius}, en hoeveel warmte komt er vrij per mol omgezet ethyleen?
 
 \emph{Stap 1: de verhouding $A_2/A_1$.} Bij $T = \SI{523}{\kelvin}$ moet vergelijking~\eqref{eq:selectiviteit} $S = 0.85$ geven:
 \[
