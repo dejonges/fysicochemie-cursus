@@ -3,155 +3,188 @@
 \label{ch:kinetiek}
 %==============================================================================
 
-\section{Thermodynamica bepaalt, kinetiek levert}
+\section{Een ethyleenoxidefabriek}
+\label{sec:eo-fabriek}
 
-De thermodynamica vertelt \emph{wat} mogelijk is: of een reactie spontaan verloopt en waar het evenwicht ligt. Ze zegt niets over \emph{hoe snel}. Diamant zou spontaan moeten omzetten in grafiet, maar dat gebeurt in geen mensenleven (hoofdstuk~\ref{ch:spontaniteit}). Een methanolfabriek werkt bij \SIrange{200}{300}{\celsius}, hoewel het evenwicht een lagere temperatuur zou verkiezen. En een katalysator versnelt een reactie zonder het evenwicht te verschuiven. Dat alles is het domein van de \emph{chemische kinetiek}: de snelheid van reacties en het mechanisme waarlangs ze verlopen. De Maxwell--Boltzmannverdeling en de Boltzmannfactor uit hoofdstuk~\ref{ch:energie} (\S~\ref{sec:maxwell-boltzmann}) zijn het vertrekpunt.
+Ethyleenoxide, \ce{C2H4O}, is een kleine ringvormige molecule: twee koolstofatomen en een zuurstofatoom in een driehoek. Zuiver kom je het niet tegen, want het is giftig en explosief. Wat ervan gemaakt wordt, gebruik je wel elke dag. Het grootste deel wordt ethyleenglycol, de antivries in de koelvloeistof van een auto en de grondstof voor PET-flessen en polyestervezels. Ethyleenoxide is ook de bouwsteen van de zeepachtige moleculen in vloeibare wasmiddelen, en men steriliseert er medisch materiaal mee. Wereldwijd gaat het om ongeveer 35 miljoen ton per jaar, en in de Antwerpse haven staan enkele van de grootste installaties van Europa.
 
-We bouwen op van snelheidswet en Arrhenius, via de botsingstheorie, naar wat de ingenieur het meest nodig heeft: selectiviteit, mechanismen, katalyse en de koppeling tussen reactiewarmte en snelheid. Het eigenlijke reactorontwerp volgt in Reactorentechnologie.
-
-\begin{toepassing}{Centrale case: ethyleenoxide, selectief en veilig}
-Ethyleenoxide (grondstof voor glycol, antivries en polyesters, met grote productie-eenheden in de Antwerpse haven) wordt gemaakt door ethyleen te oxideren over een zilverkatalysator bij \SIrange{220}{280}{\celsius}:
+Ethyleenoxide ontstaat als ethyleen en zuurstof over een katalysator van zilver op een keramische drager stromen. Tegelijk verloopt er een tweede reactie, die het ethyleen volledig verbrandt:
 \begin{align*}
-\mathrm{C_2H_4 + \tfrac12\,O_2} &\rightarrow \mathrm{C_2H_4O} && \Delta_rH^\circ \approx \SI{-105}{\kilo\joule\per\mole} \quad\text{(gewenst)},\\
-\mathrm{C_2H_4 + 3\,O_2} &\rightarrow \mathrm{2\,CO_2 + 2\,H_2O} && \Delta_rH^\circ \approx \SI{-1323}{\kilo\joule\per\mole} \quad\text{(ongewenst)}.
+\ce{C2H4 + 1/2 O2 &-> C2H4O} && \Delta_rH^\circ = \SI{-105}{\kilo\joule\per\mole} && \text{(gewenst)},\\
+\ce{C2H4 + 3 O2 &-> 2 CO2 + 2 H2O} && \Delta_rH^\circ = \SI{-1323}{\kilo\joule\per\mole} && \text{(ongewenst)}.
 \end{align*}
-Beide reacties zijn thermodynamisch volledig: $K$ is enorm. Wat er gevormd wordt, bepaalt dus enkel de kinetiek. Elke procent ethyleen die verbrandt in plaats van epoxide te vormen, kost grondstof \'en levert twaalf keer meer warmte. Dit hoofdstuk geeft de middelen om te begrijpen waarom de temperatuur de selectiviteit bepaalt (\S~\ref{sec:selectiviteit}) en hoe die extra warmte een reactor op hol kan doen slaan (\S~\ref{sec:runaway}).
-\end{toepassing}
+Elk procent ethyleen dat verbrandt in plaats van ethyleenoxide te vormen, kost grondstof \'en levert twaalf keer meer warmte.
 
+Figuur~\ref{fig:eo-fabriek} toont het hart van de fabriek. Ethyleen en zuurstof worden gemengd met gas dat al eens door de reactor ging. Het mengsel bevat ongeveer \SI{30}{\percent} ethyleen en \SI{8}{\percent} zuurstof; de rest is vooral methaan, dat als ballast de warmte opneemt en het mengsel buiten het explosiegebied houdt. Bij ongeveer \SI{20}{\bar} stroomt het door duizenden buizen met katalysatorkorrels. Rond de buizen kookt water, zoals in de methanolreactor van hoofdstuk~\ref{ch:reagerend}, en dat houdt de reactor tussen 230 en \SI{270}{\celsius}. Het gas dat de reactor verlaat, bevat maar 1 tot \SI{2}{\percent} ethyleenoxide. Dat wordt in water opgelost en verder gezuiverd. Het gevormde \ce{CO2} wordt verwijderd en het overige gas gaat terug naar de reactor. Per doorgang reageert slechts ongeveer \SI{10}{\percent} van het ethyleen.
+
+\begin{figure}[htb]
+    \centering
+    \includegraphics[width=\linewidth]{Figuren/eo_fabriek}
+    \caption{Vereenvoudigde lus van een ethyleenoxidefabriek. Ethyleen en zuurstof worden gemengd met het recyclegas. In de reactor, een bundel buizen met zilverkatalysator in een mantel met kokend water, ontstaan 1 tot \SI{2}{\percent} ethyleenoxide. Het ethyleenoxide wordt in water geabsorbeerd, het \ce{CO2} verwijderd, en het overige gas gaat terug naar de reactor.}
+    \label{fig:eo-fabriek}
+\end{figure}
+
+Thermodynamisch is er niets dat de verbranding tegenhoudt. Beide reacties hebben een enorme evenwichtsconstante, en zelfs het gevormde ethyleenoxide kan nog verder verbranden tot \ce{CO2} en water. Liet je het mengsel tot evenwicht komen, dan bleef er van het ethyleenoxide niets over. Dat de fabriek toch werkt, komt doordat de gewenste reactie \emph{sneller} gaat dan de verbranding. Wie zo'n installatie ontwerpt of bedient, stelt zich daarom vragen over snelheid:
+\begin{itemize}
+\item Hoe hangt de snelheid van de reactie af van de concentraties in het gas (\S\ref{sec:reactiesnelheid})?
+\item Waarom werkt de reactor bij ongeveer \SI{250}{\celsius}, en wat gebeurt er als hij tien graden warmer wordt (\S\ref{sec:arrhenius} en \S\ref{sec:botsingstheorie})?
+\item Waarom verbrandt er bij een hogere temperatuur een groter deel van het ethyleen, en waarom laat men het gas maar kort in de reactor (\S\ref{sec:meervoudige-reacties})?
+\item Wat doet het zilver, en hoe kan een paar ppm van een chloorverbinding in het gas de opbrengst verbeteren (\S\ref{sec:katalyse})?
+\item Hoeveel warmer dan het koelwater mag de reactor worden voordat hij op hol slaat (\S\ref{sec:runaway})?
+\end{itemize}
+
+De thermodynamica van de vorige hoofdstukken zegt welke toestand een systeem kan bereiken. Over de weg ernaartoe en over het tempo zegt ze niets. Dat is het domein van de \emph{chemische kinetiek}. Het vertrekpunt is de Boltzmannfactor uit hoofdstuk~\ref{ch:energie} (\S\ref{sec:maxwell-boltzmann}): enkel de snelste moleculen kunnen reageren, en hun aantal hangt exponentieel af van de temperatuur. Het eigenlijke ontwerp van reactoren volgt later in Reactorentechnologie.
+
+%------------------------------------------------------------------------------
 \section{De reactiesnelheid}
+\label{sec:reactiesnelheid}
 
-Beschouw een algemene reactie:
-\begin{equation}
-aA + bB \rightarrow cC + dD.
-\end{equation}
-De \emph{reactiesnelheid} $r$ wordt gedefinieerd als de verandering van de concentratie van een component per eenheid van tijd, gecorrigeerd voor de stoichiometrie:
+\subsection{Definitie}
+
+Beschouw een reactie
+\[
+a\,A + b\,B \rightarrow c\,C + d\,D,
+\]
+met $a$, $b$, $c$ en $d$ de stoichiometrische co\"effici\"enten. We noteren de concentratie van een stof met vierkante haken: $[A]$ in \si{\mole\per\litre}. Hoe snel de reactie verloopt, zie je aan hoe snel die concentraties veranderen. Maar ze veranderen niet allemaal even snel: per mol $A$ die verdwijnt, verdwijnt $b/a$ mol $B$ en ontstaat $c/a$ mol $C$. Om \'e\'en getal te krijgen dat voor alle stoffen hetzelfde is, deelt men door de co\"effici\"ent. De \emph{reactiesnelheid} $r$ is
 \begin{equation}
 \boxed{\;r = -\frac{1}{a}\frac{\dd{[A]}}{\dd{t}} = -\frac{1}{b}\frac{\dd{[B]}}{\dd{t}} = \frac{1}{c}\frac{\dd{[C]}}{\dd{t}} = \frac{1}{d}\frac{\dd{[D]}}{\dd{t}}\;}
+\label{eq:reactiesnelheid}
 \end{equation}
-Het minteken voor de reactanten zorgt ervoor dat $r$ steeds positief is. De stoichiometrische co\"effici\"enten in de noemer garanderen dat $r$ onafhankelijk is van de gekozen component.
-
-\begin{voorbeeld}{Snelheid van de ammoniaksynthese}
-Voor $\mathrm{N_2 + 3\,H_2 \rightarrow 2\,NH_3}$ geldt:
+in \si{\mole\per\litre\per\second}. Het minteken bij de reagentia maakt $r$ positief, want hun concentratie daalt. Voor de ammoniaksynthese, $\ce{N2 + 3 H2 -> 2 NH3}$, is
 \[
-r = -\frac{\dd{[\mathrm{N_2}]}}{\dd{t}} = -\frac{1}{3}\frac{\dd{[\mathrm{H_2}]}}{\dd{t}} = \frac{1}{2}\frac{\dd{[\mathrm{NH_3}]}}{\dd{t}}.
+r = -\frac{\dd{[\ce{N2}]}}{\dd{t}} = -\frac{1}{3}\frac{\dd{[\ce{H2}]}}{\dd{t}} = \frac{1}{2}\frac{\dd{[\ce{NH3}]}}{\dd{t}}.
 \]
-Wanneer \SI{0.5}{\mole\per\litre\per\second} van $\mathrm{N_2}$ wordt omgezet, wordt $\mathrm{H_2}$ driemaal sneller verbruikt en $\mathrm{NH_3}$ tweemaal sneller gevormd. De snelheid $r$ is echter voor alle componenten gelijk: $r = \SI{0.5}{\mole\per\litre\per\second}$.
-\end{voorbeeld}
+Verdwijnt er \SI{0.5}{\mole\per\litre\per\second} stikstof, dan verdwijnt waterstof drie keer zo snel en ontstaat ammoniak twee keer zo snel, maar $r$ is voor alle drie \SI{0.5}{\mole\per\litre\per\second}.
 
-\section{De snelheidswet: invloed van de concentratie}
+\subsection{De snelheidswet}
 \label{sec:snelheidswet}
 
-Experimenteel wordt vastgesteld dat de reactiesnelheid vaak afhangt van de concentraties van de reactanten. Voor vele reacties geldt een \emph{machtswet}:
+De snelheid hangt af van de samenstelling: hoe meer moleculen per volume, hoe vaker ze elkaar ontmoeten. Voor veel reacties vindt men experimenteel een \emph{machtswet}:
 \begin{equation}
 \boxed{\;r = k\,[A]^m\,[B]^n\;}
+\label{eq:snelheidswet}
 \end{equation}
-waarin $k$ de \emph{snelheidsconstante}, $m$ de reactieorde met betrekking tot $A$ en $n$ de reactieorde met betrekking tot $B$ voorstellen. De som $m+n$ is de \emph{totale reactieorde}. De reactieorde is in het algemeen \emph{geen} geheel getal en hoeft niet overeen te komen met de stoichiometrische co\"effici\"enten: zij moet experimenteel worden bepaald.
+Hier is $k$ de \emph{snelheidsconstante}. Ze hangt niet af van de concentraties, wel sterk van de temperatuur (\S\ref{sec:arrhenius}). De exponent $m$ is de \emph{orde} van de reactie in $A$, $n$ de orde in $B$, en $m + n$ de \emph{totale orde}.
 
-\subsection{Nulde-orde reacties}
+Een belangrijke waarschuwing: de ordes zijn in het algemeen \emph{niet} de stoichiometrische co\"effici\"enten. Ze moeten gemeten worden, en ze zijn niet altijd gehele getallen. Waarom dat zo is, en wanneer de orde toch uit de reactievergelijking volgt, zien we in \S\ref{sec:mechanismen}. Omdat $r$ altijd in \si{\mole\per\litre\per\second} staat, hangt de eenheid van $k$ af van de totale orde: \si{\mole\per\litre\per\second} voor orde nul, \si{\per\second} voor orde \'e\'en, \si{\litre\per\mole\per\second} voor orde twee.
 
-Voor een nulde-orde reactie ($m=0$) geldt:
-\begin{equation}
-r = k.
-\end{equation}
-De snelheid is onafhankelijk van de concentratie. Integratie levert:
-\begin{equation}
-[A](t) = [A]_0 - k\,t.
-\label{eq:nulde-orde}
-\end{equation}
-De concentratie neemt lineair af met de tijd. De halfwaardetijd bedraagt $t_{1/2} = [A]_0/(2k)$. Nulde-orde gedrag treedt op bij oppervlaktereacties met een verzadigd oppervlak (\S~\ref{sec:adsorptie-kinetiek}) of enzymreacties bij verzadiging (\S~\ref{sec:michaelis-menten}).
+\subsection{Concentratie in de tijd}
+\label{sec:geintegreerd}
 
-\subsection{Eerste-orde reacties}
+De snelheidswet zegt hoe snel een concentratie op een bepaald ogenblik verandert. Wie wil weten hoeveel er na een uur over is, moet integreren. We doen dat voor een reactie met \'e\'en reagens $A$, met $a = 1$ en beginconcentratie $[A]_0$.
 
-Voor een eerste-orde reactie ($m=1$) geldt:
+\paragraph{Eerste orde.} De snelheidswet is $-\dd[A]/\dd t = k[A]$. De integratie verloopt in drie stappen.
+\begin{enumerate}
+\item \emph{Variabelen scheiden.} Breng alles met $[A]$ naar links en alles met $t$ naar rechts: $\dd[A]/[A] = -k\,\dd t$.
+\item \emph{Integreren} van $t = 0$ (concentratie $[A]_0$) tot $t$ (concentratie $[A]$): $\ln[A] - \ln[A]_0 = -kt$.
+\item \emph{Herschrijven.}
+\end{enumerate}
 \begin{equation}
-r = -\frac{\dd{[A]}}{\dd{t}} = k\,[A].
-\end{equation}
-Integratie levert:
-\begin{equation}
-\boxed{\;\ln\frac{[A]_0}{[A]} = k\,t \;\;\Leftrightarrow\;\; [A](t) = [A]_0\,e^{-kt}\;}
+\boxed{\;\ln\frac{[A]_0}{[A]} = k\,t \quad\Longleftrightarrow\quad [A] = [A]_0\,e^{-kt}\;}
 \label{eq:eerste-orde}
 \end{equation}
-De halfwaardetijd is onafhankelijk van de beginconcentratie:
+De concentratie daalt exponentieel. De tijd waarin de helft verdwijnt, de \emph{halfwaardetijd} $t_{1/2}$, volgt uit $[A] = [A]_0/2$:
 \begin{equation}
 \boxed{\;t_{1/2} = \frac{\ln 2}{k}\;}
+\label{eq:thalf-eerste}
 \end{equation}
-Eerste-orde reacties zijn het meest voorkomende type: radioactief verval, thermische ontleding van vele verbindingen, en de meeste enzymreacties in hun initi\"ele stadia volgen eerste-orde kinetiek. In \S~\ref{sec:lindemann} zullen we zien dat zelfs een reactie die conceptueel ``\'e\'en molecule valt uit elkaar'' betekent, niet noodzakelijk overal eerste-orde gedrag vertoont.
+Ze hangt niet af van de beginconcentratie: na elke $t_{1/2}$ is er weer de helft van over, of je nu met veel of met weinig begint. Radioactief verval is het bekendste voorbeeld, maar ook de ontleding van veel stoffen bij verhitting en de afbraak van de meeste geneesmiddelen in het lichaam zijn van eerste orde.
 
-\begin{voorbeeld}{Thermische ontleding van $\mathrm{N_2O_5}$}
-De ontleding van distikstofpentoxide:
-\[
-\mathrm{2\,N_2O_5(g) \rightarrow 4\,NO_2(g) + O_2(g)}
-\]
-verloopt volgens eerste-orde kinetiek. Bij \SI{300}{\kelvin} bedraagt $k = \SI{3.4e-5}{\per\second}$. De halfwaardetijd is:
-\[
-t_{1/2} = \frac{\ln 2}{k} = \frac{0.693}{\SI{3.4e-5}{\per\second}} \approx \SI{20000}{\second} \approx \SI{5.6}{\hour}.
-\]
-Na \SI{5.6}{\hour} is de helft van de beginconcentratie omgezet, ongeacht de beginwaarde.
-\end{voorbeeld}
-
-\subsection{Tweede-orde reacties}
-
-Voor een tweede-orde reactie ($m=2$ of $m=1, n=1$) geldt:
+\paragraph{Nulde orde.} Nu is $-\dd[A]/\dd t = k$: de snelheid hangt niet af van de concentratie. Integreren geeft meteen
 \begin{equation}
-r = k\,[A]^2.
+[A] = [A]_0 - k\,t, \qquad t_{1/2} = \frac{[A]_0}{2k}.
+\label{eq:nulde-orde}
 \end{equation}
-Integratie levert:
+De concentratie daalt lineair, tot het reagens op is. Dat lijkt vreemd, maar het gebeurt telkens wanneer iets anders dan het reagens de snelheid begrenst: een katalysatoroppervlak dat volledig bezet is (\S\ref{sec:adsorptie-kinetiek}), of een enzym dat zo veel substraat krijgt dat het niet sneller kan werken (\S\ref{sec:michaelis-menten}).
+
+\paragraph{Tweede orde.} Met $-\dd[A]/\dd t = k[A]^2$ wordt de scheiding $\dd[A]/[A]^2 = -k\,\dd t$, en de integratie
 \begin{equation}
 \boxed{\;\frac{1}{[A]} - \frac{1}{[A]_0} = k\,t\;}
 \label{eq:tweede-orde}
 \end{equation}
-De halfwaardetijd is nu \emph{wel} afhankelijk van de beginconcentratie:
+De halfwaardetijd hangt nu wel af van de beginconcentratie:
 \begin{equation}
 t_{1/2} = \frac{1}{k\,[A]_0}.
 \label{eq:thalf-tweede}
 \end{equation}
-Hoe hoger de beginconcentratie, hoe korter de halfwaardetijd. Veel bimoleculaire reacties in oplossing (neutralisatiereacties, condensatiereacties) volgen tweede-orde kinetiek.
+Hoe lager de concentratie, hoe zeldzamer twee moleculen $A$ elkaar ontmoeten en hoe langer het duurt. Een tweede-ordereactie heeft daardoor een lange staart (figuur~\ref{fig:ordes-concentratie-tijd}): de laatste procenten verdwijnen traag. Dezelfde vorm geldt voor $r = k[A][B]$ met gelijke beginconcentraties van $A$ en $B$.
 
 \begin{figure}[htb]
     \centering
     \includegraphics[width=0.7\linewidth]{Figuren/ordes}
-    \caption{Concentratieverloop voor een nulde-, eerste- en tweede-orde reactie met dezelfde beginconcentratie en dezelfde beginsnelheid. Een rechte (nulde orde), een exponenti\"ele daling (eerste orde) en een trage staart (tweede orde): de integratiemethode maakt van dit verschil gebruik.}
+    \caption{Concentratieverloop voor een nulde-, eerste- en tweede-ordereactie met dezelfde beginconcentratie en dezelfde beginsnelheid: een rechte, een exponenti\"ele daling en een trage staart.}
     \label{fig:ordes-concentratie-tijd}
 \end{figure}
 
-\begin{toepassing}{Hoe groot moet de reactor zijn?}
-Reactorentechnologie (Levenspiel) werkt dit uit; hier enkel de kern. De benodigde verblijftijd $\tau$ volgt uit de snelheidswet. Voor een eerste-orde reactie met omzetting $X$:
-\begin{equation}
-\tau_\text{batch/PFR} = \frac{1}{k}\ln\frac{1}{1-X},
-\qquad
-\tau_\text{CSTR} = \frac{1}{k}\,\frac{X}{1-X}.
-\end{equation}
-In een ideaal geroerde tank (CSTR) heerst overal de lage eindconcentratie, in een batch- of propstroomreactor (PFR) daalt de concentratie geleidelijk. Voor $X = 0.90$ en $k = \SI{0.05}{\per\second}$ is $\tau_\text{PFR} = \SI{46}{\second}$ en $\tau_\text{CSTR} = \SI{180}{\second}$: de tank moet bijna vier keer groter zijn. Voor een tweede-orde reactie in een batchreactor is $\tau = X/(k[A]_0(1-X))$.
-\end{toepassing}
-
-\subsection{Bepaling van de reactieorde}
+\subsection{De orde bepalen}
 \label{sec:bepaling-orde}
 
-De reactieorde kan experimenteel worden bepaald door:
+Omdat de orde niet uit de reactievergelijking volgt, moet ze gemeten worden. Drie methoden zijn gangbaar.
 \begin{itemize}
-\item \textbf{De integratiemethode}: test of $\ln[A]$, $1/[A]$ of $[A]$ lineair verloopt met de tijd (figuur~\ref{fig:ordes-concentratie-tijd}).
-\item \textbf{De isolatiemethode}: houd alle reactanten behalve \'e\'en in groot overschot, zodat hun concentratie constant is. De reactieorde met betrekking tot de vari\"erende component wordt zo ge\"isoleerd.
-\item \textbf{De methode van initi\"ele snelheden}: meet $r$ aanvankelijk voor verschillende beginconcentraties en vergelijk $\log r$ met $\log[A]$.
+\item \textbf{De integratiemethode.} Meet de concentratie op verschillende tijdstippen en zet $[A]$, $\ln[A]$ en $1/[A]$ uit tegen de tijd. Volgens vergelijkingen~\eqref{eq:nulde-orde}, \eqref{eq:eerste-orde} en~\eqref{eq:tweede-orde} geeft enkel de grafiek die bij de juiste orde hoort een rechte, en de helling van die rechte is $k$ (of $-k$).
+\item \textbf{De methode van de beginsnelheden.} Meet de snelheid bij het begin van de reactie, voor verschillende beginconcentraties. Verdubbelt $r$ als je $[A]_0$ verdubbelt, dan is de orde in $A$ gelijk aan \'e\'en; wordt $r$ vier keer groter, dan is ze twee. Algemeen geeft de helling van $\log r$ tegen $\log [A]_0$ de orde.
+\item \textbf{De isolatiemethode.} Bij twee of meer reagentia neemt men alle reagentia op \'e\'en na in grote overmaat. Hun concentratie verandert dan nauwelijks, zodat ze in $k$ kunnen worden opgenomen: met $B$ in overmaat wordt $r = k[A]^m[B]^n \approx k'[A]^m$, met $k' = k[B]_0^n$. Men spreekt van een \emph{pseudo}-orde. Zo meet men de orde in $A$ alleen, en daarna die in $B$.
 \end{itemize}
+In de ethyleenoxidereactor zit iets van die laatste methode: omdat per doorgang maar \SI{10}{\percent} van het ethyleen reageert, verandert de ethyleenconcentratie onderweg weinig, en hangt de snelheid langs de buis vooral af van hoeveel zuurstof er nog is.
 
-\section{De invloed van temperatuur: de vergelijking van Arrhenius}
+\begin{figure}[htb]
+    \centering
+    \includegraphics[width=\linewidth]{Figuren/ordes_lineair}
+    \caption{De metingen van het voorbeeld hieronder (\ce{N2O5} bij \SI{298}{\kelvin}) op drie manieren uitgezet. Enkel $\ln[A]$ ligt op een rechte: de reactie is van eerste orde. De stippellijnen zijn de best passende rechten.}
+    \label{fig:ordes-lineair}
+\end{figure}
+
+\begin{voorbeeld}{Welke orde heeft de ontleding van \ce{N2O5}?}
+Distikstofpentoxide ontleedt bij kamertemperatuur volgens $\ce{2 N2O5(g) -> 4 NO2(g) + O2(g)}$. Bij \SI{298}{\kelvin} meet men de concentratie:
+\begin{center}
+\begin{tabular}{lcccccc}
+\toprule
+$t$ (h) & 0 & 2 & 4 & 6 & 8 & 10 \\
+$[\ce{N2O5}]$ (\si{\milli\mole\per\litre}) & 20.0 & 15.7 & 12.3 & 9.64 & 7.56 & 5.92 \\
+\bottomrule
+\end{tabular}
+\end{center}
+Wat is de orde, de snelheidsconstante en de halfwaardetijd?
+
+\emph{Stap 1: drie grafieken.} Zet $[A]$, $\ln[A]$ en $1/[A]$ uit tegen $t$ (figuur~\ref{fig:ordes-lineair}). De eerste buigt naar boven af, de derde buigt naar boven op; enkel $\ln[A]$ ligt op een rechte. De reactie is van eerste orde in \ce{N2O5}, hoewel er twee moleculen in de reactievergelijking staan.
+
+\emph{Stap 2: de helling.} Tussen $t = 0$ en $t = \SI{10}{\hour}$ daalt $\ln[A]$ van $\ln 0.0200 = -3.91$ tot $\ln 0.00592 = -5.13$. De helling is $-1.22/10 = \SI{-0.122}{\per\hour}$, dus $k = \SI{0.122}{\per\hour} = \SI{3.4e-5}{\per\second}$. Met $a = 2$ in de reactievergelijking geldt strikt $r = -\tfrac12\dd[\ce{N2O5}]/\dd t$; de gemeten $k$ hoort hier bij de verdwijnsnelheid van \ce{N2O5}.
+
+\emph{Stap 3: halfwaardetijd.} $t_{1/2} = \ln 2/k = 0.693/0.122 = \SI{5.7}{\hour}$. Na \SI{5.7}{\hour} is de helft over, na \SI{11.4}{\hour} een kwart, ongeacht de beginconcentratie.
+\end{voorbeeld}
+
+\begin{voorbeeld}{Hoe groot moet een reactor zijn?}
+Een vloeistof stroomt continu door een reactor, waarin een eerste-ordereactie verloopt met $k = \SI{0.05}{\per\second}$. Men wil \SI{90}{\percent} omzetting. Hoe lang moet de vloeistof in de reactor blijven? Vergelijk een buisreactor met een geroerde tank.
+
+\emph{Stap 1: begrippen.} De \emph{verblijftijd} $\tau$ is het reactorvolume gedeeld door het debiet: de tijd die een pakketje vloeistof gemiddeld in de reactor doorbrengt. De \emph{omzetting} $X$ is de fractie van het reagens die reageert, $X = 1 - [A]/[A]_0$. Hier is $X = 0.90$.
+
+\emph{Stap 2: buisreactor.} In een lange buis (een \emph{propstroomreactor}, PFR) schuift elk pakketje door zonder te mengen met zijn buren. Het gedraagt zich als een kleine batchreactor die $\tau$ seconden reageert. Vergelijking~\eqref{eq:eerste-orde} met $[A]/[A]_0 = 1-X$ geeft
+\[
+\tau_\text{PFR} = \frac{1}{k}\ln\frac{1}{1-X} = \frac{\ln 10}{0.05} = \SI{46}{\second}.
+\]
+\emph{Stap 3: geroerde tank.} In een ideaal geroerde tank (CSTR) is de inhoud overal gelijk aan de uitstroom, dus overal is de concentratie al de lage eindwaarde $[A] = [A]_0(1-X)$. Een massabalans voor $A$ per volume en per tijd zegt: wat binnenkomt min wat buitengaat, is wat reageert:
+\[
+\frac{[A]_0 - [A]}{\tau} = k[A]
+\quad\Longrightarrow\quad
+\tau_\text{CSTR} = \frac{1}{k}\,\frac{X}{1-X} = \frac{9}{0.05} = \SI{180}{\second}.
+\]
+\emph{Stap 4: besluit.} De tank moet bijna vier keer groter zijn, omdat de reactie er overal bij de lage eindconcentratie verloopt, dus traag. Reactorentechnologie werkt dit verder uit voor andere ordes en combinaties van reactoren.
+\end{voorbeeld}
+
+%------------------------------------------------------------------------------
+\section{De invloed van de temperatuur: Arrhenius}
 \label{sec:arrhenius}
 
-Voor nagenoeg alle chemische reacties neemt de reactiesnelheid sterk toe met de temperatuur. Een ruwe vuistregel: per \SI{10}{\kelvin} verdubbelt de snelheid. Kwantitatief geldt de \emph{vergelijking van Arrhenius}:
+\subsection{De vergelijking van Arrhenius}
+
+In hoofdstuk~\ref{ch:energie} zagen we de vuistregel dat een reactie rond kamertemperatuur per \SI{10}{\celsius} ongeveer twee keer sneller gaat. Svante Arrhenius stelde in 1889 vast dat metingen van $k$ bij verschillende temperaturen een rechte geven als je $\ln k$ uitzet tegen $1/T$ (figuur~\ref{fig:arrhenius-grafiek}). Een rechte met een negatieve helling betekent
 \begin{equation}
 \boxed{\;k = A\,\exp\!\left(-\frac{E_a}{RT}\right)\;}
+\qquad\text{of}\qquad
+\ln k = \ln A - \frac{E_a}{R}\cdot\frac{1}{T}.
 \label{eq:arrhenius}
 \end{equation}
-met $A$ de \emph{pre\"exponenti\"ele factor} en $E_a$ de \emph{activeringsenergie}, de energiedrempel tussen reagentia en overgangstoestand. De exponenti\"ele vorm verklaart waarom de snelheid zo sterk met de temperatuur stijgt: een verhoging van $T$ verhoogt de fractie van de moleculen met voldoende energie om de activeringsdrempel te overschrijden. Merk meteen op dat deze fractie, en dus de \emph{gevoeligheid} van $k$ voor temperatuur, sterker is naarmate $E_a$ groter is --- een inzicht dat we in \S~\ref{sec:temperatuursgevoeligheid} kwantitatief zullen uitwerken.
-
-\subsection{De betekenis van de activeringsenergie}
-
-De activeringsenergie $E_a$ is de minimale energie die een molecule (of een paar botsende moleculen) moet bezitten om de reactie te laten plaatsvinden. Uit de vergelijking van Arrhenius volgt:
-\begin{equation}
-\ln k = \ln A - \frac{E_a}{RT}.
-\label{eq:arrhenius-log}
-\end{equation}
-Door $\ln k$ uit te zetten tegen $1/T$ ontstaat een rechte met helling $-E_a/R$. Dit is de \emph{Arrhenius-grafiek}, waarmee $E_a$ uit experimentele snelheidsmetingen bij verschillende temperaturen kan worden bepaald.
+De helling van de rechte is $-E_a/R$. De grootheid $E_a$ heet de \emph{activeringsenergie} (in \si{\kilo\joule\per\mole}). De constante $A$ heet de \emph{pre-exponenti\"ele factor} en heeft dezelfde eenheid als $k$; het is de waarde die $k$ zou hebben bij oneindig hoge temperatuur.
 
 \begin{figure}[htb]
     \centering
@@ -160,223 +193,293 @@ Door $\ln k$ uit te zetten tegen $1/T$ ontstaat een rechte met helling $-E_a/R$.
     \label{fig:arrhenius-grafiek}
 \end{figure}
 
-\begin{voorbeeld}{Bepaling van $E_a$ uit twee metingen}
-Voor een bepaalde reactie is $k = \SI{1.5e-3}{\per\second}$ bij \SI{300}{\kelvin} en $k = \SI{6.0e-2}{\per\second}$ bij \SI{350}{\kelvin}. Uit de ge\"integreerde Arrheniusvergelijking (volledig analoog aan de ge\"integreerde vergelijking van Van 't Hoff, hoofdstuk~\ref{ch:reagerend}):
+De betekenis van $E_a$ toont figuur~\ref{fig:energieprofiel}. Om van reagentia naar producten te gaan, moeten bindingen gedeeltelijk breken voordat nieuwe zich vormen. Langs de weg ligt daardoor een toestand met hogere energie, de \emph{overgangstoestand}. De activeringsenergie is de hoogte van die drempel, gemeten vanaf de reagentia. Enkel moleculen die bij een botsing minstens die energie meebrengen, kunnen eroverheen. Volgens de Boltzmannfactor~\eqref{eq:boltzmannfactor} is hun aandeel evenredig met $\exp(-E_a/RT)$, precies de factor in de vergelijking van Arrhenius. Waarom dat zo is, werken we in \S\ref{sec:botsingstheorie} uit.
+
+\begin{figure}[htb]
+    \centering
+    \includegraphics[width=0.7\linewidth]{Figuren/energieprofiel}
+    \caption{Energie langs de reactieco\"ordinaat, de weg van reagentia naar producten. De overgangstoestand ligt op de top. De activeringsenergie van de heenreactie is de drempel vanaf de reagentia, die van de terugreactie de drempel vanaf de producten. Het verschil is de reactie-enthalpie (\S\ref{sec:brug-thermo-kinetiek}).}
+    \label{fig:energieprofiel}
+\end{figure}
+
+\begin{voorbeeld}{De activeringsenergie uit twee metingen}
+Voor een reactie meet men $k_1 = \SI{1.5e-3}{\per\second}$ bij $T_1 = \SI{300}{\kelvin}$ en $k_2 = \SI{6.0e-2}{\per\second}$ bij $T_2 = \SI{350}{\kelvin}$. Hoe groot is $E_a$?
+
+\emph{Stap 1: verschil van twee logaritmen.} Schrijf vergelijking~\eqref{eq:arrhenius} voor beide temperaturen en trek af. De onbekende $\ln A$ valt weg:
 \[
-\ln\frac{k_2}{k_1} = -\frac{E_a}{R}\left(\frac{1}{T_2} - \frac{1}{T_1}\right)
+\ln\frac{k_2}{k_1} = -\frac{E_a}{R}\left(\frac{1}{T_2} - \frac{1}{T_1}\right).
 \]
-volgt:
+Dezelfde vorm kennen we uit de vergelijking van Van 't Hoff voor $K$ (hoofdstuk~\ref{ch:reagerend}).
+
+\emph{Stap 2: invullen.} $\ln(k_2/k_1) = \ln 40 = 3.69$ en $1/T_2 - 1/T_1 = \SI{-4.76e-4}{\per\kelvin}$, dus
 \[
-E_a = -R\,\frac{\ln(k_2/k_1)}{(1/T_2 - 1/T_1)} = -(\SI{8.314}{\joule\per\mole\per\kelvin})\frac{\ln(40)}{1/350 - 1/300} \approx \SI{64.4}{\kilo\joule\per\mole}.
+E_a = -\frac{(\SI{8.314}{\joule\per\mole\per\kelvin})(3.69)}{\SI{-4.76e-4}{\per\kelvin}} = \SI{64}{\kilo\joule\per\mole}.
 \]
-Een activeringsenergie van \SI{64}{\kilo\joule\per\mole} is typisch voor vele thermisch geactiveerde reacties.
+Activeringsenergie\"en tussen 50 en \SI{150}{\kilo\joule\per\mole} zijn typisch voor reacties die bij matige temperatuur verlopen.
 \end{voorbeeld}
 
 \interactief{arrhenius}
 
-\subsection{Temperatuurverhoging bij ammoniaksynthese}
-\label{sec:ammoniak-arrhenius}
+\subsection{Hoe gevoelig is een reactie voor de temperatuur?}
+\label{sec:arrhenius-gevoeligheid}
 
-Voor de ammoniaksynthese geldt $E_a \approx \SI{230}{\kilo\joule\per\mole}$ (zeer hoog wegens de sterke drievoudige stikstofbinding, hoofdstuk~\ref{ch:kwantum}). Een verhoging van \SI{300}{\kelvin} naar \SI{700}{\kelvin} levert:
-\[
-\frac{k(700)}{k(300)} = \exp\left[-\frac{230\,000}{8.314}\left(\frac{1}{700} - \frac{1}{300}\right)\right] \approx 7.7\times10^{22}.
-\]
-De reactiesnelheid neemt astronomisch toe. Dit verklaart waarom het Haber--Boschproces ondanks de thermodynamisch ongunstige hoge temperatuur toch bij \SIrange{400}{500}{\celsius} wordt uitgevoerd (hoofdstuk~\ref{ch:reagerend}, \S~\ref{sec:haber-bosch-integraal}): zonder voldoende temperatuur zou de kinetiek het proces volledig onmogelijk maken, ondanks de thermodynamische gunst bij lage temperatuur. We komen op dit precieze getal terug in \S~\ref{sec:temperatuursgevoeligheid}, waar we het vergelijken met de temperatuursgevoeligheid van de \emph{teruggaande} reactie.
-
-\subsection{Warmte en snelheid: wanneer een reactor op hol slaat}
-\label{sec:runaway}
-
-Een exotherme reactie warmt de reactor op, en een warmere reactor reageert sneller. Zolang de koeling de warmte afvoert, vindt de reactor een stabiel werkpunt. Lukt dat niet meer, dan versnelt de reactie zichzelf: \emph{thermische runaway}.
-
-De warmteproductie is evenredig met de reactiesnelheid en stijgt dus exponentieel met de temperatuur:
-\[
-\dot Q_\mathrm{prod} = (-\Delta_rH)\,V\,k_0\,e^{-E_a/RT}\,c^n.
-\]
-De warmteafvoer door een koelmantel met koelmiddel op $T_c$ is lineair in $T$:
-\[
-\dot Q_\mathrm{afv} = UA\,(T - T_c).
-\]
-In een \emph{Semenovdiagram} (figuur~\ref{fig:semenov}) zie je beide curves. Waar ze snijden, is er evenwicht. Het onderste snijpunt is stabiel: wordt de reactor iets warmer, dan stijgt de afvoer sneller dan de productie en koelt hij terug af. Wordt het koelmiddel warmer of de koeling zwakker, dan schuift de rechte naar rechts tot ze de exponenti\"ele curve enkel nog raakt. Daarna is er geen snijpunt meer en loopt de temperatuur weg.
-
-\begin{figure}[htb]
-    \centering
-    \includegraphics[width=0.7\linewidth]{Figuren/semenov}
-    \caption{Semenovdiagram van een gekoelde reactor ($E_a = \SI{100}{\kilo\joule\per\mole}$, illustratieve waarden). Bij een koelmiddel van \SI{385}{\kelvin} is er een stabiel werkpunt. Bij \SI{397}{\kelvin} raakt de afvoerrechte de productiecurve: de kritische toestand. Bij \SI{400}{\kelvin} is er geen snijpunt meer: runaway.}
-    \label{fig:semenov}
-\end{figure}
-
-Uit de raakvoorwaarde (gelijke waarde \'en gelijke helling) volgt een eenvoudige vuistregel: op het kritische punt ligt de reactortemperatuur ongeveer
+Leid $\ln k$ af naar de temperatuur:
 \begin{equation}
-\boxed{\;\Delta T_\mathrm{krit} \approx \frac{RT_c^2}{E_a}\;}
-\label{eq:semenov}
+\frac{\dd{\ln k}}{\dd{T}} = \frac{E_a}{RT^2}.
+\label{eq:arrhenius-diff}
 \end{equation}
-boven die van het koelmiddel. Voor $E_a = \SI{100}{\kilo\joule\per\mole}$ en $T_c = \SI{397}{\kelvin}$ is dat $8.314\cdot397^2/100\,000 = \SI{13}{\kelvin}$. Een reactor die meer dan een tiental graden warmer draait dan zijn koelmiddel, werkt dicht bij de grens. Hoe hoger $E_a$, hoe kleiner de marge.
+De relatieve stijging van $k$ per kelvin is dus groter naarmate $E_a$ groter is, en kleiner naarmate de temperatuur al hoger is. De vuistregel van een verdubbeling per \SI{10}{\celsius} geldt daarom enkel rond kamertemperatuur en voor een activeringsenergie van ongeveer \SI{50}{\kilo\joule\per\mole}.
 
-\begin{toepassing}{Seveso en de veiligheid van chemische installaties}
-Op 10 juli 1976 liep in een fabriek in Meda, bij Seveso (Itali\"e), een reactor voor trichloorfenol warm nadat de batch tijdens het weekend was stilgelegd zonder volledige afkoeling. Een exotherme nevenreactie versnelde zichzelf, de breekplaat opende en een wolk met dioxine (TCDD) kwam vrij over de omgeving. De ramp leidde tot de Europese Sevesorichtlijn, vandaag Seveso III. Bedrijven die grote hoeveelheden gevaarlijke stoffen behandelen, waaronder veel bedrijven in de haven van Antwerpen, moeten hun risico's op runaway en andere zware ongevallen analyseren en beheersen. De ingenieur gebruikt daarvoor de begrippen uit dit hoofdstuk en hoofdstuk~\ref{ch:energie}: de adiabatische temperatuurstijging (\S~\ref{sec:warmte-effecten}) zegt hoe ver de temperatuur kan oplopen, de activeringsenergie zegt hoe snel.
-\end{toepassing}
+\begin{voorbeeld}{Tien graden warmer in de ethyleenoxidereactor}
+Neem voor de epoxidering $E_{a,1} = \SI{60}{\kilo\joule\per\mole}$ en voor de verbranding $E_{a,2} = \SI{80}{\kilo\joule\per\mole}$; dat zijn illustratieve waarden in de buurt van wat men voor zilverkatalysatoren meet. Met hoeveel versnelt elke reactie als de reactor van \SI{250}{\celsius} naar \SI{260}{\celsius} gaat? Vergelijk met dezelfde stap van 27 naar \SI{37}{\celsius}.
 
+\emph{Stap 1: de formule.} Uit het vorige voorbeeld is de verhouding
+\[
+\frac{k(T_2)}{k(T_1)} = \exp\!\left[\frac{E_a}{R}\left(\frac{1}{T_1} - \frac{1}{T_2}\right)\right].
+\]
+\emph{Stap 2: in de reactor.} Met $T_1 = \SI{523}{\kelvin}$ en $T_2 = \SI{533}{\kelvin}$ is $1/T_1 - 1/T_2 = \SI{3.59e-5}{\per\kelvin}$. Voor de epoxidering geeft dat $\exp(7217 \times 3.59\times10^{-5}) = 1.30$, voor de verbranding $\exp(9622 \times 3.59\times10^{-5}) = 1.41$.
+
+\emph{Stap 3: bij kamertemperatuur.} Van 300 naar \SI{310}{\kelvin} is $1/T_1 - 1/T_2 = \SI{1.08e-4}{\per\kelvin}$, en versnelt de epoxidering met een factor 2.2.
+
+\emph{Stap 4: besluit.} Bij \SI{250}{\celsius} levert tien graden geen verdubbeling meer op, maar \SI{30}{\percent}. De verbranding versnelt echter sterker dan de epoxidering, omdat haar activeringsenergie hoger is. Een warmere reactor maakt dus meer, maar verhoudingsgewijs meer van het verkeerde. Dat werken we in \S\ref{sec:selectiviteit} uit.
+\end{voorbeeld}
+
+%------------------------------------------------------------------------------
 \section{Waarom Arrhenius? De botsingstheorie}
 \label{sec:botsingstheorie}
 
-De vergelijking van Arrhenius is empirisch. Voor gasreacties kunnen we haar begrijpen met de kinetische gastheorie van hoofdstuk~\ref{ch:energie} (\S~\ref{sec:kinetische-gastheorie}): twee moleculen kunnen pas reageren als ze botsen, en enkel als die botsing hard genoeg is.
+De vergelijking van Arrhenius is een waarneming. Voor gasreacties kunnen we ze verklaren met de kinetische gastheorie van hoofdstuk~\ref{ch:energie}. Het idee is eenvoudig: twee moleculen kunnen pas reageren als ze botsen, en enkel als die botsing hard genoeg is. We tellen eerst hoe vaak moleculen botsen, en daarna welk deel van die botsingen tot een reactie leidt.
 
-\subsection{Snelheden, botsingen en vrije weglengte}
+\subsection{Hoe vaak botsen moleculen?}
+\label{sec:botsingsfrequentie}
 
-De moleculen in een gas hebben niet allemaal dezelfde snelheid. Zoals we in hoofdstuk~\ref{ch:energie} zagen (\S~\ref{sec:maxwell-boltzmann}), volgt die verdeling uit de Boltzmannfactor toegepast op de kinetische energie $\tfrac12 mv^2$; ze heet de \emph{Maxwell--Boltzmannverdeling}:
-\begin{equation}
-f(v) = 4\pi\left(\frac{M}{2\pi RT}\right)^{3/2} v^2\,\exp\!\left(-\frac{Mv^2}{2RT}\right),
-\qquad
-\bar v = \sqrt{\frac{8RT}{\pi M}}.
-\label{eq:maxwell-boltzmann}
-\end{equation}
-De factor $v^2$ telt het aantal richtingen waarin een molecule met snelheid $v$ kan bewegen; de exponenti\"ele factor maakt hoge snelheden zeldzaam. Bij hogere temperatuur schuift de verdeling op en wordt ze breder (figuur~\ref{fig:maxwell-boltzmann}). Vooral de staart met zeer snelle moleculen groeit sterk: daar zitten de moleculen die kunnen reageren.
+Stel de moleculen voor als harde bollen met diameter $d$. Twee moleculen raken elkaar als hun middelpunten minder dan $d$ van elkaar verwijderd zijn. Volg \'e\'en molecule op haar weg (figuur~\ref{fig:botsingscilinder}). Ze botst met elke andere molecule waarvan het middelpunt binnen een cilinder met straal $d$ rond haar baan ligt. De doorsnede van die cilinder heet de \emph{botsingsdoorsnede}:
+\[
+\sigma = \pi d^2 .
+\]
+Voor \ce{N2} is $\sigma \approx \SI{0.43}{\nano\metre\squared}$.
 
 \begin{figure}[htb]
     \centering
-    \includegraphics[width=0.7\linewidth]{Figuren/maxwell_boltzmann}
-    \caption{Maxwell--Boltzmannverdeling van de snelheid van N$_2$ bij \SI{300}{\kelvin} en \SI{1000}{\kelvin}. De stippellijnen geven de gemiddelde snelheid $\bar v$.}
-    \label{fig:maxwell-boltzmann}
+    \includegraphics[width=0.85\linewidth]{Figuren/botsingscilinder}
+    \caption{Een molecule (blauw) veegt in een seconde een cilinder met doorsnede $\sigma = \pi d^2$ en lengte $\bar v_\mathrm{rel}$. Elke molecule waarvan het middelpunt binnen de cilinder ligt (rood), wordt geraakt; de grijze worden gemist.}
+    \label{fig:botsingscilinder}
 \end{figure}
 
-Een molecule met diameter $d$ botst met elk ander molecule waarvan het centrum binnen een cilinder met doorsnede $\sigma = \pi d^2$ (de \emph{botsingsdoorsnede}) ligt. Daaruit volgen de \emph{botsingsfrequentie} van \'e\'en molecule en de gemiddelde afstand tussen twee botsingen, de \emph{vrije weglengte}:
+De andere moleculen bewegen ook. Wat telt, is de snelheid waarmee twee moleculen elkaar naderen, de \emph{relatieve snelheid}. Gemiddeld over alle richtingen is die $\sqrt2$ keer de gemiddelde snelheid $\bar v = \sqrt{8RT/\pi M}$ uit hoofdstuk~\ref{ch:energie} (\S\ref{sec:maxwell-boltzmann}):
+\[
+\bar v_\mathrm{rel} = \sqrt2\,\bar v .
+\]
+Per seconde veegt de molecule dus een cilinder met volume $\sigma\bar v_\mathrm{rel}$. Het aantal moleculen per volume is volgens de ideale gaswet $N/V = p/k_\mathrm{B}T$. Het aantal botsingen per seconde, de \emph{botsingsfrequentie} $z$, is het volume van de cilinder maal het aantal moleculen per volume. De gemiddelde afstand die een molecule tussen twee botsingen aflegt, de \emph{vrije weglengte} $\lambda$, is haar snelheid gedeeld door de botsingsfrequentie:
 \begin{equation}
-z = \sqrt2\,\sigma\,\bar v\,\frac{p}{k_BT},
+\boxed{\;z = \sigma\,\bar v_\mathrm{rel}\,\frac{p}{k_\mathrm{B}T},
 \qquad
-\lambda = \frac{\bar v}{z} = \frac{k_BT}{\sqrt2\,\sigma\,p}.
+\lambda = \frac{\bar v}{z} = \frac{k_\mathrm{B}T}{\sqrt2\,\sigma\,p}\;}
 \label{eq:vrije-weglengte}
 \end{equation}
-De factor $\sqrt2$ komt van de relatieve snelheid tussen twee bewegende moleculen.
 
 \begin{voorbeeld}{Stikstof bij kamertemperatuur}
-Voor N$_2$ bij \SI{298}{\kelvin} en \SI{1}{\bar} is $\sigma \approx \SI{0.43}{\nano\metre\squared}$ en $\bar v = \sqrt{8(8.314)(298)/(\pi\cdot0.028)} = \SI{475}{\metre\per\second}$. Dan is
+Hoe vaak botst een stikstofmolecule bij \SI{298}{\kelvin} en \SI{1}{\bar}, en hoe ver komt ze tussen twee botsingen?
+
+\emph{Stap 1: snelheid.} Uit hoofdstuk~\ref{ch:energie} is $\bar v = \SI{475}{\metre\per\second}$.
+
+\emph{Stap 2: vrije weglengte.} Met $\sigma = \SI{0.43e-18}{\metre\squared}$ en $p = \SI{1e5}{\pascal}$:
 \[
-\lambda = \frac{(\SI{1.381e-23}{})(298)}{\sqrt2\,(\SI{0.43e-18}{})(\SI{1e5}{})} = \SI{68}{\nano\metre},
-\qquad
-z = \frac{\bar v}{\lambda} = \SI{7e9}{\per\second}.
+\lambda = \frac{(\SI{1.381e-23}{\joule\per\kelvin})(\SI{298}{\kelvin})}{\sqrt2\,(\SI{0.43e-18}{\metre\squared})(\SI{1e5}{\pascal})} = \SI{6.8e-8}{\metre} = \SI{68}{\nano\metre}.
 \]
-Elke molecule botst zeven miljard keer per seconde, en legt tussen twee botsingen een afstand af van ongeveer tweehonderd keer haar eigen diameter.
+\emph{Stap 3: botsingsfrequentie.} $z = \bar v/\lambda = 475/\SI{6.8e-8}{} = \SI{7e9}{\per\second}$.
+
+\emph{Stap 4: betekenis.} Elke molecule botst zeven miljard keer per seconde, en legt tussen twee botsingen ongeveer tweehonderd keer haar eigen diameter af. Daarom ruik je een parfum pas na seconden aan de andere kant van de kamer, terwijl de moleculen sneller gaan dan het geluid (hoofdstuk~\ref{ch:energie}).
 \end{voorbeeld}
 
-\begin{toepassing}{Vacuüm, poriën en isotopen: drie praktische haakjes}
+De vrije weglengte is omgekeerd evenredig met de druk, en dat heeft praktische gevolgen.
 \begin{itemize}
-\item \textbf{Vacuümtechniek.} De vrije weglengte is omgekeerd evenredig met de druk. Bij \SI{e-6}{\milli\bar} (\SI{e-4}{\pascal}), typisch voor een coatingkamer of elektronenmicroscoop, is $\lambda \approx \SI{70}{\metre}$: moleculen botsen enkel nog tegen de wanden. Men spreekt van \emph{moleculaire stroming}, en de pompsnelheid wordt dan bepaald door de opening en niet meer door de viscositeit van het gas.
-\item \textbf{Knudsendiffusie.} Is de vrije weglengte groter dan de poriediameter $d_p$ (het \emph{Knudsengetal} $\mathrm{Kn} = \lambda/d_p > 1$), dan botsen moleculen vaker met de wand dan met elkaar. In de poriën van \SI{10}{\nano\metre} van een katalysatorkorrel is dat al zo bij \SI{1}{\bar}. De diffusieco\"effici\"ent hangt dan af van $\bar v$ en de poriegrootte, niet van de druk.
-\item \textbf{Effusie.} Door een gaatje dat kleiner is dan $\lambda$ ontsnappen moleculen met een snelheid evenredig met $\bar v \propto 1/\sqrt{M}$: de wet van Graham uit hoofdstuk~\ref{ch:energie}.
+\item \textbf{Vacu\"umtechniek.} Bij \SI{e-6}{\milli\bar} (\SI{e-4}{\pascal}), typisch voor een coatingkamer of een elektronenmicroscoop, is $\lambda \approx \SI{70}{\metre}$. De moleculen botsen enkel nog tegen de wanden. Een pomp zuigt dan geen gas meer aan als een stroming, maar vangt enkel de moleculen die toevallig in haar opening vliegen.
+\item \textbf{Gas in poreuze materialen.} Is de vrije weglengte groter dan de diameter $d_p$ van een porie, dan botst een molecule vaker met de wand dan met andere moleculen. De verhouding $\mathrm{Kn} = \lambda/d_p$ heet het \emph{Knudsengetal}. In de pori\"en van \SI{10}{\nano\metre} van een katalysatorkorrel is $\mathrm{Kn} \approx 7$ al bij \SI{1}{\bar}. Het transport heet dan \emph{Knudsendiffusie} en verloopt anders dan in een gewone buis (\S\ref{sec:diffusie-katalyse}).
 \end{itemize}
-\end{toepassing}
 
 \subsection{Van botsing naar reactie}
+\label{sec:botsing-reactie}
 
-Niet elke botsing leidt tot een reactie. Twee voorwaarden moeten vervuld zijn:
+Niet elke botsing leidt tot een reactie. Twee voorwaarden moeten vervuld zijn.
 \begin{enumerate}
-\item De botsing moet genoeg energie hebben: de kinetische energie langs de verbindingslijn van beide centra moet minstens $E_a$ zijn. De fractie botsingen die daaraan voldoet, is precies de Boltzmannfactor $\exp(-E_a/RT)$.
-\item De moleculen moeten juist gericht zijn. Bij grote moleculen leidt enkel een klein deel van de botsingen tot reactie. Dat deel heet de \emph{sterische factor} $P$.
+\item \emph{Genoeg energie.} De kinetische energie waarmee de moleculen op elkaar inbotsen, langs de lijn tussen hun middelpunten, moet minstens $E_a$ zijn. Uit de Boltzmannfactor volgt voor die energie een eenvoudig resultaat: de fractie van de botsingen met een energie groter dan $E$ is precies $\exp(-E/RT)$. De afleiding is een integraal over de Maxwell--Boltzmannverdeling, die we niet uitwerken.
+\item \emph{De juiste richting.} Botst een zuurstofatoom tegen de verkeerde kant van een grote molecule, dan gebeurt er niets, hoe hard de botsing ook is. Het deel van de botsingen met een geschikte ori\"entatie heet de \emph{sterische factor} $P$, een getal tussen 0 en 1.
 \end{enumerate}
-Het aantal botsingen per volume en per tijd tussen A en B is $\sigma\,\bar v_\mathrm{rel}\,N_A^2[A][B]$, met $\bar v_\mathrm{rel} = \sqrt{8RT/\pi\mu}$ en $\mu$ de gereduceerde molaire massa. Vermenigvuldigen met beide fracties geeft de snelheidsconstante:
+Figuur~\ref{fig:boltzmann-fractie} toont hoe klein en hoe temperatuurgevoelig de eerste fractie is. Voor $E_a = \SI{60}{\kilo\joule\per\mole}$ heeft bij \SI{300}{\kelvin} maar \'e\'en botsing op 30 miljard genoeg energie. Bij \SI{250}{\celsius} is dat \'e\'en op een miljoen: dertigduizend keer meer, terwijl de gemiddelde snelheid van de moleculen maar met een factor $\sqrt{523/300} = 1.3$ stijgt. Dat is de reden waarom reactiesnelheden zo sterk van de temperatuur afhangen.
+
+\begin{figure}[htb]
+    \centering
+    \includegraphics[width=0.7\linewidth]{Figuren/boltzmann_fractie}
+    \caption{Fractie van de botsingen met een energie groter dan $E$, $\exp(-E/RT)$, op een logaritmische as. Bij een activeringsenergie van \SI{60}{\kilo\joule\per\mole} stijgt die fractie van $3.6\times10^{-11}$ bij \SI{300}{\kelvin} tot $1.0\times10^{-6}$ bij \SI{523}{\kelvin}.}
+    \label{fig:boltzmann-fractie}
+\end{figure}
+
+Het aantal botsingen tussen moleculen $A$ en $B$ per volume en per tijd is evenredig met beide concentraties: de botsingsfrequentie van \'e\'en molecule $A$ met de $B$-moleculen is $\sigma\bar v_\mathrm{rel}N_A[B]$, en er zijn $N_A[A]$ moleculen $A$ per volume. Vermenigvuldigen met de twee fracties en delen door $N_A$ (om terug in mol te rekenen) geeft
+\[
+r = P\,\sigma\,\bar v_\mathrm{rel}\,N_A\,\exp\!\left(-\frac{E_a}{RT}\right)[A][B].
+\]
+Dat is een tweede-ordesnelheidswet $r = k[A][B]$, met
 \begin{equation}
 \boxed{\;k = P\,\sigma\,\bar v_\mathrm{rel}\,N_A\,\exp\!\left(-\frac{E_a}{RT}\right)\;}
 \label{eq:botsingstheorie}
 \end{equation}
-Dat is de vergelijking van Arrhenius, met een pre\"exponenti\"ele factor $A = P\,\sigma\,\bar v_\mathrm{rel}\,N_A$. De exponenti\"ele factor bevat bijna alle temperatuursafhankelijkheid; $A$ stijgt slechts met $\sqrt T$.
+Dit is de vergelijking van Arrhenius, met een pre-exponenti\"ele factor $A = P\sigma\bar v_\mathrm{rel}N_A$. De exponenti\"ele factor bevat bijna alle temperatuurafhankelijkheid; $A$ stijgt slechts met $\sqrt T$, via $\bar v_\mathrm{rel}$. Hier is $\bar v_\mathrm{rel} = \sqrt{8RT/\pi\mu}$, met $\mu = M_AM_B/(M_A+M_B)$ de \emph{gereduceerde molaire massa}; voor twee gelijke moleculen is dat weer $\sqrt2\,\bar v$.
 
-\begin{voorbeeld}{Hoe groot kan $A$ zijn?}
-Voor twee moleculen zo groot als N$_2$ ($\sigma = \SI{0.43}{\nano\metre\squared}$, $\bar v_\mathrm{rel} = \sqrt2\cdot\SI{475}{\metre\per\second} = \SI{672}{\metre\per\second}$) bij kamertemperatuur:
-\begin{align*}
-A = \sigma\,\bar v_\mathrm{rel}\,N_A &= (\SI{0.43e-18}{\metre\squared})(\SI{672}{\metre\per\second})(\SI{6.022e23}{\per\mole})\\
-&= \SI{1.7e8}{\metre\cubed\per\mole\per\second} = \SI{1.7e11}{\litre\per\mole\per\second}.
-\end{align*}
-Gemeten waarden voor eenvoudige radicaalreacties liggen in die buurt ($P \approx 0.1$--1). Voor reacties tussen grote organische moleculen meet men vaak $10^{-3}$ tot $10^{-6}$ keer minder: de sterische factor is dan klein, omdat slechts een klein stukje van elk molecule reactief is.
+\begin{voorbeeld}{Hoe groot kan de factor $A$ zijn?}
+Schat de pre-exponenti\"ele factor voor een reactie tussen twee moleculen zo groot als \ce{N2}, bij kamertemperatuur, met $P = 1$.
+
+\emph{Stap 1: relatieve snelheid.} $\bar v_\mathrm{rel} = \sqrt2 \times \SI{475}{\metre\per\second} = \SI{672}{\metre\per\second}$.
+
+\emph{Stap 2: invullen.}
+\[
+A = \sigma\,\bar v_\mathrm{rel}\,N_A = (\SI{0.43e-18}{\metre\squared})(\SI{672}{\metre\per\second})(\SI{6.022e23}{\per\mole}) = \SI{1.7e8}{\metre\cubed\per\mole\per\second} = \SI{1.7e11}{\litre\per\mole\per\second}.
+\]
+\emph{Stap 3: vergelijken met metingen.} Voor eenvoudige reacties tussen kleine radicalen meet men waarden in die buurt. Voor reacties tussen grotere moleculen meet men vaak $10^{-3}$ tot $10^{-6}$ keer minder: slechts een klein stukje van elke molecule is reactief, en de sterische factor is klein.
 \end{voorbeeld}
 
-De botsingstheorie verklaart dus waarom $\ln k$ lineair daalt met $1/T$, en waarom een hogere activeringsenergie een sterkere temperatuursafhankelijkheid geeft. Voor reacties in oplossing en op oppervlakken is het beeld minder eenvoudig, maar de Boltzmannfactor blijft de kern.
+De botsingstheorie verklaart dus waarom $\ln k$ lineair daalt met $1/T$, en waarom een hogere activeringsenergie een sterkere temperatuurafhankelijkheid geeft. Voor reacties in oplossing en op oppervlakken is het beeld minder eenvoudig, maar de kern blijft dezelfde: de Boltzmannfactor telt het deel van de moleculen dat genoeg energie heeft.
 
-\section{Omkeerbare en concurrerende reacties}
-\label{sec:meervoudige-reacties}
-
-Industri\"ele reacties verlopen zelden alleen. Het product kan terugreageren, de grondstof kan op meer dan \'e\'en manier reageren, en het gewenste product kan zelf verder reageren. Voor de ingenieur is niet alleen de \emph{omzetting} $X$ belangrijk, maar vooral de \emph{selectiviteit} $S$ (welk deel van de omgezette grondstof wordt gewenst product) en de \emph{opbrengst} $Y = X\,S$.
-
-\subsection{Omkeerbare reacties: de weg naar evenwicht}
+%------------------------------------------------------------------------------
+\section{Snelheid en evenwicht}
 \label{sec:omkeerbare-reacties}
 
-Voor $A \rightleftharpoons B$ met eerste-orde snelheidsconstanten $k_1$ (heen) en $k_{-1}$ (terug) geldt
-\[
+In hoofdstuk~\ref{ch:reagerend} zagen we dat een evenwicht dynamisch is: heen- en terugreactie lopen allebei, maar even snel. Nu kunnen we dat kwantitatief maken.
+
+\subsection{De weg naar evenwicht}
+
+Beschouw de omkeerbare reactie $A \rightleftharpoons B$, met een eerste-ordesnelheidsconstante $k_1$ voor de heenreactie en $k_{-1}$ voor de terugreactie. De netto snelheid waarmee $A$ verdwijnt, is het verschil van beide:
+\begin{equation}
 -\frac{\dd{[A]}}{\dd{t}} = k_1[A] - k_{-1}[B].
+\label{eq:omkeerbaar}
+\end{equation}
+
+\paragraph{Stap 1: het evenwicht.} In evenwicht verandert er niets meer: $k_1[A]_\mathrm{eq} = k_{-1}[B]_\mathrm{eq}$. Dus
+\begin{equation}
+\boxed{\;K = \frac{[B]_\mathrm{eq}}{[A]_\mathrm{eq}} = \frac{k_1}{k_{-1}}\;}
+\label{eq:K-k}
+\end{equation}
+De evenwichtsconstante uit hoofdstuk~\ref{ch:reagerend} is de verhouding van de twee snelheidsconstanten.
+
+\paragraph{Stap 2: de afwijking van het evenwicht.} Start met enkel $A$. Omdat er geen stof verloren gaat, is $[A] + [B] = [A]_0$ op elk ogenblik. Noem $x = [A] - [A]_\mathrm{eq}$ de afwijking van het evenwicht. Vul $[B] = [A]_0 - [A]$ in vergelijking~\eqref{eq:omkeerbaar} in, en gebruik dat de rechterkant nul is als $[A] = [A]_\mathrm{eq}$. Wat overblijft, is
+\[
+\frac{\dd x}{\dd t} = -(k_1 + k_{-1})\,x .
 \]
-In evenwicht is de netto snelheid nul: $K = [B]_\mathrm{eq}/[A]_\mathrm{eq} = k_1/k_{-1}$. Dit is dezelfde $K$ als in hoofdstuk~\ref{ch:reagerend}. Integratie geeft
+\paragraph{Stap 3: integreren.} Dit is een eerste-ordewet voor $x$, met als oplossing
 \begin{equation}
 [A] - [A]_\mathrm{eq} = \bigl([A]_0 - [A]_\mathrm{eq}\bigr)\,e^{-(k_1+k_{-1})t}.
 \label{eq:relaxatie}
 \end{equation}
-Het systeem nadert het evenwicht exponentieel, met een karakteristieke tijd $1/(k_1+k_{-1})$: de \emph{som} van beide snelheidsconstanten, niet $k_1$ alleen. De thermodynamica (via $K$) zegt waar de reactie eindigt; de kinetiek zegt hoe snel. Daaruit volgt meteen een verband tussen de activeringsenergie\"en en $\Delta_rH^\circ$.
+Het systeem nadert het evenwicht exponentieel (figuur~\ref{fig:relaxatie}), met een karakteristieke tijd $1/(k_1 + k_{-1})$. Let op: de \emph{som} van beide constanten bepaalt het tempo, niet $k_1$ alleen. Een snelle terugreactie brengt het mengsel sneller in evenwicht, ook al eindigt het dan met minder product.
 
-\subsection{De brug tussen thermodynamica en kinetiek}
+\begin{figure}[htb]
+    \centering
+    \includegraphics[width=0.7\linewidth]{Figuren/relaxatie}
+    \caption{De omkeerbare reactie $A \rightleftharpoons B$ met $k_1 = \SI{0.3}{\per\minute}$ en $k_{-1} = \SI{0.1}{\per\minute}$. Beide concentraties naderen exponentieel hun evenwichtswaarde, met $K = k_1/k_{-1} = 3$. Na de karakteristieke tijd $1/(k_1+k_{-1})$ is de afwijking van het evenwicht gedaald tot $1/e$ van haar beginwaarde.}
+    \label{fig:relaxatie}
+\end{figure}
+
+\subsection{Activeringsenergie en reactie-enthalpie}
 \label{sec:brug-thermo-kinetiek}
 
-Voor een omkeerbare elementaire reactie is $K = k_1/k_{-1}$. Beide constanten volgen Arrhenius, dus $\dd\ln k/\dd T = E_a/RT^2$ voor elk. Aftrekken geeft
+Als $K = k_1/k_{-1}$, en beide constanten de vergelijking van Arrhenius volgen, dan moet de temperatuurafhankelijkheid van $K$ uit die van $k_1$ en $k_{-1}$ volgen. Neem de logaritme, $\ln K = \ln k_1 - \ln k_{-1}$, en leid af naar $T$ met vergelijking~\eqref{eq:arrhenius-diff}:
 \[
 \frac{\dd{\ln K}}{\dd{T}} = \frac{E_{a,\text{heen}} - E_{a,\text{terug}}}{RT^2}.
 \]
-Vergelijk met Van 't Hoff (vergelijking~\eqref{eq:vanthoff-diff}), $\dd\ln K/\dd T = \Delta_rH^\circ/RT^2$:
+De vergelijking van Van 't Hoff (hoofdstuk~\ref{ch:reagerend}, vergelijking~\eqref{eq:vanthoff-diff}) zegt $\dd\ln K/\dd T = \Delta_rH^\circ/RT^2$. Beide uitdrukkingen moeten gelijk zijn, dus
 \begin{equation}
 \boxed{\;E_{a,\text{heen}} - E_{a,\text{terug}} \approx \Delta_r H^\circ\;}
 \label{eq:Ea-verschil-drH}
 \end{equation}
-In een energieprofiel (figuur~\ref{fig:reactiecoordinaat-katalysator}) is het hoogteverschil tussen begin- en eindtoestand is $\Delta_rH$, welke weg je ook neemt. Een exotherme reactie heeft dus altijd een lagere barri\`ere heen dan terug.
+In figuur~\ref{fig:energieprofiel} zie je het meteen: de drempel vanaf de producten is hoger dan die vanaf de reagentia, precies met het hoogteverschil tussen reagentia en producten. Een exotherme reactie heeft dus altijd een lagere drempel heen dan terug.
 
-\subsubsection{Temperatuursgevoeligheid van exotherme en endotherme reacties}
+\subsection{Exotherme evenwichten en de temperatuur}
 \label{sec:temperatuursgevoeligheid}
 
-Hoe groter $E_a$, hoe gevoeliger $k$ voor de temperatuur. Bij een exotherme evenwichtsreactie versnelt de \emph{terug}reactie dus sterker bij opwarming dan de heenreactie.
+Volgens vergelijking~\eqref{eq:arrhenius-diff} reageert een snelheidsconstante sterker op de temperatuur naarmate haar activeringsenergie groter is. Bij een exotherme reactie heeft de terugreactie de grootste activeringsenergie. Opwarmen versnelt dus beide richtingen, maar de terugreactie het meest, en daarom daalt $K$. Dat is de kinetische kant van wat Van 't Hoff zegt.
 
-\begin{voorbeeld}{Ammoniaksynthese: heen- en terugreactie}
-Met $E_{a,\text{heen}} \approx \SI{230}{\kilo\joule\per\mole}$ (\S~\ref{sec:ammoniak-arrhenius}) en $\Delta_rH^\circ \approx \SI{-92}{\kilo\joule\per\mole}$ is $E_{a,\text{terug}} = 230 + 92 = \SI{322}{\kilo\joule\per\mole}$. Van \SI{300}{\kelvin} naar \SI{700}{\kelvin} stijgt $k_\text{heen}$ met een factor $7.7\times10^{22}$, maar $k_\text{terug}$ met $1.1\times10^{32}$: tien grootteordes meer. Daarom daalt $K = k_\text{heen}/k_\text{terug}$ van ongeveer $6\times10^5$ naar $3\times10^{-4}$, precies wat Van 't Hoff ook gaf (\S~\ref{sec:vanthoff-reagerend}). Thermodynamica en kinetiek vertellen hetzelfde verhaal.
+\begin{voorbeeld}{Ammoniak: heen- en terugreactie}
+In hoofdstuk~\ref{ch:reagerend} (\S\ref{sec:haber-bosch-integraal}) daalde $K$ voor de ammoniaksynthese van $6\times10^5$ bij \SI{298}{\kelvin} tot $3\times10^{-4}$ bij \SI{700}{\kelvin}. Bekijk dat vanuit de snelheden, met een activeringsenergie van \SI{230}{\kilo\joule\per\mole} voor de heenreactie (een ruwe schatting voor de reactie in de gasfase, zonder katalysator).
+
+\emph{Stap 1: de terugreactie.} Met $\Delta_rH^\circ = \SI{-92}{\kilo\joule\per\mole}$ en vergelijking~\eqref{eq:Ea-verschil-drH} is $E_{a,\text{terug}} = 230 + 92 = \SI{322}{\kilo\joule\per\mole}$.
+
+\emph{Stap 2: beide versnellingen.} Met $1/298.15 - 1/700 = \SI{1.93e-3}{\per\kelvin}$:
+\[
+\frac{k_\text{heen}(700)}{k_\text{heen}(298)} = \exp\!\left(\frac{230\,000}{8.314}\times1.93\times10^{-3}\right) = 1.4\times10^{23},
+\qquad
+\frac{k_\text{terug}(700)}{k_\text{terug}(298)} = 2.4\times10^{32}.
+\]
+\emph{Stap 3: de verhouding.} $K$ verandert met $1.4\times10^{23}/2.4\times10^{32} = 6\times10^{-10}$, van $6\times10^5$ naar $3\times10^{-4}$: hetzelfde resultaat als met Van 't Hoff.
+
+\emph{Stap 4: besluit.} Bij opwarmen versnelt de heenreactie met een onvoorstelbare factor $10^{23}$, en daarom werkt de reactor heet: bij kamertemperatuur zou er nooit ammoniak ontstaan. Maar de terugreactie versnelt nog tien grootteordes meer. Thermodynamica en kinetiek vertellen hetzelfde verhaal, vanuit een andere hoek.
 \end{voorbeeld}
 
-\subsection{Parallelle reacties en selectiviteit}
+%------------------------------------------------------------------------------
+\section{Meerdere reacties: selectiviteit}
+\label{sec:meervoudige-reacties}
+
+Industri\"ele reacties verlopen zelden alleen. De grondstof kan op meer dan \'e\'en manier reageren, zoals ethyleen dat epoxide vormt of verbrandt. Het gewenste product kan zelf verder reageren, zoals ethyleenoxide dat ook kan verbranden. Drie grootheden beschrijven het resultaat:
+\begin{itemize}
+\item de \emph{omzetting} $X$: het deel van de grondstof dat reageert;
+\item de \emph{selectiviteit} $S$: het deel van de omgezette grondstof dat het gewenste product wordt;
+\item de \emph{opbrengst} $Y = X \cdot S$: het deel van de grondstof dat het gewenste product wordt.
+\end{itemize}
+In de ethyleenoxidefabriek is $X \approx 0.10$ per doorgang en $S \approx 0.85$. Dankzij de recycle (figuur~\ref{fig:eo-fabriek}) wordt uiteindelijk bijna al het ethyleen omgezet, dus bepaalt vooral $S$ hoeveel ethyleenoxide een ton ethyleen oplevert.
+
+\subsection{Parallelle reacties}
 \label{sec:selectiviteit}
 
 Bij twee \emph{parallelle} reacties uit dezelfde grondstof,
 \[
 A \xrightarrow{k_1} B \ \text{(gewenst)}, \qquad A \xrightarrow{k_2} C \ \text{(ongewenst)},
 \]
-met dezelfde orde in $A$, is de verhouding van de vormingssnelheden constant, en de selectiviteit
+met dezelfde orde in $A$, zijn de vormingssnelheden $r_1 = k_1[A]^m$ en $r_2 = k_2[A]^m$. Hun verhouding $k_1/k_2$ hangt niet af van de concentratie, en de selectiviteit is
 \begin{equation}
-S = \frac{k_1}{k_1 + k_2} = \frac{1}{1 + \dfrac{A_2}{A_1}\exp\!\left(-\dfrac{E_{a,2} - E_{a,1}}{RT}\right)}.
+S = \frac{r_1}{r_1 + r_2} = \frac{k_1}{k_1 + k_2} = \frac{1}{1 + \dfrac{A_2}{A_1}\exp\!\left(-\dfrac{E_{a,2} - E_{a,1}}{RT}\right)}.
 \label{eq:selectiviteit}
 \end{equation}
-De temperatuur werkt dus in het voordeel van de reactie met de \emph{hoogste} activeringsenergie. Twee regels volgen meteen:
+In de laatste stap is de vergelijking van Arrhenius ingevuld voor $k_1$ en $k_2$. Is $E_{a,2} > E_{a,1}$, dan wordt de exponenti\"ele factor groter bij hogere temperatuur, en daalt $S$. De temperatuur bevoordeelt altijd de reactie met de \emph{hoogste} activeringsenergie. Daaruit volgen twee ontwerpregels:
 \begin{itemize}
-\item Heeft de gewenste reactie de laagste $E_a$, dan geeft een lage temperatuur een betere selectiviteit, maar een tragere reactie. Een selectieve katalysator verlaagt vooral $E_{a,1}$.
-\item Verschillen de reactieordes, dan speelt ook de concentratie mee: is de gewenste reactie van hogere orde in $A$, dan houdt men $[A]$ hoog (batch- of propstroomreactor); is ze van lagere orde, dan werkt men verdund (geroerde tank, CSTR).
+\item Heeft de gewenste reactie de laagste activeringsenergie, dan geeft een lagere temperatuur een betere selectiviteit, maar een tragere reactie. De ingenieur zoekt een compromis, of een katalysator die vooral $E_{a,1}$ verlaagt (\S\ref{sec:katalyse}).
+\item Verschillen de ordes, dan speelt ook de concentratie mee. Is de gewenste reactie van hogere orde in $A$, dan houdt men $[A]$ hoog, in een buisreactor of batchreactor. Is ze van lagere orde, dan werkt men bij lage concentratie, in een geroerde tank.
 \end{itemize}
 
-\begin{voorbeeld}{Ethyleenoxide: selectiviteit en temperatuur}
-Neem voor de centrale case $E_{a,1} \approx \SI{60}{\kilo\joule\per\mole}$ voor de epoxidering en $E_{a,2} \approx \SI{80}{\kilo\joule\per\mole}$ voor de volledige verbranding (illustratieve waarden), en kies $A_2/A_1$ zo dat $S = 0.85$ bij \SI{500}{\kelvin}. Met vergelijking~\eqref{eq:selectiviteit}:
-\begin{center}
-\begin{tabular}{lccc}
-\toprule
-$T$ (K) & 470 & 500 & 550 \\
-\midrule
-$S$ & 0.885 & 0.85 & 0.79 \\
-warmte per mol omgezet ethyleen (kJ) & 245 & 288 & 366 \\
-\bottomrule
-\end{tabular}
-\end{center}
-De warmte is $S(105) + (1-S)(1323)$~kJ. Vijftig graden warmer kost zes procentpunten selectiviteit en levert een kwart meer warmte. Die extra warmte maakt de reactor nog warmer, wat de selectiviteit verder verlaagt: een gevaarlijke terugkoppeling (\S~\ref{sec:runaway}). Daarom bewaakt men de temperatuur van een EO-reactor tot op enkele graden en voegt men kleine hoeveelheden gechloreerde moderatoren toe die de verbranding sterker afremmen dan de epoxidering.
+\begin{figure}[htb]
+    \centering
+    \includegraphics[width=\linewidth]{Figuren/eo_selectiviteit}
+    \caption{Ethyleenoxide met de illustratieve activeringsenergie\"en van \S\ref{sec:arrhenius-gevoeligheid} en een selectiviteit van \SI{85}{\percent} bij \SI{250}{\celsius}. Links: de selectiviteit daalt met de temperatuur. Rechts: de vrijgekomen warmte per mol omgezet ethyleen stijgt. Het vlak geeft het gebruikelijke werkgebied.}
+    \label{fig:eo-selectiviteit}
+\end{figure}
+
+\begin{voorbeeld}{Selectiviteit en warmte in de ethyleenoxidereactor}
+Neem $E_{a,1} = \SI{60}{\kilo\joule\per\mole}$ voor de epoxidering, $E_{a,2} = \SI{80}{\kilo\joule\per\mole}$ voor de verbranding en een selectiviteit van \SI{85}{\percent} bij \SI{250}{\celsius}. Hoe verandert de selectiviteit tussen 230 en \SI{270}{\celsius}, en hoeveel warmte komt er vrij per mol omgezet ethyleen?
+
+\emph{Stap 1: de verhouding $A_2/A_1$.} Bij $T = \SI{523}{\kelvin}$ moet vergelijking~\eqref{eq:selectiviteit} $S = 0.85$ geven:
+\[
+\frac{A_2}{A_1}\exp\!\left(-\frac{20\,000}{8.314 \times 523}\right) = \frac{1}{0.85} - 1 = 0.176
+\quad\Longrightarrow\quad
+\frac{A_2}{A_1} = 17.5 .
+\]
+\emph{Stap 2: andere temperaturen.} Met dezelfde $A_2/A_1$ vind je $S = 0.87$ bij \SI{230}{\celsius} en $S = 0.83$ bij \SI{270}{\celsius} (figuur~\ref{fig:eo-selectiviteit}, links).
+
+\emph{Stap 3: de warmte.} Per mol omgezet ethyleen vormt een fractie $S$ ethyleenoxide en verbrandt een fractie $1-S$. De warmte is $S \times 105 + (1-S) \times 1323$~kJ. Bij \SI{230}{\celsius} is dat \SI{261}{\kilo\joule}, bij \SI{250}{\celsius} \SI{288}{\kilo\joule} en bij \SI{270}{\celsius} \SI{316}{\kilo\joule} (figuur~\ref{fig:eo-selectiviteit}, rechts).
+
+\emph{Stap 4: besluit.} Veertig graden warmer kost vier procentpunten selectiviteit en levert een vijfde meer warmte. De selectiviteit lijkt maar weinig te dalen, maar een fabriek van \SI{300000}{\tonne} ethyleenoxide per jaar verliest met elk procentpunt duizenden ton ethyleen. Bovendien maakt de extra warmte de reactor nog warmer, wat de selectiviteit verder verlaagt: een terugkoppeling die in \S\ref{sec:runaway} gevaarlijk wordt. Lager gaan is evenmin gratis: bij \SI{230}{\celsius} is de epoxidering ruim \SI{40}{\percent} trager dan bij \SI{250}{\celsius}, en heb je 1.7 keer zoveel katalysator nodig.
 \end{voorbeeld}
 
-\subsection{Reacties in serie: het tussenproduct}
+\subsection{Reacties in serie}
 \label{sec:serie-reacties}
 
-Vaak is het gewenste product zelf reactief: $A \xrightarrow{k_1} B \xrightarrow{k_2} C$. Denk aan de gedeeltelijke oxidatie van koolwaterstoffen, waar het product verder verbrandt, of aan een geneesmiddel dat in het lichaam wordt omgezet tot een actieve vorm en daarna afgebroken. Met eerste-orde kinetiek en enkel $A$ bij de start volgt
+Vaak kan het gewenste product zelf verder reageren: $A \xrightarrow{k_1} B \xrightarrow{k_2} C$. Ethyleenoxide verbrandt ook, en hetzelfde geldt voor elke gedeeltelijke oxidatie, waarbij het product reactiever is dan je zou willen. Een geneesmiddel dat in de lever omgezet wordt tot een werkzame vorm, die daarna zelf weer afgebroken wordt, volgt hetzelfde schema. Met eerste-orde kinetiek en enkel $A$ bij de start geldt voor $A$ vergelijking~\eqref{eq:eerste-orde}. Voor $B$ is de vormingssnelheid $k_1[A]$ en de afbraaksnelheid $k_2[B]$:
+\[
+\frac{\dd{[B]}}{\dd{t}} = k_1[A]_0\,e^{-k_1t} - k_2[B].
+\]
+De oplossing met $[B] = 0$ bij $t = 0$ is (controleer door af te leiden en in te vullen)
 \begin{equation}
-[A] = [A]_0\,e^{-k_1t},
-\qquad
 [B] = [A]_0\,\frac{k_1}{k_2-k_1}\bigl(e^{-k_1t} - e^{-k_2t}\bigr).
 \label{eq:serie}
 \end{equation}
-Het tussenproduct stijgt eerst, bereikt een maximum en verdwijnt dan (figuur~\ref{fig:serie-reactie}). Afleiden van $[B]$ naar $t$ en gelijkstellen aan nul geeft het optimum:
+Het tussenproduct stijgt eerst, bereikt een maximum en verdwijnt dan (figuur~\ref{fig:serie-reactie}). Afleiden naar $t$ en gelijkstellen aan nul geeft het tijdstip van het maximum en de hoogste opbrengst:
 \begin{equation}
 \boxed{\;t_\mathrm{max} = \frac{\ln(k_2/k_1)}{k_2-k_1},
 \qquad
@@ -391,94 +494,109 @@ Het tussenproduct stijgt eerst, bereikt een maximum en verdwijnt dan (figuur~\re
     \label{fig:serie-reactie}
 \end{figure}
 
-Voor $k_1 = \SI{0.10}{\per\minute}$ en $k_2 = \SI{0.05}{\per\minute}$ is $t_\mathrm{max} = \ln 0.5/(-0.05) = \SI{13.9}{\minute}$ en $[B]_\mathrm{max} = 0.50\,[A]_0$. De les voor de ingenieur: bij reacties in serie is maximale omzetting \emph{niet} het doel. Men stopt de batch op het juiste moment, of kiest in een continue reactor de verblijftijd zo dat de opbrengst aan $B$ maximaal is, en recycleert de niet-omgezette $A$.
+Voor $k_1 = \SI{0.10}{\per\minute}$ en $k_2 = \SI{0.05}{\per\minute}$ is $t_\mathrm{max} = \ln 0.5/(-0.05) = \SI{13.9}{\minute}$ en $[B]_\mathrm{max} = 0.50\,[A]_0$. Bij reacties in serie is maximale omzetting dus niet het doel. Men stopt een batch op het juiste moment, of kiest in een continue reactor een korte verblijftijd en recycleert de grondstof die niet reageerde. Dat is precies wat de ethyleenoxidefabriek doet: met maar \SI{10}{\percent} omzetting per doorgang blijft de concentratie ethyleenoxide in de reactor laag, en verbrandt er weinig van. Het gevormde ethyleenoxide wordt na elke doorgang meteen uit het gas gewassen.
 
-\section{Reactiemechanismen en de steady-state-benadering}
+%------------------------------------------------------------------------------
+\section{Reactiemechanismen}
 \label{sec:mechanismen}
 
-Bijna geen enkele reactie verloopt in \'e\'en stap. De brutoreactie beschrijft enkel begin- en eindtoestand; de weg ertussen is het \emph{reactiemechanisme}, een reeks \emph{elementaire reacties}. Een elementaire reactie is \'e\'en moleculaire gebeurtenis: een molecule die uiteenvalt (\emph{unimoleculair}), twee moleculen die botsen (\emph{bimoleculair}) of, zelden, drie tegelijk (\emph{termoleculair}). Alleen voor elementaire reacties volgt de orde uit de stoichiometrie: $A + B \rightarrow P$ is dan altijd $r = k[A][B]$.
+\subsection{Elementaire reacties}
 
-Een klassiek voorbeeld is $\mathrm{H_2 + Br_2 \rightarrow 2\,HBr}$. De reactie verloopt via een radicaalketen:
-\begin{align*}
-&\text{initiatie:} && \mathrm{Br_2} \rightarrow 2\,\mathrm{Br\cdot}\\
-&\text{propagatie:} && \mathrm{Br\cdot + H_2} \rightarrow \mathrm{HBr + H\cdot}, \qquad \mathrm{H\cdot + Br_2} \rightarrow \mathrm{HBr + Br\cdot}\\
-&\text{terminatie:} && 2\,\mathrm{Br\cdot} \rightarrow \mathrm{Br_2}
-\end{align*}
-met als gemeten snelheidswet $r = k[\mathrm{H_2}][\mathrm{Br_2}]^{1/2}/(1 + k'[\mathrm{HBr}]/[\mathrm{Br_2}])$. Die vorm volgt nooit uit de brutovergelijking; je hebt het mechanisme nodig.
+Bijna geen enkele reactie verloopt zoals de reactievergelijking ze schrijft. Ethyleen en zuurstof komen niet samen in \'e\'en botsing om ethyleenoxide te vormen; drie moleculen zuurstof die tegelijk een ethyleenmolecule raken om \ce{CO2} en water te maken, al helemaal niet. De reactievergelijking beschrijft enkel begin- en eindtoestand. De weg ertussen is het \emph{reactiemechanisme}: een reeks \emph{elementaire reacties}, die elk \'e\'en moleculaire gebeurtenis zijn. Er zijn drie soorten:
+\begin{itemize}
+\item \emph{unimoleculair}: \'e\'en molecule valt uiteen of herschikt zich, $A \rightarrow P$;
+\item \emph{bimoleculair}: twee moleculen botsen en reageren, $A + B \rightarrow P$;
+\item \emph{termoleculair}: drie moleculen botsen tegelijk. Dat is zeldzaam.
+\end{itemize}
+Voor een elementaire reactie volgt de snelheidswet wel uit de vergelijking, want het aantal botsingen is evenredig met het product van de concentraties van de deelnemers (\S\ref{sec:botsing-reactie}). Een bimoleculaire stap $A + B \rightarrow P$ heeft dus altijd $r = k[A][B]$. De snelheidswet van de totale reactie volgt uit het mechanisme. Omgekeerd is een gemeten snelheidswet een belangrijke aanwijzing voor het mechanisme.
 
-\subsection{De steady-state-benadering}
+\subsection{De snelheidsbepalende stap en de steady-state-benadering}
 \label{sec:steady-state}
 
-Reactieve tussenproducten (radicalen, een enzym-substraatcomplex, een geactiveerde molecule) worden even snel verbruikt als gevormd. Hun concentratie blijft klein en nagenoeg constant. De \emph{steady-state-benadering} (Bodenstein) stelt daarom
+Een mechanisme bevat vaak \emph{tussenproducten}: radicalen, een geactiveerde molecule, of een complex dat aan een oppervlak of een enzym gebonden is. Ze ontstaan in de ene stap en verdwijnen in een volgende, en ze komen niet in de reactievergelijking voor. Twee benaderingen maken het rekenwerk eenvoudig.
+\begin{itemize}
+\item \emph{De snelheidsbepalende stap.} Is \'e\'en stap veel trager dan de rest, dan bepaalt die het tempo van het geheel, zoals de smalste plek in een trechter bepaalt hoe snel hij leegloopt. De stappen ervoor staan dan bijna in evenwicht.
+\item \emph{De steady-state-benadering} (Bodenstein). Een reactief tussenproduct wordt even snel verbruikt als gevormd. Zijn concentratie blijft klein en verandert nauwelijks, zodat men stelt
 \begin{equation}
 \frac{\dd{[\text{tussenproduct}]}}{\dd{t}} \approx 0 .
 \end{equation}
-Is \'e\'en stap veel trager dan de rest, dan bepaalt die \emph{snelheidsbepalende stap} de globale snelheid, zoals de smalste flessenhals de doorstroming bepaalt.
+\end{itemize}
 
-\subsubsection{Voorbeeld: ontleding van ozon}
-\label{sec:ozon}
+\begin{voorbeeld}{De oxidatie van NO: sneller in de kou}
+Bij de productie van salpeterzuur verbrandt men ammoniak tot \ce{NO}, dat daarna met zuurstof moet reageren tot \ce{NO2}: $\ce{2 NO + O2 -> 2 NO2}$. Men meet $r = k[\ce{NO}]^2[\ce{O2}]$, en vreemd genoeg wordt $k$ \emph{kleiner} bij hogere temperatuur. Het mechanisme verklaart beide.
 
-$\mathrm{2\,O_3 \rightarrow 3\,O_2}$ verloopt via een snel evenwicht $\mathrm{O_3} \rightleftharpoons \mathrm{O_2 + O}$ ($k_1$, $k_{-1}$) en een trage stap $\mathrm{O + O_3} \rightarrow 2\,\mathrm{O_2}$ ($k_2$). Steady state voor het zuurstofatoom:
+\emph{Stap 1: het mechanisme.} Twee \ce{NO}-moleculen vormen snel en omkeerbaar een zwak gebonden paar, dat traag met zuurstof reageert:
+\begin{align*}
+\ce{NO + NO &<=> N2O2} && \text{(snel, $k_1$ en $k_{-1}$)},\\
+\ce{N2O2 + O2 &-> 2 NO2} && \text{(traag, $k_2$)}.
+\end{align*}
+\emph{Stap 2: steady state voor \ce{N2O2}.} Vorming min afbraak is nul:
 \[
-k_1[\mathrm{O_3}] - k_{-1}[\mathrm{O_2}][\mathrm{O}] - k_2[\mathrm{O}][\mathrm{O_3}] = 0 .
+k_1[\ce{NO}]^2 - k_{-1}[\ce{N2O2}] - k_2[\ce{N2O2}][\ce{O2}] = 0
+\quad\Longrightarrow\quad
+[\ce{N2O2}] = \frac{k_1[\ce{NO}]^2}{k_{-1} + k_2[\ce{O2}]}.
 \]
-Omdat de tweede stap traag is ($k_2[\mathrm{O_3}] \ll k_{-1}[\mathrm{O_2}]$), volgt
+\emph{Stap 3: de trage stap.} Omdat de tweede stap traag is, is $k_2[\ce{O2}] \ll k_{-1}$: het paar valt veel vaker terug uit elkaar dan het met zuurstof reageert. Dan is $[\ce{N2O2}] \approx K_1[\ce{NO}]^2$, met $K_1 = k_1/k_{-1}$ de evenwichtsconstante van de eerste stap. De snelheid is die van de trage stap:
 \[
-[\mathrm{O}] \approx \frac{k_1[\mathrm{O_3}]}{k_{-1}[\mathrm{O_2}]},
-\qquad
-r = k_2[\mathrm{O}][\mathrm{O_3}] = \frac{k_1 k_2}{k_{-1}} \frac{[\mathrm{O_3}]^2}{[\mathrm{O_2}]}.
+r = k_2[\ce{N2O2}][\ce{O2}] = k_2K_1\,[\ce{NO}]^2[\ce{O2}].
 \]
-Het product \ce{O2} remt de reactie: iets wat je uit de brutovergelijking nooit zou raden.
+Dat is de gemeten snelheidswet, met $k = k_2K_1$.
 
-\subsubsection{Het Lindemann-mechanisme}
+\emph{Stap 4: de temperatuur.} De vorming van het paar is exotherm, dus $K_1$ daalt bij opwarmen (Van 't Hoff). Als die daling sterker is dan de stijging van $k_2$, daalt $k$. De schijnbare activeringsenergie is $E_{a,2} + \Delta H_1$, en die is hier enkele kilojoule per mol negatief. In een salpeterzuurfabriek koelt men het gas daarom af om de oxidatie van \ce{NO} te versnellen.
+\end{voorbeeld}
+
+Stap 3 van dit voorbeeld toont de verhouding tussen beide benaderingen: als de stap na het tussenproduct traag is, wordt de steady-state-benadering een \emph{voorevenwicht}. Ingewikkelder mechanismen geven ingewikkelder snelheidswetten. De reactie $\ce{H2 + Br2 -> 2 HBr}$ verloopt via een \emph{kettingreactie}: een broomradicaal reageert met \ce{H2} tot \ce{HBr} en een waterstofradicaal, dat met \ce{Br2} reageert tot \ce{HBr} en opnieuw een broomradicaal, zodat elk radicaal duizenden keren meedoet. De gemeten snelheidswet is $r = k[\ce{H2}][\ce{Br2}]^{1/2}/(1 + k'[\ce{HBr}]/[\ce{Br2}])$, met een halve orde en een product dat de reactie remt. Verbrandingen en veel polymerisaties zijn eveneens kettingreacties.
+
+\subsection{Het Lindemann-mechanisme}
 \label{sec:lindemann}
 
-Een molecule die ``gewoon uit elkaar valt'' ($A \to P$), gedraagt zich bij hoge druk als eerste orde, maar bij lage druk als tweede orde. Lindemann (1922) verklaarde dat: de molecule moet eerst energie krijgen door een botsing, en kan die bij een volgende botsing weer verliezen:
+Een molecule die ``gewoon uit elkaar valt'' ($A \rightarrow P$) gedraagt zich bij hoge druk als een eerste-ordereactie, maar bij lage druk als tweede orde. Lindemann verklaarde dat in 1922: de molecule moet eerst energie krijgen door een botsing met een andere molecule, en kan die energie bij een volgende botsing weer verliezen. Noem de geactiveerde molecule $A^*$:
 \[
 A + A \xrightleftharpoons[k_{-1}]{k_1} A^* + A, \qquad A^* \xrightarrow{k_2} P .
 \]
-Steady state voor $A^*$ geeft $[A^*] = k_1[A]^2/(k_{-1}[A]+k_2)$, en met $r = k_2[A^*]$:
+Steady state voor $A^*$ geeft $k_1[A]^2 - k_{-1}[A^*][A] - k_2[A^*] = 0$, dus $[A^*] = k_1[A]^2/(k_{-1}[A]+k_2)$. Met $r = k_2[A^*]$:
 \begin{equation}
 \boxed{\;r = \frac{k_1k_2[A]^2}{k_{-1}[A]+k_2}\;}
 \label{eq:lindemann}
 \end{equation}
-Bij \textbf{hoge druk} ($k_{-1}[A] \gg k_2$) wordt een geactiveerde molecule meestal eerst weer gedeactiveerd: $r \approx (k_1k_2/k_{-1})[A]$, eerste orde. Bij \textbf{lage druk} ($k_2 \gg k_{-1}[A]$) reageert elke geactiveerde molecule meteen: $r \approx k_1[A]^2$, tweede orde, want de activerende botsing is nu de flessenhals (figuur~\ref{fig:lindemann}).
+Bij \textbf{hoge druk} is $k_{-1}[A] \gg k_2$: een geactiveerde molecule wordt meestal weer gedeactiveerd voordat ze reageert, en $r \approx (k_1k_2/k_{-1})[A]$, eerste orde. Bij \textbf{lage druk} is $k_2 \gg k_{-1}[A]$: elke geactiveerde molecule reageert meteen, en $r \approx k_1[A]^2$, tweede orde, want de activerende botsing is nu de flessenhals (figuur~\ref{fig:lindemann}).
 
 \begin{figure}[htb]
     \centering
     \includegraphics[width=0.7\linewidth]{Figuren/lindemann}
-    \caption{Lindemann-mechanisme: de effectieve eerste-ordeconstante $k_\text{eff} = r/[A]$ in functie van de concentratie (logaritmische assen). Bij lage druk stijgt $k_\text{eff}$ evenredig met $[A]$ (tweede orde), bij hoge druk vlakt ze af tot $k_1k_2/k_{-1}$ (eerste orde). Michaelis--Menten en Langmuir--Hinshelwood tonen dezelfde verzadiging.}
+    \caption{Lindemann-mechanisme: de effectieve eerste-ordeconstante $k_\text{eff} = r/[A]$ in functie van de concentratie (logaritmische assen). Bij lage druk stijgt $k_\text{eff}$ evenredig met $[A]$ (tweede orde), bij hoge druk vlakt ze af tot $k_1k_2/k_{-1}$ (eerste orde).}
     \label{fig:lindemann}
 \end{figure}
 
-Dit patroon (een orde die verschuift doordat een tussenstap verzadigt) komt verderop nog twee keer terug: bij enzymen (\S~\ref{sec:michaelis-menten}) en bij katalysatoroppervlakken (\S~\ref{sec:langmuir-hinshelwood}).
+Dit patroon, een orde die verschuift doordat een tussenstap verzadigd raakt, komt nog terug bij katalysatoroppervlakken en enzymen (\S\ref{sec:katalyse}).
 
+%------------------------------------------------------------------------------
 \section{Katalyse}
 \label{sec:katalyse}
-
-Een \emph{katalysator} verhoogt de reactiesnelheid zonder zelf verbruikt te worden. Hij verlaagt de activeringsenergie van heen- \'en terugreactie evenveel, zodat de evenwichtsconstante niet verandert (hoofdstuk~\ref{ch:reagerend}).
 
 \subsection{Het principe}
 \label{sec:katalyse-principe}
 
-De katalysator biedt een andere weg met een lagere barri\`ere (figuur~\ref{fig:reactiecoordinaat-katalysator}). Volgens Arrhenius is de versnelling
+Een \emph{katalysator} verhoogt de reactiesnelheid zonder zelf verbruikt te worden. Hij biedt een andere weg, met een andere reeks elementaire stappen en lagere drempels (figuur~\ref{fig:reactiecoordinaat-katalysator}). Bij een vaste katalysator binden de reagentia eerst aan het oppervlak; die binding verzwakt hun eigen bindingen, zodat ze makkelijker herschikken. Volgens Arrhenius is de versnelling
 \begin{equation}
 \boxed{\;\frac{k_{\text{kat}}}{k_{\text{onkat}}} = \frac{A_{\text{kat}}}{A_{\text{onkat}}}\,\exp\!\left(\frac{E_{a,\text{onkat}} - E_{a,\text{kat}}}{RT}\right)\;}
 \label{eq:katalysator-versnelling}
 \end{equation}
-Een verlaging van $E_a$ van \SI{150}{\kilo\joule\per\mole} naar \SI{75}{\kilo\joule\per\mole} geeft bij \SI{298}{\kelvin} (gelijke $A$) een factor $\exp(75\,000/(8.314 \cdot 298)) = e^{30.3} \approx 10^{13}$.
+Een verlaging van $E_a$ van 150 naar \SI{75}{\kilo\joule\per\mole} geeft bij \SI{298}{\kelvin}, met gelijke $A$, een factor $\exp(75\,000/(8.314 \times 298)) = e^{30} \approx 10^{13}$. Wat zonder katalysator driehonderdduizend jaar zou duren, gebeurt dan in een seconde.
 
 \begin{figure}[htb]
     \centering
     \includegraphics[width=0.7\linewidth]{Figuren/reactiecoordinaat}
-    \caption{Energieprofiel met en zonder katalysator. De katalysator biedt een andere weg met lagere barri\`eres, vaak via een geadsorbeerd intermediair. Begin- en eindtoestand blijven dezelfde: $\Delta_rH$ en de evenwichtsligging veranderen niet.}
+    \caption{Energieprofiel met en zonder katalysator. De katalysator biedt een andere weg met lagere drempels, vaak via een geadsorbeerd tussenproduct. Begin- en eindtoestand blijven dezelfde: $\Delta_rH$ en de evenwichtsligging veranderen niet.}
     \label{fig:reactiecoordinaat-katalysator}
 \end{figure}
 
-\subsection{Homogeen versus heterogeen}
+Een katalysator verandert het evenwicht niet. Begin- en eindtoestand blijven dezelfde, dus ook $\Delta_rG^\circ$ en $K$. Volgens vergelijking~\eqref{eq:K-k} moet hij dan heen- en terugreactie met dezelfde factor versnellen. Hij brengt een mengsel sneller naar zijn evenwicht, maar niet verder. Belangrijker voor de ingenieur: een katalysator versnelt niet alle reacties evenveel. Hij kan \'e\'en van twee parallelle reacties veel sterker versnellen dan de andere, en zo de selectiviteit bepalen. Zonder zilver verbrandt ethyleen met zuurstof volledig; met zilver ontstaat vooral ethyleenoxide.
+
+\subsection{Homogeen en heterogeen}
 \label{sec:homogeen-heterogeen}
 
-Het belangrijkste onderscheid voor de ingenieur is de fase (tabel~\ref{tab:homogeen-heterogeen}). Homogene katalysatoren zijn vaak selectiever en via hun liganden fijn af te stemmen, maar het product moet er nadien van gescheiden worden. Een vast katalysatorbed scheidt zichzelf. Daarom zijn de grote processen (Haber--Bosch, het contactproces, katalytisch kraken) bijna allemaal heterogeen.
+Het belangrijkste onderscheid voor de ingenieur is de fase (tabel~\ref{tab:homogeen-heterogeen}). Een \emph{homogene} katalysator is opgelost in dezelfde fase als de reagentia: een zuur of een base, een opgelost metaalcomplex of een enzym. Elke molecule katalysator is actief, en via de groepen rond het metaal kan men de selectiviteit fijn afstemmen. Het \emph{Monsanto-proces} zet methanol en \ce{CO} met een opgelost rhodiumcomplex om tot azijnzuur, met een selectiviteit boven \SI{99}{\percent}. Het nadeel is dat het product nadien van de katalysator gescheiden moet worden. Een \emph{heterogene} katalysator is een vaste stof waar een gas of vloeistof langs stroomt. Enkel de atomen aan het oppervlak doen mee, maar een vast bed scheidt zichzelf van het product en verdraagt hoge temperaturen. Daarom zijn de grote processen, zoals de synthese van ammoniak, methanol en ethyleenoxide, bijna allemaal heterogeen gekatalyseerd.
 
 \begin{table}[htb]
 \centering
@@ -488,56 +606,92 @@ Het belangrijkste onderscheid voor de ingenieur is de fase (tabel~\ref{tab:homog
 \toprule
  & Homogeen & Heterogeen \\
 \midrule
-Fase katalysator & zelfde fase als reactanten & andere fase (meestal vast) \\
-Actieve plaatsen & elke molecule & enkel oppervlakteatomen \\
-Selectiviteit & doorgaans hoog, afstembaar & vaak lager, wel robuust \\
-Productscheiding & moeilijk (destillatie) & eenvoudig (vast bed) \\
-Thermische stabiliteit & beperkt & doorgaans hoog \\
-Voorbeelden & zuur/base, Rh-complex, enzym & Fe, \ce{V2O5}, Pt, zeoliet \\
+fase van de katalysator & zelfde fase als reagentia & andere fase (meestal vast) \\
+actieve plaatsen & elke molecule & enkel oppervlakteatomen \\
+selectiviteit & doorgaans hoog, afstembaar & vaak lager, wel robuust \\
+scheiding van het product & moeilijk (bv.\ destillatie) & eenvoudig (vast bed) \\
+thermische stabiliteit & beperkt & doorgaans hoog \\
+voorbeelden & zuur, base, Rh-complex, enzym & Fe, Cu/ZnO, Ag, Pt, zeoliet \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\subsection{Homogene katalyse}
-\label{sec:homogene-katalyse}
+\subsection{Adsorptie: de Langmuir-isotherme}
+\label{sec:adsorptie-kinetiek}
 
-Typische homogene katalysatoren zijn zuren en basen (esterhydrolyse, inversie van sucrose), opgeloste metaalcomplexen (de Wilkinsonkatalysator \ce{RhCl(PPh3)3} voor hydrogenering, Pd voor koppelingsreacties) en enzymen. Het \emph{Monsanto-proces} zet methanol en CO om tot azijnzuur met een opgelost rhodiumcomplex bij \SIrange{150}{200}{\celsius} en \SIrange{30}{60}{\bar}, met een selectiviteit boven \SI{99}{\percent}.
+Bij een heterogene katalysator moeten de reagentia eerst aan het oppervlak binden. Die binding heet \emph{adsorptie}. Uit Inleiding tot procestechnologie ken je de twee soorten: bij \emph{fysisorptie} houden zwakke van der Waalskrachten de molecule vast, bij \emph{chemisorptie} vormt ze een echte chemische binding met de oppervlakteatomen. Enkel chemisorptie verzwakt de bindingen in de molecule genoeg voor katalyse. Zuurstof op zilver valt zo uiteen in twee zuurstofatomen, die elk aan het zilver gebonden zijn.
 
-\subsection{Enzymen: Michaelis--Menten}
+Hoeveel van het oppervlak bezet is, volgt uit een kinetische redenering van Irving Langmuir (1916). Hij nam aan dat het oppervlak een vast aantal gelijkwaardige plaatsen heeft, dat op elke plaats hoogstens \'e\'en molecule past, en dat de moleculen elkaar niet be\"invloeden. Noem $\theta$ de \emph{bedekkingsgraad}: de fractie van de plaatsen die bezet is.
+\begin{enumerate}
+\item \emph{Adsorptie.} Moleculen uit het gas botsen op het oppervlak met een frequentie evenredig met hun partieeldruk $p$ (\S\ref{sec:botsingsfrequentie}). Enkel als ze een vrije plaats treffen, blijven ze hangen. De adsorptiesnelheid is $k_a\,p\,(1-\theta)$.
+\item \emph{Desorptie.} Elke gebonden molecule heeft per seconde een vaste kans om los te komen. De desorptiesnelheid is $k_d\,\theta$.
+\item \emph{Evenwicht.} Als beide even snel gaan, is $k_a p(1-\theta) = k_d\theta$. Oplossen naar $\theta$ geeft de \emph{Langmuir-isotherme}:
+\end{enumerate}
+\begin{equation}
+\boxed{\;\theta = \frac{K\,p}{1 + K\,p}, \qquad K = \frac{k_a}{k_d}\;}
+\label{eq:langmuir}
+\end{equation}
+De \emph{adsorptieconstante} $K$ (in \si{\per\bar}) is groot als een molecule sterk bindt. Bij lage druk is $\theta \approx Kp$, evenredig met de druk. Bij hoge druk nadert $\theta$ de waarde 1: het oppervlak is vol (figuur~\ref{fig:langmuir}). Bij $p = 1/K$ is de helft bezet. Adsorptie is exotherm, dus volgens Van 't Hoff daalt $K$ bij hogere temperatuur.
+
+\begin{figure}[htb]
+    \centering
+    \includegraphics[width=0.7\linewidth]{Figuren/langmuir}
+    \caption{Langmuir-isotherme voor drie adsorptieconstanten. Bij lage druk stijgt de bedekking evenredig met $p$, bij hoge druk raakt het oppervlak verzadigd. Bij $p = 1/K$ is de helft van de plaatsen bezet.}
+    \label{fig:langmuir}
+\end{figure}
+
+Concurreren twee stoffen $A$ en $B$ om dezelfde plaatsen, dan wordt de adsorptiesnelheid van elk evenredig met de fractie die door geen van beide bezet is, $1 - \theta_A - \theta_B$. Dezelfde redenering geeft
+\begin{equation}
+\theta_A = \frac{K_A\,p_A}{1 + K_A\,p_A + K_B\,p_B},
+\qquad
+\theta_B = \frac{K_B\,p_B}{1 + K_A\,p_A + K_B\,p_B}.
+\label{eq:langmuir-competitief}
+\end{equation}
+Een stof die sterk bindt, verdringt de andere, ook al is ze in kleine hoeveelheid aanwezig. Zo werkt \emph{vergiftiging}: sporen zwavel of \ce{CO} bezetten de plaatsen en blokkeren een katalysator.
+
+\subsection{Snelheidswetten aan een oppervlak}
+\label{sec:langmuir-hinshelwood}
+
+Is de reactie aan het oppervlak de traagste stap, dan is de snelheid evenredig met de bedekkingsgraden van de stoffen die eraan meedoen.
+
+\paragraph{Langmuir--Hinshelwood.} Beide reagentia adsorberen en reageren als buren aan het oppervlak: $r = k\,\theta_A\theta_B$. Met vergelijking~\eqref{eq:langmuir-competitief}:
+\begin{equation}
+r = \frac{k\,K_A\,K_B\,p_A\,p_B}{(1 + K_A\,p_A + K_B\,p_B)^2}.
+\label{eq:langmuir-hinshelwood}
+\end{equation}
+Bij lage druk is het oppervlak bijna leeg en is $r \approx kK_AK_Bp_Ap_B$, van eerste orde in elk reagens. Bij hoge $p_A$ verdringt $A$ het andere reagens van het oppervlak, en de snelheid \emph{daalt} weer (figuur~\ref{fig:lh-vs-er}): meer reagens maakt de reactie trager. De oxidatie van \ce{CO} op platina in een autokatalysator gedraagt zich zo.
+
+\paragraph{Eley--Rideal.} \label{sec:eley-rideal}Enkel $A$ adsorbeert, en $B$ reageert er rechtstreeks vanuit de gasfase mee:
+\begin{equation}
+r = k\,\theta_A\,p_B = \frac{k\,K_A\,p_A\,p_B}{1+K_A\,p_A}.
+\label{eq:eley-rideal}
+\end{equation}
+Bij lage $p_A$ geven beide mechanismen hetzelfde gedrag. Bij hoge $p_A$ stijgt de snelheid volgens Eley--Rideal naar een plateau, want een volledig met $A$ bedekt oppervlak is voor $B$ juist ideaal. Dat verschil bij hoge druk is het experimentele criterium om beide te onderscheiden.
+
+\begin{figure}[htb]
+    \centering
+    \includegraphics[width=0.7\linewidth]{Figuren/lh_er}
+    \caption{Reactiesnelheid als functie van $p_A$ bij vaste $p_B$ volgens Langmuir--Hinshelwood (maximum, daarna daling door verdringing van $B$) en Eley--Rideal (stijging naar een plateau).}
+    \label{fig:lh-vs-er}
+\end{figure}
+
+Bij de ethyleenoxidekatalysator is het zuurstof dat aan het zilver bindt, en ethyleen reageert met die zuurstofatomen. Hoe de zuurstof gebonden is, bepaalt of er epoxide ontstaat of \ce{CO2}. Een paar ppm ethylchloride in de voeding legt chlooratomen op het zilver. Ze bezetten een deel van de plaatsen, volgens vergelijking~\eqref{eq:langmuir-competitief}, en veranderen de binding van de zuurstof ernaast. De verbranding wordt daardoor sterker afgeremd dan de epoxidering, en de selectiviteit stijgt enkele procentpunten. Zo'n stof heet een \emph{moderator}. Te veel chloor vergiftigt de katalysator; de dosering wordt daarom continu bijgeregeld.
+
+\subsection{Enzymen}
 \label{sec:michaelis-menten}
 
-Een enzym $E$ bindt zijn substraat $S$ tot een complex, dat het product vrijgeeft:
+Enzymen zijn de katalysatoren van levende cellen: eiwitten met een holte, de actieve plaats, waarin precies \'e\'en soort substraat past. Ze werken bij lichaamstemperatuur en zijn vaak uiterst selectief. Ook industrieel worden ze gebruikt, in wasmiddelen, bij de productie van lactosevrije melk en van bio-ethanol (hoofdstuk~\ref{ch:niet-reagerend}). Een enzym $E$ bindt zijn substraat $S$ tot een complex $ES$, dat het product $P$ vrijgeeft. Met de steady-state-benadering voor $ES$ volgt de \emph{vergelijking van Michaelis en Menten}, die je in de cursus biochemie uitgebreid ziet:
 \begin{equation}
-E + S \xrightleftharpoons[k_{-1}]{k_1} ES \xrightarrow{k_2} E + P.
+r = \frac{r_{\max}\,[S]}{K_M + [S]},
+\qquad r_{\max} = k_2[E]_0 .
+\label{eq:michaelis-menten}
 \end{equation}
-Steady state voor $ES$ en de massabalans $[E]_0 = [E] + [ES]$ geven de \emph{Michaelis--Mentenvergelijking}:
-\begin{equation}
-\boxed{\;r = \frac{r_{\max}\,[S]}{K_M + [S]}\;}
-\qquad\text{met}\quad r_{\max} = k_2[E]_0, \quad K_M = \frac{k_{-1} + k_2}{k_1}.
-\end{equation}
-$K_M$ is de substraatconcentratie waarbij $r = r_{\max}/2$. Bij $[S] \ll K_M$ is de reactie eerste orde, bij $[S] \gg K_M$ nulde orde: alle enzymen zijn bezet. De vergelijking heeft exact de vorm van de Langmuir-isotherme, $\theta_A = K_Ap_A/(1+K_Ap_A)$; in beide gevallen verzadigt een eindig aantal bindingsplaatsen. Een voorbeeld: met $K_M = \SI{2.0}{\milli\mole\per\litre}$ geeft $[S] = K_M$ de helft van $r_{\max}$, en tien keer meer substraat slechts \SI{91}{\percent} van $r_{\max}$.
+Hier is $[E]_0$ de totale enzymconcentratie, $k_2$ de snelheidsconstante waarmee het complex product vrijgeeft, en $K_M$ de substraatconcentratie waarbij het enzym aan de helft van zijn maximale snelheid werkt. De vorm is dezelfde als die van de Langmuir-isotherme: een eindig aantal plaatsen raakt verzadigd. Bij weinig substraat is de reactie van eerste orde, bij veel substraat van nulde orde.
 
-\subsubsection{Diffusielimitatie}
-\label{sec:diffusielimitatie}
-
-Enzym en substraat moeten elkaar eerst vinden. Sneller dan diffusie toelaat, kan dat niet. Volgens Smoluchowski is de maximale bimoleculaire snelheidsconstante in oplossing
-\begin{equation}
-\boxed{\;k_D = 4\pi N_A\,(D_A+D_B)\,(r_A+r_B)\;}
-\label{eq:smoluchowski}
-\end{equation}
-Voor een klein substraat ($D \approx \SI{1e-9}{\metre\squared\per\second}$, $r \approx \SI{0.5}{\nano\metre}$) en een enzym ($D \approx \SI{1e-10}{\metre\squared\per\second}$, $r \approx \SI{3}{\nano\metre}$) is $k_D \approx \SI{3e10}{\litre\per\mole\per\second}$. Enzymen die dit benaderen (carboanhydrase, triosefosfaatisomerase) heten \emph{diffusie-perfect}: elke ontmoeting leidt tot reactie.
-
-De diffusieco\"effici\"ent van een bolvormig deeltje schat je met de \emph{vergelijking van Stokes--Einstein}:
-\begin{equation}
-\boxed{\;D = \frac{k_BT}{6\pi\eta r}\;}
-\label{eq:stokes-einstein}
-\end{equation}
-Een opgeloste metaalcomplexkatalysator ($r \approx \SI{0.7}{\nano\metre}$) in tolueen ($\eta = \SI{6e-4}{\pascal\second}$) heeft $D \approx \SI{5e-10}{\metre\squared\per\second}$, vijf keer trager dan een klein substraatmolecule. In een grote reactor moet roeren, niet diffusie, de stoffen bijeenbrengen.
-
-\subsection{Heterogene katalyse}
+\subsection{Transport naar het oppervlak}
 \label{sec:heterogene-katalyse}
 
-Een reactie op een vaste katalysator doorloopt vijf stappen (figuur~\ref{fig:katalyse-stappen}): (1) diffusie naar het oppervlak, (2) adsorptie, (3) reactie aan het oppervlak, (4) desorptie, (5) diffusie terug naar de gasfase. De traagste stap bepaalt de snelheid.
+Een reactie aan een vaste katalysator doorloopt vijf stappen (figuur~\ref{fig:katalyse-stappen}): (1) transport van de reagentia naar het oppervlak, tot diep in de pori\"en van de korrel, (2) adsorptie, (3) reactie aan het oppervlak, (4) desorptie van het product en (5) transport terug naar de gasstroom. De traagste stap bepaalt de snelheid. Tot hier gingen we ervan uit dat dat de reactie aan het oppervlak is, maar ook het transport kan de flessenhals zijn.
 
 \begin{figure}[htb]
     \centering
@@ -546,89 +700,156 @@ Een reactie op een vaste katalysator doorloopt vijf stappen (figuur~\ref{fig:kat
     \label{fig:katalyse-stappen}
 \end{figure}
 
-\subsubsection{Diffusie: stappen 1 en 5}
+\subsubsection{Diffusie}
 \label{sec:diffusie-katalyse}
 
-Diffusie volgt de \emph{eerste wet van Fick}: de flux is evenredig met de concentratiegradi\"ent,
+In de pori\"en stroomt het gas niet: de moleculen bewegen enkel door \emph{diffusie}, van waar hun concentratie hoog is naar waar ze laag is. De \emph{eerste wet van Fick} zegt dat de flux $j$ (in \si{\mole\per\metre\squared\per\second}) evenredig is met de concentratiegradi\"ent:
 \begin{equation}
 \boxed{\;j = -D\,\frac{\dd{c}}{\dd{x}}\;}
 \label{eq:fick}
 \end{equation}
-met $D$ de diffusieco\"effici\"ent (\si{\metre\squared\per\second}). Daaruit volgt de belangrijkste vuistregel van transport: de tijd om een afstand $L$ te overbruggen, schaalt met het \emph{kwadraat} van die afstand,
+met $D$ de \emph{diffusieco\"effici\"ent} (\si{\metre\squared\per\second}). Uit de wet van Fick volgt een vuistregel die bij alle transport terugkomt: de tijd om door diffusie een afstand $L$ te overbruggen, schaalt met het \emph{kwadraat} van die afstand,
 \begin{equation}
 \boxed{\;t_{\text{diff}} \approx \frac{L^2}{D}\;}
 \label{eq:diffusietijdschaal}
 \end{equation}
+Typische waarden zijn \SI{e-5}{\metre\squared\per\second} voor een gas bij \SI{1}{\bar} en \SI{e-9}{\metre\squared\per\second} voor een kleine molecule in water. In nauwe pori\"en, waar de moleculen vaker tegen de wand botsen dan tegen elkaar (\S\ref{sec:botsingsfrequentie}), hangt $D$ niet meer af van de druk maar van de poriediameter. Voor die \emph{Knudsendiffusie} geldt $D_K \approx d_p\bar v/3$.
 
-\begin{voorbeeld}{Diffusietijd in een poreuze katalysatorkorrel}
-Met $D \approx \SI{1e-5}{\metre\squared\per\second}$ (gas in poriën) is $t_\text{diff} \approx \SI{0.1}{\second}$ voor een korrel met straal \SI{1}{\milli\metre}, maar slechts \SI{10}{\micro\second} voor \SI{10}{\micro\metre}. Honderd keer kleiner is tienduizend keer sneller. Kleine korrels houden de oppervlaktereactie snelheidsbepalend, maar geven een grotere drukval over het bed: een klassieke ontwerpafweging voor Reactorentechnologie.
+\begin{voorbeeld}{Hoe snel bereikt een gas het binnenste van een katalysatorkorrel?}
+Een katalysatorkorrel heeft een straal van \SI{1}{\milli\metre} en pori\"en van \SI{10}{\nano\metre}. Hoe lang duurt het voor stikstof bij \SI{298}{\kelvin} en \SI{1}{\bar} tot in het midden is gediffundeerd?
+
+\emph{Stap 1: welke diffusie?} Uit het voorbeeld in \S\ref{sec:botsingsfrequentie} is $\lambda = \SI{68}{\nano\metre}$. Het Knudsengetal is $68/10 \approx 7$: de moleculen botsen vooral tegen de porie\-wanden.
+
+\emph{Stap 2: diffusieco\"effici\"ent.} $D_K = (\SI{10e-9}{\metre})(\SI{475}{\metre\per\second})/3 = \SI{1.6e-6}{\metre\squared\per\second}$, zes keer kleiner dan in vrij gas.
+
+\emph{Stap 3: diffusietijd.} $t \approx L^2/D_K = (\SI{1e-3}{\metre})^2/\SI{1.6e-6}{\metre\squared\per\second} = \SI{0.6}{\second}$.
+
+\emph{Stap 4: besluit.} Dat is vergelijkbaar met de tijd die het gas in een katalysatorbed doorbrengt. Bij een snelle reactie wordt het gas al opgebruikt in de buitenste laag van de korrel, en draagt het binnenste nauwelijks bij. Een korrel die tien keer kleiner is, vult zich honderd keer sneller. Kleine korrels geven echter een grotere drukval over het bed. Daarom gebruikt men vaak ringen of holle cilinders, zoals bij ethyleenoxide: korte diffusieafstanden, zonder het bed dicht te slibben.
 \end{voorbeeld}
 
-\subsubsection{Adsorptie en Langmuir--Hinshelwood-kinetiek}
-\label{sec:adsorptie-kinetiek}
-\label{sec:langmuir-hinshelwood}
+Welke stap de snelheid bepaalt, kan men aflezen uit hoe de snelheid met de temperatuur verandert. Is de oppervlaktereactie de traagste stap, dan meet men de volle activeringsenergie. Wordt de diffusie in de pori\"en beperkend, dan zakt de schijnbare activeringsenergie tot ongeveer de helft. Is de aanvoer naar de buitenkant van de korrel beperkend, dan stijgt de snelheid nauwelijks nog met de temperatuur, want diffusie heeft een activeringsenergie van slechts enkele kilojoule per mol. Een autokatalysator doorloopt die regimes na een koude start. Onder ongeveer \SI{250}{\celsius} is de oppervlaktereactie te traag en werkt hij nauwelijks. Bij opwarmen stijgt de omzetting volgens Arrhenius steil, tot de katalysator ``aanslaat''. Daarna is de aanvoer van \ce{CO} en koolwaterstoffen naar het oppervlak de flessenhals, en zet hij bijna alles om.
 
-Bij heterogene katalyse adsorberen de reagentia eerst aan het oppervlak van de katalysator. Chemisorptie verzwakt de bindingen van het reagens en verlaagt zo de barri\`ere van de oppervlaktereactie. Moeten \emph{beide} reactanten adsorberen en is de oppervlaktereactie snelheidsbepalend, dan is $r = k\,\theta_A\theta_B$. Concurreren $A$ en $B$ om dezelfde plaatsen, dan is volgens de competitieve Langmuir-isotherme $\theta_A = K_Ap_A/(1+K_Ap_A+K_Bp_B)$, en analoog voor $\theta_B$. Daaruit volgt de \emph{Langmuir--Hinshelwood}-snelheidswet:
-\begin{equation}
-r = \frac{k\,K_A\,K_B\,p_A\,p_B}{(1 + K_A\,p_A + K_B\,p_B)^2}.
-\label{eq:langmuir-hinshelwood}
-\end{equation}
-Bij lage druk is het oppervlak bijna leeg en $r \approx kK_AK_Bp_Ap_B$. Bij hoge $p_A$ verdringt $A$ het andere reagens van het oppervlak, en de snelheid \emph{daalt} weer (figuur~\ref{fig:lh-vs-er}). Zo werkt CO-oxidatie op platina, en zo werkt ook de ammoniaksynthese op ijzer.
+\subsection{Katalysatoren in de industrie}
 
-\subsubsection{Eley--Rideal-kinetiek}
-\label{sec:eley-rideal}
-\label{sec:lh-vs-er-onderscheid}
+Bij elk proces zoekt de ingenieur een compromis tussen evenwicht en snelheid. Een betere katalysator verschuift dat compromis: hij laat een lagere temperatuur toe, met een gunstiger evenwicht of een betere selectiviteit, zonder dat de reactie te traag wordt.
+\begin{itemize}
+\item \textbf{Ammoniaksynthese}: ijzer met kleine hoeveelheden \ce{K2O} en \ce{Al2O3}, bij 400 tot \SI{500}{\celsius}. De reactie is exotherm, dus een lagere temperatuur zou meer ammoniak geven (hoofdstuk~\ref{ch:reagerend}), maar het splitsen van de sterke drievoudige binding van \ce{N2} aan het ijzer is te traag.
+\item \textbf{Methanolsynthese}: \ce{Cu/ZnO/Al2O3}, actief genoeg voor 220 tot \SI{280}{\celsius}, met een gunstiger evenwicht.
+\item \textbf{Ethyleenoxide}: zilver op $\alpha$-\ce{Al2O3} met promotoren en een chloormoderator; hier bepaalt de katalysator vooral de selectiviteit.
+\item \textbf{Katalytisch kraken}: zeolieten splitsen zware oliefracties bij 500 tot \SI{550}{\celsius} tot benzine. Zonder katalysator is daar 700 tot \SI{800}{\celsius} voor nodig, met veel meer gas en cokes als bijproduct.
+\item \textbf{Autokatalysator}: platina, palladium en rodium op een keramische honingraat oxideren \ce{CO} en koolwaterstoffen en reduceren \ce{NO_x}.
+\end{itemize}
 
-Bij het \emph{Eley--Rideal}-mechanisme adsorbeert enkel $A$, en $B$ reageert er rechtstreeks vanuit de gasfase mee:
-\begin{equation}
-r = k\,\theta_A\,p_B = \frac{k\,K_A\,p_A\,p_B}{1+K_A\,p_A}.
-\label{eq:eley-rideal}
-\end{equation}
-Bij lage $p_A$ geven beide mechanismen hetzelfde. Bij hoge $p_A$ verschillen ze: Langmuir--Hinshelwood heeft een maximum, Eley--Rideal stijgt naar een plateau, want een volledig met $A$ bedekt oppervlak is voor $B$ juist ideaal. Dat verschil in het hogedrukgedrag is het experimentele criterium om beide te onderscheiden.
+%------------------------------------------------------------------------------
+\section{Warmte en snelheid: thermische runaway}
+\label{sec:runaway}
+
+\subsection{Waarom een exotherme reactor gekoeld moet worden}
+
+Per mol omgezet ethyleen komt in de reactor ongeveer \SI{288}{\kilo\joule} vrij (\S\ref{sec:selectiviteit}). Hoeveel zou het gas opwarmen als die warmte niet werd afgevoerd? Dat is de adiabatische temperatuurstijging uit hoofdstuk~\ref{ch:energie} (\S\ref{sec:warmte-effecten}). Per mol gas reageert $0.30 \times 0.10 = \SI{0.03}{\mole}$ ethyleen, en dat levert $0.03 \times 288 = \SI{8.6}{\kilo\joule}$. Met een molaire warmtecapaciteit van ongeveer \SI{48}{\joule\per\mole\per\kelvin} voor dit methaanrijke mengsel wordt dat
+\[
+\Delta T_\mathrm{ad} = \frac{\SI{8600}{\joule\per\mole}}{\SI{48}{\joule\per\mole\per\kelvin}} \approx \SI{180}{\kelvin}.
+\]
+Lang voor die \SI{180}{\kelvin} bereikt zou zijn, zou de selectiviteit ingestort zijn en zou de verbranding alles overnemen. Daarom zit de katalysator in dunne buizen, met kokend water rond elke buis.
+
+\subsection{Het Semenovdiagram}
+
+Een exotherme reactie warmt de reactor op, en een warmere reactor reageert sneller. Zolang de koeling de warmte afvoert, vindt de reactor een stabiel werkpunt. Lukt dat niet meer, dan versnelt de reactie zichzelf: \emph{thermische runaway}. Dat het zo plots kan gebeuren, komt door de vorm van twee curven.
+\begin{itemize}
+\item De \emph{warmteproductie} is evenredig met de reactiesnelheid, en stijgt dus exponentieel met de temperatuur:
+\[
+\dot Q_\mathrm{prod} = (-\Delta_rH)\,V\,r, \qquad r \propto e^{-E_a/RT}.
+\]
+Hier is $V$ het reactorvolume. Bij ethyleenoxide stijgt de productie nog extra, omdat bij hogere temperatuur een groter deel van het ethyleen verbrandt.
+\item De \emph{warmteafvoer} naar een koelmiddel op temperatuur $T_c$ is evenredig met het temperatuurverschil:
+\[
+\dot Q_\mathrm{afv} = UA\,(T - T_c),
+\]
+met $U$ de warmteoverdrachtsco\"effici\"ent en $A$ het oppervlak van de wand. Ze stijgt lineair met $T$.
+\end{itemize}
+Figuur~\ref{fig:semenov}, het \emph{Semenovdiagram}, toont beide. Waar de curven snijden, is de reactor in evenwicht: hij produceert evenveel warmte als hij afvoert. Het onderste snijpunt is stabiel. Wordt de reactor daar iets warmer, dan stijgt de afvoer sneller dan de productie, en koelt hij terug af. Wordt het koelmiddel warmer, dan schuift de rechte naar rechts, tot ze de productiecurve nog net raakt. Voorbij die kritische toestand is er geen snijpunt meer: de productie wint bij elke temperatuur, en de temperatuur loopt weg.
 
 \begin{figure}[htb]
     \centering
-    \includegraphics[width=0.7\linewidth]{Figuren/lh_er}
-    \caption{Reactiesnelheid als functie van $p_A$ bij vaste $p_B$ volgens Langmuir--Hinshelwood (maximum, daarna daling door verdringing van $B$) en Eley--Rideal (monotone stijging naar een plateau).}
-    \label{fig:lh-vs-er}
+    \includegraphics[width=0.7\linewidth]{Figuren/semenov}
+    \caption{Semenovdiagram van de ethyleenoxidereactor (illustratieve waarden, met de activeringsenergie\"en en de selectiviteit van \S\ref{sec:selectiviteit}). Met koelwater van \SI{250}{\celsius} werkt de reactor stabiel. Bij \SI{262}{\celsius} raakt de afvoerrechte de productiecurve: de kritische toestand. Bij warmer koelwater is er geen snijpunt meer: runaway.}
+    \label{fig:semenov}
 \end{figure}
 
-\begin{toepassing}{Industri\"ele katalysatoren: evenwicht tegen snelheid}
-Bij elk proces zoekt de ingenieur een compromis tussen evenwicht (thermodynamica) en snelheid (kinetiek). Een betere katalysator verschuift dat compromis: hij laat een lagere temperatuur toe, met meer opbrengst, zonder dat de reactie te traag wordt.
-\begin{itemize}
-\item \textbf{Haber--Bosch}: \ce{Fe3O4} met promotoren (\ce{K2O}, \ce{Al2O3}), \SIrange{400}{500}{\celsius}, \SIrange{150}{300}{\bar}. Exotherm, dus lage $T$ geeft meer \ce{NH3}, maar de dissociatieve chemisorptie van \ce{N2} is zo traag dat je toch \SI{400}{\celsius} nodig hebt.
-\item \textbf{Contactproces}: \ce{V2O5} voor \ce{SO2 -> SO3} bij \SIrange{400}{500}{\celsius}, met hetzelfde dilemma.
-\item \textbf{Methanolsynthese}: ook exotherm, maar de actieve \ce{Cu/ZnO/Al2O3}-katalysator laat \SIrange{200}{300}{\celsius} toe.
-\item \textbf{Stoomreforming van methaan}: endotherm; evenwicht \'en snelheid vragen allebei \SIrange{800}{900}{\celsius}.
-\item \textbf{Katalytisch kraken (FCC)}: zeolieten bij \SIrange{500}{600}{\celsius}. Thermisch kraken vroeg \SIrange{700}{800}{\celsius} en gaf veel cokes; de zeoliet verlaagt $E_a$ van meer dan \SI{250}{} tot ongeveer \SI{150}{\kilo\joule\per\mole} en is veel selectiever naar benzine.
-\item \textbf{Driewegkatalysator}: Pt, Pd, Rh op \ce{Al2O3} oxideert CO en koolwaterstoffen en reduceert \ce{NO_x} (Langmuir--Hinshelwood). Pas boven ongeveer \SI{300}{\celsius} is hij actief: bij een koude start werkt hij nog niet.
-\end{itemize}
+\subsection{Hoeveel marge is er?}
+
+Hoe ver mag de reactor boven het koelmiddel uitkomen? Het raakpunt $T^*$ voldoet aan twee voorwaarden.
+\begin{enumerate}
+\item \emph{Gelijke waarde:} $\dot Q_\mathrm{prod}(T^*) = UA\,(T^* - T_c)$.
+\item \emph{Gelijke helling.} Met vergelijking~\eqref{eq:arrhenius-diff} is de helling van de productiecurve $\dot Q_\mathrm{prod}\,E_a/RT^2$, en die van de rechte $UA$. Dus $\dot Q_\mathrm{prod}(T^*)\,E_a/RT^{*2} = UA$.
+\end{enumerate}
+Deel de eerste vergelijking door de tweede. Alles valt weg, behalve
+\begin{equation}
+\boxed{\;T^* - T_c = \frac{RT^{*2}}{E_a} \approx \frac{RT_c^2}{E_a}\;}
+\label{eq:semenov}
+\end{equation}
+Een reactor die verder boven zijn koelmiddel uitkomt dan $RT_c^2/E_a$, kan geen stabiel werkpunt meer hebben. Hoe hoger de activeringsenergie, hoe kleiner de marge.
+
+\begin{voorbeeld}{De marge van de ethyleenoxidereactor}
+Hoeveel warmer dan het koelwater van \SI{250}{\celsius} mag de reactor worden?
+
+\emph{Stap 1: de activeringsenergie van de warmteproductie.} Er lopen twee reacties met een andere activeringsenergie. Bij $S = 0.85$ komt $0.85 \times 105 = \SI{89}{\kilo\joule}$ van de epoxidering ($E_a = 60$) en $0.15 \times 1323 = \SI{198}{\kilo\joule}$ van de verbranding ($E_a = 80$). De warmteproductie stijgt met de temperatuur als een gewogen gemiddelde:
+\[
+E_{a,\text{warmte}} = \frac{89 \times 60 + 198 \times 80}{89 + 198} = \SI{74}{\kilo\joule\per\mole}.
+\]
+\emph{Stap 2: de marge.} Met vergelijking~\eqref{eq:semenov}:
+\[
+T^* - T_c \approx \frac{8.314 \times 523^2}{74\,000} = \SI{31}{\kelvin}.
+\]
+\emph{Stap 3: besluit.} Op een plaats in de buis waar de katalysator meer dan ongeveer \SI{30}{\kelvin} warmer is dan het koelwater, kan de temperatuur weglopen. Omdat de raakpunttemperatuur $T^*$ zelf hoger ligt dan $T_c$, ligt het raakpunt in figuur~\ref{fig:semenov} iets verder, rond \SI{36}{\kelvin}. De verbranding, die de meeste warmte levert \'en de hoogste activeringsenergie heeft, verkleint de marge. Daarom worden ethyleenoxidereactoren met dunne buizen gebouwd, wordt de temperatuur van het kokende water nauwkeurig geregeld via de stoomdruk, en schakelt men bij een storing meteen de zuurstof af.
+\end{voorbeeld}
+
+\begin{toepassing}{Seveso en de veiligheid van chemische installaties}
+Op 10 juli 1976 liep in een fabriek in Meda, bij Seveso (Itali\"e), een reactor voor trichloorfenol warm nadat de batch tijdens het weekend was stilgelegd zonder volledige afkoeling. Een exotherme nevenreactie versnelde zichzelf, de breekplaat opende en een wolk met dioxine kwam vrij over de omgeving. De ramp leidde tot de Europese Sevesorichtlijn, vandaag Seveso III. Bedrijven die grote hoeveelheden gevaarlijke stoffen behandelen, waaronder veel bedrijven in de haven van Antwerpen, moeten hun risico's op runaway en andere zware ongevallen analyseren en beheersen. De ingenieur gebruikt daarvoor twee begrippen: de adiabatische temperatuurstijging zegt hoe ver de temperatuur kan oplopen, de activeringsenergie zegt hoe snel.
 \end{toepassing}
 
+%------------------------------------------------------------------------------
 \section{De snelheid van elektrodereacties}
 \label{sec:elektrodekinetiek}
 
-In hoofdstuk~\ref{ch:elektrochemie} gaf de thermodynamica de spanning van een cel bij stroom nul. Een elektrolyser die water splitst, werkt echter bij \SIrange{1.7}{2.2}{\volt} in plaats van \SI{1.23}{\volt}, en een brandstofcel levert maar \SIrange{0.6}{0.8}{\volt} (\S~\ref{sec:overspanning}). Een deel van dat verschil is gewone ohmse weerstand. Het belangrijkste deel bij kleine en matige stroom is de \emph{activeringsoverspanning}: de elektronenoverdracht aan de elektrode heeft, zoals elke reactie, een activeringsenergie. Met Arrhenius kunnen we dat nu kwantitatief maken.
+In hoofdstuk~\ref{ch:elektrochemie} (\S\ref{sec:overspanning}) werkte een PEM-elektrolyser bij \SI{1.9}{\volt} in plaats van de omkeerbare \SI{1.23}{\volt}. Een groot deel van dat verschil was de overspanning $\eta$ aan de elektroden: de extra spanning die nodig is om de elektrodereactie met een bepaalde stroomdichtheid $i$ te laten verlopen. Een elektrodereactie is een reactie zoals een andere, met een activeringsenergie. Met Arrhenius kunnen we de overspanning nu kwantitatief maken.
 
 \subsection{De vergelijking van Tafel}
 
-Aan een elektrode in evenwicht lopen oxidatie en reductie even snel. In beide richtingen stroomt een stroomdichtheid $i_0$, de \emph{uitwisselingsstroomdichtheid}, maar netto stroomt er niets: het elektrochemische tegenstuk van het dynamisch evenwicht van \S~\ref{sec:omkeerbare-reacties}. Leg je een overspanning $\eta$ aan, dan verandert de energie van de elektronen in de elektrode met $nF\eta$ per mol. Een fractie $\alpha$ daarvan, de \emph{overdrachtsco\"effici\"ent} (meestal ongeveer 0.5), verlaagt de activeringsbarri\`ere in de gewenste richting; de rest verhoogt de barri\`ere in de omgekeerde richting. Volgens Arrhenius (vergelijking~\eqref{eq:arrhenius}) stijgt de stroom in de gewenste richting dan exponentieel:
+Aan een elektrode in evenwicht lopen oxidatie en reductie even snel. In beide richtingen loopt een stroomdichtheid $i_0$, de \emph{uitwisselingsstroomdichtheid}, maar netto loopt er niets: het elektrochemische tegenstuk van het dynamische evenwicht van \S\ref{sec:omkeerbare-reacties}. Leg je een overspanning $\eta$ aan, dan verandert de energie van de elektronen in de elektrode met $nF\eta$ per mol. Een deel $\alpha$ daarvan, de \emph{overdrachtsco\"effici\"ent} (meestal ongeveer 0.5), verlaagt de activeringsdrempel in de gewenste richting; de rest verhoogt de drempel in de omgekeerde richting. Volgens Arrhenius stijgt de stroom in de gewenste richting dan exponentieel:
 \[
 i = i_0 \exp\!\left(\frac{\alpha nF\eta}{RT}\right).
 \]
-Dit is de dominante term van de \emph{vergelijking van Butler--Volmer}. De volledige vergelijking trekt er de stroom in de omgekeerde richting van af, $i_0\exp[-(1-\alpha)nF\eta/RT]$, maar die is vanaf ongeveer \SI{0.1}{\volt} overspanning verwaarloosbaar. Neem je de logaritme, dan krijg je de \emph{vergelijking van Tafel}:
+Dit is de belangrijkste term van de \emph{vergelijking van Butler en Volmer}. De volledige vergelijking trekt er de stroom in de omgekeerde richting van af, $i_0\exp[-(1-\alpha)nF\eta/RT]$, maar die is vanaf ongeveer \SI{0.1}{\volt} overspanning verwaarloosbaar. Neem je de logaritme, dan krijg je de \emph{vergelijking van Tafel}:
 \begin{equation}
 \boxed{\;\eta = b\,\log_{10}\frac{i}{i_0}, \qquad b = \frac{2.303\,RT}{\alpha nF}\;}
 \label{eq:tafel}
 \end{equation}
-De \emph{Tafelhelling} $b$ is de extra spanning per tienvoudige stroom. Voor $\alpha = 0.5$ en $n = 1$ is ze bij \SI{298}{\kelvin} gelijk aan $2.303 \times 8.314 \times 298/(0.5 \times 96485) = \SI{0.118}{\volt}$ per decade; gemeten waarden liggen tussen \SIrange{0.03}{0.12}{\volt} per decade. Uitgezet als $\eta$ tegen $\log_{10} i$ is Tafel een rechte: zo bepaalt men $b$ en $i_0$ uit metingen, net zoals $E_a$ uit een Arrheniusgrafiek.
+De \emph{Tafelhelling} $b$ is de extra spanning die nodig is per tienvoudige stroom (per \emph{decade}). Voor $\alpha = 0.5$ en $n = 1$ is ze bij \SI{298}{\kelvin} gelijk aan $2.303 \times 8.314 \times 298/(0.5 \times 96485) = \SI{0.118}{\volt}$ per decade. Gemeten waarden liggen tussen 0.03 en \SI{0.12}{\volt} per decade, afhankelijk van welke deelstap van de elektrodereactie de traagste is. Uitgezet als $\eta$ tegen $\log_{10} i$ is de vergelijking van Tafel een rechte (figuur~\ref{fig:tafel}). Zo bepaalt men $b$ en $i_0$ uit metingen, zoals $E_a$ uit een Arrheniusgrafiek.
 
-De uitwisselingsstroomdichtheid $i_0$ zegt hoe snel de reactie in evenwicht heen en terug gaat, en hangt sterk af van het elektrodemateriaal: voor waterstofontwikkeling \SI{e-3}{\ampere\per\centi\metre\squared} op platina, \SI{e-12}{} op kwik. Een elektrokatalysator verhoogt $i_0$ zonder de evenwichtspotentiaal te veranderen, zoals elke katalysator de activeringsenergie verlaagt zonder $K$ te veranderen (\S~\ref{sec:katalyse}). Uit vergelijking~\eqref{eq:tafel} volgt dat elke decade hogere $i_0$ precies \'e\'en Tafelhelling spanning wint, bij elke stroomdichtheid. In figuur~\ref{fig:elektrolyser-polarisatie} (hoofdstuk~\ref{ch:elektrochemie}) zijn de steile beginstukken van de anode- en kathodeverliezen precies zulke Tafelcurven; de zuurstofelektrode heeft de laagste $i_0$ en is daarom de grootste rem.
+\begin{figure}[htb]
+    \centering
+    \includegraphics[width=0.7\linewidth]{Figuren/tafel}
+    \caption{Tafelgrafiek van de elektroden van de PEM-elektrolyser uit hoofdstuk~\ref{ch:elektrochemie} ($i$ en $i_0$ in \si{\ampere\per\centi\metre\squared}). De lijnen beginnen bij $i = i_0$, waar de overspanning nul is. Een anode met een tien keer hogere $i_0$ wint bij elke stroomdichtheid precies \'e\'en Tafelhelling, hier \SI{50}{\milli\volt}.}
+    \label{fig:tafel}
+\end{figure}
+
+De uitwisselingsstroomdichtheid $i_0$ zegt hoe snel de reactie in evenwicht heen en terug gaat. Ze hangt sterk af van het elektrodemateriaal: voor de vorming van waterstof is ze ongeveer \SI{e-3}{\ampere\per\centi\metre\squared} op platina en \SI{e-12}{\ampere\per\centi\metre\squared} op kwik. Een \emph{elektrokatalysator} verhoogt $i_0$ zonder de evenwichtspotentiaal te veranderen, zoals elke katalysator de activeringsenergie verlaagt zonder $K$ te veranderen (\S\ref{sec:katalyse-principe}).
+
+\begin{voorbeeld}{Wat levert een betere zuurstofelektrode op?}
+In de PEM-elektrolyser van hoofdstuk~\ref{ch:elektrochemie} heeft de zuurstofelektrode bij \SI{80}{\celsius} een Tafelhelling van \SI{0.05}{\volt} per decade en $i_0 = \SI{e-6}{\ampere\per\centi\metre\squared}$. De cel werkt bij \SI{2}{\ampere\per\centi\metre\squared}. Wat levert een katalysator op met een tien keer hogere $i_0$?
+
+\emph{Stap 1: de huidige overspanning.} $\eta = 0.05 \log_{10}(2/10^{-6}) = 0.05 \times 6.30 = \SI{0.32}{\volt}$, de waarde uit figuur~\ref{fig:elektrolyser-polarisatie}.
+
+\emph{Stap 2: de betere katalysator.} $\eta = 0.05 \log_{10}(2/10^{-5}) = \SI{0.27}{\volt}$: precies \'e\'en Tafelhelling minder.
+
+\emph{Stap 3: de energie.} De celspanning daalt van 1.90 naar \SI{1.85}{\volt}. Met de wet van Faraday (hoofdstuk~\ref{ch:elektrochemie}) daalt het verbruik van 50.5 naar \SI{49.2}{\kilo\watt\hour} per kilogram waterstof. Voor het windpark van \SI{100}{\mega\watt}, dat \SI{7800}{\tonne} waterstof per jaar maakt, spaart dat ongeveer \SI{10}{\giga\watt\hour} per jaar.
+\end{voorbeeld}
 
 \subsection{Hoe snel corrodeert een metaal? Het Evansdiagram}
 \label{sec:evans}
 
-In hoofdstuk~\ref{ch:elektrochemie} (\S~\ref{sec:corrosiesnelheid}) vertaalden we een corrosiestroom $i_\mathrm{corr}$ met de wet van Faraday naar millimeter per jaar. Waar komt die stroom vandaan? Op een corroderend metaal lopen twee reacties tegelijk: de oxidatie van het metaal (anodisch) en de reductie van zuurstof of H$^+$ (kathodisch). Er loopt geen netto stroom naar buiten, dus beide stromen zijn even groot. Het metaal neemt vanzelf de potentiaal aan waar dat zo is: de \emph{corrosiepotentiaal} $E_\mathrm{corr}$. Een \emph{Evansdiagram} (figuur~\ref{fig:evans}) zet beide Tafellijnen (vergelijking~\eqref{eq:tafel}) uit tegen de logaritme van de stroom; hun snijpunt geeft $E_\mathrm{corr}$ en $i_\mathrm{corr}$.
+In hoofdstuk~\ref{ch:elektrochemie} (\S\ref{sec:corrosiesnelheid}) vertaalden we een corrosiestroom $i_\mathrm{corr}$ met de wet van Faraday naar millimeter per jaar. Waar komt die stroom vandaan? Op een corroderend metaal lopen twee elektrodereacties tegelijk: de oxidatie van het metaal (anodisch) en de reductie van zuurstof of \ce{H+} (kathodisch). Er loopt geen netto stroom naar buiten, dus beide stromen zijn even groot. Het metaal neemt vanzelf de potentiaal aan waarbij dat zo is: de \emph{corrosiepotentiaal} $E_\mathrm{corr}$. Een \emph{Evansdiagram} (figuur~\ref{fig:evans}) zet de potentiaal van beide reacties uit tegen de logaritme van de stroomdichtheid. Volgens Tafel zijn dat rechten, en hun snijpunt geeft $E_\mathrm{corr}$ en $i_\mathrm{corr}$.
 
 \begin{figure}[htb]
     \centering
@@ -637,44 +858,29 @@ In hoofdstuk~\ref{ch:elektrochemie} (\S~\ref{sec:corrosiesnelheid}) vertaalden w
     \label{fig:evans}
 \end{figure}
 
-Het Evansdiagram verklaart enkele vaststellingen uit de praktijk:
+Het Evansdiagram verklaart enkele vaststellingen uit de praktijk.
 \begin{itemize}
-\item In neutraal water is de aanvoer van opgeloste zuurstof meestal de traagste stap. Meer zuurstof, hogere temperatuur of sterkere stroming verschuift de diffusiegrens naar rechts en verhoogt $i_\mathrm{corr}$. Ontgassen van ketelvoedingswater (hoofdstuk~\ref{ch:niet-reagerend}) haalt precies die kathodische reactie weg.
-\item Twee verschillende metalen in contact vormen een \emph{galvanisch koppel}: het minst edele metaal wordt anode. De verhouding van de oppervlakken telt: een kleine anode tegenover een grote kathode concentreert de volledige kathodische stroom op een klein stuk metaal. Stalen klinknagels in een koperen plaat zijn dus een slecht idee, koperen klinknagels in een stalen plaat veel minder.
-\item Een opofferingsanode (zink, magnesium) of een uitwendige stroombron verschuift de potentiaal van het staal naar beneden, tot onder de evenwichtspotentiaal van ijzer: de anodische stroom van het staal valt weg (\S~\ref{sec:sturen-stabiliteit}).
+\item In neutraal water en zeewater wordt de kathodische lijn bij hogere stroom verticaal: de reductie kan niet sneller dan de zuurstof door diffusie aangevoerd wordt (\S\ref{sec:diffusie-katalyse}). Het snijpunt valt dan op die verticale lijn, en $i_\mathrm{corr}$ is de diffusiegrens. Meer zuurstof, een hogere temperatuur of sterkere stroming schuift die grens naar rechts. Daarom corrodeert de monopaal van hoofdstuk~\ref{ch:elektrochemie} in de spatzone sneller dan diep onder water, en daarom ontgast men ketelvoedingswater (hoofdstuk~\ref{ch:niet-reagerend}).
+\item Twee verschillende metalen in contact vormen een galvanisch koppel. De kathodische stroom loopt dan over het hele oppervlak van het edelere metaal, maar moet volledig geleverd worden door het minder edele. Een kleine anode tegenover een grote kathode corrodeert daardoor snel. Stalen klinknagels in een koperen plaat zijn dus een slecht idee, koperen klinknagels in een stalen plaat veel minder.
+\item Een opofferingsanode of een uitwendige stroombron duwt de potentiaal van het staal naar beneden, tot onder de evenwichtspotentiaal van ijzer. In het Evansdiagram zakt het werkpunt onder het begin van de anodische lijn, en de anodische stroom van het staal valt weg (hoofdstuk~\ref{ch:elektrochemie}, \S\ref{sec:sturen-stabiliteit}).
 \end{itemize}
 
-\section{Samenvatting en reflectie}
+%------------------------------------------------------------------------------
+\section{De ethyleenoxidefabriek opnieuw bekeken}
+\label{sec:eo-fabriek-opnieuw}
 
-Met dit hoofdstuk is de cirkel rond. De thermodynamica (hoofdstukken~\ref{ch:energie} tot~\ref{ch:elektrochemie}) zegt welke toestand bereikbaar is; de kinetiek zegt hoe snel en via welke weg. Selectiviteit, katalyse en reactorveiligheid zijn telkens het resultaat van beide samen.
-
-\begin{samenvatting}{Chemische kinetiek}
+Met de begrippen uit dit hoofdstuk kan je de vragen uit het begin beantwoorden:
 \begin{itemize}
-\item Snelheidswet $r = k[A]^m[B]^n$; de orde volgt uit experiment. Ge\"integreerd: nulde orde lineair, eerste orde $\ln([A]_0/[A]) = kt$ met $t_{1/2} = \ln2/k$, tweede orde $1/[A] - 1/[A]_0 = kt$.
-\item Arrhenius $k = A\,e^{-E_a/RT}$; $\ln k$ tegen $1/T$ geeft $E_a$. Botsingstheorie: $A = P\sigma\bar v_\mathrm{rel}N_A$ en $e^{-E_a/RT}$ is de fractie botsingen met genoeg energie.
-\item Runaway: de warmteproductie stijgt exponentieel, de afvoer lineair. Kritisch bij $T - T_c \approx RT_c^2/E_a$.
-\item Kinetische gastheorie: $\bar v = \sqrt{8RT/\pi M}$, vrije weglengte $\lambda = k_BT/(\sqrt2\sigma p)$ (\SI{68}{\nano\metre} voor lucht bij \SI{1}{\bar}); Graham: effusie $\propto 1/\sqrt M$.
-\item Omkeerbare reacties naderen het evenwicht met tijdsconstante $1/(k_1+k_{-1})$, en $K = k_1/k_{-1}$.
-\item $E_{a,\mathrm{heen}} - E_{a,\mathrm{terug}} \approx \Delta_rH^\circ$: daarom verliest een exotherm evenwicht opbrengst bij hoge temperatuur.
-\item Parallelle reacties: hoge $T$ bevoordeelt de reactie met de hoogste $E_a$. Reacties in serie: het tussenproduct heeft een optimale reactietijd.
-\item Mechanismen: de steady-state-benadering en de snelheidsbepalende stap leveren de snelheidswet (ozon, Lindemann, Michaelis--Menten).
-\item Elektrodereacties: Tafel $\eta = b\log_{10}(i/i_0)$ met $b = 2.303RT/\alpha nF$; een elektrokatalysator verhoogt $i_0$. Het Evansdiagram geeft de corrosiestroom.
-\item Een katalysator verlaagt $E_a$ in beide richtingen en verandert $K$ niet. Heterogene kinetiek bouwt op de Langmuir-isotherme (Langmuir--Hinshelwood, Eley--Rideal); transport door diffusie kan de snelheid beperken.
+\item \emph{De concentraties} (\S\ref{sec:reactiesnelheid}): de snelheid volgt een snelheidswet $r = k[A]^m[B]^n$, met ordes die gemeten moeten worden. Omdat per doorgang maar \SI{10}{\percent} van het ethyleen reageert, verandert de ethyleenconcentratie in de reactor weinig.
+\item \emph{De temperatuur} (\S\ref{sec:arrhenius} en \S\ref{sec:botsingstheorie}): de snelheidsconstante volgt Arrhenius, omdat enkel botsingen met genoeg energie tot reactie leiden. Bij \SI{250}{\celsius} heeft \'e\'en botsing op een miljoen genoeg energie voor een drempel van \SI{60}{\kilo\joule\per\mole}. Tien graden warmer maakt de epoxidering \SI{30}{\percent} sneller en de verbranding \SI{41}{\percent}.
+\item \emph{De selectiviteit} (\S\ref{sec:meervoudige-reacties}): de verbranding heeft de hoogste activeringsenergie en wint dus bij opwarmen; van 230 naar \SI{270}{\celsius} daalt de selectiviteit van 87 naar \SI{83}{\percent}. Omdat ethyleenoxide zelf ook verbrandt, houdt men de omzetting per doorgang laag en wast men het product meteen uit het gas.
+\item \emph{Het zilver en het chloor} (\S\ref{sec:katalyse}): zilver bindt zuurstof aan zijn oppervlak en opent een weg naar het epoxide die zonder katalysator niet bestaat. Een paar ppm chloor bezet een deel van het oppervlak en remt de verbranding sterker dan de epoxidering.
+\item \emph{De marge} (\S\ref{sec:runaway}): zonder koeling zou het gas \SI{180}{\kelvin} opwarmen. Met koeling ligt de grens voor runaway ongeveer $RT_c^2/E_a \approx \SI{30}{\kelvin}$ boven de temperatuur van het koelwater.
 \end{itemize}
-\end{samenvatting}
 
-\begin{reflectie}{Chemische kinetiek}
-\begin{enumerate}
-\item Waarom stijgt de reactiesnelheid veel sterker met de temperatuur dan de gemiddelde snelheid van de moleculen?
-\item Waarom is de halfwaardetijd van een eerste-orde reactie onafhankelijk van de beginconcentratie, en die van een tweede-orde reactie niet?
-\item Een katalysator versnelt de heenreactie met een factor duizend. Wat gebeurt er met de terugreactie, en waarom?
-\item Waarom kan een hogere temperatuur de opbrengst van een tussenproduct in een serie-reactie verlagen, ook al gaat alles sneller?
-\item Waarom werkt men bij ethyleenoxide niet gewoon bij een hogere temperatuur om de reactor kleiner te maken?
-\item Waarom is een reactor met een reactie met hoge activeringsenergie gevoeliger voor runaway?
-\item Waarom diffunderen gassen in de poriën van een katalysator anders dan in een buis van een centimeter?
-\item Welke stap is snelheidsbepalend in een katalytische uitlaat net na een koude start, en welke als de motor warm is?
-\end{enumerate}
-\end{reflectie}
+\begin{besluit}{Thermodynamica bepaalt, kinetiek levert}
+De thermodynamica zegt welke toestand bereikbaar is: bij ethyleen en zuurstof is dat \ce{CO2} en water. De kinetiek zegt hoe snel en langs welke weg. Dat ethyleenoxide toch bestaat en in grote hoeveelheden gemaakt kan worden, komt doordat \'e\'en weg sneller is dan de andere. Selectiviteit, katalyse en reactorveiligheid zijn telkens het resultaat van thermodynamica en kinetiek samen. Beide steunen op dezelfde Boltzmannfactor: in de evenwichtsconstante via $\Delta_rG^\circ$, in de snelheidsconstante via $E_a$.
+\end{besluit}
 
 \newpage
 \section{Oefeningen}

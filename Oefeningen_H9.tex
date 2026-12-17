@@ -279,7 +279,7 @@ Aan de anode van een PEM-brandstofcel (hoofdstuk~\ref{ch:elektrochemie}) adsorbe
 \begin{oplossing}
 \textbf{Resultaat:} (a) \(\theta_{\mathrm{H_2}} =\) \textbf{0.67}; half bedekt bij \textbf{0.50 bar}. (b) Bij \(1\,\mathrm{ppm}\): \(\theta_{\mathrm{H_2}} = 0.50\); bij \(10\,\mathrm{ppm}\): \textbf{0.15} (CO 0.77); bij \(100\,\mathrm{ppm}\): \textbf{0.02} (CO 0.97). (c) Chemisorptie met een enorme \(K_{\mathrm{CO}}\). (d) Adsorptie is exotherm, dus \(K\) daalt met de temperatuur.
 
-\textbf{(a)} Vergelijking (8.27): \(\theta = \dfrac{2.0 \times 1.0}{1 + 2.0} = 0.67\). Half bedekt bij \(K p = 1\), dus \(p = 1/K = 0.50\,\mathrm{bar}\).
+\textbf{(a)} Vergelijking~\eqref{eq:langmuir}: \(\theta = \dfrac{2.0 \times 1.0}{1 + 2.0} = 0.67\). Half bedekt bij \(K p = 1\), dus \(p = 1/K = 0.50\,\mathrm{bar}\).
 
 \textbf{(b)} Met de competitieve isotherme (8.28) en noemer \(1 + K_{\mathrm{H_2}}p_{\mathrm{H_2}} + K_{\mathrm{CO}}p_{\mathrm{CO}}\):
 
@@ -368,7 +368,7 @@ Lactosevrije melk wordt gemaakt door lactase toe te voegen, dat lactose splitst 
 \item[(d)]
   De fabrikant halveert de hoeveelheid lactase om kosten te besparen. Wat gebeurt er met de behandelingstijd?
 \item[(e)]
-  Bereken \(k_{\text{cat}}/K_M\) en vergelijk met de diffusielimiet van ongeveer \(10^{9}\)--\(10^{10}\,\mathrm{L/(mol\cdot s)}\) (\S~\ref{sec:diffusielimitatie}). Is dit enzym diffusie-perfect?
+  Bereken \(k_{\text{cat}}/K_M\) en vergelijk met de diffusielimiet van ongeveer \(10^{9}\)--\(10^{10}\,\mathrm{L/(mol\cdot s)}\) (de grootste waarde die diffusie in water toelaat). Is dit enzym diffusie-perfect?
 \end{enumerate}
 \end{oefening}
 \begin{oplossing}
@@ -426,7 +426,7 @@ Bij hoge omzetting is een CSTR meer dan zes keer groter: de hele tank werkt bij 
 
 \textbf{(b)} \(\dfrac{k_{80}}{k_{60}} = \exp\!\left[\dfrac{60000}{8.314}\left(\dfrac{1}{333.15} - \dfrac{1}{353.15}\right)\right] = 3.41\), dus \(k = 0.068\,\mathrm{1/s}\). Alle verblijftijden delen door \(3.41\): PFR \(88\,\mathrm{L}\), CSTR \(560\,\mathrm{L}\).
 
-\textbf{(c)} Vergelijking (8.40): \(E_{a,\text{terug}} = E_{a,\text{voorw}} - \Delta_rH^\circ = 60 + 40 = 100\,\mathrm{kJ/mol}\). Dezelfde berekening geeft voor de terugreactie een factor \(7.73\). Dus \(K_{80} = 200 \times 3.41/7.73 = 88\). Controle met Van 't Hoff: \(K_{80} = 200\exp\!\left[-\dfrac{-40000}{8.314}\left(\dfrac{1}{353.15} - \dfrac{1}{333.15}\right)\right] = 88\). Beide wegen geven hetzelfde, zoals in \S~\ref{sec:brug-thermo-kinetiek}.
+\textbf{(c)} Vergelijking~\eqref{eq:Ea-verschil-drH}: \(E_{a,\text{terug}} = E_{a,\text{voorw}} - \Delta_rH^\circ = 60 + 40 = 100\,\mathrm{kJ/mol}\). Dezelfde berekening geeft voor de terugreactie een factor \(7.73\). Dus \(K_{80} = 200 \times 3.41/7.73 = 88\). Controle met Van 't Hoff: \(K_{80} = 200\exp\!\left[-\dfrac{-40000}{8.314}\left(\dfrac{1}{353.15} - \dfrac{1}{333.15}\right)\right] = 88\). Beide wegen geven hetzelfde, zoals in \S~\ref{sec:brug-thermo-kinetiek}.
 
 \textbf{(d)} \(X_{eq} = 200/201 = 0.995\) bij \(60\,^\circ\mathrm{C}\) en \(88/89 = 0.989\) bij \(80\,^\circ\mathrm{C}\). Voor \(X_{eq} = 0.95\) is \(K = 19\) nodig:
 
@@ -468,7 +468,7 @@ De halfwaardetijd wordt \(60/0.109 = 550\,\mathrm{s}\), ongeveer 9 minuten.
 
 \textbf{(c)} \(t = 3.32 \times 550 = 1830\,\mathrm{s} \approx 30\,\mathrm{min}\). Na een wandeling in de wintersneeuw blijven je glazen binnen nog lang donker. In de zomer zijn ze binnen enkele minuten helder. Bovendien worden ze in de kou ook donkerder: bij gelijke UV-intensiteit ligt de stationaire toestand hoger, omdat het ontkleuren trager gaat.
 
-\textbf{(d)} Het donker worden vraagt fotonen met voldoende energie om de zilverionen te reduceren, dus UV-licht. Gelaagd autoglas absorbeert vrijwel alle UV-straling. Zichtbaar licht heeft per foton te weinig energie (hoofdstuk~\ref{ch:kwantum}). Er zijn speciale glazen die ook op zichtbaar licht reageren.
+\textbf{(d)} Het donker worden vraagt fotonen met voldoende energie om de zilverionen te reduceren, dus UV-licht. Gelaagd autoglas absorbeert vrijwel alle UV-straling. Zichtbaar licht heeft per foton te weinig energie. Er zijn speciale glazen die ook op zichtbaar licht reageren.
 \end{oplossing}
 
 \begin{oefening}
