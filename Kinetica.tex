@@ -73,9 +73,9 @@ Een belangrijke waarschuwing: de ordes zijn in het algemeen \emph{niet} de stoic
 
 De snelheidswet zegt hoe snel een concentratie op een bepaald ogenblik verandert. Wie wil weten hoeveel er na een uur over is, moet integreren. We doen dat voor een reactie met \'e\'en reagens $A$, met $a = 1$ en beginconcentratie $[A]_0$.
 
-\paragraph{Eerste orde.} De snelheidswet is $-\dd[A]/\dd t = k[A]$. De integratie verloopt in drie stappen.
+\paragraph{Eerste orde.} De snelheidswet is $-\dd{[A]}/\dd t = k[A]$. De integratie verloopt in drie stappen.
 \begin{enumerate}
-\item \emph{Variabelen scheiden.} Breng alles met $[A]$ naar links en alles met $t$ naar rechts: $\dd[A]/[A] = -k\,\dd t$.
+\item \emph{Variabelen scheiden.} Breng alles met $[A]$ naar links en alles met $t$ naar rechts: $\dd{[A]}/[A] = -k\,\dd t$.
 \item \emph{Integreren} van $t = 0$ (concentratie $[A]_0$) tot $t$ (concentratie $[A]$): $\ln[A] - \ln[A]_0 = -kt$.
 \item \emph{Herschrijven.}
 \end{enumerate}
@@ -90,14 +90,14 @@ De concentratie daalt exponentieel. De tijd waarin de helft verdwijnt, de \emph{
 \end{equation}
 Ze hangt niet af van de beginconcentratie: na elke $t_{1/2}$ is er weer de helft van over, of je nu met veel of met weinig begint. Radioactief verval is het bekendste voorbeeld, maar ook de ontleding van veel stoffen bij verhitting en de afbraak van de meeste geneesmiddelen in het lichaam zijn van eerste orde.
 
-\paragraph{Nulde orde.} Nu is $-\dd[A]/\dd t = k$: de snelheid hangt niet af van de concentratie. Integreren geeft meteen
+\paragraph{Nulde orde.} Nu is $-\dd{[A]}/\dd t = k$: de snelheid hangt niet af van de concentratie. Integreren geeft meteen
 \begin{equation}
 [A] = [A]_0 - k\,t, \qquad t_{1/2} = \frac{[A]_0}{2k}.
 \label{eq:nulde-orde}
 \end{equation}
 De concentratie daalt lineair, tot het reagens op is. Dat lijkt vreemd, maar het gebeurt telkens wanneer iets anders dan het reagens de snelheid begrenst: een katalysatoroppervlak dat volledig bezet is (\S\ref{sec:adsorptie-kinetiek}), of een enzym dat zo veel substraat krijgt dat het niet sneller kan werken (\S\ref{sec:michaelis-menten}).
 
-\paragraph{Tweede orde.} Met $-\dd[A]/\dd t = k[A]^2$ wordt de scheiding $\dd[A]/[A]^2 = -k\,\dd t$, en de integratie
+\paragraph{Tweede orde.} Met $-\dd{[A]}/\dd t = k[A]^2$ wordt de scheiding $\dd{[A]}/[A]^2 = -k\,\dd t$, en de integratie
 \begin{equation}
 \boxed{\;\frac{1}{[A]} - \frac{1}{[A]_0} = k\,t\;}
 \label{eq:tweede-orde}
@@ -148,7 +148,7 @@ Wat is de orde, de snelheidsconstante en de halfwaardetijd?
 
 \emph{Stap 1: drie grafieken.} Zet $[A]$, $\ln[A]$ en $1/[A]$ uit tegen $t$ (figuur~\ref{fig:ordes-lineair}). De eerste buigt naar boven af, de derde buigt naar boven op; enkel $\ln[A]$ ligt op een rechte. De reactie is van eerste orde in \ce{N2O5}, hoewel er twee moleculen in de reactievergelijking staan.
 
-\emph{Stap 2: de helling.} Tussen $t = 0$ en $t = \SI{10}{\hour}$ daalt $\ln[A]$ van $\ln 0.0200 = -3.91$ tot $\ln 0.00592 = -5.13$. De helling is $-1.22/10 = \SI{-0.122}{\per\hour}$, dus $k = \SI{0.122}{\per\hour} = \SI{3.4e-5}{\per\second}$. Met $a = 2$ in de reactievergelijking geldt strikt $r = -\tfrac12\dd[\ce{N2O5}]/\dd t$; de gemeten $k$ hoort hier bij de verdwijnsnelheid van \ce{N2O5}.
+\emph{Stap 2: de helling.} Tussen $t = 0$ en $t = \SI{10}{\hour}$ daalt $\ln[A]$ van $\ln 0.0200 = -3.91$ tot $\ln 0.00592 = -5.13$. De helling is $-1.22/10 = \SI{-0.122}{\per\hour}$, dus $k = \SI{0.122}{\per\hour} = \SI{3.4e-5}{\per\second}$. Met $a = 2$ in de reactievergelijking geldt strikt $r = -\tfrac12\dd{[\ce{N2O5}]}/\dd t$; de gemeten $k$ hoort hier bij de verdwijnsnelheid van \ce{N2O5}.
 
 \emph{Stap 3: halfwaardetijd.} $t_{1/2} = \ln 2/k = 0.693/0.122 = \SI{5.7}{\hour}$. Na \SI{5.7}{\hour} is de helft over, na \SI{11.4}{\hour} een kwart, ongeacht de beginconcentratie.
 \end{voorbeeld}
