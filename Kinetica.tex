@@ -626,10 +626,10 @@ voorbeelden & zuur, base, Rh-complex, enzym & Fe, Cu/ZnO, Ag, Pt, zeoliet \\
 \end{tabular}
 \end{table}
 
-\subsection{Adsorptie: de Langmuir-isotherme}
+\subsection{Adsorptie: de Langmuir-isotherm}
 \label{sec:adsorptie-kinetiek}
 
-Bij een heterogene katalysator moeten de reagentia eerst aan het oppervlak binden. Die binding heet \emph{adsorptie}. Uit Inleiding tot procestechnologie ken je de twee soorten: bij \emph{fysisorptie} houden zwakke van der Waalskrachten de molecule vast, bij \emph{chemisorptie} vormt ze een echte chemische binding met de oppervlakteatomen. Enkel chemisorptie verzwakt de bindingen in de molecule genoeg voor katalyse. Zuurstof op zilver valt zo uiteen in twee zuurstofatomen, die elk aan het zilver gebonden zijn.
+Bij een heterogene katalysator moeten de reagentia eerst aan het oppervlak binden. Die binding heet \emph{adsorptie}. Er zijn twee soorten: bij \emph{fysisorptie} houden zwakke van der Waalskrachten de molecule vast, bij \emph{chemisorptie} vormt ze een echte chemische binding met de oppervlakteatomen. Enkel chemisorptie verzwakt de bindingen in de molecule genoeg voor katalyse. Zuurstof op zilver valt zo uiteen in twee zuurstofatomen, die elk aan het zilver gebonden zijn.
 
 Hoeveel van het oppervlak bezet is, volgt uit een kinetische redenering van Irving Langmuir (1916). Hij nam aan dat het oppervlak een vast aantal gelijkwaardige plaatsen heeft, dat op elke plaats hoogstens \'e\'en molecule past, en dat de moleculen elkaar niet be\"invloeden. Noem $\theta$ de \emph{bedekkingsgraad}: de fractie van de plaatsen die bezet is.
 \begin{enumerate}
@@ -685,12 +685,12 @@ Bij lage $p_A$ geven beide mechanismen hetzelfde gedrag. Bij hoge $p_A$ stijgt d
     \label{fig:lh-vs-er}
 \end{figure}
 
-Bij de ethyleenoxidekatalysator is het zuurstof dat aan het zilver bindt, en ethyleen reageert met die zuurstofatomen. Hoe de zuurstof gebonden is, bepaalt of er epoxide ontstaat of \ce{CO2}. Een paar ppm ethylchloride in de voeding legt chlooratomen op het zilver. Ze bezetten een deel van de plaatsen, volgens vergelijking~\eqref{eq:langmuir-competitief}, en veranderen de binding van de zuurstof ernaast. De verbranding wordt daardoor sterker afgeremd dan de epoxidering, en de selectiviteit stijgt enkele procentpunten. Zo'n stof heet een \emph{moderator}. Te veel chloor vergiftigt de katalysator; de dosering wordt daarom continu bijgeregeld.
+Bij de ethyleenoxidekatalysator is het zuurstof dat aan het zilver bindt, en ethyleen reageert met die zuurstofatomen. Hoe de zuurstof gebonden is, bepaalt of er epoxide ontstaat of \ce{CO2}. Een paar ppm ethylchloride in de voeding legt chlooratomen op het zilver. Ze bezetten een deel van de plaatsen, volgens vergelijking~\eqref{eq:langmuir-competitief}, en veranderen de binding van de zuurstof ernaast. De verbranding wordt daardoor sterker afgeremd dan de epoxide-vorming, en de selectiviteit stijgt enkele procentpunten. Zo'n stof heet een \emph{moderator}. Te veel chloor vergiftigt de katalysator; de dosering wordt daarom continu bijgeregeld.
 
 \subsection{Enzymen}
 \label{sec:michaelis-menten}
 
-Enzymen zijn de katalysatoren van levende cellen: eiwitten met een holte, de actieve plaats, waarin precies \'e\'en soort substraat past. Ze werken bij lichaamstemperatuur en zijn vaak uiterst selectief. Ook industrieel worden ze gebruikt, in wasmiddelen, bij de productie van lactosevrije melk en van bio-ethanol (hoofdstuk~\ref{ch:niet-reagerend}). Een enzym $E$ bindt zijn substraat $S$ tot een complex $ES$, dat het product $P$ vrijgeeft. Met de steady-state-benadering voor $ES$ volgt de \emph{vergelijking van Michaelis en Menten}, die je in de cursus biochemie uitgebreid ziet:
+Enzymen zijn de katalysatoren van levende cellen: eiwitten met een holte, de actieve plaats, waarin precies \'e\'en soort substraat past. Ze werken bij lichaamstemperatuur en zijn vaak uiterst selectief. Ook industrieel worden ze gebruikt, in wasmiddelen, bij de productie van lactosevrije melk en van bio-ethanol (hoofdstuk~\ref{ch:niet-reagerend}). Een enzym $E$ bindt zijn substraat $S$ tot een complex $ES$, dat het product $P$ vrijgeeft. Met de steady-state-benadering voor $ES$ volgt de \emph{vergelijking van Michaelis en Menten}, die bij biochemie uitgebreid bestudeerd wordt:
 \begin{equation}
 r = \frac{r_{\max}\,[S]}{K_M + [S]},
 \qquad r_{\max} = k_2[E]_0 .
@@ -725,18 +725,6 @@ met $D$ de \emph{diffusieco\"effici\"ent} (\si{\metre\squared\per\second}). Uit 
 \end{equation}
 Typische waarden zijn \SI{e-5}{\metre\squared\per\second} voor een gas bij \SI{1}{\bar} en \SI{e-9}{\metre\squared\per\second} voor een kleine molecule in water. In nauwe pori\"en, waar de moleculen vaker tegen de wand botsen dan tegen elkaar (\S\ref{sec:botsingsfrequentie}), hangt $D$ niet meer af van de druk maar van de poriediameter. Voor die \emph{Knudsendiffusie} geldt $D_K \approx d_p\bar v/3$.
 
-\begin{voorbeeld}{Hoe snel bereikt een gas het binnenste van een katalysatorkorrel?}
-Een katalysatorkorrel heeft een straal van \SI{1}{\milli\metre} en pori\"en van \SI{10}{\nano\metre}. Hoe lang duurt het voor stikstof bij \SI{298}{\kelvin} en \SI{1}{\bar} tot in het midden is gediffundeerd?
-
-\emph{Stap 1: welke diffusie?} Uit het voorbeeld in \S\ref{sec:botsingsfrequentie} is $\lambda = \SI{68}{\nano\metre}$. Het Knudsengetal is $68/10 \approx 7$: de moleculen botsen vooral tegen de porie\-wanden.
-
-\emph{Stap 2: diffusieco\"effici\"ent.} $D_K = (\SI{10e-9}{\metre})(\SI{475}{\metre\per\second})/3 = \SI{1.6e-6}{\metre\squared\per\second}$, zes keer kleiner dan in vrij gas.
-
-\emph{Stap 3: diffusietijd.} $t \approx L^2/D_K = (\SI{1e-3}{\metre})^2/\SI{1.6e-6}{\metre\squared\per\second} = \SI{0.6}{\second}$.
-
-\emph{Stap 4: besluit.} Dat is vergelijkbaar met de tijd die het gas in een katalysatorbed doorbrengt. Bij een snelle reactie wordt het gas al opgebruikt in de buitenste laag van de korrel, en draagt het binnenste nauwelijks bij. Een korrel die tien keer kleiner is, vult zich honderd keer sneller. Kleine korrels geven echter een grotere drukval over het bed. Daarom gebruikt men vaak ringen of holle cilinders, zoals bij ethyleenoxide: korte diffusieafstanden, zonder het bed dicht te slibben.
-\end{voorbeeld}
-
 Welke stap de snelheid bepaalt, kan men aflezen uit hoe de snelheid met de temperatuur verandert. Is de oppervlaktereactie de traagste stap, dan meet men de volle activeringsenergie. Wordt de diffusie in de pori\"en beperkend, dan zakt de schijnbare activeringsenergie tot ongeveer de helft. Is de aanvoer naar de buitenkant van de korrel beperkend, dan stijgt de snelheid nauwelijks nog met de temperatuur, want diffusie heeft een activeringsenergie van slechts enkele kilojoule per mol. Een autokatalysator doorloopt die regimes na een koude start. Onder ongeveer \SI{250}{\celsius} is de oppervlaktereactie te traag en werkt hij nauwelijks. Bij opwarmen stijgt de omzetting volgens Arrhenius steil, tot de katalysator ``aanslaat''. Daarna is de aanvoer van \ce{CO} en koolwaterstoffen naar het oppervlak de flessenhals, en zet hij bijna alles om.
 
 \subsection{Katalysatoren in de industrie}
@@ -749,74 +737,6 @@ Bij elk proces zoekt de ingenieur een compromis tussen evenwicht en snelheid. Ee
 \item \textbf{Katalytisch kraken}: zeolieten splitsen zware oliefracties bij 500 tot \SI{550}{\celsius} tot benzine. Zonder katalysator is daar 700 tot \SI{800}{\celsius} voor nodig, met veel meer gas en cokes als bijproduct.
 \item \textbf{Autokatalysator}: platina, palladium en rodium op een keramische honingraat oxideren \ce{CO} en koolwaterstoffen en reduceren \ce{NO_x}.
 \end{itemize}
-
-%------------------------------------------------------------------------------
-\section{Warmte en snelheid: thermische runaway}
-\label{sec:runaway}
-
-\subsection{Waarom een exotherme reactor gekoeld moet worden}
-
-Per mol omgezet ethyleen komt in de reactor ongeveer \SI{288}{\kilo\joule} vrij (\S\ref{sec:selectiviteit}). Hoeveel zou het gas opwarmen als die warmte niet werd afgevoerd? Dat is de adiabatische temperatuurstijging uit hoofdstuk~\ref{ch:energie} (\S\ref{sec:warmte-effecten}). Per mol gas reageert $0.30 \times 0.10 = \SI{0.03}{\mole}$ ethyleen, en dat levert $0.03 \times 288 = \SI{8.6}{\kilo\joule}$. Met een molaire warmtecapaciteit van ongeveer \SI{48}{\joule\per\mole\per\kelvin} voor dit methaanrijke mengsel wordt dat
-\[
-\Delta T_\mathrm{ad} = \frac{\SI{8600}{\joule\per\mole}}{\SI{48}{\joule\per\mole\per\kelvin}} \approx \SI{180}{\kelvin}.
-\]
-Lang voor die \SI{180}{\kelvin} bereikt zou zijn, zou de selectiviteit ingestort zijn en zou de verbranding alles overnemen. Daarom zit de katalysator in dunne buizen, met kokend water rond elke buis.
-
-\subsection{Het Semenovdiagram}
-
-Een exotherme reactie warmt de reactor op, en een warmere reactor reageert sneller. Zolang de koeling de warmte afvoert, vindt de reactor een stabiel werkpunt. Lukt dat niet meer, dan versnelt de reactie zichzelf: \emph{thermische runaway}. Dat het zo plots kan gebeuren, komt door de vorm van twee curven.
-\begin{itemize}
-\item De \emph{warmteproductie} is evenredig met de reactiesnelheid, en stijgt dus exponentieel met de temperatuur:
-\[
-\dot Q_\mathrm{prod} = (-\Delta_rH)\,V\,r, \qquad r \propto e^{-E_a/RT}.
-\]
-Hier is $V$ het reactorvolume. Bij ethyleenoxide stijgt de productie nog extra, omdat bij hogere temperatuur een groter deel van het ethyleen verbrandt.
-\item De \emph{warmteafvoer} naar een koelmiddel op temperatuur $T_c$ is evenredig met het temperatuurverschil:
-\[
-\dot Q_\mathrm{afv} = UA\,(T - T_c),
-\]
-met $U$ de warmteoverdrachtsco\"effici\"ent en $A$ het oppervlak van de wand. Ze stijgt lineair met $T$.
-\end{itemize}
-Figuur~\ref{fig:semenov}, het \emph{Semenovdiagram}, toont beide. Waar de curven snijden, is de reactor in evenwicht: hij produceert evenveel warmte als hij afvoert. Het onderste snijpunt is stabiel. Wordt de reactor daar iets warmer, dan stijgt de afvoer sneller dan de productie, en koelt hij terug af. Wordt het koelmiddel warmer, dan schuift de rechte naar rechts, tot ze de productiecurve nog net raakt. Voorbij die kritische toestand is er geen snijpunt meer: de productie wint bij elke temperatuur, en de temperatuur loopt weg.
-
-\begin{figure}[htb]
-    \centering
-    \includegraphics[width=0.7\linewidth]{Figuren/semenov}
-    \caption{Semenovdiagram van de ethyleenoxidereactor (illustratieve waarden, met de activeringsenergie\"en en de selectiviteit van \S\ref{sec:selectiviteit}). Met koelwater van \SI{250}{\celsius} werkt de reactor stabiel. Bij \SI{262}{\celsius} raakt de afvoerrechte de productiecurve: de kritische toestand. Bij warmer koelwater is er geen snijpunt meer: runaway.}
-    \label{fig:semenov}
-\end{figure}
-
-\subsection{Hoeveel marge is er?}
-
-Hoe ver mag de reactor boven het koelmiddel uitkomen? Het raakpunt $T^*$ voldoet aan twee voorwaarden.
-\begin{enumerate}
-\item \emph{Gelijke waarde:} $\dot Q_\mathrm{prod}(T^*) = UA\,(T^* - T_c)$.
-\item \emph{Gelijke helling.} Met vergelijking~\eqref{eq:arrhenius-diff} is de helling van de productiecurve $\dot Q_\mathrm{prod}\,E_a/RT^2$, en die van de rechte $UA$. Dus $\dot Q_\mathrm{prod}(T^*)\,E_a/RT^{*2} = UA$.
-\end{enumerate}
-Deel de eerste vergelijking door de tweede. Alles valt weg, behalve
-\begin{equation}
-\boxed{\;T^* - T_c = \frac{RT^{*2}}{E_a} \approx \frac{RT_c^2}{E_a}\;}
-\label{eq:semenov}
-\end{equation}
-Een reactor die verder boven zijn koelmiddel uitkomt dan $RT_c^2/E_a$, kan geen stabiel werkpunt meer hebben. Hoe hoger de activeringsenergie, hoe kleiner de marge.
-
-\begin{voorbeeld}{De marge van de ethyleenoxidereactor}
-Hoeveel warmer dan het koelwater van \SI{250}{\celsius} mag de reactor worden?
-
-\emph{Stap 1: de activeringsenergie van de warmteproductie.} Er lopen twee reacties met een andere activeringsenergie. Bij $S = 0.85$ komt $0.85 \times 105 = \SI{89}{\kilo\joule}$ van de epoxidering ($E_a = 60$) en $0.15 \times 1323 = \SI{198}{\kilo\joule}$ van de verbranding ($E_a = 80$). De warmteproductie stijgt met de temperatuur als een gewogen gemiddelde:
-\[
-E_{a,\text{warmte}} = \frac{89 \times 60 + 198 \times 80}{89 + 198} = \SI{74}{\kilo\joule\per\mole}.
-\]
-\emph{Stap 2: de marge.} Met vergelijking~\eqref{eq:semenov}:
-\[
-T^* - T_c \approx \frac{8.314 \times 523^2}{74\,000} = \SI{31}{\kelvin}.
-\]
-\emph{Stap 3: besluit.} Op een plaats in de buis waar de katalysator meer dan ongeveer \SI{30}{\kelvin} warmer is dan het koelwater, kan de temperatuur weglopen. Omdat de raakpunttemperatuur $T^*$ zelf hoger ligt dan $T_c$, ligt het raakpunt in figuur~\ref{fig:semenov} iets verder, rond \SI{36}{\kelvin}. De verbranding, die de meeste warmte levert \'en de hoogste activeringsenergie heeft, verkleint de marge. Daarom worden ethyleenoxidereactoren met dunne buizen gebouwd, wordt de temperatuur van het kokende water nauwkeurig geregeld via de stoomdruk, en schakelt men bij een storing meteen de zuurstof af.
-\end{voorbeeld}
-
-\begin{toepassing}{Seveso en de veiligheid van chemische installaties}
-Op 10 juli 1976 liep in een fabriek in Meda, bij Seveso (Itali\"e), een reactor voor trichloorfenol warm nadat de batch tijdens het weekend was stilgelegd zonder volledige afkoeling. Een exotherme nevenreactie versnelde zichzelf, de breekplaat opende en een wolk met dioxine kwam vrij over de omgeving. De ramp leidde tot de Europese Sevesorichtlijn, vandaag Seveso III. Bedrijven die grote hoeveelheden gevaarlijke stoffen behandelen, waaronder veel bedrijven in de haven van Antwerpen, moeten hun risico's op runaway en andere zware ongevallen analyseren en beheersen. De ingenieur gebruikt daarvoor twee begrippen: de adiabatische temperatuurstijging zegt hoe ver de temperatuur kan oplopen, de activeringsenergie zegt hoe snel.
-\end{toepassing}
 
 %------------------------------------------------------------------------------
 \section{De snelheid van elektrodereacties}
