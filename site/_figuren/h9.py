@@ -541,3 +541,80 @@ def evenwicht_arrhenius():
     label(axs[1], 2.1, -0.6, "terug", K.rood, fontsize=10.5, va="top")
     axs[0].set_ylabel("$\\ln k$ (relatief)")
     return kader(fig)
+
+
+def steady_state():
+    """A -> I -> P met een reactief tussenproduct (k2 = 10 k1): [I] blijft klein en volgt
+    na een korte aanloop de steady-state-waarde (k1/k2)[A]."""
+    import matplotlib.pyplot as plt
+    fig, axs = plt.subplots(1, 2, figsize=(9.6, 4.0))
+    k1, k2 = 1.0, 10.0
+    t = np.linspace(0, 5, 600)
+    A = np.exp(-k1 * t)
+    I = k1 / (k2 - k1) * (np.exp(-k1 * t) - np.exp(-k2 * t))
+    P = 1 - A - I
+    ax = axs[0]
+    ax.plot(t, A, color=K.blauw, lw=2.4)
+    ax.plot(t, I, color=K.accent, lw=2.4)
+    ax.plot(t, P, color=K.rood, lw=2.4)
+    label(ax, 0.55, 0.30, "$A$", K.blauw, fontsize=12)
+    label(ax, 1.9, 0.14, "tussenproduct $I$", K.accent, fontsize=11)
+    label(ax, 2.6, 0.80, "$P$", K.rood, fontsize=12)
+    ax.set_xlim(0, 5)
+    ax.set_ylim(0, 1.05)
+    ax.set_xlabel("$k_1t$")
+    ax.set_ylabel("concentratie / $[A]_0$")
+    ax.set_title("(a) alle concentraties", fontsize=11.5, color=K.tekst)
+    ax = axs[1]
+    ax.plot(t, I, color=K.accent, lw=2.4)
+    ax.plot(t, k1 / k2 * A, color=K.oker, lw=1.6, ls="--")
+    ax.axvspan(0, 0.3, color=K.vlak_grijs, lw=0)
+    label(ax, 0.36, 0.093, "aanloop\n($\\approx 1/k_2$)", K.zacht, fontsize=10)
+    label(ax, 1.6, 0.052, "exact", K.accent, fontsize=11)
+    label(ax, 2.0, 0.030, "steady state: $[I] = (k_1/k_2)[A]$", K.oker, fontsize=10.5)
+    ax.set_xlim(0, 5)
+    ax.set_ylim(0, 0.105)
+    ax.set_xlabel("$k_1t$")
+    ax.set_ylabel("$[I]/[A]_0$ (vergroot)")
+    ax.set_title("(b) het tussenproduct vergroot", fontsize=11.5, color=K.tekst)
+    return kader(fig)
+
+
+def michaelis_menten():
+    """Michaelis-Menten: r/r_max tegen [S]/K_M, en de Lineweaver-Burk-rechte."""
+    import matplotlib.pyplot as plt
+    fig, axs = plt.subplots(1, 2, figsize=(9.6, 4.0))
+    ax = axs[0]
+    s = np.linspace(0, 10, 400)
+    r = s / (1 + s)
+    ax.plot(s, r, color=K.accent, lw=2.4)
+    ax.axhline(1, color=K.rood, ls="--", lw=1.3)
+    ax.plot(s[s <= 0.75], s[s <= 0.75], color=K.blauw, ls="--", lw=1.3)
+    ax.plot([1, 1, 0], [0, 0.5, 0.5], color=K.zacht, lw=1, ls=":")
+    ax.plot(1, 0.5, "o", color=K.accent, ms=7)
+    label(ax, 1.15, 0.40, "$[S] = K_M$: $r = r_{\\max}/2$", K.zacht, fontsize=10.5)
+    label(ax, 1.6, 0.12, "eerste orde bij weinig substraat:\n$r \\approx (r_{\\max}/K_M)[S]$", K.blauw, fontsize=10)
+    label(ax, 5.0, 1.04, "nulde orde: $r \\approx r_{\\max}$", K.rood, fontsize=10.5)
+    ax.set_xlim(0, 10)
+    ax.set_ylim(0, 1.15)
+    ax.set_xlabel("$[S]/K_M$")
+    ax.set_ylabel("$r/r_{\\max}$")
+    ax.set_title("(a) snelheid en substraat", fontsize=11.5, color=K.tekst)
+    ax = axs[1]
+    x = np.linspace(-1.2, 4, 100)  # 1/[S] in eenheden 1/K_M
+    ax.plot(x, 1 + x, color=K.accent, lw=2.4)
+    xm = np.linspace(0.25, 4, 6)
+    ax.plot(xm, 1 + xm, "o", color=K.accent, ms=6)
+    ax.axhline(0, color=K.as_, lw=0.8)
+    ax.axvline(0, color=K.as_, lw=0.8)
+    ax.plot(0, 1, "o", color=K.rood, ms=7)
+    ax.plot(-1, 0, "o", color=K.blauw, ms=7)
+    label(ax, 0.15, 0.55, "snijpunt $1/r_{\\max}$", K.rood, fontsize=10.5)
+    label(ax, -1.35, -0.48, "$-1/K_M$", K.blauw, fontsize=10.5)
+    label(ax, 1.6, 4.2, "helling $K_M/r_{\\max}$", K.accent, fontsize=10.5)
+    ax.set_xlim(-1.4, 4.2)
+    ax.set_ylim(-0.6, 5.4)
+    ax.set_xlabel("$1/[S]$ (eenheid $1/K_M$)")
+    ax.set_ylabel("$1/r$ (eenheid $1/r_{\\max}$)")
+    ax.set_title("(b) Lineweaver-Burk", fontsize=11.5, color=K.tekst)
+    return kader(fig)
