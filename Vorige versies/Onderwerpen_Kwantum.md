@@ -7,7 +7,8 @@ Oude tekst: `Kwantum_2026-12-21_voor_herwerking.tex` (oefeningen ongewijzigd, ko
 - Foto-elektrisch effect (opstelling Lenard, Einstein, Millikan), werkfunctie vs ionisatie-energie, zonnecel
 - Fotonenergie per mol, figuur spectrum_bindingen
 - Lijnenspectrum waterstof, Balmer/Rydberg, model van Bohr (afleiding nu in 3 stappen), Fraunhoferlijnen, tekortkomingen Bohr
-- De Broglie, Compton (kort), elektronenmicroscoop, Solvay-weetje
+- De Broglie, elektronenmicroscoop (kort toepassingskader), Solvay-weetje
+- GESCHRAPT op vraag van Stijn (21/12): Compton-effect, tunneleffect
 - Golffunctie en Born, complexe golffunctie, golfpakket, Heisenberg, fase en interferentie
 - Schrodingervergelijking, voorwaarden, tunneleffect, deeltje in een doos (1D en 3D)
 - Waterstofatoom via Schrodinger, 1s radiaal, orbitalen, kwantumgetallen, Pauli, afscherming/Z_eff, periodiek systeem, ionisatie-energie

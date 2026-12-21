@@ -359,7 +359,7 @@ Het model van Bohr legde de kwantisatie op zonder te verklaren waar ze vandaan k
 
 \subsection{Golf of deeltje?}
 
-Dat licht een golf is, leek sinds 1801 bewezen. Thomas Young liet licht door twee smalle spleten vallen en zag op een scherm een patroon van heldere en donkere banden. Waar de golven uit beide spleten in fase aankomen, versterken ze elkaar; waar een top een dal ontmoet, doven ze elkaar uit. Dat heet \emph{interferentie}, en enkel golven doen dat. Het foto-elektrisch effect toonde daarentegen dat licht zijn energie in pakketjes afgeeft, en in 1923 zag Arthur Compton dat röntgenstraling na verstrooiing aan elektronen een iets langere golflengte heeft, alsof een foton als een biljartbal op een elektron botst en het een deel van zijn energie en zijn \emph{impuls} meegeeft. Een foton heeft dus een impuls. Voor een deeltje zonder massa dat met de lichtsnelheid beweegt, is $E = pc$, en met $E = hc/\lambda$ volgt
+Dat licht een golf is, leek sinds 1801 bewezen. Thomas Young liet licht door twee smalle spleten vallen en zag op een scherm een patroon van heldere en donkere banden. Waar de golven uit beide spleten in fase aankomen, versterken ze elkaar; waar een top een dal ontmoet, doven ze elkaar uit. Dat heet \emph{interferentie}, en enkel golven doen dat. Het foto-elektrisch effect toonde daarentegen dat licht zijn energie in pakketjes afgeeft, als deeltjes. Zo'n deeltje draagt ook een \emph{impuls}. Voor een deeltje zonder massa dat met de lichtsnelheid beweegt, is $E = pc$, en met $E = hc/\lambda$ volgt
 \[
 p = \frac{h}{\lambda}.
 \]
@@ -375,7 +375,7 @@ In 1924 keerde Louis de Broglie die redenering om. Als licht, dat we als golf ke
 \end{equation}
 Dit betekent niet dat een elektron letterlijk als een klein, golvend draadje door de ruimte beweegt. Het betekent dat het gedrag van een deeltje beschreven wordt door een golf, en dat het onder geschikte omstandigheden interferentie en buiging vertoont. Voor macroscopische voorwerpen is de impuls zo groot dat de golflengte onmeetbaar klein is. Voor elektronen kan ze vergelijkbaar zijn met de afstand tussen atomen.
 
-\begin{voorbeeld}{Een elektron, een wandelaar en de elektronenmicroscoop}
+\begin{voorbeeld}{Een elektron en een wandelaar}
 Een elektron dat vanuit rust over een spanning $U$ wordt versneld, krijgt een kinetische energie $eU = \tfrac12 m_e v^2 = p^2/2m_e$. Zijn impuls is dus $p = \sqrt{2m_e eU}$, en zijn golflengte
 \[
 \lambda = \frac{h}{\sqrt{2m_e eU}} .
@@ -385,9 +385,11 @@ Voor $U = \SI{150}{\volt}$:
 \lambda = \frac{6.626\times10^{-34}}{\sqrt{2(9.109\times10^{-31})(1.602\times10^{-19})(150)}} = \SI{1.00e-10}{\metre} = \SI{0.100}{\nano\metre},
 \]
 precies de afstand tussen atomen in een kristal: zulke elektronen buigen af aan een kristal, net zoals röntgenstraling. Een wandelaar ($m = \SI{75}{\kilo\gram}$, $v = \SI{1.5}{\metre\per\second}$) heeft daarentegen $\lambda = h/mv = \SI{5.9e-36}{\metre}$, ontelbare grootteordes kleiner dan een atoomkern. Zijn golfkarakter is volledig onwaarneembaar.
-
-Daarop steunt de elektronenmicroscoop. Elke golf buigt af aan een opening, en daardoor kan een microscoop geen details scheiden die kleiner zijn dan ongeveer de halve golflengte: met zichtbaar licht van \SI{500}{\nano\metre} ligt die grens rond \SI{200}{\nano\metre}, duizend keer groter dan de afstand tussen atomen. In een transmissie-elektronenmicroscoop worden de elektronen versneld over \SI{100}{\kilo\volt}, wat met dezelfde formule $\lambda = \SI{3.9}{\pico\metre}$ geeft (relativistisch \SI{3.7}{\pico\metre}), kleiner dan een atoom. In de praktijk beperken de onvolmaakte magnetische lenzen de scherpte tot ongeveer \SI{0.1}{\nano\metre}.
 \end{voorbeeld}
+
+\begin{toepassing}{De elektronenmicroscoop}
+Een microscoop kan geen details scheiden die kleiner zijn dan ongeveer de halve golflengte: met zichtbaar licht ligt die grens rond \SI{200}{\nano\metre}, duizend keer groter dan de afstand tussen atomen. In een elektronenmicroscoop worden de elektronen versneld over ongeveer \SI{100}{\kilo\volt}, wat een golflengte van enkele picometer geeft. De onvolmaakte magnetische lenzen beperken de scherpte in de praktijk tot ongeveer \SI{0.1}{\nano\metre}: genoeg om afzonderlijke atomen in een katalysator of een metaal te zien.
+\end{toepassing}
 
 \begin{toepassing}{Een Brussels weetje: de Solvayconferentie van 1927}
 Ernest Solvay, rijk geworden met zijn sodaproces (\ce{Na2CO3}, nog steeds de basis van de glasindustrie), financierde vanaf 1911 de Solvayconferenties voor natuurkunde in Brussel. De vijfde, in oktober 1927, ging over ``elektronen en fotonen''. Op de groepsfoto staan onder meer Einstein, Bohr, Planck, Marie Curie, Schr\"odinger, Heisenberg, De Broglie, Dirac en Pauli: 17 van de 29 deelnemers hadden of kregen een Nobelprijs. Er werd hevig gediscussieerd over de betekenis van de golffunctie, het onderwerp van de volgende paragraaf. Einsteins ``God dobbelt niet'' en Bohrs antwoord ``Einstein, vertel God niet wat Hij moet doen'' stammen uit die discussies.
@@ -500,7 +502,7 @@ Is er ook een potentiële energie $V$, dan is $E_\mathrm{kin} = E - V$, met $E$ 
 \end{equation}
 met $\hbar=h/2\pi$, $m$ de massa van het deeltje, $V(x)$ de potentiële energie en $E$ de totale energie.
 
-De eerste term is de kinetische energie, en die hangt af van de \emph{kromming} van $\psi$ (het is de tweede afgeleide). Indien $E - V$ groot is, beweegt het deeltje snel: de golf is daar sterk gekromd, met een korte golflengte. Indien $E - V$ klein is, is de golf vlakker. En als $V > E$, een gebied dat klassiek verboden is, kromt de golf de andere kant op: ze trilt niet meer, maar sterft exponentieel uit. Het deeltje dringt dus een klein stukje door in een gebied waar het klassiek niet mag komen. Is zo'n gebied dun genoeg, dan kan het er zelfs doorheen: het \emph{tunneleffect}, waarop de rastertunnelmicroscoop en het geheugen in een usb-stick berusten.
+De eerste term is de kinetische energie, en die hangt af van de \emph{kromming} van $\psi$ (het is de tweede afgeleide). Indien $E - V$ groot is, beweegt het deeltje snel: de golf is daar sterk gekromd, met een korte golflengte. Indien $E - V$ klein is, is de golf vlakker. En als $V > E$, een gebied dat klassiek verboden is, kromt de golf de andere kant op: ze trilt niet meer, maar sterft exponentieel uit. Het deeltje dringt dus een klein stukje door in een gebied waar het klassiek niet mag komen.
 
 De Schr\"odingervergelijking speelt dezelfde rol als de wetten van Newton in de klassieke mechanica. Ze levert echter geen baan of exacte positie, maar de golffuncties die voor het systeem mogelijk zijn, en de bijbehorende energieën. Niet elke wiskundige oplossing van~\eqref{eq:Schrodinger} beschrijft een fysische toestand. Een aanvaardbare golffunctie moet aan drie voorwaarden voldoen:
 \begin{itemize}
