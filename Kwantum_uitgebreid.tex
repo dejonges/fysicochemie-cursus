@@ -17,7 +17,7 @@ Sinds de coronapandemie hangt in veel klaslokalen, vergaderzalen en cafés een C
 
 Een vergelijkbaar fenomeen bepaalt het klimaat. Lucht bestaat voor \SI{78}{\percent} uit stikstof en voor \SI{21}{\percent} uit zuurstof, maar die gassen laten infrarood licht ongehinderd door. Het zijn spoorelementen, vooral waterdamp en CO$_2$, die de warmtestraling van de aarde tegenhouden. Zonder hen zou de gemiddelde temperatuur aan het aardoppervlak ongeveer \SI{-18}{\celsius} zijn in plaats van \SI{15}{\celsius}.
 
-Wie dit wil begrijpen, botst op vragen die de thermodynamica van hoofdstuk~\ref{ch:energie} niet kan beantwoorden:
+Wie dit wil begrijpen, botst op vragen die de thermodynamica niet kan beantwoorden:
 \begin{itemize}
 \item De zon straalt vooral zichtbaar licht uit, de aarde infrarood. Waar komt dat verschil vandaan (\S\ref{sec:straling}), en wat kan elk soort straling met een molecule doen (\S\ref{sec:licht-pakketjes})?
 \item Waarom absorbeert een gas enkel bij welbepaalde golflengten, zoals \SI{4.26}{\micro\metre}, en niet ertussen (\S\ref{sec:lijnenspectra})?
@@ -27,21 +27,12 @@ Wie dit wil begrijpen, botst op vragen die de thermodynamica van hoofdstuk~\ref{
 \end{itemize}
 De antwoorden liggen op de schaal van atomen en moleculen. Daar blijkt energie niet continu maar \emph{gekwantiseerd}: enkel bepaalde waarden zijn toegelaten. Dat geldt voor de elektronen in een atoom, wat de chemische binding en de reactie-enthalpie verklaart, en voor de rotatie en de trilling van een molecule als geheel, wat de absorptie van infrarood en de warmtecapaciteit verklaart.
 
-Het doel is geen volledige cursus kwantummechanica, maar de fundamenten die later terugkomen: de elektronenstructuur bepaalt hoe sterk een molecule aan een katalysator bindt (hoofdstuk~\ref{ch:kinetiek}), de verdeling van moleculen over hun energieniveaus leidt naar de entropie (hoofdstuk~\ref{ch:spontaniteit}), en vibratie- en rotatieniveaus zijn de basis van de spectroscopie die je in latere vakken gebruikt.
+In de vorige hoofdstukken gebruikten we al heel wat resultaten waarvan de oorsprong op die schaal ligt. De warmtecapaciteit van een gas stijgt met de temperatuur, en daarvoor gebruikten we een empirische veelterm (hoofdstuk~\ref{ch:energie}). De Boltzmannfactor $\exp(-E/k_\mathrm{B}T)$ bepaalde de snelheidsverdeling van gasmoleculen, de dampspanning en de reactiesnelheid. Voor de entropie verdeelden we energie in porties en telden we microtoestanden (hoofdstuk~\ref{ch:spontaniteit}). En de ammoniaksynthese heeft een katalysator nodig omdat de drievoudige binding van stikstof zo moeilijk breekt (hoofdstuk~\ref{ch:kinetiek}). Dit hoofdstuk toont waar die resultaten vandaan komen. Het is geen volledige cursus kwantummechanica, maar het legt de fundamenten waarop de spectroscopie in latere vakken steunt: elektronische, vibratie- en rotatieniveaus.
 
 \section{Straling en temperatuur}
 \label{sec:straling}
 
-\begin{casus}{zon en aarde}
-De zon straalt vooral zichtbaar licht uit, de aarde vooral infrarood. We zoeken in deze sectie twee dingen:
-\begin{enumerate}
-\item bij welke golflengte de zon en de aarde het meest uitstralen, en waarom die zo verschillen;
-\item hoe warm de aarde zou zijn als haar atmosfeer geen infrarood tegenhield.
-\end{enumerate}
-\emph{Gegevens.} Het oppervlak van de zon is ongeveer \SI{5800}{\kelvin}, het aardoppervlak gemiddeld \SI{15}{\celsius} (\SI{288}{\kelvin}). Bij de aarde levert de zon \SI{1361}{\watt\per\metre\squared} op een vlak loodrecht op de stralen (de \emph{zonneconstante} $S$). De aarde weerkaatst \SI{30}{\percent} van dat licht.
-\end{casus}
-
-Rond 1900 leek de natuurkunde bijna af. De wetten van Newton, de thermodynamica en de elektromagnetische theorie van Maxwell verklaarden een enorm gebied aan verschijnselen. Toch bleven enkele waarnemingen onverklaarbaar. Volgens de klassieke fysica kan een atoom zelfs niet stabiel zijn: een elektron dat rond een kern draait, is een versnelde lading, zendt dus straling uit, verliest energie en zou binnen een fractie van een seconde al spiralerend in de kern storten. Drie experimenten toonden waar de klassieke fysica te beperkend was: de straling van een gloeiend voorwerp (deze sectie), het foto-elektrisch effect (\S\ref{sec:licht-pakketjes}) en de lijnenspectra van atomen (\S\ref{sec:lijnenspectra}). De klassieke fysica blijkt daarbij niet fout, maar een benadering die enkel voor grote voorwerpen geldt.
+Rond 1900 leek de natuurkunde bijna af. De wetten van Newton, de thermodynamica en de elektromagnetische theorie van Maxwell verklaarden een enorm gebied aan verschijnselen. Toch bleven enkele waarnemingen onverklaarbaar. Volgens de klassieke fysica kan een atoom zelfs niet stabiel zijn: een elektron dat rond een kern draait, is een versnelde lading, zendt dus straling uit en zou al spiralerend in de kern storten. Drie experimenten toonden waar de klassieke fysica tekortschoot: de straling van een gloeiend voorwerp (deze sectie), het foto-elektrisch effect (\S\ref{sec:licht-pakketjes}) en de lijnenspectra van atomen (\S\ref{sec:lijnenspectra}).
 
 \subsection{Energie als discrete grootheid}
 
@@ -58,7 +49,7 @@ Hoe korter de golflengte, hoe meer manieren er zijn om een staande golf in de ho
     \label{fig:trillingsmodi}
 \end{figure}
 
-De klassieke statistische fysica kent aan elke manier waarop een systeem energie kan opslaan, gemiddeld evenveel energie toe. Voor een trillingsmodus is dat $k_\mathrm{B}T$, met $k_\mathrm{B}$ de constante van Boltzmann uit hoofdstuk~\ref{ch:energie}. Dit principe heet de \emph{equipartitiestelling}. Het uitgestraalde vermogen bij een frequentie is dan evenredig met het aantal modi maal $k_\mathrm{B}T$, dus met $\nu^2 k_\mathrm{B}T$. Dat is de wet van Rayleigh en Jeans. Ze werkt goed bij lange golflengten, maar bij hoge frequenties stijgt ze zonder grens. Tel je alle modi op, dan zou een warm voorwerp een \emph{oneindige} hoeveelheid energie uitstralen, vooral in het ultraviolet. Dit werd de \emph{ultravioletcatastrofe} genoemd (figuur~\ref{fig:UVcatastrophe}). De metingen tonen echter het tegendeel: na een maximum daalt de intensiteit bij hoge frequenties sterk.
+De klassieke statistische fysica kent aan elke manier waarop een systeem energie kan opslaan, gemiddeld evenveel energie toe. Voor een trillingsmodus is dat $k_\mathrm{B}T$, met $k_\mathrm{B}$ de constante van Boltzmann. In hoofdstuk~\ref{ch:energie} kwamen we hetzelfde principe tegen bij de gasmoleculen: elke snelheidsrichting krijgt gemiddeld $\tfrac12 k_\mathrm{B}T$. Dit principe heet de \emph{equipartitiestelling}. Het uitgestraalde vermogen bij een frequentie is dan evenredig met het aantal modi maal $k_\mathrm{B}T$, dus met $\nu^2 k_\mathrm{B}T$. Dat is de wet van Rayleigh en Jeans. Ze werkt goed bij lange golflengten, maar bij hoge frequenties stijgt ze zonder grens. Tel je alle modi op, dan zou een warm voorwerp een \emph{oneindige} hoeveelheid energie uitstralen, vooral in het ultraviolet. Dit werd de \emph{ultravioletcatastrofe} genoemd (figuur~\ref{fig:UVcatastrophe}). De metingen tonen echter het tegendeel: na een maximum daalt de intensiteit bij hoge frequenties sterk.
 
 \begin{figure}[htb]
     \centering
@@ -114,16 +105,8 @@ Ook hier is de betekenis direct bruikbaar: \emph{het stralingsverlies stijgt met
 
 Beide wetten gebruik je meer dan je denkt. Een thermische camera of oorthermometer meet het infrarood rond \SI{10}{\micro\metre}: volgens~\eqref{eq:wien} straalt een mens van \SI{310}{\kelvin} het sterkst bij \SI{9.3}{\micro\metre}. Een pyrometer meet de temperatuur van gesmolten staal of van een ovenwand zonder contact, uit de intensiteit of de kleur van de straling. En de isolatie van ovens en stoomleidingen wordt berekend met~\eqref{eq:stefan-boltzmann}.
 
-\begin{voorbeeld}{Hoeveel straalt een gloeiende staaf uit?}
-Een stalen staaf met diameter \SI{2.0}{\centi\metre} en lengte \SI{30}{\centi\metre} ($\varepsilon = 0.80$) wordt in een smidse verhit tot \SI{1000}{\kelvin}. Het zijoppervlak is $A = \pi d L = \pi(0.020)(0.30) = \SI{0.0188}{\metre\squared}$. De staaf straalt
-\[
-P = \varepsilon\sigma T^4 A = (0.80)(5.67\times10^{-8})(1000)^4(0.0188) = \SI{855}{\watt}
-\]
-uit, ongeveer evenveel als een waterkoker op halve kracht. De omgeving van \SI{300}{\kelvin} straalt terug met $(300/1000)^4 = \SI{0.8}{\percent}$ daarvan, wat verwaarloosbaar is. Bij \SI{1500}{\kelvin} wordt dat $855 \times 5.06 = \SI{4.3}{\kilo\watt}$. Om een staaf op hoge temperatuur te houden, moet de smid dus steeds sneller warmte toevoeren.
-\end{voorbeeld}
-
-\begin{casusuitgewerkt}{zon en aarde}
-\emph{Stap 1: bij welke golflengte stralen zon en aarde het meest?} Met de wet van Wien~\eqref{eq:wien}:
+\begin{voorbeeld}{Zon, aarde en de temperatuur zonder broeikasgassen}
+Het lichtgevende oppervlak van de zon, de \emph{fotosfeer}, heeft ongeveer \SI{5800}{\kelvin}, het aardoppervlak gemiddeld \SI{15}{\celsius} (\SI{288}{\kelvin}). Met de wet van Wien~\eqref{eq:wien}:
 \[
 \lambda_{\max,\text{zon}} = \frac{\SI{2898}{\micro\metre\kelvin}}{\SI{5800}{\kelvin}} = \SI{0.50}{\micro\metre}, \qquad
 \lambda_{\max,\text{aarde}} = \frac{\SI{2898}{\micro\metre\kelvin}}{\SI{288}{\kelvin}} = \SI{10.1}{\micro\metre}.
@@ -137,12 +120,7 @@ De zon straalt het meest in het groen, de aarde in het verre infrarood (figuur~\
     \label{fig:zon-aarde}
 \end{figure}
 
-Waarom \SI{5800}{\kelvin}? De zon heeft geen vast oppervlak. Het licht dat ons bereikt, ontsnapt uit een laag van enkele honderden kilometer dik, de \emph{fotosfeer}, en die heeft ongeveer \SI{5800}{\kelvin}. Dieper in de zon is het veel heter (in de kern ongeveer 15~miljoen kelvin), en de ijle corona erboven haalt zelfs 1 tot 2~miljoen kelvin, maar straalt door haar lage dichtheid nauwelijks. Je kunt de \SI{5800}{\kelvin} zelf controleren met de wet van Stefan--Boltzmann. De zon straalt in totaal \SI{3.83e26}{\watt} uit over een bol met straal \SI{6.96e8}{\metre}:
-\[
-T = \left(\frac{P}{4\pi R^2\sigma}\right)^{1/4} = \left(\frac{3.83\times10^{26}}{4\pi(6.96\times10^{8})^2(5.67\times10^{-8})}\right)^{1/4} = \SI{5770}{\kelvin}.
-\]
-
-\emph{Stap 2: hoe koud zou de aarde zijn zonder broeikasgassen?} We stellen een energiebalans op voor de aarde als geheel (figuur~\ref{fig:stralingsbalans}). In evenwicht is wat binnenkomt gelijk aan wat buitengaat.
+Hoe warm zou de aarde zijn als haar atmosfeer geen infrarood tegenhield? Bij de aarde levert de zon \SI{1361}{\watt\per\metre\squared} op een vlak loodrecht op de stralen, de \emph{zonneconstante} $S$, en de aarde weerkaatst \SI{30}{\percent} van dat licht. We stellen een energiebalans op voor de aarde als geheel (figuur~\ref{fig:stralingsbalans}). In evenwicht is wat binnenkomt gelijk aan wat buitengaat.
 \begin{itemize}
 \item \emph{In.} De zonnestralen vallen evenwijdig in op de aarde en bestralen zo het geprojecteerde oppervlak; een platte schijf met dezelfde straal: $\pi r^2$. Daarvan wordt \SI{30}{\percent} weerkaatst door wolken, ijs en woestijnen. Er wordt dus $(1-0.30)\,S\,\pi r^2$ geabsorbeerd.
 \item \emph{Uit.} De aarde draait en houdt haar warmte vast, zodat ze dag en nacht en over haar volledige boloppervlak $4\pi r^2$ infrarood uitstraalt: $\sigma T^4 \cdot 4\pi r^2$.
@@ -166,16 +144,10 @@ De straal van de aarde valt weg; de factor 4 is de verhouding tussen het oppervl
 T = \left(\frac{238}{5.67\times10^{-8}}\right)^{1/4} = \SI{255}{\kelvin} = \SI{-18}{\celsius}.
 \]
 De werkelijke gemiddelde temperatuur is \SI{15}{\celsius}. Het verschil van \SI{33}{\kelvin} is het natuurlijke broeikaseffect: een deel van het infrarood van de aarde wordt in de atmosfeer geabsorbeerd en gedeeltelijk teruggestraald naar het oppervlak, dat daardoor warmer wordt.
-\end{casusuitgewerkt}
+\end{voorbeeld}
 
 \section{Licht als deeltje}
 \label{sec:licht-pakketjes}
-
-\begin{casus}{zon of warmtelamp}
-Na een uur in de volle zon kan je verbranden, ook op een koele dag. Onder een infrarood-warmtelamp van \SI{1000}{\watt}, zoals op een caféterras, krijg je het warm, maar verbranden doe je niet, ook niet na een hele avond. Nochtans levert zo'n lamp op een meter afstand een vermogen per oppervlakte van dezelfde grootteorde als de zon. Wat bepaalt of straling je huid 'beschadigt': hoeveel energie er per seconde aankomt, of iets anders?
-
-\emph{Gegevens.} De gloeidraad van de warmtelamp is ongeveer \SI{2500}{\kelvin}, het zonlicht bevat ultraviolet (UV-B) rond \SI{300}{\nano\metre}, en een C--C-binding, de basisstructuur van de moleculen in je huid, heeft een bindingsenergie van \SI{348}{\kilo\joule\per\mole}.
-\end{casus}
 
 Planck had de kwanta ingevoerd voor de uitwisseling van energie tussen materie en straling. Of het licht zelf uit pakketjes bestaat, bleef open.
 
@@ -183,7 +155,7 @@ Planck had de kwanta ingevoerd voor de uitwisseling van energie tussen materie e
 
 Philipp Lenard onderzocht het effect rond 1902 systematisch met de opstelling van figuur~\ref{fig:foto-opstelling}a. In een vacuümbuis staan twee elektroden: een metalen plaat en een collector. Licht valt door een kwartsvenster, dat ook UV doorlaat, op de plaat. Maakt het licht elektronen vrij, dan vliegen sommige naar de collector en meet een ampèremeter in de uitwendige kring een stroom.
 
-Met een regelbare spanning kun je de collector ook negatief maken ten opzichte van de plaat. Die \emph{tegenspanning} $U$ remt de elektronen af. (Let op: in dit hoofdstuk staat $U$ voor een elektrische spanning, niet voor de interne energie van hoofdstuk~\ref{ch:energie}.) Enkel elektronen met een kinetische energie groter dan $eU$ bereiken de collector nog. Bij een bepaalde \emph{stopspanning} $U_s$ valt de stroom volledig weg. Ook het snelste elektron haalt de collector dan net niet, zodat
+Met een regelbare spanning kun je de collector ook negatief maken ten opzichte van de plaat. Die \emph{tegenspanning} $U$ remt de elektronen af. (Zoals de klemspanning in hoofdstuk~\ref{ch:elektrochemie} staat $U$ hier voor een elektrische spanning, niet voor de interne energie.) Enkel elektronen met een kinetische energie groter dan $eU$ bereiken de collector nog. Bij een bepaalde \emph{stopspanning} $U_s$ valt de stroom volledig weg. Ook het snelste elektron haalt de collector dan net niet, zodat
 \[
 E_{\mathrm{kin,max}} = eU_s .
 \]
@@ -227,7 +199,7 @@ Robert Millikan, die Einstein aanvankelijk wilde weerleggen, mat in 1916 de stop
     \label{fig:ek-frequentie}
 \end{figure}
 
-Energieën op deze schaal druk je handig uit in \emph{elektronvolt}: $\SI{1}{\electronvolt}=\SI{1.602e-19}{\joule}$ is de energie die één elektron krijgt bij een spanningsverschil van \SI{1}{\volt}. Een stopspanning van \SI{2.66}{\volt} betekent dus een maximale kinetische energie van \SI{2.66}{\electronvolt}. Typische werkfuncties liggen tussen \SI{2}{} en \SI{5}{\electronvolt}.
+Energieën op deze schaal druk je handig uit in \emph{elektronvolt}: $\SI{1}{\electronvolt}=\SI{1.602e-19}{\joule}$ is de energie die één elektron krijgt bij een spanningsverschil van \SI{1}{\volt}. Een stopspanning van \SI{2.66}{\volt} betekent dus een maximale kinetische energie van \SI{2.66}{\electronvolt}. Typische werkfuncties liggen tussen \SI{2}{} en \SI{5}{\electronvolt}. Per mol elektronen is \SI{1}{\electronvolt} gelijk aan $N_\mathrm{A}e \times \SI{1}{\volt} = F \times \SI{1}{\volt} = \SI{96.485}{\kilo\joule\per\mole}$, met $F$ de constante van Faraday uit hoofdstuk~\ref{ch:elektrochemie}. Een spanning van enkele volt, zoals in een elektrolysecel, komt dus overeen met enkele honderden kilojoule per mol: de grootteorde van een chemische binding.
 
 \begin{voorbeeld}{Foto-elektrisch effect}
 Natrium ($\Phi=\SI{2.30}{\electronvolt}$) wordt bestraald met UV-licht van \SI{250}{\nano\metre}. Eén foton heeft als energie
@@ -237,25 +209,15 @@ E=\frac{hc}{\lambda}=\frac{(6.626\times10^{-34})(3.00\times10^{8})}{250\times10^
 zodat $E_{\mathrm{kin,max}}=4.96-2.30=\SI{2.66}{\electronvolt}$. In de opstelling van figuur~\ref{fig:foto-opstelling} is een tegenspanning van \SI{2.66}{\volt} nodig om de stroom te stoppen. De drempelgolflengte van natrium is $\lambda_0 = hc/\Phi = \SI{539}{\nano\metre}$: groen licht maakt nog net elektronen vrij, rood licht niet.
 \end{voorbeeld}
 
-De werkfunctie mag je niet verwarren met de ionisatie-energie. De werkfunctie is de energie om een elektron uit een vast metaal te halen; dat elektron bewoog al vrij door het metaal en moet enkel het oppervlak verlaten. De ionisatie-energie is de energie om een elektron volledig los te maken van één vrij atoom, tegen de volle aantrekking van de kern in. Voor natrium is de werkfunctie \SI{2.3}{\electronvolt}, de eerste ionisatie-energie \SI{5.1}{\electronvolt}.
+De werkfunctie is niet hetzelfde als de ionisatie-energie. Een elektron in een metaal beweegt al vrij door het metaal en moet enkel het oppervlak verlaten; de ionisatie-energie haalt een elektron uit één vrij atoom, tegen de volle aantrekking van de kern in. Voor natrium is de werkfunctie \SI{2.3}{\electronvolt}, de eerste ionisatie-energie \SI{5.1}{\electronvolt}.
 
-Het foto-elektrisch effect is ook technisch belangrijk. Een fotocel of lichtsensor werkt op dit principe, en een zonnecel is er een variant van: daar wordt het elektron niet uit het materiaal gestoten, maar naar een hogere energieband gebracht, waar het als stroom kan wegvloeien. Ook dan geldt de drempel: silicium reageert enkel op fotonen boven ongeveer \SI{1.1}{\electronvolt}, dus golflengten korter dan \SI{1.1}{\micro\metre}.
+Een fotocel of lichtsensor werkt op dit principe, en een zonnecel is er een variant van, met dezelfde drempel: silicium reageert enkel op fotonen boven ongeveer \SI{1.1}{\electronvolt}, dus golflengten korter dan \SI{1.1}{\micro\metre}.
 
 \subsection{De energie van één foton}
 
-Het foto-elektrisch effect leert een algemene regel: licht wisselt energie uit met materie per foton, en één foton werkt in op één elektron of één molecule. Of licht iets kan \emph{doen}, hangt dus af van de energie per foton, niet van het totale vermogen. Om een gevoel te krijgen voor die energie, vergelijken we drie soorten straling.
+Het foto-elektrisch effect leert een algemene regel: licht wisselt energie uit met materie per foton, en één foton werkt in op één elektron of één molecule. Of licht iets kan \emph{doen}, hangt dus af van de energie per foton, niet van het totale vermogen. Die energie loopt over het spectrum enorm uiteen. Een foton van een radiogolf van \SI{3}{\metre} draagt \SI{6.6e-26}{\joule}, een foton van groen licht (\SI{520}{\nano\metre}) \SI{3.8e-19}{\joule} en een röntgenfoton (\SI{0.1}{\nano\metre}) \SI{2.0e-15}{\joule}: een factor $10^{10}$ tussen radio en röntgen.
 
-\begin{voorbeeld}{Fotonenergie over het elektromagnetisch spectrum}
-Met $E=hc/\lambda$ en $c=\SI{3.00e8}{\metre\per\second}$:
-\begin{align*}
-E_{\text{radio}} &= \frac{(6.626\times10^{-34})(3.00\times10^{8})}{3} = \SI{6.63e-26}{\joule} \quad (\lambda=\SI{3}{\metre}) \\
-E_{\text{groen}} &= \frac{(6.626\times10^{-34})(3.00\times10^{8})}{520\times10^{-9}} = \SI{3.82e-19}{\joule} \quad (\lambda=\SI{520}{\nano\metre}) \\
-E_{\text{X}} &= \frac{(6.626\times10^{-34})(3.00\times10^{8})}{0.1\times10^{-9}} = \SI{1.99e-15}{\joule} \quad (\lambda=\SI{0.1}{\nano\metre})
-\end{align*}
-Tussen radio en röntgen zit een factor $10^{10}$, hoewel beide ``gewoon'' elektromagnetische straling zijn. Radiogolven zijn daarom onschadelijk voor chemische bindingen, terwijl UV- en röntgenfotonen bindingen kunnen breken of elektronen kunnen losmaken: hun energie ligt in dezelfde grootteorde als elektronische energieverschillen (figuur~\ref{fig:spectrum-bindingen}).
-\end{voorbeeld}
-
-In chemische toepassingen is het handig om de energie per mol fotonen te gebruiken, $E_\mathrm{m} = N_\mathrm{A}hc/\lambda$, want dan kan je ze rechtstreeks vergelijken met een bindingsenergie of een reactie-enthalpie uit hoofdstuk~\ref{ch:energie}. Met $N_\mathrm{A}hc = \SI{0.1196}{\joule\metre\per\mole}$ wordt dat
+In chemische toepassingen is het handig om de energie per mol fotonen te gebruiken, $E_\mathrm{m} = N_\mathrm{A}hc/\lambda$, want dan kan je ze rechtstreeks vergelijken met een bindingsenergie, een reactie-enthalpie of een activeringsenergie. Met $N_\mathrm{A}hc = \SI{0.1196}{\joule\metre\per\mole}$ wordt dat
 \begin{equation}
 E_\mathrm{m} = \frac{\SI{119.6}{\kilo\joule\per\mole}}{\lambda/\si{\micro\metre}} .
 \label{eq:foton-per-mol}
@@ -268,18 +230,15 @@ E_\mathrm{m} = \frac{\SI{119.6}{\kilo\joule\per\mole}}{\lambda/\si{\micro\metre}
     \label{fig:spectrum-bindingen}
 \end{figure}
 
-\begin{casusuitgewerkt}{zon of warmtelamp}
-\emph{Stap 1: de energie per foton.} De warmtelamp straalt volgens de wet van Wien het sterkst bij $2898/2500 = \SI{1.16}{\micro\metre}$, de zon bij \SI{0.50}{\micro\metre}. Met ~\eqref{eq:foton-per-mol}:
-\[
-E_\mathrm{m}(\SI{1.16}{\micro\metre}) = \SI{103}{\kilo\joule\per\mole}, 
-E_\mathrm{m}(\SI{0.50}{\micro\metre}) = \SI{239}{\kilo\joule\per\mole}, 
-E_\mathrm{m}(\SI{0.30}{\micro\metre}) = \SI{399}{\kilo\joule\per\mole}.
-\]
+\begin{voorbeeld}{Verbranden in de zon, niet onder een warmtelamp}
+Onder een infrarood-warmtelamp op een caféterras krijg je het warm, maar verbranden doe je niet, ook niet na een hele avond. Na een uur in de volle zon kan dat wel, ook op een koele dag, hoewel de lamp op een meter afstand een vermogen per oppervlakte van dezelfde grootteorde levert.
 
-\emph{Stap 2: wat kan één foton?} Net zoals bij het foto-elektrisch effect neemt een molecule telkens één foton op. Een binding breekt enkel als dat ene foton minstens de bindingsenergie meebrengt. Voor een C--C-binding (\SI{348}{\kilo\joule\per\mole}) is dat zo voor golflengten korter dan $119.6/348 = \SI{0.344}{\micro\metre}$: ultraviolet. Volgens de wet van Planck valt minder dan een twintigduizendste van het vermogen van een gloeidraad van \SI{2500}{\kelvin} onder die grens, en het glas van de lamp houdt dat beetje nog tegen. Bij de zon is het ongeveer \SI{7}{\percent}; de ozonlaag houdt het grootste deel tegen, maar wat doorkomt, volstaat.
+De gloeidraad van de lamp is ongeveer \SI{2500}{\kelvin} en straalt volgens de wet van Wien het sterkst bij $2898/2500 = \SI{1.16}{\micro\metre}$. Met~\eqref{eq:foton-per-mol} draagt een mol van die fotonen \SI{103}{\kilo\joule\per\mole}. Zonlicht heeft zijn maximum bij \SI{0.50}{\micro\metre} (\SI{239}{\kilo\joule\per\mole}), en het ultraviolet rond \SI{0.30}{\micro\metre} (UV-B) haalt \SI{399}{\kilo\joule\per\mole}.
 
-\emph{Besluit.} Het vermogen bepaalt hoe warm je het krijgt, de energie per foton bepaalt of er bindingen breken. Een tien keer sterkere warmtelamp levert tien keer meer fotonen, maar elk ervan blijft te zwak: je huid wordt heter, maar zal niet verbranden. Dat is precies de drempel van het foto-elektrisch effect. Het infrarood van de aarde (\SI{10}{\micro\metre}, \SI{12}{\kilo\joule\per\mole}) zit nog dertig keer lager: zo'n foton kan een molecule enkel sneller laten trillen of draaien (figuur~\ref{fig:spectrum-bindingen}).
-\end{casusuitgewerkt}
+Een molecule in je huid neemt telkens één foton op. Een C--C-binding (\SI{348}{\kilo\joule\per\mole}) breekt enkel als dat ene foton minstens die energie meebrengt, dus voor golflengten korter dan $119.6/348 = \SI{0.344}{\micro\metre}$: ultraviolet. Van het vermogen van een gloeidraad van \SI{2500}{\kelvin} valt volgens de wet van Planck minder dan een twintigduizendste onder die grens, en het glas van de lamp houdt dat beetje nog tegen. Bij de zon is het ongeveer \SI{7}{\percent}; de ozonlaag houdt het grootste deel tegen, maar wat doorkomt, volstaat.
+
+Het vermogen bepaalt dus hoe warm je het krijgt, de energie per foton of er bindingen breken. Een tien keer sterkere warmtelamp levert tien keer meer fotonen, maar elk ervan blijft te zwak. Het infrarood van de aarde (\SI{10}{\micro\metre}, \SI{12}{\kilo\joule\per\mole}) zit nog dertig keer lager: zo'n foton kan een molecule enkel sneller laten trillen of draaien.
+\end{voorbeeld}
 
 \section{Discrete energieniveaus en lijnenspectra}
 \label{sec:lijnenspectra}
@@ -296,7 +255,7 @@ Stuur je een elektrische ontlading door een buis met waterstofgas, dan splitst d
     \label{fig:waterstof-opstelling}
 \end{figure}
 
-In 1885 merkte de Zwitser Johann Balmer op dat de vier golflengten passen in een eenvoudige formule, $\lambda = B\,n^2/(n^2-4)$ met $B = \SI{364.6}{\nano\metre}$ en $n = 3, 4, 5, 6$. Rydberg herwerkte dit later als een verschil van twee termen, $1/\lambda = R_\mathrm{H}\,(1/2^2 - 1/n^2)$, en voorspelde dat er ook reeksen met $1/1^2$ en $1/3^2$ in plaats van $1/2^2$ moesten bestaan. Die werden later gevonden in het ultraviolet (Lyman) en het infrarood (Paschen). De formule werkte perfect, maar niemand wist waarom.
+In 1885 vond Johann Balmer dat de vier golflengten passen in een eenvoudige formule, die Rydberg later schreef als $1/\lambda = R_\mathrm{H}\,(1/2^2 - 1/n^2)$ met $n = 3, 4, 5, 6$. Rydberg voorspelde ook reeksen met $1/1^2$ en $1/3^2$ in plaats van $1/2^2$, en die werden later gevonden in het ultraviolet en het infrarood. De formule werkte perfect, maar niemand wist waarom.
 
 Niels Bohr gaf in 1913 het eerste antwoord. Hij hield het klassieke beeld van een elektron dat op een cirkelbaan rond de kern draait, vastgehouden door de Coulombaantrekking, maar voegde er twee niet-klassieke postulaten aan toe:
 \begin{enumerate}
@@ -308,37 +267,21 @@ m_e v r = n\hbar, \qquad n=1,2,3,\ldots
 \item Het atoom zendt enkel straling uit wanneer het elektron van een baan met energie $E_j$ naar een lagere baan $E_i$ springt. Het energieverschil verlaat het atoom als één foton: $h\nu = E_j - E_i$.
 \end{enumerate}
 
-Uit deze twee postulaten en de gewone klassieke mechanica volgen de toegelaten banen en energieën.
+Uit deze twee postulaten en de gewone klassieke mechanica volgen de toegelaten banen en energieën, in drie stappen.
 
-\emph{Stap 1: krachtevenwicht.} De Coulombkracht tussen kern ($+e$) en elektron ($-e$) levert de centripetale kracht die nodig is om het elektron op een cirkelbaan met straal $r$ te houden:
-\[
-\frac{e^2}{4\pi\varepsilon_0 r^2} = \frac{m_e v^2}{r}
-\qquad\Longrightarrow\qquad
-m_e v^2 = \frac{e^2}{4\pi\varepsilon_0 r}.
-\]
-Klassiek is elke straal $r$ mogelijk, met een bijbehorende snelheid $v$.
+\emph{Stap 1: krachtevenwicht.} De Coulombkracht tussen kern ($+e$) en elektron ($-e$) levert de centripetale kracht die het elektron op een cirkelbaan met straal $r$ houdt: $e^2/(4\pi\varepsilon_0 r^2) = m_e v^2/r$, of $m_e v^2 = e^2/(4\pi\varepsilon_0 r)$. Klassiek is elke straal mogelijk, met een bijbehorende snelheid.
 
-\emph{Stap 2: kwantisatie.} Uit~\eqref{eq:bohr-kwantisatie} is $v = n\hbar/(m_e r)$. Invullen in stap~1 geeft
+\emph{Stap 2: kwantisatie.} Met $v = n\hbar/(m_e r)$ uit~\eqref{eq:bohr-kwantisatie} in stap~1 blijven enkel welbepaalde stralen over:
 \[
-m_e \frac{n^2\hbar^2}{m_e^2 r^2} = \frac{e^2}{4\pi\varepsilon_0 r}
-\qquad\Longrightarrow\qquad
-r_n = n^2\,\frac{4\pi\varepsilon_0\hbar^2}{m_e e^2} = n^2 a_0 .
+r_n = n^2\,\frac{4\pi\varepsilon_0\hbar^2}{m_e e^2} = n^2 a_0 , \qquad a_0 = \SI{52.9}{\pico\metre}.
 \]
-Enkel welbepaalde stralen zijn nu toegelaten. De kleinste, voor $n=1$, is de \emph{straal van Bohr}:
-\[
-a_0 = \frac{4\pi\varepsilon_0\hbar^2}{m_e e^2} = \SI{52.9}{\pico\metre}.
-\]
-Dat is precies de grootteorde van een atoom. Het elektron beweegt daar met $v = \hbar/(m_e a_0) = \SI{2.19e6}{\metre\per\second}$, ongeveer \SI{0.7}{\percent} van de lichtsnelheid.
+De kleinste, $a_0$, is de \emph{straal van Bohr}: precies de grootteorde van een atoom.
 
-\emph{Stap 3: de energie.} De totale energie is de som van de kinetische en de potentiële energie. Met stap~1 is $\tfrac12 m_e v^2 = \tfrac12\, e^2/(4\pi\varepsilon_0 r)$, zodat
+\emph{Stap 3: de energie.} De totale energie is kinetische plus potentiële energie. Met stap~1 is $\tfrac12 m_e v^2$ precies de helft van $e^2/(4\pi\varepsilon_0 r)$, zodat
 \[
-E = \tfrac12 m_e v^2 - \frac{e^2}{4\pi\varepsilon_0 r}
-= \frac{e^2}{8\pi\varepsilon_0 r} - \frac{e^2}{4\pi\varepsilon_0 r}
-= -\frac{e^2}{8\pi\varepsilon_0 r}.
+E = \tfrac12 m_e v^2 - \frac{e^2}{4\pi\varepsilon_0 r} = -\frac{e^2}{8\pi\varepsilon_0 r}.
 \]
-De energie is negatief: het elektron is gebonden, en je moet energie toevoeren om het los te maken. De kinetische energie is precies de helft van de absolute waarde van de potentiële energie.
-
-\emph{Stap 4: de toegelaten energieën.} Vul $r_n = n^2 a_0$ uit stap~2 in:
+De energie is negatief: het elektron is gebonden, en je moet energie toevoeren om het los te maken. Met $r_n = n^2 a_0$ volgen de toegelaten energieën:
 \begin{equation}
 \boxed{
 E_n = -\frac{e^2}{8\pi\varepsilon_0 a_0}\,\frac{1}{n^2} = -\frac{m_e e^4}{8\varepsilon_0^2 h^2}\,\frac{1}{n^2} = -\frac{\SI{13.6}{\electronvolt}}{n^2}, \qquad n = 1, 2, 3, \ldots
@@ -347,7 +290,7 @@ E_n = -\frac{e^2}{8\pi\varepsilon_0 a_0}\,\frac{1}{n^2} = -\frac{m_e e^4}{8\vare
 \end{equation}
 De laagste energie, de \emph{grondtoestand}, is $E_1 = \SI{-13.6}{\electronvolt}$; daarna volgen $E_2 = \SI{-3.40}{\electronvolt}$ en $E_3 = \SI{-1.51}{\electronvolt}$, en voor grote $n$ nadert de energie nul. Om het elektron uit de grondtoestand volledig los te maken, is dus \SI{13.6}{\electronvolt} nodig, of $\SI{13.6}{\electronvolt} \times 96.485 = \SI{1312}{\kilo\joule\per\mole}$. Dat is exact de gemeten ionisatie-energie van waterstof.
 
-\emph{Stap 5: het spectrum.} Springt het elektron van niveau $n_j$ naar een lager niveau $n_i$, dan wordt volgens postulaat~2 een foton uitgezonden met $hc/\lambda = E_{n_j} - E_{n_i}$, dus
+Springt het elektron van niveau $n_j$ naar een lager niveau $n_i$, dan wordt volgens postulaat~2 een foton uitgezonden met $hc/\lambda = E_{n_j} - E_{n_i}$, dus
 \begin{equation}
 \boxed{
 \frac{1}{\lambda} = R\left(\frac{1}{n_i^2}-\frac{1}{n_j^2}\right), \qquad R = \frac{m_e e^4}{8\varepsilon_0^2 h^3 c} = \SI{1.0974e7}{\per\metre}, \qquad n_j > n_i .
@@ -394,16 +337,12 @@ Het zonlicht uit \S\ref{sec:straling} lijkt een glad spectrum van een zwarte str
     \label{fig:zonnespectrum}
 \end{figure}
 
-De rode lijn bij \SI{656}{\nano\metre} is de H$_\alpha$-lijn uit het vorige voorbeeld, maar nu in absorptie: waterstof in de zonneatmosfeer zit deels in $n = 2$ en neemt een foton op om naar $n = 3$ te springen. De sprong van $n = 2$ naar $n = 4$ geeft met~\eqref{eq:rydberg}
-\[
-\frac{1}{\lambda} = R\left(\frac{1}{4}-\frac{1}{16}\right) = \SI{2.058e6}{\per\metre} \quad\Rightarrow\quad \lambda = \SI{486}{\nano\metre}\ (\mathrm{H}_\beta).
-\]
-Dat zijn exact de golflengten van de heldere lijnen van de waterstoflamp: een atoom absorbeert bij dezelfde golflengten als het uitzendt. De andere lijnen horen bij andere elementen, elk met zijn eigen niveaus: het gele dubbel van natrium (\SI{589.0}{} en \SI{589.6}{\nano\metre}), magnesium in het groen (\SI{517}{} en \SI{518}{\nano\metre}) en twee sterke lijnen van calcium in het violet (\SI{393}{} en \SI{397}{\nano\metre}). Zo weten we waaruit de zon bestaat, zonder er ooit geweest te zijn. Helium werd in 1868 zelfs eerst in het zonlicht ontdekt, als een gele lijn die bij geen enkel gekend element paste, en pas 27 jaar later op aarde.
+De rode lijn bij \SI{656}{\nano\metre} is de H$_\alpha$-lijn uit het vorige voorbeeld, maar nu in absorptie: waterstof in de zonneatmosfeer zit deels in $n = 2$ en neemt een foton op om naar $n = 3$ te springen. Ook H$_\beta$ (\SI{486}{\nano\metre}, van $n=2$ naar $n=4$) valt exact samen met een heldere lijn van de waterstoflamp: een atoom absorbeert bij dezelfde golflengten als het uitzendt. De andere lijnen horen bij andere elementen, elk met zijn eigen niveaus: het gele dubbel van natrium (\SI{589.0}{} en \SI{589.6}{\nano\metre}), magnesium in het groen en calcium in het violet. Zo weten we waaruit de zon bestaat. Helium werd in 1868 zelfs eerst in het zonlicht ontdekt, als een gele lijn die bij geen enkel gekend element paste.
 
-Niet alle lijnen komen van de zon. De lijnen bij \SI{687}{} en \SI{759}{\nano\metre} zijn sterker als de zon laag staat en het licht een langere weg door onze lucht aflegt: ze komen van zuurstof in de aardatmosfeer. Hetzelfde principe werkt in het infrarood. CO$_2$ in de lucht haalt het licht van \SI{4.26}{\micro\metre} weg, en daarom werkt de CO$_2$-meter van figuur~\ref{fig:ndir} enkel bij die golflengte. Een foton van \SI{4.26}{\micro\metre} heeft wel slechts \SI{0.29}{\electronvolt} (\SI{28}{\kilo\joule\per\mole}), veel minder dan de enkele elektronvolt van een elektronische sprong. Bij die lijn verandert dus geen elektron van niveau, maar trilt de molecule (\S\ref{sec:moleculaire-beweging}).
+De lijnen bij \SI{687}{} en \SI{759}{\nano\metre} komen niet van de zon, maar van zuurstof in de aardatmosfeer: ze zijn sterker als de zon laag staat en het licht een langere weg door de lucht aflegt. Hetzelfde principe werkt in het infrarood. CO$_2$ in de lucht haalt het licht van \SI{4.26}{\micro\metre} weg, en daarop steunt de CO$_2$-meter van figuur~\ref{fig:ndir}. Zo'n foton heeft wel slechts \SI{0.29}{\electronvolt} (\SI{28}{\kilo\joule\per\mole}), veel minder dan de enkele elektronvolt van een elektronische sprong. Bij die lijn verandert dus geen elektron van niveau, maar trilt de molecule (\S\ref{sec:moleculaire-beweging}).
 \end{voorbeeld}
 
-
+Elk element heeft dus een eigen lijnenspectrum, als een vingerafdruk. Natriumdamp kleurt een vlam en de oude straatlampen geel, vuurwerk krijgt zijn kleuren van strontium (rood), barium (groen) en koper (blauw), en in atoomabsorptie- en atoomemissiespectrometrie meet men zo concentraties van metalen tot ver onder een milligram per liter.
 
 Toch bleek het model van Bohr ontoereikend, om drie fundamentele redenen:
 \begin{enumerate}
@@ -411,11 +350,7 @@ Toch bleek het model van Bohr ontoereikend, om drie fundamentele redenen:
 \item De kwantisatievoorwaarde~\eqref{eq:bohr-kwantisatie} wordt \emph{opgelegd} omdat ze het juiste antwoord geeft. Het model verklaart niet \emph{waarom} enkel die banen zijn toegelaten, en ook niet waarom een elektron op zo'n baan niet straalt.
 \item Het beschrijft het elektron als een klassiek deeltje met een precieze plaats en snelheid op een baan. Dat beeld is onverenigbaar met het golfkarakter van materie (\S\ref{sec:materiegolf}).
 \end{enumerate}
-Een kleine aanpassing van de klassieke mechanica volstaat dus niet. Er was een nieuw kader nodig, waarin kwantisatie niet wordt opgelegd maar vanzelf uit de vergelijkingen volgt. Dat kader bouwen we op in \S\ref{sec:materiegolf}.
-
-\begin{toepassing}{Elk element zijn vingerafdruk}
-Elk element heeft andere energieniveaus en dus een eigen lijnenspectrum. Dat zie je in het dagelijks leven: natriumdamp kleurt een vlam en de oude straatlampen geel (\SI{589}{\nano\metre}), neon gloeit rood-oranje, en vuurwerk krijgt zijn kleuren van strontium (rood), barium (groen) en koper (blauw). In het labo bepaalt men zo de samenstelling van een staal. In atoomemissie- en atoomabsorptiespectrometrie meet men de intensiteit van de lijnen van een element om zijn concentratie te bepalen, tot ver onder een milligram per liter. Omdat de lijnen zo scherp zijn, stoort een ander element zelden: elk element ``antwoordt'' enkel op zijn eigen golflengten.
-\end{toepassing}
+Er was een nieuw kader nodig, waarin kwantisatie niet wordt opgelegd maar vanzelf uit de vergelijkingen volgt.
 
 \section{Materie als golf}
 \label{sec:materiegolf}
@@ -424,11 +359,7 @@ Het model van Bohr legde de kwantisatie op zonder te verklaren waar ze vandaan k
 
 \subsection{Golf of deeltje?}
 
-Rond 1920 lag er een verwarrende verzameling waarnemingen op tafel. Sommige experimenten toonden dat licht een golf is, andere dat het uit deeltjes bestaat.
-
-Dat licht een golf is, leek sinds 1801 bewezen. Thomas Young liet licht door twee smalle spleten vallen en zag op een scherm een patroon van heldere en donkere banden. Waar de golven uit beide spleten in fase aankomen, versterken ze elkaar; waar een top een dal ontmoet, doven ze elkaar uit. Dat heet \emph{interferentie}, en enkel golven doen dat.
-
-Het foto-elektrisch effect toonde dat licht zijn energie in pakketjes $h\nu$ afgeeft. In 1923 ging Arthur Compton een stap verder. Hij stuurde röntgenstraling op grafiet en zag dat de verstrooide straling een iets langere golflengte had, afhankelijk van de hoek. Dat kon hij enkel verklaren als een botsing tussen twee biljartballen: een foton botst op een elektron en geeft het een deel van zijn energie en zijn \emph{impuls} mee. Een foton heeft dus een impuls. Voor een deeltje zonder massa dat met de lichtsnelheid beweegt, is $E = pc$, en met $E = hc/\lambda$ volgt
+Dat licht een golf is, leek sinds 1801 bewezen. Thomas Young liet licht door twee smalle spleten vallen en zag op een scherm een patroon van heldere en donkere banden. Waar de golven uit beide spleten in fase aankomen, versterken ze elkaar; waar een top een dal ontmoet, doven ze elkaar uit. Dat heet \emph{interferentie}, en enkel golven doen dat. Het foto-elektrisch effect toonde daarentegen dat licht zijn energie in pakketjes afgeeft, en in 1923 zag Arthur Compton dat röntgenstraling na verstrooiing aan elektronen een iets langere golflengte heeft, alsof een foton als een biljartbal op een elektron botst en het een deel van zijn energie en zijn \emph{impuls} meegeeft. Een foton heeft dus een impuls. Voor een deeltje zonder massa dat met de lichtsnelheid beweegt, is $E = pc$, en met $E = hc/\lambda$ volgt
 \[
 p = \frac{h}{\lambda}.
 \]
@@ -444,7 +375,7 @@ In 1924 keerde Louis de Broglie die redenering om. Als licht, dat we als golf ke
 \end{equation}
 Dit betekent niet dat een elektron letterlijk als een klein, golvend draadje door de ruimte beweegt. Het betekent dat het gedrag van een deeltje beschreven wordt door een golf, en dat het onder geschikte omstandigheden interferentie en buiging vertoont. Voor macroscopische voorwerpen is de impuls zo groot dat de golflengte onmeetbaar klein is. Voor elektronen kan ze vergelijkbaar zijn met de afstand tussen atomen.
 
-\begin{voorbeeld}{De De Broglie-golflengte van een elektron en een wandelende persoon}
+\begin{voorbeeld}{Een elektron, een wandelaar en de elektronenmicroscoop}
 Een elektron dat vanuit rust over een spanning $U$ wordt versneld, krijgt een kinetische energie $eU = \tfrac12 m_e v^2 = p^2/2m_e$. Zijn impuls is dus $p = \sqrt{2m_e eU}$, en zijn golflengte
 \[
 \lambda = \frac{h}{\sqrt{2m_e eU}} .
@@ -453,23 +384,9 @@ Voor $U = \SI{150}{\volt}$:
 \[
 \lambda = \frac{6.626\times10^{-34}}{\sqrt{2(9.109\times10^{-31})(1.602\times10^{-19})(150)}} = \SI{1.00e-10}{\metre} = \SI{0.100}{\nano\metre},
 \]
-precies de afstand tussen atomen in een kristal. Zo'n elektronen buigen dus af aan een kristal, en de elektronenmicroscoop maakt hier gebruik van.
-\\ \\
-Een wandelaar ($m = \SI{75}{\kilo\gram}$, $v = \SI{1.5}{\metre\per\second}$) heeft $p = \SI{112.5}{\kilo\gram\metre\per\second}$ en
-\[
-\lambda = \frac{6.626\times10^{-34}}{112.5} = \SI{5.9e-36}{\metre},
-\]
-ontelbare grootteordes kleiner dan een atoomkern. Het golfkarakter van een mens is daarom volledig onwaarneembaar. De relatie van De Broglie geldt voor alle materie, maar ze wordt enkel merkbaar bij zeer lichte deeltjes.
-\end{voorbeeld}
+precies de afstand tussen atomen in een kristal: zulke elektronen buigen af aan een kristal, net zoals röntgenstraling. Een wandelaar ($m = \SI{75}{\kilo\gram}$, $v = \SI{1.5}{\metre\per\second}$) heeft daarentegen $\lambda = h/mv = \SI{5.9e-36}{\metre}$, ontelbare grootteordes kleiner dan een atoomkern. Zijn golfkarakter is volledig onwaarneembaar.
 
-\begin{voorbeeld}{De elektronenmicroscoop}
-Met een lichtmicroscoop zie je bacteriën, maar geen atomen. Elke golf buigt af aan een opening, en daardoor kan een microscoop geen details scheiden die kleiner zijn dan ongeveer de halve golflengte: met zichtbaar licht van \SI{500}{\nano\metre} ligt die grens rond \SI{200}{\nano\metre}. Atomen liggen \SIrange{0.1}{0.3}{\nano\metre} uit elkaar, duizend keer kleiner.
-
-Een elektron is ook een golf, met een golflengte die je kiest met de versnelspanning. In een transmissie-elektronenmicroscoop worden de elektronen versneld over $U = \SI{100}{\kilo\volt}$:
-\[
-\lambda = \frac{h}{\sqrt{2m_e eU}} = \frac{6.626\times10^{-34}}{\sqrt{2(9.109\times10^{-31})(1.602\times10^{-19})(1.00\times10^{5})}}  =\SI{3.9e-12}{\metre} (\SI{3.9}{\pico\metre})
-\]
-De elektronen halen dan meer dan de helft van de lichtsnelheid, en met de relativiteitstheorie wordt het zelfs \SI{3.7}{\pico\metre}. Dat is honderdduizend keer korter dan zichtbaar licht en kleiner dan een atoom. In de praktijk beperken de onvolmaakte magnetische lenzen de scherpte tot ongeveer 0.1 nm.
+Daarop steunt de elektronenmicroscoop. Elke golf buigt af aan een opening, en daardoor kan een microscoop geen details scheiden die kleiner zijn dan ongeveer de halve golflengte: met zichtbaar licht van \SI{500}{\nano\metre} ligt die grens rond \SI{200}{\nano\metre}, duizend keer groter dan de afstand tussen atomen. In een transmissie-elektronenmicroscoop worden de elektronen versneld over \SI{100}{\kilo\volt}, wat met dezelfde formule $\lambda = \SI{3.9}{\pico\metre}$ geeft (relativistisch \SI{3.7}{\pico\metre}), kleiner dan een atoom. In de praktijk beperken de onvolmaakte magnetische lenzen de scherpte tot ongeveer \SI{0.1}{\nano\metre}.
 \end{voorbeeld}
 
 \begin{toepassing}{Een Brussels weetje: de Solvayconferentie van 1927}
@@ -479,7 +396,7 @@ Ernest Solvay, rijk geworden met zijn sodaproces (\ce{Na2CO3}, nog steeds de bas
 \subsection{De golffunctie en haar betekenis}
 \label{sec:golffunctie}
 
-Elke golf wordt beschreven door een functie die op elke plaats en elk tijdstip de \emph{amplitude} geeft: de uitwijking van een gitaarsnaar $y(x,t)$, de luchtdruk bij geluid, of bij licht de elektrische veldsterkte. Die amplitude kan positief of negatief zijn: een snaar wijkt naar boven of naar onder uit. Wat je waarneemt, is echter niet de amplitude zelf, maar de \emph{intensiteit}, de energie die per seconde aankomt. Die is evenredig met het \emph{kwadraat} van de amplitude. Een lichtmeter of je oog meet dus amplitude in het kwadraat. Deze intensiteit blijkt ook een kans te zijn, en is duidelijk uit het tweespletenexperiment en uitgelegd in de volgende drie stappen:
+Elke golf wordt beschreven door een functie die op elke plaats en elk tijdstip de \emph{amplitude} geeft: de uitwijking van een gitaarsnaar $y(x,t)$, de luchtdruk bij geluid, of bij licht de elektrische veldsterkte. Die amplitude kan positief of negatief zijn: een snaar wijkt naar boven of naar onder uit. Wat je waarneemt, is echter niet de amplitude zelf, maar de \emph{intensiteit}, de energie die per seconde aankomt, en die is evenredig met het \emph{kwadraat} van de amplitude. Het tweespletenexperiment toont in drie stappen dat die intensiteit ook een kans is.
 
 \emph{Stap 1: klassiek is de intensiteit het kwadraat van de amplitude.} Achter de twee spleten tellen de golven uit beide spleten op: dat kan enkel omdat de golf door \emph{beide} spleten tegelijk gaat. Waar ze in fase aankomen, is de amplitude groot; waar een top een dal ontmoet, is ze nul. Op het scherm verschijnt de intensiteit $I \propto A^2$: heldere banden waar $A^2$ groot is, donkere banden waar $A^2 = 0$.
 
@@ -493,7 +410,7 @@ A^2 \;\propto\; I \;\propto\; \text{aantal fotonen per seconde op die plaats}.
 A^2 \;\propto\; \text{kans dat een foton op die plaats aankomt}.
 \]
 
-Met elektronen gebeurt exact hetzelfde. Figuur~\ref{fig:dubbelespleet} is het tweespletenexperiment met elektronen die één voor één aankomen. Na 11 elektronen (a) zie je enkel losse stippen, verspreid zonder zichtbaar patroon. Na 200 (b) en 6000 (c) beginnen ze zich op te hopen in banden. Na \num{140000} (e) is het patroon even scherp als bij licht. Elke stip is één elektron dat als deeltje is gedetecteerd, maar de plaatsen waar de stippen vallen, volgen het kwadraat van een golfamplitude. Ook hier moet elk elektron, als golf, door beide spleten tegelijk gaan. Probeer je te meten door welke spleet een elektron gaat, dan verdwijnt het patroon: je ziet dan twee gewone stroken achter de spleten. Licht en materie zijn dus geen golf óf deeltje; ze vertonen beide aspecten, afhankelijk van wat je meet.
+Met elektronen gebeurt exact hetzelfde (figuur~\ref{fig:dubbelespleet}). Na 11 elektronen zie je enkel losse stippen, na 6000 hopen ze zich op in banden, en na \num{140000} is het patroon even scherp als bij licht. Elke stip is één elektron dat als deeltje is gedetecteerd, maar de plaatsen waar de stippen vallen, volgen het kwadraat van een golfamplitude. Ook hier gaat elk elektron, als golf, door beide spleten tegelijk: probeer je te meten door welke spleet het gaat, dan verdwijnt het patroon. Licht en materie zijn dus geen golf óf deeltje; ze vertonen beide aspecten, afhankelijk van wat je meet.
 
 \begin{figure}[htb]
     \centering
@@ -506,7 +423,7 @@ Met elektronen gebeurt exact hetzelfde. Figuur~\ref{fig:dubbelespleet} is het tw
 
 In de kwantummechanica wordt de toestand van een elektron, of van elk ander deeltje, beschreven door een \emph{golffunctie} $\psi(\vec r, t)$: de amplitude van de materiegolf op elke plaats $\vec r$ en elk tijdstip $t$. De golffunctie bevat alle informatie die over het deeltje te kennen is. Ze is zelf geen meetbare grootheid; je kunt nergens ``$\psi$ aflezen''. Ze kan positief of negatief zijn, en in het algemeen is ze zelfs een \emph{complex} getal.
 
-Waarom complex? Een golf heeft op elke plaats twee kenmerken: hoe groot de uitwijking is (de amplitude) en waar in de trilling ze zit (de \emph{fase}: op een top, in een dal, of ertussen). Een complex getal $\psi = |\psi|\,\mathrm{e}^{i\phi}$ draagt die twee in één getal. Voor een elektron dat met welbepaalde impuls $p = \hbar k$ in de $x$-richting beweegt, is de golffunctie $\psi = A\,\mathrm{e}^{i(kx-\omega t)}$. Het reële en het imaginaire deel zijn dan een cosinus- en een sinusgolf die een kwart golflengte verschoven zijn (figuur~\ref{fig:golffunctie}a).
+Een golf heeft op elke plaats twee kenmerken: hoe groot de uitwijking is (de amplitude) en waar in de trilling ze zit (de \emph{fase}: op een top, in een dal, of ertussen). Een complex getal $\psi = |\psi|\,\mathrm{e}^{i\phi}$ draagt die twee in één getal; daarom is de golffunctie complex. Voor een elektron dat met welbepaalde impuls $p = \hbar k$ in de $x$-richting beweegt, is de golffunctie $\psi = A\,\mathrm{e}^{i(kx-\omega t)}$. Het reële en het imaginaire deel zijn dan een cosinus- en een sinusgolf die een kwart golflengte verschoven zijn (figuur~\ref{fig:golffunctie}a).
 
 Max Born stelde in 1926 het volgende, naar analogie met de fotonen: het kwadraat van de amplitude van de golffunctie is een kans. Omdat $\psi$ complex kan zijn, neem je niet gewoon $\psi^2$, maar het product van $\psi$ met zijn \emph{complex toegevoegde} $\psi^*$. Schrijf je $\psi = a + ib$, dan is $\psi^* = a - ib$ en
 \[
@@ -542,7 +459,7 @@ Voor de golf $\psi = A\,\mathrm{e}^{i(kx-\omega t)}$ van een elektron met welbep
 \psi^*\psi = A\,\mathrm{e}^{-i(kx-\omega t)}\,A\,\mathrm{e}^{i(kx-\omega t)} = A^2\]
 is overal even groot. Een elektron waarvan de impuls exact gekend is, kan dus overal zijn: de kans is op elke plaats even groot.
 
-Een elektron dat op één plaats zit, zoals in figuur~\ref{fig:golffunctie}, bouw je op door golven op te tellen (figuur~\ref{fig:golfpakket}). Eén golf met golflengte $\lambda$ hoort bij één exacte impuls $p = h/\lambda$, maar ze loopt zonder begin of einde door: $|\psi|^2$ is overal even groot, zodat de impuls exact gekend is en de plaats helemaal niet. De golffunctie mag echter ook een som van golven zijn, een lineaire combinatie of \emph{superpositie}. Tel je enkele golven met een iets verschillende golflengte op, dan zijn ze op één plaats allemaal in fase en versterken ze elkaar, terwijl ze iets verder uit de pas lopen en elkaar gedeeltelijk uitdoven. De kans is dan groot in een bepaald gebied en klein erbuiten. Hoe meer golflengtes je combineert en hoe verder die uit elkaar liggen, hoe sneller de golven naast het centrum uit de pas lopen en hoe smaller dat gebied wordt: zo ontstaat een \emph{golfpakket}, een golf die enkel in een beperkt gebied bestaat. Daar hangt wel een prijs aan. Elke golflengte in het pakket hoort bij een andere impuls; meet je de impuls van het elektron, dan vind je één van die waarden, maar welke kan niemand voorspellen. Hoe beter de plaats bepaald is, hoe meer golflengtes nodig zijn en hoe slechter de impuls bepaald is. In de limiet, een kans gelijk aan één op één exact punt, heb je alle golflengtes nodig: de plaats is dan exact gekend, maar de impuls volledig onbepaald.
+Een elektron dat op één plaats zit, zoals in figuur~\ref{fig:golffunctie}, bouw je op door golven op te tellen (figuur~\ref{fig:golfpakket}). Eén golf met golflengte $\lambda$ hoort bij één exacte impuls $p = h/\lambda$, maar loopt zonder begin of einde door: de impuls is exact gekend, de plaats helemaal niet. De golffunctie mag echter ook een som van golven zijn, een \emph{superpositie}. Tel je golven met iets verschillende golflengten op, dan zijn ze op één plaats allemaal in fase en versterken ze elkaar, terwijl ze iets verder uit de pas lopen en elkaar uitdoven. Zo ontstaat een \emph{golfpakket}, een golf die enkel in een beperkt gebied bestaat. Hoe meer en hoe verschillender de golflengten, hoe smaller het pakket. Daar hangt een prijs aan: elke golflengte in het pakket hoort bij een andere impuls. Meet je de impuls, dan vind je één van die waarden, maar welke kan niemand voorspellen. Hoe beter de plaats bepaald is, hoe slechter de impuls.
 
 Werner Heisenberg maakte dit in 1927 kwantitatief. Noem $\Delta x$ de onzekerheid op de plaats (de breedte van het pakket) en $\Delta p$ de onzekerheid op de impuls (de spreiding van de impulsen in het pakket). Dan geldt de \emph{onzekerheidsrelatie} van Heisenberg:
 \begin{equation}
@@ -560,7 +477,7 @@ Dat is geen gebrek van onze meetinstrumenten, maar een eigenschap van golven: ee
 
 In $\psi^*\psi$ valt de fase weg. Toch is ze belangrijk zodra twee golven samenkomen. In de dubbelspleetproef is de golffunctie op het scherm de som $\psi = \psi_1 + \psi_2$ van de golven uit elke spleet, en de kans is $|\psi_1 + \psi_2|^2$, niet $|\psi_1|^2 + |\psi_2|^2$. Waar beide in fase aankomen, versterken ze elkaar; waar ze tegengesteld zijn, wordt de kans nul. Dat is de oorsprong van de donkere banden. Hetzelfde mechanisme vormt verderop de chemische binding: twee atoomorbitalen die in fase overlappen, vergroten de kans om het elektron tussen de kernen te vinden (\S\ref{sec:molecuulorbitalen}).
 
-De kwantummechanica voorspelt dus niet waar één elektron zal worden aangetroffen, wel hoe vaak elke plaats voorkomt als je de meting vele keren herhaalt. Dat is precies wat de dubbelspleetproef toont: elke inslag is willekeurig, maar de verdeling volgt $|\psi|^2$. Het is ook de eerste keer in deze cursus dat waarschijnlijkheid een fundamentele rol speelt, in plaats van onze onwetendheid te weerspiegelen. In hoofdstuk~\ref{ch:spontaniteit} ligt diezelfde idee, een groot aantal mogelijke toestanden met elk een waarschijnlijkheid, aan de basis van de entropie.
+De kwantummechanica voorspelt dus niet waar één elektron zal worden aangetroffen, wel hoe vaak elke plaats voorkomt als je de meting vele keren herhaalt: elke inslag in de dubbelspleetproef is willekeurig, maar de verdeling volgt $|\psi|^2$. In hoofdstuk~\ref{ch:spontaniteit} speelde waarschijnlijkheid ook al een rol, bij het tellen van microtoestanden. Daar kwam ze van het enorme aantal moleculen waarvan we de details niet kennen. Hier is ze fundamenteler: zelfs voor één enkel elektron is enkel een kans te voorspellen.
 
 \subsection{De Schr\"odingervergelijking}
 
@@ -662,23 +579,13 @@ Een klassiek deeltje dat heen en weer botst, zou even vaak op elke plaats zijn, 
 E_1 = \frac{(6.626\times10^{-34})^2}{8(9.109\times10^{-31})(1.0\times10^{-9})^2} = \SI{6.0e-20}{\joule} = \SI{0.38}{\electronvolt}.
 \]
 
-De energie van een deeltje in een doos neemt toe met het kwadraat van het kwantumgetal: $E_n = n^2 h^2/(8mL^2) = n^2E_1$. Het tweede niveau ligt dus op $E_2 = 4E_1$: met $n=2$ past er een volledige golflengte in de doos in plaats van een halve, zodat de golflengte half zo groot is, de impuls dubbel zo groot en de energie vier keer zo groot.
+De sprong van $n=1$ naar $n=2$ kost $E_2 - E_1 = 3E_1 = \SI{1.1}{\electronvolt}$: met $n=2$ past er een volledige golflengte in de doos in plaats van een halve, dus is de impuls dubbel en de energie vier keer zo groot. Valt het elektron terug, dan zendt het een foton uit van $\lambda = hc/\Delta E \approx \SI{1.1}{\micro\metre}$, nabij-infrarood: de grootteorde van echte overgangen in moleculen en halfgeleiders.
 
-De sprong van $n=1$ naar $n=2$ kost daarom $E_2 - E_1 = 3E_1 = \SI{1.1}{\electronvolt}$. Valt het elektron terug, dan zendt het een foton uit met precies die energie, dus met golflengte $\lambda = hc/\Delta E \approx \SI{1.1}{\micro\metre}$: nabij-infrarood, net buiten wat ons oog ziet. Dat is de grootteorde van echte overgangen in moleculen en halfgeleiders. De kwantisatie is dus niet alleen meetbaar, ze bepaalt welke kleur licht een stof opneemt of uitzendt.
-
-Een knikker van \SI{1}{\gram} in een doos van \SI{10}{\centi\metre} heeft daarentegen
-\[
-E_1 = \frac{h^2}{8mL^2} = \frac{(\SI{6.63e-34}{\joule\second})^2}{8\,(\SI{1e-3}{\kilogram})(\SI{0.10}{\metre})^2} = \SI{5.5e-63}{\joule}.
-\]
-Dat is onmeetbaar klein. Rolt de knikker aan een trage \SI{1}{\centi\metre\per\second}, dan is zijn kinetische energie \SI{5e-8}{\joule}, wat overeenkomt met $n \approx \num{e27}$. Opeenvolgende niveaus liggen dan zo dicht bij elkaar dat de energie praktisch continu lijkt. Daarom merk je kwantisatie bij elektronen in atomen en moleculen, en nooit bij voorwerpen uit het dagelijks leven.
+Een knikker van \SI{1}{\gram} in een doos van \SI{10}{\centi\metre} heeft daarentegen $E_1 = h^2/(8mL^2) = \SI{5.5e-63}{\joule}$. Rolt hij aan een trage \SI{1}{\centi\metre\per\second}, dan is zijn kinetische energie \SI{5e-8}{\joule}, wat overeenkomt met $n \approx \num{e27}$. Opeenvolgende niveaus liggen dan zo dicht bij elkaar dat de energie praktisch continu lijkt. Daarom merk je kwantisatie bij elektronen in atomen en moleculen, en nooit bij voorwerpen uit het dagelijks leven.
 \end{voorbeeld}
 
 \section{Het atoom: orbitalen, kwantumgetallen en het periodiek systeem}
 \label{sec:atoombouw}
-
-\begin{casus}{natrium en neon}
-Natrium is zo reactief dat het onder olie bewaard wordt: in water reageert het heftig tot natronloog en waterstofgas. Neon, het element vlak ervoor in het periodiek systeem, reageert met niets en wordt zonder gevaar in lichtreclame gebruikt. Om een elektron uit een neonatoom te halen, is \SI{2081}{\kilo\joule\per\mole} nodig, uit een natriumatoom slechts \SI{496}{\kilo\joule\per\mole}. Waarom is het verschil zo groot, hoewel natrium met 11 protonen een grotere kernlading heeft dan neon met 10?
-\end{casus}
 
 Het model van Bohr werkte enkel voor waterstof. Met de Schr\"odingervergelijking kunnen we nu elk atoom beschrijven. We beginnen opnieuw bij waterstof, want de oplossingen voor dat ene elektron vormen het alfabet waarmee alle andere atomen geschreven worden.
 
@@ -728,22 +635,13 @@ Dat is de grondtoestand van waterstof, nu volledig afgeleid uit de Schr\"odinger
 \end{equation}
 waarbij toestand $n$ in totaal $n-1$ knopen heeft. Dat zijn precies de energieniveaus van Bohr~\eqref{eq:bohr-energie}. Het model van Bohr was dus een gelukkige gok: het gaf de juiste energieën, maar om de verkeerde reden. De kwantisatie volgt, zoals bij de doos, uit de randvoorwaarde op de golffunctie. Voor een willekeurige negatieve energie groeit de oplossing ver van de kern onbeperkt aan; enkel voor deze welbepaalde energieën gaat ze netjes naar nul. De Schr\"odingervergelijking verklaart daarnaast ook atomen met meer elektronen en moleculen, waar Bohr faalde.
 
-In de doos en in het atoom zijn de energieniveaus discreet, maar ze gedragen zich heel verschillend bij hogere energie. In de doos neemt de afstand tussen twee opeenvolgende niveaus toe, $E_{n+1}-E_n = (2n+1)E_1$, maar relatief tot de energie zelf wordt ze steeds kleiner: $\Delta E/E_n \approx 2/n$. Voor de knikker uit \S\ref{sec:discrete-energieniveaus}, met $n \approx 10^{27}$, lijkt de energie daardoor continu (figuur~\ref{fig:doos-continuum}a). In het waterstofatoom is het net omgekeerd. De niveaus $E_n = -\SI{13.6}{\electronvolt}/n^2$ liggen steeds dichter bij elkaar naarmate ze de ionisatiegrens $E = 0$ naderen. Boven die grens is het elektron niet meer gebonden. De randvoorwaarde van stap~2 valt dan weg: ver van de kern is de oplossing een sinusgolf, zoals bij een vrij deeltje, en elke positieve energie is toegelaten. Daar is de energie echt continu (figuur~\ref{fig:doos-continuum}b).
-
-\begin{figure}[htb]
-    \centering
-    \includegraphics[width=0.9\linewidth]{Figuren/doos_continuum}
-    \caption{(a) Deeltje in een doos: in een venster van $\pm\SI{10}{\percent}$ rond $E_n$ valt bij $n\approx10$ één niveau, bij $n\approx100$ tien en bij $n\approx1000$ honderd. De afstand tussen twee niveaus wordt groter, maar relatief steeds kleiner ($\Delta E/E \approx 2/n$). Voor een knikker ($n\approx10^{27}$) is de energie praktisch continu. (b) Waterstof: hier liggen de niveaus steeds dichter bij elkaar naarmate ze de ionisatiegrens $E=0$ naderen. Boven $E=0$ is het elektron vrij en is de energie echt continu.}
-    \label{fig:doos-continuum}
-\end{figure}
-
 De oplossingen van de Schr\"odingervergelijking voor een elektron in een atoom heten \emph{atoomorbitalen}. Een orbitaal is dus een toegelaten golffunctie, geen baan. Het elektron draait niet zoals bij Bohr op een cirkel rond de kern; het orbitaal geeft via $|\psi|^2$ aan waar de kans groot of klein is om het elektron aan te treffen. Teken je die kans in drie dimensies, dan krijg je een \emph{elektronenwolk}. Die wolk is geen materiële wolk waarin de lading letterlijk uitgesmeerd is: bij elke meting vind je het elektron op één plaats, maar over vele metingen vormen de plaatsen deze wolk.
 
 Het eenvoudigste orbitaal is de grondtoestand die we hierboven vonden. Genormeerd is dat het \emph{1s-orbitaal}:
 \[
 \psi_{1s}(r) = \frac{1}{\sqrt{\pi a_0^3}}\,\mathrm{e}^{-r/a_0},
 \]
-met $a_0 = \SI{52.9}{\pico\metre}$, opnieuw de straal van Bohr. Het hangt enkel af van de afstand $r$ tot de kern, niet van de richting: het orbitaal is bolvormig. De kans per volume $|\psi_{1s}|^2$ is het grootst in de kern zelf en daalt exponentieel naar buiten (figuur~\ref{fig:radiale-1s}). Betekent dit dat het elektron het vaakst in de kern zit? Nee. Op afstand $r$ ligt een bolschil met dikte $\dd r$ en volume $4\pi r^2\,\dd r$. Hoe verder van de kern, hoe groter die schil. De kans om het elektron op een afstand tussen $r$ en $r+\dd r$ te vinden, is daarom
+met $a_0 = \SI{52.9}{\pico\metre}$, opnieuw de straal van Bohr. Het hangt enkel af van de afstand $r$ tot de kern, niet van de richting: het orbitaal is bolvormig. De kans per volume $|\psi_{1s}|^2$ is het grootst in de kern zelf en daalt exponentieel naar buiten (figuur~\ref{fig:radiale-1s}). Toch zit het elektron niet het vaakst in de kern. Op afstand $r$ ligt een bolschil met dikte $\dd r$ en volume $4\pi r^2\,\dd r$. Hoe verder van de kern, hoe groter die schil. De kans om het elektron op een afstand tussen $r$ en $r+\dd r$ te vinden, is daarom
 \[
 P(r)\,\dd r = 4\pi r^2\,|\psi_{1s}|^2\,\dd r = \frac{4r^2}{a_0^3}\,\mathrm{e}^{-2r/a_0}\,\dd r .
 \]
@@ -802,7 +700,7 @@ $n$ & $l$ & subschil & $m_l$ & aantal orbitalen & max.\ elektronen \\
 \end{tabular}
 \end{table}
 
-Net als een trillende snaar hebben orbitalen \emph{knopen}: oppervlakken waar $\psi = 0$ en de kans om het elektron te vinden dus nul is. Het 1s-orbitaal heeft er geen, een 2s-orbitaal één bolvormig knoopoppervlak, een 2p-orbitaal één knoopvlak door de kern. Een orbitaal met hoofdkwantumgetal $n$ heeft in totaal $n-1$ knopen, net als toestand $n$ van het deeltje in een doos. Elke extra knoop betekent een sterker gekromde golffunctie, dus een grotere kinetische energie in vergelijking~\eqref{eq:Schrodinger}. Meer knopen geeft daarom een hogere energie, net zoals een boventoon van een snaar meer energie vraagt dan de grondtoon. Dezelfde logica keert terug bij rotatie en vibratie: meer structuur in de golffunctie betekent meer energie.
+Net als een trillende snaar hebben orbitalen \emph{knopen}: oppervlakken waar $\psi = 0$. Het 1s-orbitaal heeft er geen, een 2s-orbitaal één bolvormig knoopoppervlak, een 2p-orbitaal één knoopvlak door de kern. Een orbitaal met hoofdkwantumgetal $n$ heeft in totaal $n-1$ knopen, net als toestand $n$ van het deeltje in een doos, en elke extra knoop betekent een sterker gekromde golffunctie, dus een hogere energie. Dezelfde logica keert terug bij rotatie en vibratie.
 
 \subsection{Het uitsluitingsprincipe van Pauli}
 
@@ -812,7 +710,7 @@ De Schr\"odingervergelijking zegt welke orbitalen bestaan, maar niet hoe meerder
 Twee elektronen in hetzelfde atoom kunnen nooit dezelfde vier kwantumgetallen hebben. Een orbitaal bevat dus hoogstens twee elektronen, met tegengestelde spin.
 \end{definitie}
 
-Een orbitaal ligt vast door drie kwantumgetallen ($n$, $l$, $m_l$). Twee elektronen in hetzelfde orbitaal kunnen dus enkel nog verschillen in hun spin, en daar zijn maar twee waarden voor. Een derde elektron moet naar een ander orbitaal. Dit is geen gevolg van de elektrostatische afstoting tussen elektronen, maar een fundamentele eigenschap van elektronen en van alle deeltjes van hun soort (\emph{fermionen}). Wiskundig: de gezamenlijke golffunctie van twee elektronen moet van teken wisselen als je ze verwisselt. Hebben beide exact dezelfde toestand, dan verandert er niets bij het verwisselen, en de enige functie die gelijk is aan haar eigen tegengestelde, is nul. Zo'n toestand bestaat dus niet. Het gevolg is ingrijpend: zodra een orbitaal vol is, moeten extra elektronen naar een orbitaal met een hogere energie. Zo ontstaat de gelaagde structuur van schillen en subschillen, en daarmee de verscheidenheid van de elementen.
+Een orbitaal ligt vast door drie kwantumgetallen ($n$, $l$, $m_l$). Twee elektronen in hetzelfde orbitaal kunnen dus enkel nog verschillen in hun spin, en daar zijn maar twee waarden voor. Dit is geen gevolg van de elektrostatische afstoting, maar een fundamentele eigenschap van elektronen: de gezamenlijke golffunctie van twee elektronen moet van teken wisselen als je ze verwisselt, en voor twee elektronen in exact dezelfde toestand kan dat enkel als ze nul is. Zodra een orbitaal vol is, moeten extra elektronen dus naar een orbitaal met een hogere energie. Zo ontstaat de gelaagde structuur van schillen en subschillen, en daarmee de verscheidenheid van de elementen.
 
 \subsection{Atomen met meer elektronen: afscherming}
 \label{sec:afscherming}
@@ -849,7 +747,7 @@ Over orbitalen met dezelfde energie, zoals de drie $2p$-orbitalen, verdelen de e
 \end{align*}
 Stikstof heeft dus drie ongepaarde $2p$-elektronen, één in elk $p$-orbitaal; we gebruiken dat in de volgende sectie.
 
-De buitenste elektronen, de \emph{valentie-elektronen}, bepalen grotendeels de chemische eigenschappen en reacties. Elementen met hetzelfde aantal valentie-elektronen in dezelfde soort orbitalen gedragen zich gelijkaardig en staan in dezelfde kolom (groep): lithium, natrium en kalium hebben elk één $s$-elektron buiten een volle schil, de edelgassen hebben allemaal een volle buitenste $s$- en $p$-subschil. De lengte van de rijen volgt uit tabel~\ref{tab:schillen} en figuur~\ref{fig:orbitaalniveaus}: 2 elementen in de eerste rij (1s), 8 in de tweede (2s, 2p), 8 in de derde (3s, 3p), 18 in de vierde (4s, 3d, 4p). Het periodiek systeem is dus geen toevallige ordening: de Schr\"odingervergelijking, het uitsluitingsprincipe, het Aufbauprincipe en de regel van Hund verklaren samen de elektronenconfiguratie van elk element.
+De buitenste elektronen, de \emph{valentie-elektronen}, bepalen grotendeels de chemische eigenschappen. Elementen met dezelfde valentieconfiguratie staan in dezelfde kolom en gedragen zich gelijkaardig: lithium, natrium en kalium hebben elk één $s$-elektron buiten een volle schil, de edelgassen een volle buitenste $s$- en $p$-subschil. De lengte van de rijen volgt uit tabel~\ref{tab:schillen} en figuur~\ref{fig:orbitaalniveaus}: 2 elementen in de eerste rij (1s), 8 in de tweede en de derde ($s$ en $p$), 18 in de vierde (4s, 3d, 4p). Het periodiek systeem is dus geen toevallige ordening, maar een gevolg van de Schr\"odingervergelijking, het uitsluitingsprincipe en de afscherming.
 
 Je ziet die structuur rechtstreeks in de \emph{ionisatie-energie}, de energie om het zwakst gebonden elektron uit een vrij atoom te halen (figuur~\ref{fig:ionisatie}). Binnen een rij stijgt ze, omdat de kernlading toeneemt terwijl de elektronen in dezelfde schil elkaar slecht afschermen. Bij elk edelgas bereikt ze een piek, en bij het volgende element valt ze diep: het nieuwe elektron moet in een nieuwe schil.
 
@@ -860,34 +758,19 @@ Je ziet die structuur rechtstreeks in de \emph{ionisatie-energie}, de energie om
     \label{fig:ionisatie}
 \end{figure}
 
-\begin{casusuitgewerkt}{natrium en neon}
-\emph{Stap 1: de configuraties.} Neon is $1s^2\,2s^2\,2p^6$: de tweede schil is vol. Natrium heeft één elektron meer, en dat kan in de tweede schil niet meer terecht (Pauli). Het gaat naar het volgende orbitaal, 3s: $[\text{Ne}]\,3s^1$.
+\begin{voorbeeld}{Natrium en neon}
+Natrium is zo reactief dat het onder olie bewaard wordt; neon, het element ervoor, reageert met niets. Om een elektron uit een neonatoom te halen, is \SI{2081}{\kilo\joule\per\mole} nodig, uit een natriumatoom slechts \SI{496}{\kilo\joule\per\mole}, hoewel natrium met 11 protonen de grotere kernlading heeft.
 
-\emph{Stap 2: welke kernlading voelt het buitenste elektron?} We keren vergelijking~\eqref{eq:zeff} om, met de gemeten ionisatie-energieën. Voor neon is $\SI{2081}{\kilo\joule\per\mole} / 96.485 = \SI{21.6}{\electronvolt}$, met $n = 2$:
+Neon is $1s^2\,2s^2\,2p^6$: de tweede schil is vol. Het elfde elektron van natrium kan daar niet meer bij (Pauli) en gaat naar 3s: $[\text{Ne}]\,3s^1$. Welke kernlading voelt het buitenste elektron? Keer vergelijking~\eqref{eq:zeff} om met de gemeten ionisatie-energieën, \SI{21.6}{\electronvolt} voor neon ($n = 2$) en \SI{5.14}{\electronvolt} voor natrium ($n = 3$):
 \[
-Z_\text{eff}(\text{Ne}) = n\sqrt{\frac{E_\text{ion}}{\SI{13.6}{\electronvolt}}} = 2\sqrt{\frac{21.6}{13.6}} = 2.5 .
-\]
-Voor natrium is $\SI{496}{\kilo\joule\per\mole} = \SI{5.14}{\electronvolt}$, met $n = 3$:
-\[
+Z_\text{eff}(\text{Ne}) = 2\sqrt{\frac{21.6}{13.6}} = 2.5 , \qquad
 Z_\text{eff}(\text{Na}) = 3\sqrt{\frac{5.14}{13.6}} = 1.8 .
 \]
-
-\emph{Stap 3: interpretatie.} Een $2p$-elektron van neon wordt enkel afgeschermd door de twee $1s$-elektronen en, slecht, door de andere elektronen van zijn eigen schil: het voelt nog 2.5 van de 10 kernladingen, en het zit dicht bij de kern ($n=2$). Het $3s$-elektron van natrium zit in een nieuwe, grotere schil, en tussen het en de kern zitten tien elektronen in volle schillen. Van de elf kernladingen voelt het er minder dan twee, en dat enkel dankzij het binnendringen van het $s$-orbitaal. Beide effecten samen maken het elektron van natrium vier keer losser gebonden.
-
-\emph{Besluit.} Natrium geeft zijn ene $3s$-elektron gemakkelijk af, aan water of aan chloor, en wordt dan \ce{Na+}, met dezelfde volle schillen als neon. Neon heeft niets af te geven dat goedkoop loskomt, en een extra elektron zou in de verre 3s-schil moeten: het reageert niet.
-\end{casusuitgewerkt}
-
-\begin{toepassing}{Argon als beschermgas}
-Bij het lassen van staal en aluminium wordt het smeltbad afgeschermd met een stroom argon. Argon heeft, net als neon, een volle buitenste schil ($[\text{Ne}]\,3s^2\,3p^6$) en een hoge ionisatie-energie (\SI{1521}{\kilo\joule\per\mole}): het reageert zelfs met gesmolten metaal niet, en houdt de zuurstof en het water uit de lucht weg die het metaal zouden oxideren. Om dezelfde reden vult men gloeilampen met argon.
-\end{toepassing}
+Een $2p$-elektron van neon wordt enkel door de twee $1s$-elektronen goed afgeschermd: het voelt nog 2.5 van de 10 kernladingen, en het zit dicht bij de kern. Het $3s$-elektron van natrium zit in een grotere schil, achter tien elektronen in volle schillen, en voelt minder dan twee van de elf kernladingen. Beide effecten samen maken het vier keer losser gebonden. Natrium geeft het gemakkelijk af en wordt \ce{Na+}, met de volle schillen van neon. Om dezelfde reden is argon ($[\text{Ne}]\,3s^2\,3p^6$, \SI{1521}{\kilo\joule\per\mole}) zo inert dat men er het smeltbad bij het lassen mee afschermt.
+\end{voorbeeld}
 
 \section{Chemische bindingen}
 \label{sec:bindingen}
-
-\begin{casus}{waarom doet stikstof niets?}
-Stikstof is het hoofdbestanddeel van de lucht, en toch reageert het bij kamertemperatuur met bijna niets. In hoofdstuk~\ref{ch:energie} zagen we dat de ammoniaksynthese \SI{200}{\bar}, \SI{450}{\celsius} en een katalysator nodig heeft. Wat maakt de stikstofmolecule zo stabiel?
-
-\end{casus}
 
 \subsection{Molecuulorbitalen}
 \label{sec:molecuulorbitalen}
@@ -976,26 +859,15 @@ N--H & 388 & C=C & 612 & C=O & 743 \\
 \end{tabular}
 \end{table}
 
-\begin{casusuitgewerkt}{waarom doet stikstof niets?}
-\emph{Stap 1: de molecuulorbitalen.} Elk stikstofatoom brengt vijf valentie-elektronen mee ($2s^2\,2p^3$). Uit de acht atoomorbitalen ontstaan acht molecuulorbitalen (figuur~\ref{fig:mo-N2}). De tien valentie-elektronen vullen ze van onder naar boven: twee in $\sigma_{2s}$, twee in $\sigma^*_{2s}$, vier in de twee $\pi_{2p}$ en twee in $\sigma_{2p}$. Acht elektronen zitten dus in bindende orbitalen, twee in een antibindend.
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.7\linewidth]{Figuren/mo_stikstof}
-    \caption{Molecuulorbitaaldiagram van \ce{N2} (enkel de valentie-elektronen). Acht elektronen in bindende orbitalen, twee in een antibindend orbitaal: een drievoudige binding. Bij \ce{N2} ligt $\sigma_{2p}$ net boven $\pi_{2p}$; bij \ce{O2} en \ce{F2} is die volgorde omgekeerd.}
-    \label{fig:mo-N2}
-\end{figure}
-
-\emph{Stap 2: de bindingsorde.}
+\begin{voorbeeld}{Waarom stikstof zo inert is}
+Stikstof is het hoofdbestanddeel van de lucht, en toch reageert het bij kamertemperatuur met bijna niets. Elk stikstofatoom brengt vijf valentie-elektronen mee ($2s^2\,2p^3$). De tien valentie-elektronen vullen de molecuulorbitalen van figuur~\ref{fig:mo-n2-o2} (links) van onder naar boven: twee in $\sigma_{2s}$, twee in $\sigma^*_{2s}$, vier in de twee $\pi_{2p}$ en twee in $\sigma_{2p}$. Acht elektronen zitten in bindende orbitalen, twee in een antibindend, zodat
 \[
-\text{bindingsorde} = \frac{8 - 2}{2} = 3:
+\text{bindingsorde} = \frac{8 - 2}{2} = 3 :
 \]
-een drievoudige binding, \'e\'en $\sigma$ en twee $\pi$. Ze is kort (\SI{110}{\pico\metre}) en zeer sterk: \SI{945}{\kilo\joule\per\mole}, bijna drie keer een C--C-binding.
+een drievoudige binding, \'e\'en $\sigma$ en twee $\pi$. Ze is kort (\SI{110}{\pico\metre}) en zeer sterk: \SI{945}{\kilo\joule\per\mole}, bijna drie keer een C--C-binding. Om ze met licht te breken, is volgens~\eqref{eq:foton-per-mol} een golflengte korter dan $119.6/945 = \SI{0.127}{\micro\metre}$ nodig: ver ultraviolet, dat de onderste atmosfeer niet bereikt. Ook chemisch is \ce{N2} moeilijk aan te vallen. Het HOMO ($\sigma_{2p}$) ligt laag, zodat de molecule haar elektronen slecht afgeeft, en het LUMO ($\pi^*_{2p}$) ligt hoog, zodat ze slecht elektronen opneemt.
 
-\emph{Stap 3: kan licht of een ander molecule de binding aanvallen?} Om ze met licht te breken, is per mol een foton van minstens \SI{945}{\kilo\joule\per\mole} nodig, dus met~\eqref{eq:foton-per-mol} $\lambda < 119.6/945 = \SI{0.127}{\micro\metre}$: ver ultraviolet, dat de onderste atmosfeer niet bereikt. Chemisch aanvallen lukt ook moeilijk. Het HOMO ($\sigma_{2p}$) ligt laag, zodat \ce{N2} zijn elektronen slecht afgeeft, en het LUMO ($\pi^*_{2p}$) ligt hoog, zodat het slecht elektronen opneemt.
-
-\emph{Besluit.} Een drievoudige binding, een laag HOMO en een hoog LUMO maken stikstof inert. Daarom heeft de ammoniaksynthese een katalysator nodig die elektronen in het $\pi^*$-orbitaal van \ce{N2} duwt en zo de binding verzwakt (hoofdstuk~\ref{ch:kinetiek}).
-\end{casusuitgewerkt}
+Nu zie je ook wat de ijzerkatalysator van de ammoniaksynthese doet (hoofdstuk~\ref{ch:kinetiek}). Aan het ijzeroppervlak schuiven elektronen van het metaal in het lege $\pi^*$-orbitaal van \ce{N2}. Elk elektron in een antibindend orbitaal verlaagt de bindingsorde, zodat de binding verzwakt en kan breken bij een temperatuur waar de reactie nog voldoende evenwichtsopbrengst heeft.
+\end{voorbeeld}
 
 \begin{voorbeeld}{De reactiewarmte van de ammoniakfabriek uit bindingsenergieën}
 In hoofdstuk~\ref{ch:energie} vonden we met de wet van Hess $\Delta_r H^\circ = \SI{-92.2}{\kilo\joule}$ voor \ce{N2 + 3 H2 -> 2 NH3}. Met vergelijking~\eqref{eq:bindingsenthalpie} en tabel~\ref{tab:bindingsenthalpie}:
@@ -1010,11 +882,6 @@ Voor de verbranding van methaan, \ce{CH4 + 2 O2 -> CO2 + 2 H2O(g)}, breek je vie
 
 \section{Moleculaire beweging en moleculaire spectra}
 \label{sec:moleculaire-beweging}
-
-\begin{casus}{CO$_2$ tegenover stikstof}
-De drievoudige binding van \ce{N2} trilt, net als de bindingen in CO$_2$. Toch laat stikstof het infrarood van de aarde volledig door, terwijl CO$_2$ het bij \SI{4.3}{} en \SI{15}{\micro\metre} absorbeert. Wat bepaalt of een molecule infrarood licht kan opnemen?
-
-\end{casus}
 
 Tot nu toe pasten we de Schr\"odingervergelijking toe op elektronen. Een molecule is echter meer dan elektronen rond vaste kernen. Ze kan als geheel door de ruimte bewegen (\emph{translatie}), rond haar zwaartepunt tollen (\emph{rotatie}) en haar kernen laten trillen rond de bindingslengte (\emph{vibratie}). Ook die bewegingen volgen de Schr\"odingervergelijking en zijn dus gekwantiseerd, elk met een eigen kwantumgetal. Zo kan een molecule energie opnemen zonder dat een elektron van toestand verandert of een binding breekt. Dat verklaart de absorptie van infrarood door CO$_2$ en, in \S\ref{sec:kwantum-thermo}, de warmtecapaciteit van gassen.
 
@@ -1141,17 +1008,19 @@ Een molecule kan een foton opnemen als aan twee voorwaarden voldaan is. De eerst
 Bij \emph{rotatie} draait een molecule met een permanent dipoolmoment haar dipool rond: voor het veld is dat een schommelende lading, en het kan de rotatie versnellen. Een molecule zonder dipoolmoment, zoals \ce{N2} of \ce{O2}, kan dat niet: ze is \emph{rotatie-inactief}. Bovendien kan een foton de rotatie maar met één stap tegelijk veranderen, $\Delta J = \pm 1$. Omdat de afstand tussen opeenvolgende niveaus telkens met dezelfde hoeveelheid groeit (figuur~\ref{fig:starre-rotator}b), bestaat een rotatiespectrum uit lijnen op gelijke afstand, in het microgolfgebied. Daaruit haalt men het traagheidsmoment, en dus de bindingslengte, tot op een duizendste nauwkeurig.
 
 \begin{toepassing}{Een weetje: de microgolfoven}
-Microgolven horen bij rotatie, en water is sterk polair. Toch slaat een microgolfoven (\SI{2.45}{\giga\hertz}) geen rotatieovergang van water aan. Scherpe rotatieniveaus bestaan enkel in de gasfase, waar een molecule vrij kan tollen: waterdamp absorbeert bij \SI{22}{\giga\hertz}, \SI{183}{\giga\hertz} en hoger, niet bij \SI{2.45}{\giga\hertz}. In vloeibaar water hangt elke molecule via waterstofbruggen aan haar buren. Ze probeert haar dipool mee te draaien met het wisselende veld, maar wordt afgeremd en loopt achter. Die wrijving zet de energie om in warmte. Dat geeft geen scherpe lijn maar een brede absorptieband, met een maximum rond \SI{20}{\giga\hertz}. De oven werkt bewust naast dat maximum: water absorbeert er minder sterk, zodat de straling enkele centimeter diep in het voedsel doordringt en het ook vanbinnen opwarmt. In ijs zitten de moleculen vast in het rooster en kunnen ze het veld niet volgen: daarom ontdooit een microgolfoven traag en ongelijkmatig.
+Een microgolfoven (\SI{2.45}{\giga\hertz}) slaat geen rotatieovergang van water aan. Scherpe rotatieniveaus bestaan enkel in de gasfase, waar een molecule vrij kan tollen: waterdamp absorbeert bij \SI{22}{\giga\hertz} en hoger. In vloeibaar water hangt elke molecule via waterstofbruggen aan haar buren. Ze probeert haar dipool mee te draaien met het wisselende veld, wordt afgeremd en zet de energie door die wrijving om in warmte. Dat geeft een brede absorptieband, en de oven werkt bewust naast het maximum ervan, zodat de straling enkele centimeter diep in het voedsel doordringt. In ijs kunnen de moleculen het veld niet volgen: daarom ontdooit een microgolfoven traag.
 \end{toepassing}
 
 Bij \emph{vibratie} moet het dipoolmoment \emph{veranderen} terwijl de molecule trilt. Een permanent dipoolmoment is niet nodig: wat telt, is dat de trilling een dipool doet heen en weer schommelen. Ook hier gaat het per stap, $\Delta v = \pm 1$, en omdat de niveaus op gelijke afstand liggen, absorbeert elke trilling bij één golflengte. Elke functionele groep, zoals C=O, O--H of C--H, heeft een eigen trilling met een eigen golfgetal. Dat maakt infraroodspectroscopie tot het standaardinstrument voor kwaliteitscontrole en procesanalyse: een infraroodspectrum is de vingerafdruk van een molecule.
 
 Bij \emph{elektronische} overgangen springt een elektron van het HOMO naar het LUMO of een ander hoger orbitaal. Die overgangen liggen in het zichtbare en het UV. Ze verklaren kleur: een stof die een deel van het zichtbare licht absorbeert, toont de complementaire kleur. Moleculen met een lange rij geconjugeerde dubbele bindingen, zoals de oranje kleurstof $\beta$-caroteen in wortelen, hebben een klein verschil tussen HOMO en LUMO en absorberen daardoor zichtbaar licht, zoals het deeltje in een doos voorspelt. UV-Vis-spectroscopie meet zo concentraties, via de wet van Lambert--Beer.
 
-\begin{casusuitgewerkt}{CO$_2$ tegenover stikstof}
-\emph{Stap 1: stikstof.} In \ce{N2} zijn beide atomen gelijk, en de elektronen zitten altijd symmetrisch verdeeld. Hoe ver de atomen ook uit elkaar gaan, het dipoolmoment blijft nul. De trilling bestaat wel, bij \SI{2330}{\per\centi\metre}, ofwel \SI{4.29}{\micro\metre}: bijna dezelfde golflengte als de lijn van de CO$_2$-meter. Een foton van die golflengte heeft dus de juiste energie, maar het licht kan er niet aan trekken: \ce{N2} is IR-inactief. Hetzelfde geldt voor \ce{O2}. Daarom kan de CO$_2$-meter bij \SI{4.26}{\micro\metre} meten zonder last te hebben van de \SI{78}{\percent} stikstof in de lucht.
+\begin{voorbeeld}{CO$_2$ en stikstof in het infrarood}
+Stikstof laat het infrarood van de aarde volledig door, CO$_2$ absorbeert het bij \SI{4.3}{} en \SI{15}{\micro\metre}, hoewel beide moleculen trillen.
 
-\emph{Stap 2: CO$_2$.} Een lineaire molecule met drie atomen heeft vier trillingen (figuur~\ref{fig:trillingen-co2}). In rust heffen de dipolen van beide C=O-bindingen elkaar op (\S\ref{sec:dipoolmoment}). De vraag is per trilling of die symmetrie verbroken wordt.
+In \ce{N2} zijn beide atomen gelijk, en de elektronen zitten altijd symmetrisch verdeeld. Hoe ver de atomen ook uit elkaar gaan, het dipoolmoment blijft nul. De trilling bestaat wel, bij \SI{2330}{\per\centi\metre}, ofwel \SI{4.29}{\micro\metre}: bijna dezelfde golflengte als de lijn van de CO$_2$-meter. Een foton van die golflengte heeft dus de juiste energie, maar het licht kan er niet aan trekken: \ce{N2} is IR-inactief. Hetzelfde geldt voor \ce{O2}. Daarom kan de CO$_2$-meter bij \SI{4.26}{\micro\metre} meten zonder last te hebben van de \SI{78}{\percent} stikstof in de lucht.
+
+Een lineaire molecule met drie atomen heeft vier trillingen (figuur~\ref{fig:trillingen-co2}). In rust heffen de dipolen van beide C=O-bindingen elkaar op (\S\ref{sec:dipoolmoment}). De vraag is per trilling of die symmetrie verbroken wordt.
 \begin{itemize}
 \item Bij de \emph{symmetrische strek} bewegen beide zuurstofatomen tegelijk naar buiten: de dipolen blijven gelijk en tegengesteld, en heffen elkaar op. IR-inactief.
 \item Bij de \emph{asymmetrische strek} wordt de ene binding langer en de andere korter: er ontstaat een schommelende dipool langs de as. IR-actief bij \SI{2349}{\per\centi\metre}, of $\lambda = 1/\tilde\nu = \SI{4.26}{\micro\metre}$: de lijn van de CO$_2$-meter.
@@ -1165,69 +1034,29 @@ Bij \emph{elektronische} overgangen springt een elektron van het HOMO naar het L
     \label{fig:trillingen-co2}
 \end{figure}
 
-\emph{Stap 3: waarom de buiging het klimaat bepaalt.} De buiging absorbeert bij \SI{15}{\micro\metre}, vlak naast het maximum van de straling van de aarde (\SI{10}{\micro\metre}, figuur~\ref{fig:zon-aarde}). De asymmetrische strek bij \SI{4.3}{\micro\metre} valt in een gebied waar de aarde nauwelijks straalt; ze is ideaal voor een meettoestel, maar speelt in het klimaat een kleine rol.
+De buiging absorbeert bij \SI{15}{\micro\metre}, vlak naast het maximum van de straling van de aarde (\SI{10}{\micro\metre}, figuur~\ref{fig:zon-aarde}). De asymmetrische strek bij \SI{4.3}{\micro\metre} valt in een gebied waar de aarde nauwelijks straalt; ze is ideaal voor een meettoestel, maar speelt in het klimaat een kleine rol.
 
-\emph{Besluit.} Niet de energie alleen beslist, maar ook of de trilling een dipool doet schommelen. Stikstof en zuurstof trillen bij de juiste golflengten maar zijn onzichtbaar voor infrarood; CO$_2$ en water, met hun polaire bindingen, zijn dat niet.
-\end{casusuitgewerkt}
+Niet de energie alleen beslist dus, maar ook of de trilling een dipool doet schommelen. Stikstof en zuurstof trillen bij de juiste golflengten maar zijn onzichtbaar voor infrarood; CO$_2$ en water, met hun polaire bindingen, zijn dat niet.
+\end{voorbeeld}
 
 \section{Van kwantumtoestanden naar thermodynamica}
 \label{sec:kwantum-thermo}
 
-\begin{casus}{waarom neemt CO$_2$ meer warmte op?}
-Bij \SI{25}{\celsius} is $C_{p,\mathrm{m}} = \SI{29.1}{\joule\per\mole\per\kelvin}$ voor stikstof en \SI{37.1}{\joule\per\mole\per\kelvin} voor CO$_2$ (tabel~\ref{tab:cp_coeff}). Beide zijn lineaire moleculen die even vrij bewegen en draaien. Waar komt het verschil van \SI{8}{\joule\per\mole\per\kelvin} vandaan? En hoeveel CO$_2$-moleculen in de atmosfeer trillen al bij \SI{15}{\celsius}?
+Een mol gas bevat $6\times10^{23}$ moleculen. De vraag is dus niet in welk niveau \emph{één} molecule zit, maar hoeveel moleculen gemiddeld in elk niveau zitten. Het antwoord kennen we al grotendeels uit hoofdstuk~\ref{ch:energie}: de Boltzmannfactor. Nieuw is enkel dat de energie nu discrete waarden heeft.
 
-\end{casus}
-
-Een mol gas bevat $6\times10^{23}$ moleculen. De vraag is dus niet in welk niveau \emph{één} molecule zit, maar hoeveel moleculen gemiddeld in elk niveau zitten. De moleculen wisselen voortdurend energie uit bij botsingen; in evenwicht ontstaat een vaste verdeling. Die verdeling leiden we af uit een voorbeeld dat je al kent: de lucht boven je hoofd.
-
-\subsection{De Boltzmannverdeling}
+\subsection{De Boltzmannverdeling over energieniveaus}
 \label{sec:boltzmannverdeling}
 
-Hoe hoger je klimt, hoe ijler de lucht. Hoe snel de druk daalt, volgt uit de ideale gaswet en een krachtenbalans (figuur~\ref{fig:luchtkolom}a). We nemen aan dat de temperatuur overal dezelfde is.
+In hoofdstuk~\ref{ch:energie} (vergelijking~\eqref{eq:boltzmannfactor}) vonden we dat de kans om een molecule in een toestand met energie $E$ aan te treffen evenredig is met $\exp(-E/k_\mathrm{B}T)$. We zagen die factor in de snelheidsverdeling van Maxwell en in de luchtdruk die met de hoogte daalt, en later in de dampspanning en in de reactiesnelheid. Boltzmann toonde dat hij geldt voor elke vorm van energie, dus ook voor de discrete rotatie- en vibratieniveaus van \S\ref{sec:moleculaire-beweging}.
 
-\emph{Stap 1: krachtenbalans.} Bekijk een dun laagje lucht met oppervlak $A$ en dikte $\dd h$, op hoogte $h$. Van onder duwt de druk $p(h)$, van boven $p(h + \dd h)$, en het laagje heeft een gewicht $\rho g A\,\dd h$. In evenwicht is
-\[
-p(h)\,A - p(h+\dd h)\,A = \rho g A\,\dd h
-\qquad\Longrightarrow\qquad
-\frac{\dd p}{\dd h} = -\rho g .
-\]
-De druk op een hoogte is het gewicht van de lucht erboven.
-
-\emph{Stap 2: de ideale gaswet.} De dichtheid hangt zelf van de druk af: met $pV = nRT$ is $\rho = nM/V = pM/RT$. Invullen geeft
-\[
-\frac{\dd p}{\dd h} = -\frac{Mg}{RT}\,p
-\qquad\text{of}\qquad
-\frac{\dd p}{p} = -\frac{Mg}{RT}\,\dd h .
-\]
-
-\emph{Stap 3: integreren.} Van $h = 0$ (druk $p_0$) tot $h$:
-\begin{equation}
-p(h) = p_0 \exp\!\left(-\frac{Mgh}{RT}\right).
-\label{eq:barometrisch}
-\end{equation}
-Met $M = \SI{0.029}{\kilo\gram\per\mole}$ en $T \approx \SI{273}{\kelvin}$ is $RT/Mg = \SI{8.0}{\kilo\metre}$: de druk daalt met een factor $\mathrm{e}$ per \SI{8}{\kilo\metre}. Op de Mont Blanc (\SI{4808}{\metre}) is de druk ongeveer \SI{0.55}{\bar}, op de Everest (\SI{8849}{\metre}) \SI{0.33}{\bar} (figuur~\ref{fig:luchtkolom}b). Water kookt daar al bij ongeveer \SI{70}{\celsius} (hoofdstuk~\ref{ch:niet-reagerend}).
-
-\begin{figure}[htb]
-    \centering
-    \includegraphics[width=0.9\linewidth]{Figuren/luchtkolom}
-    \caption{(a) Krachtenbalans op een laagje lucht: het drukverschil tussen onder- en bovenkant draagt het gewicht van het laagje. (b) De druk daalt exponentieel met de hoogte (\SI{273}{\kelvin}), met een factor $\mathrm{e}$ per \SI{8}{\kilo\metre}. Even ver omhoog geeft telkens dezelfde fractie minder moleculen.}
-    \label{fig:luchtkolom}
-\end{figure}
-
-\emph{Stap 4: wat betekent dit voor de moleculen?} Bij dezelfde temperatuur is de druk evenredig met het aantal moleculen per volume. Vergelijking~\eqref{eq:barometrisch} zegt dus hoeveel moleculen er op elke hoogte zijn. En $Mgh$ is de potentiële energie van een mol moleculen op hoogte $h$. Schrijf je dat als $E_\mathrm{m}$, dan staat er
-\[
-\frac{N(h)}{N(0)} = \exp\!\left(-\frac{E_\mathrm{m}}{RT}\right):
-\]
-het aantal moleculen in een toestand met een hogere energie daalt exponentieel met die energie, gedeeld door $RT$. De zwaartekracht trekt alle moleculen naar beneden, de thermische beweging verspreidt ze omhoog, en het evenwicht tussen beide is deze exponentiële verdeling.
-
-\emph{Stap 5: veralgemenen.} Ludwig Boltzmann toonde dat dit resultaat niet afhangt van het soort energie. Het geldt voor potentiële energie in de zwaartekracht, maar evengoed voor de kinetische energie van moleculen (hoofdstuk~\ref{ch:kinetiek}) en voor de discrete rotatie- en vibratieniveaus van deze sectie. Voor twee niveaus $i$ en $j$ met energieverschil $\Delta E = E_i - E_j$ geldt in thermisch evenwicht de \emph{Boltzmannverdeling}:
+Er komt \'e\'en ding bij. Een niveau kan uit meerdere toestanden met dezelfde energie bestaan, zoals de $2J+1$ ori\"entaties van een rotatieniveau (\S\ref{sec:rotatie}). Elke toestand afzonderlijk volgt de Boltzmannfactor, en een niveau met drie toestanden kan dus drie keer zoveel moleculen bevatten. Voor twee niveaus $i$ en $j$ met energieverschil $\Delta E = E_i - E_j$ geldt in thermisch evenwicht de \emph{Boltzmannverdeling}:
 \begin{equation}
 \boxed{\frac{N_i}{N_j} = \frac{g_i}{g_j}\,\exp\!\left(-\frac{\Delta E}{k_\mathrm{B}T}\right)}
 \label{eq:boltzmann}
 \end{equation}
-met $k_\mathrm{B} = R/N_\mathrm{A} = \SI{1.381e-23}{\joule\per\kelvin}$ voor de energie per molecule; per mol schrijf je $\Delta E_\mathrm{m}/RT$. De factor $g_i$ is de ontaarding van niveau $i$: het aantal toestanden met die energie. Elke toestand afzonderlijk volgt de exponentiële factor, en een niveau met drie toestanden kan drie keer zoveel moleculen bevatten (voor vibratieniveaus is $g = 1$, voor rotatieniveaus $g = 2J+1$).
+met $g_i$ de \emph{ontaarding} van niveau $i$, het aantal toestanden met die energie ($g = 1$ voor een vibratieniveau, $g = 2J+1$ voor een rotatieniveau). Per mol schrijf je $\Delta E_\mathrm{m}/RT$.
 
-De betekenis is eenvoudig: $k_\mathrm{B}T$ is de typische thermische energie die een molecule bij botsingen uitwisselt ($RT = \SI{2.48}{\kilo\joule\per\mole}$ bij \SI{298}{\kelvin}). Is de stap naar het hogere niveau veel kleiner dan $k_\mathrm{B}T$, dan zijn beide niveaus bijna even sterk bezet, en gedraagt de beweging zich klassiek: dat is het geval voor translatie en rotatie. Is de stap veel groter dan $k_\mathrm{B}T$, dan is het hogere niveau vrijwel leeg, en is de beweging ``bevroren'': zo is het voor de meeste trillingen bij kamertemperatuur. Een hogere temperatuur bevolkt de hogere niveaus, maar het laagste niveau blijft altijd het sterkst bezet per toestand.
+De betekenis is dezelfde als in hoofdstuk~\ref{ch:energie}: $k_\mathrm{B}T$ is de typische energie die een molecule bij botsingen uitwisselt ($RT = \SI{2.48}{\kilo\joule\per\mole}$ bij \SI{298}{\kelvin}). Is de stap naar het hogere niveau veel kleiner dan $k_\mathrm{B}T$, dan zijn beide niveaus bijna even sterk bezet en gedraagt de beweging zich klassiek: dat is het geval voor translatie en rotatie. Is de stap veel groter dan $k_\mathrm{B}T$, dan is het hogere niveau vrijwel leeg en is de beweging ``bevroren'': zo is het voor de meeste trillingen bij kamertemperatuur (figuur~\ref{fig:energieschalen}). Een hogere temperatuur bevolkt de hogere niveaus, maar per toestand blijft het laagste niveau altijd het sterkst bezet.
 
 \begin{voorbeeld}{Vibrerende stikstof in een vlam}
 De vibratie van \ce{N2} ($\tilde\nu = \SI{2330}{\per\centi\metre}$) heeft $\Delta E = hc\tilde\nu = \SI{4.63e-20}{\joule}$. Bij \SI{300}{\kelvin} is $\Delta E/k_\mathrm{B}T = 11.2$ en $N_1/N_0 = 1.4\times10^{-5}$. Bij \SI{2000}{\kelvin} is $\Delta E/k_\mathrm{B}T = 1.68$ en $N_1/N_0 = 0.19$, en ook $v = 2$ en $3$ raken bezet (figuur~\ref{fig:bezetting}). Daarom stijgt $C_p$ van stikstof van \SI{29.1}{} naar \SI{36}{\joule\per\mole\per\kelvin}, en moesten we voor de vlamtemperatuur in hoofdstuk~\ref{ch:energie} met een temperatuurafhankelijke $C_p$ rekenen.
@@ -1243,31 +1072,19 @@ De vibratie van \ce{N2} ($\tilde\nu = \SI{2330}{\per\centi\metre}$) heeft $\Delt
 \subsection{Warmtecapaciteit}
 \label{sec:warmtecapaciteit-kwantum}
 
-Hoeveel energie moet je in een mol gas stoppen om het één kelvin warmer te maken? Bij constant volume levert het gas geen arbeid, en gaat alle toegevoerde warmte naar de interne energie: $C_{V,\mathrm{m}} = \dd U_\mathrm{m}/\dd T$ (hoofdstuk~\ref{ch:energie}). In een ideaal gas trekken de moleculen elkaar niet aan, dus $U_\mathrm{m}$ is niets anders dan de energie van de beweging van de moleculen: translatie, rotatie en vibratie. De vraag wordt dan: hoeveel energie zit er gemiddeld in elk van die bewegingen bij temperatuur $T$, en hoe snel groeit dat met $T$? Met de energieniveaus en de Boltzmannverdeling kunnen we dat nu uitrekenen.
+In hoofdstuk~\ref{ch:energie} beschreven we de warmtecapaciteit van een gas met een empirische veelterm $C_{p,\mathrm{m}} = a + bT + cT^2$ (tabel~\ref{tab:cp_coeff}), en zagen we dat ze sterker stijgt naarmate de molecule meer atomen heeft (figuur~\ref{fig:cp-temperatuur}). Nu kunnen we die getallen verklaren. Bij constant volume gaat alle toegevoerde warmte naar de interne energie: $C_{V,\mathrm{m}} = \dd U_\mathrm{m}/\dd T$. In een ideaal gas is $U_\mathrm{m}$ niets anders dan de energie van de beweging van de moleculen: translatie, rotatie en vibratie. De vraag wordt dus hoeveel energie gemiddeld in elk van die bewegingen zit bij temperatuur $T$, en hoe snel dat groeit met $T$.
 
-\paragraph{Translatie: $\tfrac12 k_\mathrm{B}T$ per richting.} De translatieniveaus liggen zo dicht bij elkaar ($\Delta E/k_\mathrm{B}T \approx 10^{-19}$, \S\ref{sec:translatie}) dat we de snelheid als een continue grootheid mogen behandelen. De kinetische energie van een molecule bestaat uit drie onafhankelijke termen, één per richting:
+\paragraph{Translatie.} De translatieniveaus liggen zo dicht bij elkaar ($\Delta E/k_\mathrm{B}T \approx 10^{-19}$, \S\ref{sec:translatie}) dat de klassieke kinetische gastheorie van hoofdstuk~\ref{ch:energie} geldt. Daar vonden we $\tfrac12 M\langle v^2\rangle = \tfrac32 RT$ (vergelijking~\eqref{eq:vrms}). Omdat de drie richtingen gelijkwaardig zijn, krijgt elke richting gemiddeld $\langle\tfrac12 m v_x^2\rangle = \tfrac12 k_\mathrm{B}T$, onafhankelijk van de massa. Per mol is de translatie-energie dus $U_\mathrm{m,trans} = \tfrac32 RT$. Voor een eenatomig gas, zoals helium of argon, is dat de volledige interne energie: een atoom kan niet merkbaar draaien en heeft geen binding om te trillen. Dan is
 \[
-E_\mathrm{kin} = \tfrac12 m v_x^2 + \tfrac12 m v_y^2 + \tfrac12 m v_z^2 .
+C_{V,\mathrm{m}} = \tfrac32 R = \SI{12.5}{\joule\per\mole\per\kelvin}, \qquad C_{p,\mathrm{m}} = C_{V,\mathrm{m}} + R = \tfrac52 R = \SI{20.8}{\joule\per\mole\per\kelvin},
 \]
-Hoeveel energie zit gemiddeld in één zo'n term? De Boltzmannverdeling~\eqref{eq:boltzmann} zegt dat de kans op een snelheid $v_x$ evenredig is met $\exp(-\tfrac12 m v_x^2/k_\mathrm{B}T)$. Dat is een Gausscurve rond $v_x = 0$: even veel moleculen bewegen naar links als naar rechts, en snelle moleculen zijn zeldzaam. Voor een Gausscurve van de vorm $\mathrm{e}^{-a v^2}$ is het gemiddelde kwadraat $\langle v^2\rangle = 1/(2a)$. Hier is $a = m/(2k_\mathrm{B}T)$, dus $\langle v_x^2\rangle = k_\mathrm{B}T/m$ en
-\[
-\left\langle \tfrac12 m v_x^2 \right\rangle = \tfrac12 k_\mathrm{B}T .
-\]
-De massa valt weg: een zware en een lichte molecule hebben gemiddeld evenveel energie per richting; de lichte beweegt gewoon sneller. Hetzelfde geldt voor $v_y$ en $v_z$. Per mol is de translatie-energie dus
-\[
-U_\mathrm{m,trans} = 3 \times \tfrac12 RT = \tfrac32 RT ,
-\]
-in overeenstemming met de kinetische gastheorie, die via de druk op de wand $\tfrac12 M\langle v^2\rangle = \tfrac32 RT$ vond (vergelijking~\eqref{eq:vrms}). Voor een eenatomig gas, zoals helium of argon, is dat de volledige interne energie: een atoom kan niet merkbaar draaien en heeft geen binding om te trillen. Dan is
-\[
-C_{V,\mathrm{m}} = \frac{\dd U_\mathrm{m}}{\dd T} = \tfrac32 R = \SI{12.5}{\joule\per\mole\per\kelvin},
-\]
-en $C_{p,\mathrm{m}} = C_{V,\mathrm{m}} + R = \tfrac52 R = \SI{20.8}{\joule\per\mole\per\kelvin}$. Dat is precies wat men meet, voor alle edelgassen en bij elke temperatuur.
+precies de constante waarde voor helium in tabel~\ref{tab:cp_coeff}.
 
-\paragraph{Rotatie en de equipartitiestelling.} De redenering hing enkel af van één ding: de energie is een kwadratische term ($\tfrac12 m v_x^2$) en de niveaus liggen dicht genoeg om klassiek te rekenen. Elke andere term van die vorm krijgt dus ook gemiddeld $\tfrac12 k_\mathrm{B}T$. Dat is de \emph{equipartitiestelling}, die we al bij de stralingsmodi tegenkwamen (\S\ref{sec:straling}). De rotatie-energie van een lineaire molecule is $\tfrac12 I\omega_a^2 + \tfrac12 I\omega_b^2$, voor de twee assen loodrecht op de binding. Rond de bindingsas zelf telt niet mee: de massa zit daar bijna volledig in de kernen op de as, het traagheidsmoment is zo klein dat de rotatieniveaus~\eqref{eq:rotatie} ver boven $k_\mathrm{B}T$ liggen, en die rotatie is bevroren. De rotatieniveaus rond de twee andere assen liggen bij kamertemperatuur wel ruim onder $k_\mathrm{B}T$ (voorbeeld HCl, \S\ref{sec:rotatie}). Twee kwadratische termen geven samen $RT$ per mol. Translatie en rotatie samen geven dus $U_\mathrm{m} = \tfrac32 RT + RT = \tfrac52 RT$ en
+\paragraph{Rotatie en de equipartitiestelling.} De redenering voor de translatie steunde op twee dingen: de energie is een kwadratische term ($\tfrac12 m v_x^2$), en de niveaus liggen dicht genoeg om klassiek te rekenen. Elke andere term van die vorm krijgt dus ook gemiddeld $\tfrac12 k_\mathrm{B}T$. Dat is de \emph{equipartitiestelling}, die we ook bij de stralingsmodi tegenkwamen (\S\ref{sec:straling}). De rotatie-energie van een lineaire molecule is $\tfrac12 I\omega_a^2 + \tfrac12 I\omega_b^2$, voor de twee assen loodrecht op de binding. Rond de bindingsas zelf telt niet mee: de massa zit daar bijna volledig in de kernen op de as, het traagheidsmoment is zo klein dat de rotatieniveaus~\eqref{eq:rotatie} ver boven $k_\mathrm{B}T$ liggen, en die rotatie is bevroren. De rotatieniveaus rond de twee andere assen liggen bij kamertemperatuur wel ruim onder $k_\mathrm{B}T$ (voorbeeld HCl, \S\ref{sec:rotatie}). Twee kwadratische termen geven samen $RT$ per mol. Translatie en rotatie samen geven dus $U_\mathrm{m} = \tfrac32 RT + RT = \tfrac52 RT$ en
 \[
-C_{V,\mathrm{m}} = \tfrac52 R = \SI{20.8}{\joule\per\mole\per\kelvin}
+C_{V,\mathrm{m}} = \tfrac52 R = \SI{20.8}{\joule\per\mole\per\kelvin}, \qquad C_{p,\mathrm{m}} = \tfrac72 R = \SI{29.1}{\joule\per\mole\per\kelvin}
 \]
-voor elke lineaire molecule waarvan de trillingen bevroren zijn. Voor CO is de gemeten waarde \SI{20.8}{\joule\per\mole\per\kelvin}.
+voor elke lineaire molecule waarvan de trillingen bevroren zijn. Voor \ce{N2}, \ce{H2} en CO geeft tabel~\ref{tab:cp_coeff} bij kamertemperatuur inderdaad \SI{29}{\joule\per\mole\per\kelvin}. Het is ook de $C_{V,\mathrm{m}} = \SI{20.8}{\joule\per\mole\per\kelvin}$ waarmee we in hoofdstuk~\ref{ch:energie} de adiabatische compressie van lucht in een dieselmotor berekenden.
 
 \paragraph{Vibratie.} Een trilling heeft twee kwadratische termen, de kinetische energie $\tfrac12\mu v^2$ en de potentiële energie $\tfrac12 kx^2$, en kan klassiek dus tot $2\times\tfrac12 RT = RT$ per mol bijdragen. Maar haar niveaus liggen bij kamertemperatuur meestal ver boven $k_\mathrm{B}T$, en dan levert ze bijna niets. Hoeveel precies, volgt uit de Boltzmannverdeling, in vier stappen. We schrijven $x = h\nu/k_\mathrm{B}T$.
 
@@ -1287,7 +1104,7 @@ C_{V,\mathrm{vib}} = R\,\frac{x^2\,\mathrm{e}^{x}}{(\mathrm{e}^{x}-1)^2}, \qquad
 \label{eq:cv-vib}
 \end{equation}
 
-Controleer de twee grenzen. Bij lage temperatuur ($x \gg 1$) wint $\mathrm{e}^{x}$ in de noemer, en gaat de bijdrage naar nul: de trilling is bevroren. Bij hoge temperatuur ($x \ll 1$) is $\mathrm{e}^{x} - 1 \approx x$, en nadert de bijdrage $R$: het klassieke resultaat. De overgang ligt rond $x \approx 1$, dus rond $T \approx h\nu/k_\mathrm{B}$. Figuur~\ref{fig:cp-co2-n2} toont dat dit eenvoudige model de gemeten warmtecapaciteit van \ce{N2} en CO$_2$ over het hele temperatuurbereik volgt.
+Controleer de twee grenzen. Bij lage temperatuur ($x \gg 1$) wint $\mathrm{e}^{x}$ in de noemer, en gaat de bijdrage naar nul: de trilling is bevroren. Bij hoge temperatuur ($x \ll 1$) is $\mathrm{e}^{x} - 1 \approx x$, en nadert de bijdrage $R$: het klassieke resultaat. De overgang ligt rond $x \approx 1$, dus rond $T \approx h\nu/k_\mathrm{B}$. Figuur~\ref{fig:cp-co2-n2} toont dat dit eenvoudige model de gemeten warmtecapaciteit van \ce{N2} en CO$_2$ over het hele temperatuurbereik volgt. De veelterm uit tabel~\ref{tab:cp_coeff} is dus geen toevallige curve-fit, maar een benadering van trillingen die \'e\'en na \'e\'en ontdooien.
 
 \begin{figure}[htb]
     \centering
@@ -1296,16 +1113,8 @@ Controleer de twee grenzen. Bij lage temperatuur ($x \gg 1$) wint $\mathrm{e}^{x
     \label{fig:cp-co2-n2}
 \end{figure}
 
-\begin{casusuitgewerkt}{waarom neemt CO$_2$ meer warmte op?}
-\emph{Stap 1: hoeveel CO$_2$ trilt?} Voor de buiging ($\tilde\nu = \SI{667}{\per\centi\metre}$) is bij \SI{288}{\kelvin}
-\[
-x = \frac{hc\tilde\nu}{k_\mathrm{B}T} = \frac{(6.626\times10^{-34})(2.998\times10^{10})(667)}{(1.381\times10^{-23})(288)} = 3.33,
-\qquad
-\frac{N_1}{N_0} = 2\,\mathrm{e}^{-3.33} = 0.071.
-\]
-De factor 2 is de ontaarding: de molecule kan in twee loodrechte vlakken buigen. Op elke honderd moleculen in de grondtoestand zijn er dus zeven die al buigen, gewoon door de botsingen met andere moleculen. Zo'n trillende molecule kan haar energie als infraroodfoton uitzenden, in elke richting, ook terug naar de aarde. Daarom houdt CO$_2$ de warmte vast: het absorbeert de straling van de aarde, geeft de energie bij botsingen door aan de lucht, en straalt een deel terug naar beneden. Voor de asymmetrische strek is $x = 11.7$ en trilt slechts \'e\'en molecule op honderdduizend.
-
-\emph{Stap 2: de warmtecapaciteit.} Bij \SI{298}{\kelvin} geeft vergelijking~\eqref{eq:cv-vib} per trilling:
+\begin{voorbeeld}{De warmtecapaciteit van CO$_2$ en \ce{N2}}
+Bij \SI{25}{\celsius} is $C_{p,\mathrm{m}} = \SI{29.1}{\joule\per\mole\per\kelvin}$ voor stikstof en \SI{37.1}{\joule\per\mole\per\kelvin} voor CO$_2$, hoewel beide lineaire moleculen even vrij bewegen en draaien. Vergelijking~\eqref{eq:cv-vib} geeft per trilling, met de golfgetallen van figuur~\ref{fig:trillingen-co2}:
 \begin{center}
 \begin{tabular}{lccc}
 \toprule
@@ -1318,29 +1127,37 @@ CO$_2$ asymmetrische strek & 2349 & 11.3 & 0.01 \\
 \bottomrule
 \end{tabular}
 \end{center}
-Translatie en rotatie geven samen $\tfrac52R$, en $C_p = C_V + R$ (hoofdstuk~\ref{ch:energie}), dus $\tfrac72R = \SI{29.10}{\joule\per\mole\per\kelvin}$ voor elke lineaire molecule. Daarbij komt de bijdrage van de trillingen:
+Met $\tfrac72R = \SI{29.10}{\joule\per\mole\per\kelvin}$ voor translatie en rotatie:
 \begin{align*}
 C_{p,\mathrm{m}}(\ce{N2}) &= 29.10 + 0.01 = \SI{29.1}{\joule\per\mole\per\kelvin},\\
 C_{p,\mathrm{m}}(\ce{CO2}) &= 29.10 + 7.48 + 0.56 + 0.01 = \SI{37.2}{\joule\per\mole\per\kelvin}.
 \end{align*}
-Gemeten: 29.1 en \SI{37.1}{\joule\per\mole\per\kelvin}.
+Het hele verschil komt van de zachte buiging van CO$_2$, die als enige trilling al bij kamertemperatuur energie opneemt. Bij hogere temperatuur ontdooien ook de andere trillingen, en daarom stijgt $C_p$ van CO$_2$ veel sterker met $T$ dan die van stikstof.
+\end{voorbeeld}
 
-\emph{Besluit.} Het hele verschil komt van de zachte buiging van CO$_2$, die als enige trilling al bij kamertemperatuur energie opneemt. Bij hogere temperatuur komen ook de andere trillingen vrij, en daarom stijgt $C_p$ met $T$ (figuur~\ref{fig:cp-co2-n2}): de veelterm uit tabel~\ref{tab:cp_coeff} is geen toevallige curve-fit, maar een gevolg van gekwantiseerde trillingsniveaus.
-\end{casusuitgewerkt}
+\subsection{Energieporties en entropie}
+\label{sec:porties-entropie}
+
+In hoofdstuk~\ref{ch:spontaniteit} (\S\ref{sec:warmte-verdelen}) verdeelden we de energie van een voorwerp in kleine, gelijke porties, ``louter als rekenhulp'', en telden we op hoeveel manieren die porties over de moleculen verdeeld kunnen worden. Voor een trilling zijn die porties geen rekenhulp: het zijn de kwanta $h\nu$ van de harmonische oscillator~\eqref{eq:vibratie}, die op gelijke afstand liggen. Die telling is precies het model dat Einstein in 1907 opstelde voor een kristal, waarin elk atoom in drie richtingen rond zijn roosterplaats trilt.
+
+Ook de derde hoofdwet (\S\ref{sec:derde-hoofdwet}) krijgt nu een fundament. Bij \SI{0}{\kelvin} zit elke beweging in haar grondtoestand. Is die grondtoestand niet ontaard, dan is er precies \'e\'en microtoestand, en is $S = k_\mathrm{B}\ln 1 = 0$. Bij een lage temperatuur zijn bovendien alle trillingen bevroren, zodat de warmtecapaciteit van een vaste stof naar nul gaat, net zoals de bijdrage~\eqref{eq:cv-vib} van een trilling voor $x \gg 1$. Daardoor blijft de integraal van $C_p/T$ waarmee men absolute entropie\"en bepaalt eindig.
 
 \section{Het broeikaseffect opnieuw bekeken}
+\label{sec:broeikas-opnieuw}
 
 Met de begrippen uit dit hoofdstuk kan je de vragen uit het begin beantwoorden:
 \begin{itemize}
 \item \emph{Zon en aarde} (\S\ref{sec:straling} en \S\ref{sec:licht-pakketjes}): de kleur van de straling volgt uit de temperatuur (wet van Wien). Zonlicht heeft fotonen van zo'n \SI{240}{\kilo\joule\per\mole}, het infrarood van de aarde slechts \SI{12}{\kilo\joule\per\mole}: genoeg om moleculen te laten trillen, niet om bindingen te breken. Zonder broeikasgassen zou de aarde \SI{-18}{\celsius} zijn.
 \item \emph{Scherpe lijnen} (\S\ref{sec:lijnenspectra}): een molecule absorbeert enkel fotonen met $h\nu = \Delta E$ tussen twee toegelaten niveaus. Bij \SI{4.26}{\micro\metre} hoort \SI{28}{\kilo\joule\per\mole}, te weinig voor een elektronische overgang.
-\item \emph{Stikstof} (\S\ref{sec:bindingen}): een drievoudige binding met bindingsorde 3 en \SI{945}{\kilo\joule\per\mole}; daarom is stikstof zo inert en heeft de ammoniaksynthese een katalysator nodig.
-\item \emph{CO$_2$ tegenover stikstof} (\S\ref{sec:moleculaire-beweging}): enkel trillingen die het dipoolmoment doen veranderen, absorberen infrarood. \ce{N2} en \ce{O2} hebben er geen, CO$_2$ heeft er twee: de buiging bij \SI{15}{\micro\metre} (klimaat) en de asymmetrische strek bij \SI{4.26}{\micro\metre} (CO$_2$-meter).
-\item \emph{Warmtecapaciteit} (\S\ref{sec:kwantum-thermo}): de zachte buiging van CO$_2$ wordt al bij kamertemperatuur aangeslagen; ze verklaart \SI{8}{\joule\per\mole\per\kelvin} extra warmtecapaciteit en de CO$_2$-moleculen die al door botsingen trillen en infrarood terugstralen.
+\item \emph{Stikstof} (\S\ref{sec:bindingen}): een drievoudige binding met bindingsorde 3 en \SI{945}{\kilo\joule\per\mole}, een laag HOMO en een hoog LUMO maken stikstof inert.
+\item \emph{CO$_2$ tegenover stikstof} (\S\ref{sec:moleculaire-beweging}): enkel trillingen die het dipoolmoment doen veranderen, absorberen infrarood. \ce{N2} en \ce{O2} hebben er geen, CO$_2$ heeft er twee: de buiging bij \SI{15}{\micro\metre}, vlak naast het maximum van de straling van de aarde, en de asymmetrische strek bij \SI{4.26}{\micro\metre}, de lijn van de CO$_2$-meter.
+\item \emph{Warmtecapaciteit} (\S\ref{sec:kwantum-thermo}): de zachte buiging van CO$_2$ wordt al bij kamertemperatuur aangeslagen. Bij \SI{288}{\kelvin} is $x = 3.33$ en buigen er, met de ontaarding 2, $2\,\mathrm{e}^{-3.33} = 0.07$ moleculen per molecule in de grondtoestand: zeven op honderd, gewoon door botsingen. Zo'n trillende molecule kan haar energie als infraroodfoton uitzenden, in elke richting, ook terug naar de aarde. Dezelfde buiging geeft CO$_2$ \SI{8}{\joule\per\mole\per\kelvin} extra warmtecapaciteit.
 \end{itemize}
-Dezelfde redeneringen gelden voor elk molecule: waterdamp en methaan zijn broeikasgassen om dezelfde reden als CO$_2$, en de infraroodbanden van functionele groepen maken infraroodspectroscopie tot een standaardinstrument in labo en procescontrole.
+Waterdamp en methaan zijn broeikasgassen om dezelfde reden als CO$_2$: polaire bindingen met trillingen in het infrarood van de aarde.
 
-Eén vraag blijft open: waarom verlopen sommige processen spontaan in één richting, ook als de energie geen uitsluitsel geeft? Het antwoord ligt in het \emph{aantal manieren} waarop energie en moleculen over de toestanden verdeeld kunnen worden: de entropie van hoofdstuk~\ref{ch:spontaniteit}.
+\begin{besluit}{Wat de vorige hoofdstukken gebruikten, en waar het vandaan komt}
+Energie is op moleculaire schaal gekwantiseerd. Daaruit volgen de warmtecapaciteit van gassen en haar stijging met de temperatuur (hoofdstuk~\ref{ch:energie}), de bindingsenergie\"en achter elke reactie-enthalpie, de energieporties en de derde hoofdwet van de entropie (hoofdstuk~\ref{ch:spontaniteit}), en de sterke binding van stikstof die de ammoniaksynthese een katalysator oplegt (hoofdstuk~\ref{ch:kinetiek}). Hoe moleculen over hun niveaus verdeeld zijn, bepaalt telkens dezelfde Boltzmannfactor. Dezelfde kwantisatie maakt van elk spectrum een vingerafdruk van een atoom of molecule, de basis van de spectroscopie in latere vakken.
+\end{besluit}
 
 \newpage
 \section{Oefeningen}
