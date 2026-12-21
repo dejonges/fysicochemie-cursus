@@ -30,7 +30,6 @@ Thermodynamisch is er niets dat de verbranding tegenhoudt. Beide reacties hebben
 \item Waarom werkt de reactor bij ongeveer \SI{250}{\celsius}, en wat gebeurt er als hij tien graden warmer wordt (\S\ref{sec:arrhenius} en \S\ref{sec:botsingstheorie})?
 \item Waarom verbrandt er bij een hogere temperatuur een groter deel van het ethyleen, en waarom laat men het gas maar kort in de reactor (\S\ref{sec:meervoudige-reacties})?
 \item Wat doet het zilver, en hoe kan een paar ppm van een chloorverbinding in het gas de opbrengst verbeteren (\S\ref{sec:katalyse})?
-\item Hoeveel warmer dan het koelwater mag de reactor worden voordat hij op hol slaat (\S\ref{sec:runaway})?
 \end{itemize}
 
 De thermodynamica van de vorige hoofdstukken zegt welke toestand een systeem kan bereiken. Over de weg ernaartoe en over het tempo zegt ze niets. Dat is het domein van de \emph{chemische kinetiek}. Het vertrekpunt is de Boltzmannfactor uit hoofdstuk~\ref{ch:energie} (\S\ref{sec:maxwell-boltzmann}): enkel de snelste moleculen kunnen reageren, en hun aantal hangt exponentieel af van de temperatuur. Het eigenlijke ontwerp van reactoren volgt later in Reactorentechnologie.
@@ -475,7 +474,7 @@ Neem $E_{a,1} = \SI{60}{\kilo\joule\per\mole}$ voor de epoxidering, $E_{a,2} = \
 
 \emph{Stap 3: de warmte.} Per mol omgezet ethyleen vormt een fractie $S$ ethyleenoxide en verbrandt een fractie $1-S$. De warmte is $S \times 105 + (1-S) \times 1323$~kJ. Bij \SI{230}{\celsius} is dat \SI{261}{\kilo\joule}, bij \SI{250}{\celsius} \SI{288}{\kilo\joule} en bij \SI{270}{\celsius} \SI{316}{\kilo\joule} (figuur~\ref{fig:eo-selectiviteit}, rechts).
 
-\emph{Stap 4: besluit.} Veertig graden warmer kost vier procentpunten selectiviteit en levert een vijfde meer warmte. De selectiviteit lijkt maar weinig te dalen, maar een fabriek van \SI{300000}{\tonne} ethyleenoxide per jaar verliest met elk procentpunt duizenden ton ethyleen. Bovendien maakt de extra warmte de reactor nog warmer, wat de selectiviteit verder verlaagt: een terugkoppeling die in \S\ref{sec:runaway} gevaarlijk wordt. Lager gaan is evenmin gratis: bij \SI{230}{\celsius} is de epoxidering ruim \SI{40}{\percent} trager dan bij \SI{250}{\celsius}, en heb je 1.7 keer zoveel katalysator nodig.
+\emph{Stap 4: besluit.} Veertig graden warmer kost vier procentpunten selectiviteit en levert een vijfde meer warmte. De selectiviteit lijkt maar weinig te dalen, maar een fabriek van \SI{300000}{\tonne} ethyleenoxide per jaar verliest met elk procentpunt duizenden ton ethyleen. Bovendien maakt de extra warmte de reactor nog warmer, wat de selectiviteit verder verlaagt: een terugkoppeling die de reactor op hol kan doen slaan. Lager gaan is evenmin gratis: bij \SI{230}{\celsius} is de epoxidering ruim \SI{40}{\percent} trager dan bij \SI{250}{\celsius}, en heb je 1.7 keer zoveel katalysator nodig.
 \end{voorbeeld}
 
 \subsection{Reacties in serie}
@@ -521,55 +520,164 @@ Bijna geen enkele reactie verloopt zoals de reactievergelijking ze schrijft. Eth
 \end{itemize}
 Voor een elementaire reactie volgt de snelheidswet wel uit de vergelijking, want het aantal botsingen is evenredig met het product van de concentraties van de deelnemers (\S\ref{sec:botsing-reactie}). Een bimoleculaire stap $A + B \rightarrow P$ heeft dus altijd $r = k[A][B]$. De snelheidswet van de totale reactie volgt uit het mechanisme. Omgekeerd is een gemeten snelheidswet een belangrijke aanwijzing voor het mechanisme.
 
-\subsection{De snelheidsbepalende stap en de steady-state-benadering}
+\subsection{Het probleem: tussenproducten}
+\label{sec:tussenproducten}
+
+Een mechanisme bevat bijna altijd \emph{tussenproducten}, ook \emph{intermediairen} genoemd: deeltjes die in de ene stap ontstaan en in een volgende weer verdwijnen. Het kunnen radicalen zijn, een molecule met extra energie, een zwak gebonden paar, of een complex aan een katalysatoroppervlak of een enzym. Ze staan niet in de reactievergelijking. Meestal leven ze zo kort en is hun concentratie zo klein dat men ze niet kan meten.
+
+Neem de oxidatie van \ce{NO} tot \ce{NO2}, een stap in de productie van salpeterzuur: $\ce{2 NO + O2 -> 2 NO2}$. Volgens het aanvaarde mechanisme vormen twee \ce{NO}-moleculen eerst een zwak gebonden paar \ce{N2O2}, dat ofwel weer uiteenvalt, ofwel met zuurstof reageert:
+\begin{align*}
+\ce{NO + NO &<=> N2O2} && \text{(heen $k_1$, terug $k_{-1}$)},\\
+\ce{N2O2 + O2 &-> 2 NO2} && \text{($k_2$)}.
+\end{align*}
+Elke stap is elementair, dus voor elke stap ligt de snelheidswet vast. De vormingssnelheid van het product is
+\begin{equation}
+\frac{\dd{[\ce{NO2}]}}{\dd{t}} = 2k_2[\ce{N2O2}][\ce{O2}] .
+\label{eq:no2-tussenproduct}
+\end{equation}
+Die uitdrukking is juist, maar onbruikbaar: ze bevat $[\ce{N2O2}]$, de concentratie van het tussenproduct. Een snelheidswet die men met metingen wil vergelijken, moet uitgedrukt zijn in concentraties die men wel meet: die van reagentia en producten.
+
+Om $[\ce{N2O2}]$ te kennen, moet men het hele mechanisme doorrekenen. Elke stof krijgt een eigen vergelijking: de som van alle stappen die haar vormen, min alle stappen die haar verbruiken, telkens met de stoichiometrische factor. In de eerste stap verdwijnen twee \ce{NO} per gevormde \ce{N2O2}, vandaar de factor 2:
+\begin{align*}
+\frac{\dd{[\ce{NO}]}}{\dd{t}} &= -2k_1[\ce{NO}]^2 + 2k_{-1}[\ce{N2O2}],\\
+\frac{\dd{[\ce{N2O2}]}}{\dd{t}} &= k_1[\ce{NO}]^2 - k_{-1}[\ce{N2O2}] - k_2[\ce{N2O2}][\ce{O2}],\\
+\frac{\dd{[\ce{O2}]}}{\dd{t}} &= -k_2[\ce{N2O2}][\ce{O2}],
+\end{align*}
+en vergelijking~\eqref{eq:no2-tussenproduct} voor \ce{NO2}. Dat is een stelsel van gekoppelde differentiaalvergelijkingen, en het is niet-lineair: er staan kwadraten en producten van concentraties in. Enkel voor de eenvoudigste mechanismen bestaat er een exacte oplossing. De reeks $A \rightarrow B \rightarrow C$ van \S\ref{sec:serie-reacties} is er zo een: $B$ is daar een tussenproduct, en omdat beide stappen van eerste orde zijn, kon $[B](t)$ exact berekend worden. Zodra er een bimoleculaire stap in het mechanisme zit, lukt dat niet meer. Een computer kan het stelsel numeriek oplossen, en reactorontwerpers doen dat ook voor mechanismen met honderden stappen. Maar uit getallen ziet men niet welke snelheidswet het mechanisme oplevert, en welke stap wat bepaalt. Daarvoor is een benadering nodig die de vergelijkingen voor de tussenproducten herleidt tot gewone algebra.
+
+\subsection{De steady-state-benadering}
 \label{sec:steady-state}
 
-Een mechanisme bevat vaak \emph{tussenproducten}: radicalen, een geactiveerde molecule, of een complex dat aan een oppervlak of een enzym gebonden is. Ze ontstaan in de ene stap en verdwijnen in een volgende, en ze komen niet in de reactievergelijking voor. Twee benaderingen maken het rekenwerk eenvoudig.
-\begin{itemize}
-\item \emph{De snelheidsbepalende stap.} Is \'e\'en stap veel trager dan de rest, dan bepaalt die het tempo van het geheel, zoals de smalste plek in een trechter bepaalt hoe snel hij leegloopt. De stappen ervoor staan dan bijna in evenwicht.
-\item \emph{De steady-state-benadering} (Bodenstein). Een reactief tussenproduct wordt even snel verbruikt als gevormd. Zijn concentratie blijft klein en verandert nauwelijks, zodat men stelt
+Figuur~\ref{fig:steady-state} toont wat er gebeurt met een reactief tussenproduct, in het eenvoudigste mechanisme $A \rightarrow I \rightarrow P$ met $k_2 = 10\,k_1$. Het tussenproduct $I$ wordt dus veel sneller verbruikt dan gevormd. Na een korte aanloop, van de orde $1/k_2$, blijft $[I]$ klein: hoogstens \SI{8}{\percent} van $[A]_0$. Vanaf dan regelt het zichzelf. Is er even wat meer $I$, dan wordt het ook sneller afgebroken, zodat vorming en afbraak bijna in balans blijven. Max Bodenstein maakte daar in 1913 een rekenregel van, de \emph{steady-state-benadering}. Voor elk reactief tussenproduct $I$ stelt men
 \begin{equation}
-\frac{\dd{[\text{tussenproduct}]}}{\dd{t}} \approx 0 .
+\boxed{\;\frac{\dd{[I]}}{\dd{t}} = \text{vorming} - \text{verbruik} \approx 0\;}
+\label{eq:steady-state}
 \end{equation}
-\end{itemize}
+Dat betekent niet dat $[I]$ constant is: in figuur~\ref{fig:steady-state}(b) daalt het mee met $[A]$. Het betekent dat de netto vorming klein is tegenover de vorming en het verbruik afzonderlijk. In dit eenvoudige voorbeeld geeft $k_1[A] - k_2[I] = 0$ meteen $[I] = (k_1/k_2)[A]$. Na de aanloop valt die stippellijn bijna samen met de exacte oplossing.
+
+\begin{figure}[htb]
+    \centering
+    \includegraphics[width=0.95\linewidth]{Figuren/steady_state}
+    \caption{Het mechanisme $A \rightarrow I \rightarrow P$ met een reactief tussenproduct ($k_2 = 10\,k_1$). (a) Het tussenproduct blijft klein. (b) Vergroot: na een korte aanloop volgt $[I]$ de steady-state-waarde $(k_1/k_2)[A]$; het daalt mee met $[A]$, maar vorming en verbruik blijven bijna gelijk.}
+    \label{fig:steady-state}
+\end{figure}
+
+De winst is dat elke differentiaalvergelijking voor een tussenproduct een algebra\"ische vergelijking wordt. De methode verloopt altijd in dezelfde stappen:
+\begin{enumerate}
+\item Schrijf het mechanisme, met een snelheidsconstante per stap, en duid aan welke deeltjes tussenproducten zijn.
+\item Schrijf voor elk tussenproduct de netto vormingssnelheid: alle stappen die het vormen, min alle stappen die het verbruiken.
+\item Stel elke netto vormingssnelheid gelijk aan nul.
+\item Los dat stelsel op naar de concentraties van de tussenproducten, uitgedrukt in die van reagentia en producten.
+\item Vul die in in de vormingssnelheid van een product of de verdwijnsnelheid van een reagens.
+\end{enumerate}
+De benadering geldt voor reactieve tussenproducten, die veel sneller verbruikt dan gevormd worden. Ze geldt niet tijdens de korte aanloop vlak na de start, en niet voor een tussenproduct dat zich opstapelt, zoals $B$ in figuur~\ref{fig:serie-reactie}, waar de tweede stap trager is dan de eerste.
 
 \begin{voorbeeld}{De oxidatie van NO: sneller in de kou}
-Bij de productie van salpeterzuur verbrandt men ammoniak tot \ce{NO}, dat daarna met zuurstof moet reageren tot \ce{NO2}: $\ce{2 NO + O2 -> 2 NO2}$. Men meet $r = k[\ce{NO}]^2[\ce{O2}]$, en vreemd genoeg wordt $k$ \emph{kleiner} bij hogere temperatuur. Het mechanisme verklaart beide.
+Men meet voor $\ce{2 NO + O2 -> 2 NO2}$ de snelheidswet $r = k[\ce{NO}]^2[\ce{O2}]$, met $r = \tfrac12\,\dd{[\ce{NO2}]}/\dd{t}$. Vreemd genoeg wordt $k$ \emph{kleiner} bij hogere temperatuur. Het mechanisme van \S\ref{sec:tussenproducten} verklaart beide.
 
-\emph{Stap 1: het mechanisme.} Twee \ce{NO}-moleculen vormen snel en omkeerbaar een zwak gebonden paar, dat traag met zuurstof reageert:
-\begin{align*}
-\ce{NO + NO &<=> N2O2} && \text{(snel, $k_1$ en $k_{-1}$)},\\
-\ce{N2O2 + O2 &-> 2 NO2} && \text{(traag, $k_2$)}.
-\end{align*}
-\emph{Stap 2: steady state voor \ce{N2O2}.} Vorming min afbraak is nul:
-\[
-k_1[\ce{NO}]^2 - k_{-1}[\ce{N2O2}] - k_2[\ce{N2O2}][\ce{O2}] = 0
-\quad\Longrightarrow\quad
-[\ce{N2O2}] = \frac{k_1[\ce{NO}]^2}{k_{-1} + k_2[\ce{O2}]}.
-\]
-\emph{Stap 3: de trage stap.} Omdat de tweede stap traag is, is $k_2[\ce{O2}] \ll k_{-1}$: het paar valt veel vaker terug uit elkaar dan het met zuurstof reageert. Dan is $[\ce{N2O2}] \approx K_1[\ce{NO}]^2$, met $K_1 = k_1/k_{-1}$ de evenwichtsconstante van de eerste stap. De snelheid is die van de trage stap:
-\[
-r = k_2[\ce{N2O2}][\ce{O2}] = k_2K_1\,[\ce{NO}]^2[\ce{O2}].
-\]
-Dat is de gemeten snelheidswet, met $k = k_2K_1$.
+\emph{Stap 1: tussenproducten.} Enkel \ce{N2O2} is een tussenproduct.
 
-\emph{Stap 4: de temperatuur.} De vorming van het paar is exotherm, dus $K_1$ daalt bij opwarmen (Van 't Hoff). Als die daling sterker is dan de stijging van $k_2$, daalt $k$. De schijnbare activeringsenergie is $E_{a,2} + \Delta H_1$, en die is hier enkele kilojoule per mol negatief. In een salpeterzuurfabriek koelt men het gas daarom af om de oxidatie van \ce{NO} te versnellen.
+\emph{Stap 2 en 3: steady state voor \ce{N2O2}.} Vorming min verbruik is nul:
+\[
+k_1[\ce{NO}]^2 - k_{-1}[\ce{N2O2}] - k_2[\ce{N2O2}][\ce{O2}] = 0 .
+\]
+\emph{Stap 4: oplossen.}
+\[
+[\ce{N2O2}] = \frac{k_1[\ce{NO}]^2}{k_{-1} + k_2[\ce{O2}]} .
+\]
+\emph{Stap 5: invullen} in vergelijking~\eqref{eq:no2-tussenproduct}:
+\[
+r = \tfrac12\,\frac{\dd{[\ce{NO2}]}}{\dd{t}} = k_2[\ce{N2O2}][\ce{O2}] = \frac{k_1k_2\,[\ce{NO}]^2[\ce{O2}]}{k_{-1} + k_2[\ce{O2}]} .
+\]
+\emph{Stap 6: vereenvoudigen.} Het paar \ce{N2O2} is zwak gebonden en valt veel vaker uiteen dan dat het een zuurstofmolecule treft: $k_2[\ce{O2}] \ll k_{-1}$. Dan verdwijnt $k_2[\ce{O2}]$ uit de noemer en blijft
+\[
+r = \frac{k_1}{k_{-1}}\,k_2\,[\ce{NO}]^2[\ce{O2}] = K_1k_2\,[\ce{NO}]^2[\ce{O2}],
+\]
+met $K_1 = k_1/k_{-1}$ de evenwichtsconstante van de eerste stap (vergelijking~\eqref{eq:K-k}). Dat is de gemeten snelheidswet, met $k = K_1k_2$.
+
+\emph{Stap 7: de temperatuur.} De vorming van het paar is exotherm, dus $K_1$ daalt bij opwarmen (Van 't Hoff). Als die daling sterker is dan de stijging van $k_2$, daalt $k$. De schijnbare activeringsenergie is $E_{a,2} + \Delta H_1$, en die is hier enkele kilojoule per mol negatief. In een salpeterzuurfabriek koelt men het gas daarom af om de oxidatie van \ce{NO} te versnellen.
 \end{voorbeeld}
 
+\paragraph{Pre-evenwicht en snelheidsbepalende stap.} In stap 6 werd de eerste stap een evenwicht: $[\ce{N2O2}] = K_1[\ce{NO}]^2$. Zo'n snel evenwicht v\'o\'or een trage stap heet een \emph{pre-evenwicht}. De trage stap die erop volgt, is de \emph{snelheidsbepalende stap}: zoals de smalste plek in een trechter bepaalt hoe snel hij leegloopt, bepaalt de traagste stap het tempo van het geheel. Men kan een pre-evenwicht ook meteen aannemen, zonder steady state. Dan moet men wel vooraf weten welke stap traag is. De steady-state-uitkomst toont het zelf, en toont ook wat er gebeurt in het andere uiterste. Is $k_2[\ce{O2}] \gg k_{-1}$, dan reageert elk paar meteen verder. De vorming van het paar wordt dan snelheidsbepalend, en
+\[
+r = k_1[\ce{NO}]^2,
+\]
+zonder zuurstof in de snelheidswet. Welke stap snelheidsbepalend is, kan dus verschuiven met de omstandigheden. Bij Lindemann (\S\ref{sec:lindemann}) en Michaelis--Menten (\S\ref{sec:michaelis-menten}) is precies dat de kern.
+
+\subsection{Twee tussenproducten en een katalysator}
+\label{sec:n2o5-mechanisme}
+
+In \S\ref{sec:bepaling-orde} bleek de ontleding van \ce{N2O5} van eerste orde, hoewel er twee moleculen \ce{N2O5} in de reactievergelijking staan. Het mechanisme verklaart waarom. Het telt twee tussenproducten, en een stof die in \'e\'en van de stappen als katalysator optreedt.
+
+\begin{voorbeeld}{Het mechanisme van de ontleding van \ce{N2O5}}
+Voor $\ce{2 N2O5 -> 4 NO2 + O2}$ stelde Ogg in 1947 dit mechanisme voor:
+\begin{align*}
+\ce{N2O5 &<=> NO2 + NO3} && \text{(heen $k_1$, terug $k_{-1}$)},\\
+\ce{NO2 + NO3 &-> NO2 + O2 + NO} && \text{($k_2$)},\\
+\ce{NO + N2O5 &-> 3 NO2} && \text{($k_3$)}.
+\end{align*}
+
+\emph{Stap 1: de rol van elk deeltje.} \ce{NO3} en \ce{NO} ontstaan in het mechanisme en verdwijnen er weer: het zijn de twee tussenproducten. In de tweede stap botst \ce{NO2} met \ce{NO3} en helpt het die te laten uiteenvallen in \ce{O2} en \ce{NO}, maar het komt er zelf onveranderd uit. In die stap is \ce{NO2} een katalysator: het staat in de snelheidswet van de stap, maar wordt niet verbruikt. Tel ter controle de stappen op, de eerste een keer heen: $\ce{2 N2O5 -> 4 NO2 + O2}$. Alle tussenproducten vallen weg.
+
+\emph{Stap 2: steady state voor \ce{NO3}.} \ce{NO3} ontstaat in stap 1 en verdwijnt in de terugreactie van stap 1 en in stap 2:
+\[
+k_1[\ce{N2O5}] - k_{-1}[\ce{NO2}][\ce{NO3}] - k_2[\ce{NO2}][\ce{NO3}] = 0
+\quad\Longrightarrow\quad
+[\ce{NO3}] = \frac{k_1[\ce{N2O5}]}{(k_{-1}+k_2)[\ce{NO2}]} .
+\]
+\emph{Stap 3: steady state voor \ce{NO}.} \ce{NO} ontstaat in stap 2 en verdwijnt in stap 3:
+\[
+k_2[\ce{NO2}][\ce{NO3}] - k_3[\ce{NO}][\ce{N2O5}] = 0
+\quad\Longrightarrow\quad
+[\ce{NO}] = \frac{k_2[\ce{NO2}][\ce{NO3}]}{k_3[\ce{N2O5}]} = \frac{k_1k_2}{(k_{-1}+k_2)\,k_3} .
+\]
+In de laatste stap is $[\ce{NO3}]$ uit stap 2 ingevuld. De concentratie \ce{NO} blijft dus constant zolang de steady state geldt.
+
+\emph{Stap 4: de verdwijnsnelheid van \ce{N2O5}.} \ce{N2O5} verdwijnt in stap 1 en stap 3, en wordt teruggevormd in de terugreactie van stap 1:
+\[
+-\frac{\dd{[\ce{N2O5}]}}{\dd{t}} = k_1[\ce{N2O5}] - k_{-1}[\ce{NO2}][\ce{NO3}] + k_3[\ce{NO}][\ce{N2O5}] .
+\]
+Vul de tussenproducten in. De tweede term wordt $k_{-1}k_1[\ce{N2O5}]/(k_{-1}+k_2)$, de derde $k_1k_2[\ce{N2O5}]/(k_{-1}+k_2)$. Met $k_1 = k_1(k_{-1}+k_2)/(k_{-1}+k_2)$ in de eerste term:
+\[
+-\frac{\dd{[\ce{N2O5}]}}{\dd{t}} = \frac{k_1(k_{-1}+k_2) - k_1k_{-1} + k_1k_2}{k_{-1}+k_2}\,[\ce{N2O5}]
+= \frac{2k_1k_2}{k_{-1}+k_2}\,[\ce{N2O5}] .
+\]
+Dat is eerste orde, zoals gemeten. Ook $[\ce{NO2}]$ valt weg. Beide stappen die \ce{NO3} verbruiken, zijn evenredig met $[\ce{NO2}]$. Meer \ce{NO2} maakt $[\ce{NO3}]$ dus in dezelfde verhouding kleiner, zodat het product $[\ce{NO2}][\ce{NO3}]$, en daarmee de snelheid, niet verandert.
+
+\emph{Stap 5: controle met de zuurstof.} \ce{O2} ontstaat enkel in stap 2: $\dd{[\ce{O2}]}/\dd{t} = k_2[\ce{NO2}][\ce{NO3}] = k_1k_2[\ce{N2O5}]/(k_{-1}+k_2)$. Dat is precies de helft van de verdwijnsnelheid van \ce{N2O5}, zoals de reactievergelijking vraagt: per \ce{O2} verdwijnen twee \ce{N2O5}.
+
+\emph{Stap 6: de snelheidsbepalende stap.} \ce{NO2} en \ce{NO3} vallen veel vaker terug samen tot \ce{N2O5} dan dat ze \ce{O2} vormen: $k_2 \ll k_{-1}$. Dan is
+\[
+k = \frac{2k_1k_2}{k_{-1}} = 2K_1k_2 ,
+\]
+met $K_1 = k_1/k_{-1}$. Stap 1 staat in pre-evenwicht en stap 2 is snelheidsbepalend. De factor 2 komt doordat elke keer dat stap 2 doorgaat, er twee \ce{N2O5} verdwijnen: \'e\'en in stap 1 en \'e\'en in stap 3. Met afzonderlijk gemeten waarden voor $K_1$ en $k_2$ komt men bij \SI{298}{\kelvin} uit op ongeveer \SI{4e-5}{\per\second}, dicht bij de \SI{3.4e-5}{\per\second} uit de metingen van \S\ref{sec:bepaling-orde}.
+\end{voorbeeld}
+
+Het voorbeeld toont ook wat een snelheidswet wel en niet bewijst. Eerste orde past bij dit mechanisme, maar ook bij andere. Een mechanisme wordt pas aanvaard als het de snelheidswet verklaart \'en de tussenproducten aangetoond zijn. \ce{NO3} werd later spectroscopisch waargenomen.
 
 \subsection{Het Lindemann-mechanisme}
 \label{sec:lindemann}
 
-Een molecule die ``gewoon uit elkaar valt'' ($A \rightarrow P$) gedraagt zich bij hoge druk als een eerste-ordereactie, maar bij lage druk als tweede orde. Lindemann verklaarde dat in 1922: de molecule moet eerst energie krijgen door een botsing met een andere molecule, en kan die energie bij een volgende botsing weer verliezen. Noem de geactiveerde molecule $A^*$:
+Een molecule die ``gewoon uit elkaar valt'' of zich herschikt, $A \rightarrow P$, lijkt geen mechanisme nodig te hebben. Toch gedraagt zo'n reactie zich bij hoge druk als eerste orde en bij lage druk als tweede orde. De isomerisatie van cyclopropaan tot propeen is een bekend voorbeeld. Lindemann verklaarde dat in 1922. Een molecule valt pas uiteen als ze genoeg energie heeft, en die krijgt ze door een botsing met een andere molecule. Bij een volgende botsing kan ze die energie weer verliezen. Noem de molecule met genoeg energie $A^*$.
+
+\emph{Stap 1: het mechanisme.}
 \[
 A + A \xrightleftharpoons[k_{-1}]{k_1} A^* + A, \qquad A^* \xrightarrow{k_2} P .
 \]
-Steady state voor $A^*$ geeft $k_1[A]^2 - k_{-1}[A^*][A] - k_2[A^*] = 0$, dus $[A^*] = k_1[A]^2/(k_{-1}[A]+k_2)$. Met $r = k_2[A^*]$:
+De geactiveerde molecule $A^*$ is het tussenproduct.
+
+\emph{Stap 2: steady state voor $A^*$.} Ze ontstaat door activering en verdwijnt door deactivering en door reactie:
+\[
+k_1[A]^2 - k_{-1}[A^*][A] - k_2[A^*] = 0
+\quad\Longrightarrow\quad
+[A^*] = \frac{k_1[A]^2}{k_{-1}[A]+k_2} .
+\]
+\emph{Stap 3: de snelheid.} Met $r = k_2[A^*]$:
 \begin{equation}
 \boxed{\;r = \frac{k_1k_2[A]^2}{k_{-1}[A]+k_2}\;}
 \label{eq:lindemann}
 \end{equation}
-Bij \textbf{hoge druk} is $k_{-1}[A] \gg k_2$: een geactiveerde molecule wordt meestal weer gedeactiveerd voordat ze reageert, en $r \approx (k_1k_2/k_{-1})[A]$, eerste orde. Bij \textbf{lage druk} is $k_2 \gg k_{-1}[A]$: elke geactiveerde molecule reageert meteen, en $r \approx k_1[A]^2$, tweede orde, want de activerende botsing is nu de flessenhals (figuur~\ref{fig:lindemann}).
+\emph{Stap 4: de twee uitersten.} Bij \textbf{hoge druk} is $k_{-1}[A] \gg k_2$: een geactiveerde molecule wordt meestal weer gedeactiveerd voordat ze reageert. Activering en deactivering vormen een pre-evenwicht en het uiteenvallen is snelheidsbepalend: $r \approx (k_1k_2/k_{-1})[A]$, eerste orde. Bij \textbf{lage druk} is $k_2 \gg k_{-1}[A]$: elke geactiveerde molecule reageert meteen. De activerende botsing is nu snelheidsbepalend, en $r \approx k_1[A]^2$, tweede orde (figuur~\ref{fig:lindemann}).
 
 \begin{figure}[htb]
     \centering
@@ -578,7 +686,60 @@ Bij \textbf{hoge druk} is $k_{-1}[A] \gg k_2$: een geactiveerde molecule wordt m
     \label{fig:lindemann}
 \end{figure}
 
-Dit patroon, een orde die verschuift doordat een tussenstap verzadigd raakt, komt nog terug bij katalysatoroppervlakken en enzymen (\S\ref{sec:katalyse}).
+Om het mechanisme te toetsen, meet men de effectieve eerste-ordeconstante $k_\text{eff} = r/[A]$ bij verschillende drukken. Volgens vergelijking~\eqref{eq:lindemann} is
+\[
+\frac{1}{k_\text{eff}} = \frac{k_{-1}}{k_1k_2} + \frac{1}{k_1}\,\frac{1}{[A]} .
+\]
+Uitgezet tegen $1/[A]$ moeten de metingen op een rechte liggen, met helling $1/k_1$. Voor eenvoudige moleculen klopt dat behoorlijk; voor grotere wijken de metingen af, omdat niet elke $A^*$ even snel reageert. Het principe blijft: een tussenstap die verzadigd raakt, doet de orde verschuiven.
+
+\subsection{Enzymen: het Michaelis--Menten-mechanisme}
+\label{sec:michaelis-menten}
+
+Enzymen zijn de katalysatoren van levende cellen: eiwitten met een holte, de actieve plaats, waarin precies \'e\'en soort substraat past. Ze werken bij lichaamstemperatuur en zijn vaak uiterst selectief. Ook industrieel worden ze gebruikt, in wasmiddelen, bij de productie van lactosevrije melk en van bio-ethanol (hoofdstuk~\ref{ch:niet-reagerend}). Leonor Michaelis en Maud Menten beschreven in 1913 hoe de snelheid van zo'n reactie afhangt van de concentratie substraat. Hun resultaat volgt met dezelfde steady-state-methode, met \'e\'en nieuw element: het enzym is een katalysator en wordt niet verbruikt.
+
+\emph{Stap 1: het mechanisme.} Het enzym $E$ bindt zijn substraat $S$ omkeerbaar tot een complex $ES$, dat het product $P$ vormt en het enzym weer vrijgeeft:
+\[
+E + S \xrightleftharpoons[k_{-1}]{k_1} ES, \qquad ES \xrightarrow{k_2} E + P .
+\]
+Het complex $ES$ is het tussenproduct. Ook de concentratie vrij enzym $[E]$ is onbekend, want een deel van het enzym zit in het complex.
+
+\emph{Stap 2: steady state voor $ES$.}
+\[
+k_1[E][S] - k_{-1}[ES] - k_2[ES] = 0 .
+\]
+\emph{Stap 3: de enzymbalans.} Het enzym wordt niet verbruikt. Is $[E]_0$ de totale enzymconcentratie, dan is op elk ogenblik
+\[
+[E]_0 = [E] + [ES] .
+\]
+Vul $[E] = [E]_0 - [ES]$ in in stap 2: $k_1([E]_0 - [ES])[S] = (k_{-1}+k_2)[ES]$. Oplossen naar $[ES]$ geeft
+\[
+[ES] = \frac{[E]_0\,[S]}{K_M + [S]}, \qquad K_M = \frac{k_{-1}+k_2}{k_1} .
+\]
+\emph{Stap 4: de snelheid.} Het product ontstaat in de tweede stap, $r = k_2[ES]$:
+\begin{equation}
+\boxed{\;r = \frac{r_{\max}\,[S]}{K_M + [S]},
+\qquad r_{\max} = k_2[E]_0\;}
+\label{eq:michaelis-menten}
+\end{equation}
+
+\emph{Stap 5: betekenis.} De verhouding $[ES]/[E]_0 = [S]/(K_M+[S])$ is de fractie van het enzym die bezet is. De \emph{Michaelisconstante} $K_M$ is de substraatconcentratie waarbij de helft van het enzym bezet is en de snelheid de helft van $r_{\max}$ bedraagt (figuur~\ref{fig:michaelis-menten}a). Een kleine $K_M$ betekent dat het enzym zijn substraat sterk bindt. Bij \textbf{weinig substraat}, $[S] \ll K_M$, is bijna al het enzym vrij en is $r \approx (r_{\max}/K_M)[S]$: eerste orde in het substraat. Bij \textbf{veel substraat}, $[S] \gg K_M$, is elk enzym bezet en is $r \approx r_{\max}$: nulde orde (\S\ref{sec:geintegreerd}). Meer substraat helpt dan niet meer; enkel meer enzym verhoogt de snelheid.
+
+De constante $k_2$ heet ook het \emph{omzettingsgetal} $k_\text{cat}$: het aantal substraatmoleculen dat \'e\'en enzymmolecule per seconde omzet als het verzadigd is. Bij koolzuuranhydrase, dat in het bloed \ce{CO2} omzet in bicarbonaat, is dat ongeveer een miljoen per seconde. De verhouding $k_\text{cat}/K_M$ is de snelheidsconstante bij weinig substraat, en meet hoe doeltreffend een enzym is. Ze kan niet groter worden dan de snelheid waarmee enzym en substraat elkaar door diffusie vinden, ongeveer $10^{8}$ tot $10^{9}$~\si{\litre\per\mole\per\second}.
+
+\begin{figure}[htb]
+    \centering
+    \includegraphics[width=0.95\linewidth]{Figuren/michaelis_menten}
+    \caption{(a) Michaelis--Menten: de snelheid stijgt eerst evenredig met $[S]$ en vlakt dan af tot $r_{\max}$, omdat al het enzym bezet raakt. Bij $[S] = K_M$ is $r = r_{\max}/2$. (b) Lineweaver--Burk: $1/r$ tegen $1/[S]$ is een rechte met snijpunt $1/r_{\max}$ en helling $K_M/r_{\max}$.}
+    \label{fig:michaelis-menten}
+\end{figure}
+
+\emph{Stap 6: $K_M$ en $r_{\max}$ uit metingen.} Men meet de beginsnelheid bij een reeks substraatconcentraties. Neem het omgekeerde van vergelijking~\eqref{eq:michaelis-menten}:
+\[
+\frac{1}{r} = \frac{1}{r_{\max}} + \frac{K_M}{r_{\max}}\,\frac{1}{[S]} .
+\]
+Uitgezet tegen $1/[S]$ liggen de metingen op een rechte, de \emph{Lineweaver--Burk-rechte} (figuur~\ref{fig:michaelis-menten}b). Het snijpunt met de verticale as is $1/r_{\max}$, de helling is $K_M/r_{\max}$. Vandaag past men vergelijking~\eqref{eq:michaelis-menten} meestal rechtstreeks aan de metingen aan met de computer, maar de rechte toont in \'e\'en oogopslag of het mechanisme past.
+
+Lindemann en Michaelis--Menten hebben dezelfde structuur: een tussenstap die verzadigd raakt, waardoor de orde verschuift van \'e\'en naar nul of van twee naar \'e\'en. Hetzelfde patroon komt terug bij een vaste katalysator, waar het oppervlak een eindig aantal plaatsen heeft (\S\ref{sec:adsorptie-kinetiek}).
 
 %------------------------------------------------------------------------------
 \section{Katalyse}
@@ -641,7 +802,7 @@ Hoeveel van het oppervlak bezet is, volgt uit een kinetische redenering van Irvi
 \boxed{\;\theta = \frac{K\,p}{1 + K\,p}, \qquad K = \frac{k_a}{k_d}\;}
 \label{eq:langmuir}
 \end{equation}
-De \emph{adsorptieconstante} $K$ (in \si{\per\bar}) is groot als een molecule sterk bindt. Bij lage druk is $\theta \approx Kp$, evenredig met de druk. Bij hoge druk nadert $\theta$ de waarde 1: het oppervlak is vol (figuur~\ref{fig:langmuir}). Bij $p = 1/K$ is de helft bezet. Adsorptie is exotherm, dus volgens Van 't Hoff daalt $K$ bij hogere temperatuur.
+De \emph{adsorptieconstante} $K$ (in \si{\per\bar}) is groot als een molecule sterk bindt. Bij lage druk is $\theta \approx Kp$, evenredig met de druk. Bij hoge druk nadert $\theta$ de waarde 1: het oppervlak is vol (figuur~\ref{fig:langmuir}). Bij $p = 1/K$ is de helft bezet. Het is dezelfde vorm als de vergelijking van Michaelis en Menten (\S\ref{sec:michaelis-menten}): ook hier raakt een eindig aantal plaatsen verzadigd. Adsorptie is exotherm, dus volgens Van 't Hoff daalt $K$ bij hogere temperatuur.
 
 \begin{figure}[htb]
     \centering
@@ -686,17 +847,6 @@ Bij lage $p_A$ geven beide mechanismen hetzelfde gedrag. Bij hoge $p_A$ stijgt d
 \end{figure}
 
 Bij de ethyleenoxidekatalysator is het zuurstof dat aan het zilver bindt, en ethyleen reageert met die zuurstofatomen. Hoe de zuurstof gebonden is, bepaalt of er epoxide ontstaat of \ce{CO2}. Een paar ppm ethylchloride in de voeding legt chlooratomen op het zilver. Ze bezetten een deel van de plaatsen, volgens vergelijking~\eqref{eq:langmuir-competitief}, en veranderen de binding van de zuurstof ernaast. De verbranding wordt daardoor sterker afgeremd dan de epoxide-vorming, en de selectiviteit stijgt enkele procentpunten. Zo'n stof heet een \emph{moderator}. Te veel chloor vergiftigt de katalysator; de dosering wordt daarom continu bijgeregeld.
-
-\subsection{Enzymen}
-\label{sec:michaelis-menten}
-
-Enzymen zijn de katalysatoren van levende cellen: eiwitten met een holte, de actieve plaats, waarin precies \'e\'en soort substraat past. Ze werken bij lichaamstemperatuur en zijn vaak uiterst selectief. Ook industrieel worden ze gebruikt, in wasmiddelen, bij de productie van lactosevrije melk en van bio-ethanol (hoofdstuk~\ref{ch:niet-reagerend}). Een enzym $E$ bindt zijn substraat $S$ tot een complex $ES$, dat het product $P$ vrijgeeft. Met de steady-state-benadering voor $ES$ volgt de \emph{vergelijking van Michaelis en Menten}, die bij biochemie uitgebreid bestudeerd wordt:
-\begin{equation}
-r = \frac{r_{\max}\,[S]}{K_M + [S]},
-\qquad r_{\max} = k_2[E]_0 .
-\label{eq:michaelis-menten}
-\end{equation}
-Hier is $[E]_0$ de totale enzymconcentratie, $k_2$ de snelheidsconstante waarmee het complex product vrijgeeft, en $K_M$ de substraatconcentratie waarbij het enzym aan de helft van zijn maximale snelheid werkt. De vorm is dezelfde als die van de Langmuir-isotherme: een eindig aantal plaatsen raakt verzadigd. Bij weinig substraat is de reactie van eerste orde, bij veel substraat van nulde orde.
 
 \subsection{Transport naar het oppervlak}
 \label{sec:heterogene-katalyse}
@@ -805,7 +955,6 @@ Met de begrippen uit dit hoofdstuk kan je de vragen uit het begin beantwoorden:
 \item \emph{De temperatuur} (\S\ref{sec:arrhenius} en \S\ref{sec:botsingstheorie}): de snelheidsconstante volgt Arrhenius, omdat enkel botsingen met genoeg energie tot reactie leiden. Bij \SI{250}{\celsius} heeft \'e\'en botsing op een miljoen genoeg energie voor een drempel van \SI{60}{\kilo\joule\per\mole}. Tien graden warmer maakt de epoxidering \SI{30}{\percent} sneller en de verbranding \SI{41}{\percent}.
 \item \emph{De selectiviteit} (\S\ref{sec:meervoudige-reacties}): de verbranding heeft de hoogste activeringsenergie en wint dus bij opwarmen; van 230 naar \SI{270}{\celsius} daalt de selectiviteit van 87 naar \SI{83}{\percent}. Omdat ethyleenoxide zelf ook verbrandt, houdt men de omzetting per doorgang laag en wast men het product meteen uit het gas.
 \item \emph{Het zilver en het chloor} (\S\ref{sec:katalyse}): zilver bindt zuurstof aan zijn oppervlak en opent een weg naar het epoxide die zonder katalysator niet bestaat. Een paar ppm chloor bezet een deel van het oppervlak en remt de verbranding sterker dan de epoxidering.
-\item \emph{De marge} (\S\ref{sec:runaway}): zonder koeling zou het gas \SI{180}{\kelvin} opwarmen. Met koeling ligt de grens voor runaway ongeveer $RT_c^2/E_a \approx \SI{30}{\kelvin}$ boven de temperatuur van het koelwater.
 \end{itemize}
 
 \begin{besluit}{Thermodynamica bepaalt, kinetiek levert}
