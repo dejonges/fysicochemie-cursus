@@ -36,3 +36,7 @@ Reagerend evenwicht (H4 in de nieuwe volgorde):
 Elektrochemie (H5 in de volgorde sinds 11/12/2026):
 - Elektrochemie_2026-12-11b_voor_herwerking.tex en Oefeningen_H7_2026-12-11_voor_herwerking.tex: versie van 11/12 voor de herwerking rond de waterstoffabriek aan zee.
 - Onderwerpen_Elektrochemie.md: lijst van alle onderwerpen uit die versie en waar ze in de nieuwe tekst staan.
+
+Kwantum (H7 in de volgorde sinds 11/12/2026, bestand Kwantum_uitgebreid.tex):
+- Kwantum_2026-12-21_voor_herwerking.tex en Oefeningen_H2_2026-12-21_voor_herwerking.tex: versie van 21/12 voor de herwerking volgens de nieuwe richtlijnen (geen casuskaders, terugblikken op H1-H6).
+- Onderwerpen_Kwantum.md: lijst van alle onderwerpen uit die versie en waar ze in de nieuwe tekst staan.
