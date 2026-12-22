@@ -4,6 +4,76 @@
 
 Neem $R = \SI{8.314}{\joule\per\mole\per\kelvin}$, $\SI{1}{\bar} = \SI{e5}{\pascal}$ en $\SI{760}{mmHg} = \SI{1.01325}{\bar}$.
 
+\begin{oefening}
+Het kookpunt van water is de temperatuur waarbij vloeibaar water en waterdamp bij de heersende druk \(p\) in evenwicht zijn. Gebruik \(\Delta H_{\text{vap}} = 40.7\,\mathrm{kJ/mol}\) en \(\Delta S^\circ_{\text{vap}} = 109\,\mathrm{J/(mol\cdot K)}\) (beide constant) en behandel de damp als ideaal gas.
+
+\begin{enumerate}
+\item[(a)]
+  Toon aan dat voor de verdamping \(\Delta G = \Delta H_{\text{vap}} - T\Delta S^\circ_{\text{vap}} + RT\ln(p/p^\circ)\), en leid daaruit een uitdrukking af voor het kookpunt \(T_b\) bij druk \(p\).
+\item[(b)]
+  Bereken het kookpunt in Leuven (\(1.0\,\mathrm{bar}\)), op de top van de Mont Blanc (\(0.55\,\mathrm{bar}\)) en op de Mount Everest (\(0.33\,\mathrm{bar}\)).
+\item[(c)]
+  Waarom duurt het langer om in de bergen een ei hard te koken? Hoe lost een snelkookpan dat op?
+\end{enumerate}
+\end{oefening}
+\begin{oplossing}
+\textbf{Resultaat:} (b) \(T_b\) = \textbf{100 °C} (Leuven), \textbf{84 °C} (Mont Blanc), \textbf{71 °C} (Everest).
+
+\textbf{(a)} De chemische potentiaal van de damp is \(\mu_g = \mu_g^\circ + RT\ln(p/p^\circ)\); die van de vloeistof hangt nauwelijks af van de druk. Dus \(\Delta G = \mu_g - \mu_l = \Delta G^\circ_{\text{vap}} + RT\ln(p/p^\circ)\), met \(\Delta G^\circ_{\text{vap}} = \Delta H_{\text{vap}} - T\Delta S^\circ_{\text{vap}}\). In evenwicht is \(\Delta G = 0\):
+
+\[
+T_b = \frac{\Delta H_{\text{vap}}}{\Delta S^\circ_{\text{vap}} - R\ln(p/p^\circ)}
+\]
+
+\textbf{(b)}
+
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Plaats & \(p\) (bar) & \(T_b\) \\
+\midrule
+Leuven & 1.0 & \(100\,^\circ\mathrm{C}\) \\
+Mont Blanc & 0.55 & \(84\,^\circ\mathrm{C}\) \\
+Mount Everest & 0.33 & \(71\,^\circ\mathrm{C}\) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{(c)} Bij lagere druk kookt water bij een lagere temperatuur. Eiwitten in het ei stollen trager bij \(84\,^\circ\mathrm{C}\) dan bij \(100\,^\circ\mathrm{C}\) (kinetiek, hoofdstuk~\ref{ch:kinetiek}). Een snelkookpan werkt bij ongeveer \(2\,\mathrm{bar}\); dan stijgt het kookpunt tot ongeveer \(120\,^\circ\mathrm{C}\) en garen de gerechten veel sneller. De uitdrukking uit (a) is een vorm van de vergelijking van Clausius--Clapeyron (\S\ref{sec:clausius-clapeyron}), met \(\Delta S_{\text{vap}}^\circ\) in plaats van een gekend kookpunt als ijkpunt.
+\end{oplossing}
+
+\begin{oefening}
+Een vaak gehoorde verklaring voor het glijden van een schaats is dat de druk onder het ijzer het ijs doet smelten. Controleer die verklaring. Gebruik voor water bij \(0\,^\circ\mathrm{C}\): \(\Delta H_{\text{fus}} = 6.01\,\mathrm{kJ/mol}\), \(V_m(\mathrm{l}) = 18.02\,\mathrm{cm^3/mol}\) en \(V_m(\mathrm{s}) = 19.65\,\mathrm{cm^3/mol}\).
+
+\begin{enumerate}
+\item[(a)]
+  Bereken \(\mathrm{d}p/\mathrm{d}T\) voor de smeltlijn van water met de vergelijking van Clapeyron. Waarom is het teken negatief?
+\item[(b)]
+  Een schaatser van \(70\,\mathrm{kg}\) staat op één schaats. Het contactoppervlak bedraagt \(3\,\mathrm{mm} \times 10\,\mathrm{cm}\). Hoeveel daalt het smeltpunt?
+\item[(c)]
+  Hoe klein zou het contactoppervlak moeten zijn om ijs van \(-10\,^\circ\mathrm{C}\) te laten smelten?
+\item[(d)]
+  Wat besluit je over de verklaring? Wat is de werkelijke oorzaak?
+\end{enumerate}
+\end{oefening}
+\begin{oplossing}
+\textbf{Resultaat:} (a) \(\mathrm{d}p/\mathrm{d}T\) = \textbf{\ensuremath{-}135 bar/K}. (b) Druk 23 bar, smeltpunt \textbf{slechts 0.17 K lager}. (c) Ongeveer \textbf{5 mm\ensuremath{^{2}}} (1350 bar). (d) Drukvorming verklaart het glijden niet. De oorzaak is wrijvingswarmte en een dun vloeibaar laagje dat altijd op ijs aanwezig is.
+
+\textbf{(a)}
+
+\[
+\frac{\mathrm{d}p}{\mathrm{d}T} = \frac{\Delta H_{\text{fus}}}{T\,\Delta V_{\text{fus}}} = \frac{6010}{(273.15)(-1.63\times10^{-6})} = -1.35\times10^{7}\,\mathrm{Pa/K} = -135\,\mathrm{bar/K}
+\]
+
+Het teken is negatief omdat ijs een groter volume heeft dan vloeibaar water (\(\Delta V_{\text{fus}} < 0\)), door het open waterstofbrugnetwerk. Water is een van de weinige stoffen waarbij druk het smeltpunt verlaagt.
+
+\textbf{(b)} \(p = F/A = (70)(9.81)/(3\times10^{-4}) = 2.3\times10^{6}\,\mathrm{Pa} = 23\,\mathrm{bar}\), zodat \(\Delta T = 23/(-135) = -0.17\,\mathrm{K}\).
+
+\textbf{(c)} Voor \(\Delta T = -10\,\mathrm{K}\) is \(1350\,\mathrm{bar}\) nodig. Dan moet \(A = 687/(1.35\times10^{8}) = 5\times10^{-6}\,\mathrm{m^2} = 5\,\mathrm{mm^2}\), kleiner dan een speldenkop voor een volwassene.
+
+\textbf{(d)} Bij gewone schaatstemperaturen kan druk het ijs niet doen smelten. Je kan bovendien ook schaatsen op ijs van \(-20\,^\circ\mathrm{C}\), en ook met schoenen glijd je uit. Twee andere verschijnselen verklaren het: de wrijving tussen schaats en ijs levert warmte die een dun laagje doet smelten, en het ijsoppervlak draagt zelfs ver onder \(0\,^\circ\mathrm{C}\) een vloeistofachtig laagje van enkele moleculen dik. Voor een auto is het effect nog kleiner: \(1500\,\mathrm{kg}\) op vier banden van elk \(150\,\mathrm{cm^2}\) geeft slechts \(2.5\,\mathrm{bar}\), of \(0.02\,\mathrm{K}\). Deze oefening toont hoe een snelle berekening een populaire verklaring kan weerleggen.
+\end{oplossing}
+
 \begin{oefening}\label{oef:h5-1}
 Voor water geldt de Antoine-vergelijking \(\log_{10} p = A - B/(T + C)\) met \(A = 8.07131\), \(B = 1730.63\), \(C = 233.426\), waarbij \(p\) in mmHg en \(T\) in °C (geldig van \(1\) tot \(100\,^\circ\mathrm{C}\)).
 
@@ -38,6 +108,137 @@ Bij \(80\,^\circ\mathrm{C}\) en \(120\,^\circ\mathrm{C}\) vind je \(482\) en \(1
 \textbf{(c)} De experimentele waarden zijn \(123\), \(474\) en \(1985\,\mathrm{mbar}\). Antoine is een empirische fit en is binnen het geldigheidsgebied zeer nauwkeurig. Clausius--Clapeyron veronderstelt een constante \(\Delta H_{\text{vap}}\), terwijl die bij lagere temperatuur groter is (\(43.0\,\mathrm{kJ/mol}\) bij \(50\,^\circ\mathrm{C}\)): hoe verder van het referentiepunt, hoe groter de fout. Bij \(120\,^\circ\mathrm{C}\) ligt de temperatuur buiten het geldigheidsgebied van deze Antoine-parameters, maar dicht bij het referentiepunt van Clausius--Clapeyron: beide schattingen liggen binnen 1 \% van de werkelijkheid. Dit is de druk in een snelkookpan of een stoomsterilisator (autoclaaf).
 \end{oplossing}
 
+\begin{oefening}
+De \emph{relatieve vochtigheid} van lucht is de verhouding van de partiële waterdampdruk tot de dampdruk van water bij dezelfde temperatuur: \(\mathrm{RV} = p_{\mathrm{H_2O}}/p^*_{\mathrm{H_2O}}(T)\). Gebruik de Antoine-vergelijking van Oefening~\ref{oef:h5-1}.
+
+\begin{enumerate}
+\item[(a)]
+  In een klaslokaal is het \(22\,^\circ\mathrm{C}\) bij een relatieve vochtigheid van \(50\,\%\). Bereken de partiële waterdampdruk.
+\item[(b)]
+  Bereken het dauwpunt: de temperatuur waarbij die lucht verzadigd raakt en condens vormt.
+\item[(c)]
+  Leg uit waarom een flesje uit de koelkast (\(5\,^\circ\mathrm{C}\)) in dit lokaal beslaat, en waarom je bril beslaat als je in de winter binnenkomt.
+\item[(d)]
+  Buitenlucht van \(0\,^\circ\mathrm{C}\) met \(90\,\%\) relatieve vochtigheid wordt binnen opgewarmd tot \(21\,^\circ\mathrm{C}\), zonder water toe te voegen. Bereken de nieuwe relatieve vochtigheid. Waarom is binnenlucht in de winter zo droog?
+\end{enumerate}
+\end{oefening}
+\begin{oplossing}
+\textbf{Resultaat:} (a) \(p_{\mathrm{H_2O}}\) = \textbf{13.2 mbar}. (b) Dauwpunt \ensuremath{\approx{}} \textbf{11 °C}. (c) Elk oppervlak kouder dan 11 °C beslaat. (d) RV daalt tot ongeveer \textbf{22 \%}.
+
+\textbf{(a)} Antoine bij \(22\,^\circ\mathrm{C}\): \(\log_{10}p^* = 8.07131 - 1730.63/255.426 = 1.296\), dus \(p^* = 19.8\,\mathrm{mmHg} = 26.3\,\mathrm{mbar}\). Met \(\mathrm{RV} = 0.50\): \(p_{\mathrm{H_2O}} = 13.2\,\mathrm{mbar}\).
+
+\textbf{(b)} Het dauwpunt is de temperatuur waarbij \(p^*(T) = 13.2\,\mathrm{mbar} = 9.88\,\mathrm{mmHg}\). Antoine omvormen:
+
+\[
+T = \frac{B}{A - \log_{10}p} - C = \frac{1730.63}{8.07131 - 0.995} - 233.426 = 11.1\,^\circ\mathrm{C}
+\]
+
+\textbf{(c)} De lucht vlak tegen een oppervlak van \(5\,^\circ\mathrm{C}\) koelt af onder het dauwpunt. De partiële waterdampdruk (\(13.2\,\mathrm{mbar}\)) is dan groter dan de dampdruk van water bij \(5\,^\circ\mathrm{C}\) (\(8.7\,\mathrm{mbar}\)): de damp is oververzadigd en condenseert. Een bril die buiten op \(0\,^\circ\mathrm{C}\) was, beslaat om dezelfde reden. Dauw op het gras en condens op koude muren (schimmel!) ontstaan zo ook.
+
+\textbf{(d)} Buiten: \(p_{\mathrm{H_2O}} = 0.90 \times p^*(0\,^\circ\mathrm{C}) = 0.90 \times 6.0 = 5.4\,\mathrm{mbar}\). Binnen is \(p^*(21\,^\circ\mathrm{C}) = 24.7\,\mathrm{mbar}\), dus \(\mathrm{RV} = 5.4/24.7 = 22\,\%\). De absolute hoeveelheid water verandert niet, maar warme lucht kan veel meer waterdamp bevatten. Daarom voelt verwarmde winterlucht droog aan en gebruiken sommige mensen een luchtbevochtiger.
+\end{oplossing}
+
+\begin{oefening}
+Het tripelpunt van \(\mathrm{CO_2}\) ligt bij \(-56.6\,^\circ\mathrm{C}\) en \(5.18\,\mathrm{bar}\); het kritisch punt bij \(31.0\,^\circ\mathrm{C}\) en \(73.8\,\mathrm{bar}\). De sublimatie-enthalpie bedraagt \(25.2\,\mathrm{kJ/mol}\).
+
+\begin{enumerate}
+\item[(a)]
+  Waarom smelt droog ijs niet bij atmosferische druk, maar sublimeert het?
+\item[(b)]
+  Bereken met de vergelijking van Clausius--Clapeyron (toegepast op sublimatie) de temperatuur van droog ijs bij \(1.013\,\mathrm{bar}\).
+\item[(c)]
+  Bij het cafeïnevrij maken van koffie gebruikt men \(\mathrm{CO_2}\) bij \(40\,^\circ\mathrm{C}\) en \(250\,\mathrm{bar}\). In welke toestand bevindt het \(\mathrm{CO_2}\) zich, en waarom is dat voordelig?
+\item[(d)]
+  In een \(\mathrm{CO_2}\)-brandblusser bij \(20\,^\circ\mathrm{C}\) hoor je vloeistof klotsen. Bij welke druk ongeveer? Waarom kan dat niet in de zomer bij \(35\,^\circ\mathrm{C}\)?
+\end{enumerate}
+\end{oefening}
+\begin{oplossing}
+\textbf{Resultaat:} (a) De druk van \textbf{1 bar ligt onder het tripelpunt} (5.18 bar). (b) \(T\) = \textbf{194 K} (\ensuremath{-}79 °C). (c) \textbf{Superkritisch fluïdum}. (d) Ongeveer \textbf{57 bar}; boven 31 °C bestaat \textbf{geen vloeistof} meer.
+
+\textbf{(a)} Vloeibaar \(\mathrm{CO_2}\) is enkel stabiel bij drukken boven het tripelpunt. Bij \(1\,\mathrm{bar}\) grenst het gebied van de vaste stof in het fasediagram rechtstreeks aan dat van het gas: bij opwarmen gaat droog ijs meteen over naar damp. Daarom laat het geen plas na, wat het handig maakt om ijsjes of vaccins koud te houden.
+
+\textbf{(b)} Vertrekkend van het tripelpunt (\(p_1 = 5.18\,\mathrm{bar}\), \(T_1 = 216.55\,\mathrm{K}\)):
+
+\[
+\frac{1}{T_2} = \frac{1}{T_1} - \frac{R}{\Delta H_{\text{sub}}}\ln\frac{p_2}{p_1} = \frac{1}{216.55} - \frac{8.314}{25\,200}\ln\frac{1.013}{5.18} = 5.156\times10^{-3}\,\mathrm{K^{-1}}
+\]
+
+zodat \(T_2 = 194\,\mathrm{K} = -79\,^\circ\mathrm{C}\) (experimenteel \(-78.5\,^\circ\mathrm{C}\)).
+
+\textbf{(c)} \(40\,^\circ\mathrm{C} > T_c\) en \(250\,\mathrm{bar} > p_c\): het \(\mathrm{CO_2}\) is een superkritisch fluïdum. Het heeft een dichtheid zoals een vloeistof (en lost dus cafeïne goed op), maar een lage viscositeit en hoge diffusiviteit zoals een gas (en dringt dus snel in de bonen). Na de extractie laat men de druk zakken: het \(\mathrm{CO_2}\) wordt een gas en verdwijnt volledig, zonder residu van een toxisch oplosmiddel.
+
+\textbf{(d)} In de fles zijn vloeistof en damp in evenwicht; de druk is de dampdruk van \(\mathrm{CO_2}\) bij \(20\,^\circ\mathrm{C}\), ongeveer \(57\,\mathrm{bar}\). Boven de kritische temperatuur van \(31\,^\circ\mathrm{C}\) kan \(\mathrm{CO_2}\) bij geen enkele druk vloeibaar zijn: de fles bevat dan één superkritische fase en de druk stijgt sterk. Daarom moeten blussers en \(\mathrm{CO_2}\)-flessen voor frisdrankmachines koel bewaard worden.
+\end{oplossing}
+
+\begin{oefening}
+Om oploskoffie te maken wordt koffie-extract ingevroren en daarna onder vacuüm gebracht. Het ijs sublimeert zonder te smelten, zodat de aroma's niet door verhitting verloren gaan. Het tripelpunt van water ligt bij \(273.16\,\mathrm{K}\) en \(611.7\,\mathrm{Pa}\). De sublimatie-enthalpie van ijs bedraagt \(\Delta H_{\text{sub}} = 51.0\,\mathrm{kJ/mol}\).
+
+\begin{enumerate}
+\item[(a)]
+  Bereken de sublimatiedruk van ijs bij \(-20\,^\circ\mathrm{C}\) en bij \(-40\,^\circ\mathrm{C}\) met de vergelijking van Clausius--Clapeyron.
+\item[(b)]
+  Onder welke druk moet de vriesdroger werken om het ijs bij \(-20\,^\circ\mathrm{C}\) te laten sublimeren? Waarom mag de druk nooit boven \(611.7\,\mathrm{Pa}\) komen?
+\item[(c)]
+  Hoeveel energie per kilogram verwijderd water moet worden toegevoerd? Vergelijk met verdampen bij \(100\,^\circ\mathrm{C}\) (\(2257\,\mathrm{kJ/kg}\)).
+\item[(d)]
+  Waarom bouwt men toch vriesdrogers, ondanks dit hogere energieverbruik?
+\end{enumerate}
+\end{oefening}
+\begin{oplossing}
+\textbf{Resultaat:} (a) \textbf{104 Pa} bij \ensuremath{-}20 °C en \textbf{13 Pa} bij \ensuremath{-}40 °C. (b) Onder ongeveer \textbf{100 Pa}, dus 1/1000 van de atmosfeerdruk. Boven het tripelpunt zou het ijs smelten. (c) \textbf{2.83 MJ/kg}, ongeveer 25 \% meer dan verdampen. (d) Kwaliteit: geen verhitting, behoud van aroma en structuur.
+
+\textbf{(a)} Met het tripelpunt als referentie:
+
+\[
+\ln\frac{p}{611.7\,\mathrm{Pa}} = -\frac{51\,000}{8.314}\left(\frac{1}{253.15}-\frac{1}{273.16}\right) = -1.77
+\]
+
+zodat \(p(-20\,^\circ\mathrm{C}) = 104\,\mathrm{Pa}\) (tabelwaarde \(103\,\mathrm{Pa}\)). Op dezelfde manier is \(p(-40\,^\circ\mathrm{C}) = 13\,\mathrm{Pa}\).
+
+\textbf{(b)} De waterdampdruk boven het product moet lager zijn dan \(104\,\mathrm{Pa}\), anders is er geen netto sublimatie. In de praktijk werkt men bij \(10\) à \(100\,\mathrm{Pa}\) en vangt men de damp op een condensor van ongeveer \(-50\,^\circ\mathrm{C}\). Boven de tripelpuntsdruk bestaat vloeibaar water als stabiele fase, zodat het ijs bij opwarmen zou smelten in plaats van te sublimeren. Dat is precies wat je wil vermijden.
+
+\textbf{(c)} \(51.0/0.018015 = 2830\,\mathrm{kJ/kg}\). Dat is de som van smelt- en verdampingsenthalpie en dus meer dan voor verdampen alleen (\(2257\,\mathrm{kJ/kg}\) bij \(100\,^\circ\mathrm{C}\)). Daar komen nog de energie voor de vacuümpomp en de koeling van de condensor bij.
+
+\textbf{(d)} De vluchtige aroma's van koffie ontbinden of verdampen bij verhitten. Door het water bij lage temperatuur te verwijderen blijft de smaak beter bewaard en houdt het product een poreuze structuur die snel oplost. Om dezelfde reden worden ook vaccins, bloedplasma en astronautenvoeding gevriesdroogd.
+\end{oplossing}
+
+\begin{oefening}
+Natte was droogt aan de lijn, ook bij \(25\,^\circ\mathrm{C}\), ver onder het kookpunt van water. De relatieve luchtvochtigheid RH is de verhouding \(p_{\mathrm{H_2O}}/p^*\), met \(p^*\) de dampdruk van water (\(3.17\,\mathrm{kPa}\) bij \(25\,^\circ\mathrm{C}\)).
+
+\begin{enumerate}
+\item[(a)]
+  Toon aan dat voor het verdampen van vloeibaar water in lucht geldt: \(\Delta G_m = RT\ln(\text{RH})\). Vertrek van de chemische potentiaal van een ideaal gas.
+\item[(b)]
+  Bereken \(\Delta G_m\) bij RH = 60 \%, 95 \% en 100 \%. Wanneer droogt de was, en wanneer niet?
+\item[(c)]
+  Hoeveel energie is nodig om \(1.5\,\mathrm{kg}\) water uit de was te verdampen? Neem \(\Delta H_{\text{vap}} = 2.44\,\mathrm{MJ/kg}\) bij \(25\,^\circ\mathrm{C}\). Waar haalt de was aan de lijn die energie vandaan?
+\end{enumerate}
+\end{oefening}
+\begin{oplossing}
+\textbf{Resultaat:} (b) \(\Delta G_m\) = \textbf{\ensuremath{-}1.27 kJ/mol} (60 \%), \textbf{\ensuremath{-}0.13 kJ/mol} (95 \%) en \textbf{0} (100 \%): bij mist droogt de was niet. (c) \textbf{3.7 MJ, ongeveer 1 kWh}, aangevoerd als warmte uit de lucht en de zon.
+
+\textbf{(a)} De vloeistof is in evenwicht met haar damp bij de dampdruk: \(\mu(\mathrm{l}) = \mu(\mathrm{g}, p^*)\). Voor de damp in de lucht geldt \(\mu(\mathrm{g}, p) = \mu^\circ + RT\ln(p/p^\circ)\). Het verschil is
+
+\[
+\Delta G_m = \mu(\mathrm{g}, p) - \mu(\mathrm{l}) = RT\ln\frac{p}{p^*} = RT\ln(\text{RH})
+\]
+
+\textbf{(b)} \(RT = 2479\,\mathrm{J/mol}\):
+
+\begin{itemize}
+\item
+  RH = 60 \%: \(\Delta G_m = 2479\ln 0.60 = -1.27\,\mathrm{kJ/mol}\), dus verdampen is spontaan;
+\item
+  RH = 95 \%: \(-0.13\,\mathrm{kJ/mol}\), nog spontaan maar de drijvende kracht is tien keer kleiner, dus de was droogt traag;
+\item
+  RH = 100 \%: \(\Delta G_m = 0\), evenwicht, de was droogt niet.
+\end{itemize}
+
+Wind helpt omdat hij de vochtige lucht rond de was vervangt door drogere lucht, zodat RH lokaal laag blijft.
+
+\textbf{(c)} \(Q = 1.5 \times 2.44 = 3.7\,\mathrm{MJ} \approx 1.0\,\mathrm{kWh}\). Verdampen is endotherm. De natte was koelt af onder de luchttemperatuur, waardoor warmte uit de lucht naar de was stroomt, aangevuld met zonnestraling. Een droogkast moet die energie elektrisch leveren, en vaak nog meer door verliezen. Daarom is drogen aan de lijn zoveel goedkoper.
+\end{oplossing}
+
 \begin{oefening}\label{oef:h5-2}
 Een vloeibaar mengsel van \(n\)-hexaan (A) en \(n\)-octaan (B) met \(x_A = 0.30\) bevindt zich bij \(80\,^\circ\mathrm{C}\). De verzadigingsdampdrukken bedragen \(p_A^* = 1.42\,\mathrm{bar}\) en \(p_B^* = 0.23\,\mathrm{bar}\). Behandel het mengsel als ideaal.
 
@@ -62,6 +263,27 @@ P = x_A p_A^* + x_B p_B^* = (0.30)(1.42) + (0.70)(0.23) = 0.426 + 0.161 = 0.587\
 \textbf{(b)} \(y_A = x_A p_A^*/P = 0.426/0.587 = 0.726\) en \(y_B = 0.274\). De damp bevat meer dan dubbel zoveel hexaan als de vloeistof.
 
 \textbf{(c)} \(\alpha_{AB} = p_A^*/p_B^* = 1.42/0.23 = 6.2\). Met \(\alpha \geq 5\) is de scheiding zeer eenvoudig: een kolom met weinig schotels volstaat. Ter vergelijking: benzeen--tolueen (\(\alpha = 2.5\)) vraagt al meer schotels, en voor isomeren met \(\alpha \approx 1.1\) zijn kolommen van honderd schotels nodig.
+\end{oplossing}
+
+\begin{oefening}
+Stel het $T$--$x$--$y$-diagram op van een ideaal mengsel van $n$-hexaan (A) en $n$-heptaan (B) bij \SI{1.013}{\bar}. Antoineconstanten ($\log_{10} p^*/\si{mmHg} = A - B/(T/\si{\celsius} + C)$): hexaan $A = 6.87601$, $B = 1171.17$, $C = 224.41$; heptaan $A = 6.89677$, $B = 1264.90$, $C = 216.54$.
+\begin{enumerate}
+\item[(a)] Bereken de kookpunten van de zuivere componenten.
+\item[(b)] Maak in Excel een tabel met $x_A = 0, 0.1, \ldots, 1$. Zoek voor elke $x_A$ de bubbelpunttemperatuur met Doelzoeken, en bereken $y_A$. Teken het $T$--$x$--$y$- en het $x$--$y$-diagram.
+\item[(c)] Een vloeistof met $x_A = 0.50$ wordt opgewarmd. Bij welke temperatuur begint ze te koken, en wat is de samenstelling van de eerste damp?
+\item[(d)] Bereken de relatieve vluchtigheid bij de kooktemperatuur uit (c). Is die constant over het hele diagram?
+\end{enumerate}
+\end{oefening}
+\begin{oplossing}
+\textbf{Resultaat:} (a) Hexaan \SI{68.7}{\celsius}, heptaan \SI{98.4}{\celsius}. (c) \SI{80.5}{\celsius}, $y_A = 0.71$. (d) $\alpha \approx 2.5$, licht dalend met de temperatuur.
+
+\textbf{(a)} Het kookpunt is de temperatuur waarbij $p^* = \SI{760}{mmHg}$: $T = B/(A - \log_{10}760) - C$. Hexaan: $1171.17/(6.87601 - 2.88081) - 224.41 = 68.7\,{}^\circ\mathrm{C}$. Heptaan: $1264.90/(6.89677 - 2.88081) - 216.54 = 98.4\,{}^\circ\mathrm{C}$.
+
+\textbf{(b)} Per rij: een cel met $T$ (beginwaarde bv.\ \SI{80}{\celsius}), cellen met $p_A^*(T)$ en $p_B^*(T)$, een cel met $x_A p_A^* + (1-x_A)p_B^* - 1.013$, en Doelzoeken die laatste cel op nul brengt door $T$ te wijzigen. Dan $y_A = x_A p_A^*/1.013$.
+
+\textbf{(c)} Bij \SI{80.5}{\celsius}: $p_A^* = \SI{1.446}{\bar}$, $p_B^* = \SI{0.580}{\bar}$, en $0.5(1.446) + 0.5(0.580) = \SI{1.013}{\bar}$. De eerste damp heeft $y_A = 0.5 \times 1.446/1.013 = 0.71$.
+
+\textbf{(d)} $\alpha = p_A^*/p_B^* = 1.446/0.580 = 2.5$. Bij \SI{68.7}{\celsius} is $\alpha \approx 2.6$, bij \SI{98.4}{\celsius} ongeveer 2.3: voor ruwe berekeningen mag je met een gemiddelde waarde werken.
 \end{oplossing}
 
 \begin{oefening}
@@ -154,122 +376,6 @@ Bij \(x = 0.50\): \(\gamma = \exp(1.38 \times 0.25) = 1.41\). Bij oneindige verd
 \textbf{(d)} Bij lage concentratie is \(\gamma \approx \gamma^\infty \approx 4\) à \(5\): de partiële dampdruk van ethanol boven wijn is vier tot vijf keer groter dan Raoult voorspelt. Hetzelfde effect maakt het mogelijk aroma's en alcohol uit verdunde waterige stromen te strippen, en verklaart waarom de eerste fractie bij het distilleren van wijn al sterk alcoholisch is.
 \end{oplossing}
 
-\begin{oefening}
-Een waterige afvalstroom bevat \(0.050\,\mathrm{mol/l}\) benzoëzuur (conserveermiddel E210). De verdelingscoëfficiënt tussen tolueen en water bedraagt \(K_D = c_{\text{tol}}/c_{\text{water}} = 12\). Men extraheert \(1.0\,\mathrm{l}\) waterige oplossing met tolueen.
-
-\begin{enumerate}
-\item[(a)]
-  Bereken de resterende concentratie in het water na één extractie met \(0.50\,\mathrm{l}\) tolueen, en het percentage dat verwijderd is.
-\item[(b)]
-  Hoeveel opeenvolgende extracties met telkens \(0.50\,\mathrm{l}\) vers tolueen zijn nodig om minstens \(99\,\%\) te verwijderen?
-\item[(c)]
-  Vergelijk één extractie met \(0.50\,\mathrm{l}\) met twee extracties met elk \(0.25\,\mathrm{l}\). Wat besluit je?
-\end{enumerate}
-\end{oefening}
-\begin{oplossing}
-\textbf{Resultaat:} (a) \(c\) = \textbf{7.1\ensuremath{\cdot{}}10\ensuremath{^{-3}} mol/l}; \textbf{85.7 \%} verwijderd. (b) \textbf{3 extracties} (2.4 is theoretisch nodig). (c) Twee keer \(0.25\,\mathrm{l}\) verwijdert \textbf{93.8 \%}: verdeeld extraheren is efficiënter.
-
-\textbf{(a)} Massabalans: \(c_0 V_w = c_w V_w + K_D c_w V_o\), dus
-
-\[
-c_w = c_0\frac{V_w}{V_w + K_D V_o} = 0.050 \cdot \frac{1}{1 + 12(0.50)} = \frac{0.050}{7} = 7.1\times10^{-3}\,\mathrm{mol/l}
-\]
-
-Er blijft \(1/7 = 14.3\,\%\) achter: \(85.7\,\%\) is verwijderd.
-
-\textbf{(b)} Na \(n\) stappen blijft \((1/7)^n\) over. \((1/7)^n \leq 0.01\) geeft \(n \geq \ln 100/\ln 7 = 2.37\), dus drie extracties (na drie stappen blijft \(0.29\,\%\) over).
-
-\textbf{(c)} Per stap met \(0.25\,\mathrm{l}\) blijft \(1/(1 + 12 \times 0.25) = 1/4\) over; na twee stappen \(1/16 = 6.25\,\%\). Met dezelfde totale hoeveelheid oplosmiddel verwijdert men \(93.8\,\%\) in plaats van \(85.7\,\%\). Meerdere kleine extracties (of een tegenstroomkolom) zijn efficiënter dan één grote, een principe dat je ook toepast bij het spoelen van een maatbeker of bij het zetten van thee in twee keer.
-\end{oplossing}
-
-\begin{oefening}
-Zeewater bevat ongeveer \(0.55\,\mathrm{mol/l}\) opgeloste zouten, hoofdzakelijk NaCl, dat volledig dissocieert.
-
-\begin{enumerate}
-\item[(a)]
-  Bereken de osmotische druk van zeewater bij \(25\,^\circ\mathrm{C}\).
-\item[(b)]
-  Welke druk moet een installatie voor omgekeerde osmose minstens leveren om zuiver water te produceren?
-\item[(c)]
-  Bereken de minimale arbeid om \(1\,\mathrm{m^3}\) zuiver water te winnen, in kWh. Een moderne installatie verbruikt ongeveer \(3\,\mathrm{kWh/m^3}\). Waarom is dat meer?
-\item[(d)]
-  Waarom mag je als schipbreukeling geen zeewater drinken?
-\end{enumerate}
-\end{oefening}
-\begin{oplossing}
-\textbf{Resultaat:} (a) \(\Pi\) = \textbf{27 bar}. (b) Meer dan \textbf{27 bar} (in de praktijk 55--70 bar). (c) \(W_{\min}\) = \textbf{0.76 kWh/m\ensuremath{^{3}}}. (d) Zeewater is \textbf{hypertoon}: het onttrekt water aan je cellen.
-
-\textbf{(a)} Elk mol NaCl geeft twee ionen, dus \(c = 1.10\,\mathrm{mol/l} = 1100\,\mathrm{mol/m^3}\):
-
-\[
-\Pi = cRT = (1100)(8.314)(298.15) = 2.73\times10^{6}\,\mathrm{Pa} = 27\,\mathrm{bar}
-\]
-
-\textbf{(b)} Om water door het membraan van de zoute naar de zoete kant te persen, moet de uitwendige druk groter zijn dan \(\Pi\). Omdat het zeewater tijdens het proces steeds zouter wordt (het concentraat), werken installaties in de praktijk bij \(55\)--\(70\,\mathrm{bar}\).
-
-\textbf{(c)} De minimale arbeid is de arbeid om een volume \(V\) tegen de osmotische druk in te persen:
-
-\[
-W_{\min} = \Pi V = (2.73\times10^{6}\,\mathrm{Pa})(1\,\mathrm{m^3}) = 2.73\,\mathrm{MJ} = 0.76\,\mathrm{kWh}
-\]
-
-Dit is dezelfde ondergrens als de Gibbs-vrije energie van ontmenging (hoofdstuk~\ref{ch:spontaniteit}). Echte installaties verbruiken vier keer meer: de druk moet boven \(\Pi\) liggen om een redelijk debiet te krijgen, het concentraat wordt zouter, en pompen en membranen hebben verliezen (irreversibiliteiten). Toch is omgekeerde osmose veel zuiniger dan verdampen: om \(1\,\mathrm{m^3}\) water te verdampen is ongeveer \(630\,\mathrm{kWh}\) warmte nodig.
-
-\textbf{(d)} Bloed heeft een osmotische druk van ongeveer \(7.9\,\mathrm{bar}\) (zie het voorbeeld van de fysiologische zoutoplossing), zeewater \(27\,\mathrm{bar}\). De nieren kunnen urine maken die hoogstens ongeveer zo zout is als zeewater, zodat ze meer water nodig hebben om het zout uit te scheiden dan je ermee binnenkrijgt. Je droogt uit.
-\end{oplossing}
-
-\begin{oefening}
-De \emph{relatieve vochtigheid} van lucht is de verhouding van de partiële waterdampdruk tot de dampdruk van water bij dezelfde temperatuur: \(\mathrm{RV} = p_{\mathrm{H_2O}}/p^*_{\mathrm{H_2O}}(T)\). Gebruik de Antoine-vergelijking van Oefening~\ref{oef:h5-1}.
-
-\begin{enumerate}
-\item[(a)]
-  In een klaslokaal is het \(22\,^\circ\mathrm{C}\) bij een relatieve vochtigheid van \(50\,\%\). Bereken de partiële waterdampdruk.
-\item[(b)]
-  Bereken het dauwpunt: de temperatuur waarbij die lucht verzadigd raakt en condens vormt.
-\item[(c)]
-  Leg uit waarom een flesje uit de koelkast (\(5\,^\circ\mathrm{C}\)) in dit lokaal beslaat, en waarom je bril beslaat als je in de winter binnenkomt.
-\item[(d)]
-  Buitenlucht van \(0\,^\circ\mathrm{C}\) met \(90\,\%\) relatieve vochtigheid wordt binnen opgewarmd tot \(21\,^\circ\mathrm{C}\), zonder water toe te voegen. Bereken de nieuwe relatieve vochtigheid. Waarom is binnenlucht in de winter zo droog?
-\end{enumerate}
-\end{oefening}
-\begin{oplossing}
-\textbf{Resultaat:} (a) \(p_{\mathrm{H_2O}}\) = \textbf{13.2 mbar}. (b) Dauwpunt \ensuremath{\approx{}} \textbf{11 °C}. (c) Elk oppervlak kouder dan 11 °C beslaat. (d) RV daalt tot ongeveer \textbf{22 \%}.
-
-\textbf{(a)} Antoine bij \(22\,^\circ\mathrm{C}\): \(\log_{10}p^* = 8.07131 - 1730.63/255.426 = 1.296\), dus \(p^* = 19.8\,\mathrm{mmHg} = 26.3\,\mathrm{mbar}\). Met \(\mathrm{RV} = 0.50\): \(p_{\mathrm{H_2O}} = 13.2\,\mathrm{mbar}\).
-
-\textbf{(b)} Het dauwpunt is de temperatuur waarbij \(p^*(T) = 13.2\,\mathrm{mbar} = 9.88\,\mathrm{mmHg}\). Antoine omvormen:
-
-\[
-T = \frac{B}{A - \log_{10}p} - C = \frac{1730.63}{8.07131 - 0.995} - 233.426 = 11.1\,^\circ\mathrm{C}
-\]
-
-\textbf{(c)} De lucht vlak tegen een oppervlak van \(5\,^\circ\mathrm{C}\) koelt af onder het dauwpunt. De partiële waterdampdruk (\(13.2\,\mathrm{mbar}\)) is dan groter dan de dampdruk van water bij \(5\,^\circ\mathrm{C}\) (\(8.7\,\mathrm{mbar}\)): de damp is oververzadigd en condenseert. Een bril die buiten op \(0\,^\circ\mathrm{C}\) was, beslaat om dezelfde reden. Dauw op het gras en condens op koude muren (schimmel!) ontstaan zo ook.
-
-\textbf{(d)} Buiten: \(p_{\mathrm{H_2O}} = 0.90 \times p^*(0\,^\circ\mathrm{C}) = 0.90 \times 6.0 = 5.4\,\mathrm{mbar}\). Binnen is \(p^*(21\,^\circ\mathrm{C}) = 24.7\,\mathrm{mbar}\), dus \(\mathrm{RV} = 5.4/24.7 = 22\,\%\). De absolute hoeveelheid water verandert niet, maar warme lucht kan veel meer waterdamp bevatten. Daarom voelt verwarmde winterlucht droog aan en gebruiken sommige mensen een luchtbevochtiger.
-\end{oplossing}
-
-\begin{oefening}
-Om wegen ijsvrij te houden, strooit men NaCl (\(M = 58.44\,\mathrm{g/mol}\)). Gebruik \(K_f = 1.86\,\mathrm{K\,kg/mol}\) voor water en veronderstel volledige dissociatie en een ideale verdunde oplossing.
-
-\begin{enumerate}
-\item[(a)]
-  Hoeveel gram NaCl per kg water is nodig om het vriespunt te verlagen tot \(-5\,^\circ\mathrm{C}\)?
-\item[(b)]
-  Waarom telt elk mol NaCl dubbel? Hoeveel \(\mathrm{CaCl_2}\) (\(M = 111.0\,\mathrm{g/mol}\)) zou je per kg water nodig hebben voor hetzelfde effect?
-\item[(c)]
-  Waarom heeft strooien bij \(-25\,^\circ\mathrm{C}\) geen zin meer met NaCl?
-\end{enumerate}
-\end{oefening}
-\begin{oplossing}
-\textbf{Resultaat:} (a) \textbf{79 g NaCl} per kg water. (b) Colligatief: het aantal deeltjes telt; \textbf{100 g CaCl\ensuremath{_{2}}} (3 ionen per formule-eenheid). (c) Onder het \textbf{eutecticum van \ensuremath{-}21 °C} bevriest de pekel volledig.
-
-\textbf{(a)} De vereiste molaliteit aan opgeloste deeltjes is \(m = \Delta T_f/K_f = 5/1.86 = 2.69\,\mathrm{mol/kg}\). Elk NaCl geeft twee ionen, dus \(1.34\,\mathrm{mol}\) NaCl per kg water, of \((1.34)(58.44) = 79\,\mathrm{g}\).
-
-\textbf{(b)} Vriespuntsverlaging is een colligatieve eigenschap: ze hangt enkel af van het aantal opgeloste deeltjes, omdat elk deeltje de chemische potentiaal van het water evenveel verlaagt. \(\mathrm{CaCl_2}\) geeft drie ionen: \(2.69/3 = 0.896\,\mathrm{mol}\), of \((0.896)(111.0) = 99.5 \approx 100\,\mathrm{g}\) per kg water. Per gram is NaCl dus iets efficiënter, maar \(\mathrm{CaCl_2}\) werkt tot lagere temperaturen (eutecticum \(-50\,^\circ\mathrm{C}\)) en lost exotherm op.
-
-\textbf{(c)} Het eutectisch punt van NaCl--water ligt bij \(-21\,^\circ\mathrm{C}\). Daaronder is geen vloeibare pekel meer stabiel, hoeveel zout je ook toevoegt: ijs en vast zout coëxisteren. In werkelijkheid werkt NaCl al slecht onder ongeveer \(-10\,^\circ\mathrm{C}\), omdat het zout eerst moet oplossen in een dun laagje water. In Scandinavië en Canada gebruikt men dan zand of \(\mathrm{CaCl_2}\).
-\end{oplossing}
-
 \begin{oefening}\label{oef:h5-10}
 De Henry-constante van zuurstof in water (molfractieschaal) bedraagt \(H = 3.27\times10^{4}\,\mathrm{bar}\) bij \(10\,^\circ\mathrm{C}\) en \(4.26\times10^{4}\,\mathrm{bar}\) bij \(25\,^\circ\mathrm{C}\). Lucht bevat \(21\,\%\) zuurstof; de totale druk is \(1.0\,\mathrm{bar}\). Water bevat \(55.5\,\mathrm{mol}\) per liter.
 
@@ -337,123 +443,6 @@ Voor \(5\,\mathrm{l}\) bloed is dat bijna \(0.2\,\mathrm{l}\) gas, dat bellen vo
 \end{oplossing}
 
 \begin{oefening}
-Het tripelpunt van \(\mathrm{CO_2}\) ligt bij \(-56.6\,^\circ\mathrm{C}\) en \(5.18\,\mathrm{bar}\); het kritisch punt bij \(31.0\,^\circ\mathrm{C}\) en \(73.8\,\mathrm{bar}\). De sublimatie-enthalpie bedraagt \(25.2\,\mathrm{kJ/mol}\).
-
-\begin{enumerate}
-\item[(a)]
-  Waarom smelt droog ijs niet bij atmosferische druk, maar sublimeert het?
-\item[(b)]
-  Bereken met de vergelijking van Clausius--Clapeyron (toegepast op sublimatie) de temperatuur van droog ijs bij \(1.013\,\mathrm{bar}\).
-\item[(c)]
-  Bij het cafeïnevrij maken van koffie gebruikt men \(\mathrm{CO_2}\) bij \(40\,^\circ\mathrm{C}\) en \(250\,\mathrm{bar}\). In welke toestand bevindt het \(\mathrm{CO_2}\) zich, en waarom is dat voordelig?
-\item[(d)]
-  In een \(\mathrm{CO_2}\)-brandblusser bij \(20\,^\circ\mathrm{C}\) hoor je vloeistof klotsen. Bij welke druk ongeveer? Waarom kan dat niet in de zomer bij \(35\,^\circ\mathrm{C}\)?
-\end{enumerate}
-\end{oefening}
-\begin{oplossing}
-\textbf{Resultaat:} (a) De druk van \textbf{1 bar ligt onder het tripelpunt} (5.18 bar). (b) \(T\) = \textbf{194 K} (\ensuremath{-}79 °C). (c) \textbf{Superkritisch fluïdum}. (d) Ongeveer \textbf{57 bar}; boven 31 °C bestaat \textbf{geen vloeistof} meer.
-
-\textbf{(a)} Vloeibaar \(\mathrm{CO_2}\) is enkel stabiel bij drukken boven het tripelpunt. Bij \(1\,\mathrm{bar}\) grenst het gebied van de vaste stof in het fasediagram rechtstreeks aan dat van het gas: bij opwarmen gaat droog ijs meteen over naar damp. Daarom laat het geen plas na, wat het handig maakt om ijsjes of vaccins koud te houden.
-
-\textbf{(b)} Vertrekkend van het tripelpunt (\(p_1 = 5.18\,\mathrm{bar}\), \(T_1 = 216.55\,\mathrm{K}\)):
-
-\[
-\frac{1}{T_2} = \frac{1}{T_1} - \frac{R}{\Delta H_{\text{sub}}}\ln\frac{p_2}{p_1} = \frac{1}{216.55} - \frac{8.314}{25\,200}\ln\frac{1.013}{5.18} = 5.156\times10^{-3}\,\mathrm{K^{-1}}
-\]
-
-zodat \(T_2 = 194\,\mathrm{K} = -79\,^\circ\mathrm{C}\) (experimenteel \(-78.5\,^\circ\mathrm{C}\)).
-
-\textbf{(c)} \(40\,^\circ\mathrm{C} > T_c\) en \(250\,\mathrm{bar} > p_c\): het \(\mathrm{CO_2}\) is een superkritisch fluïdum. Het heeft een dichtheid zoals een vloeistof (en lost dus cafeïne goed op), maar een lage viscositeit en hoge diffusiviteit zoals een gas (en dringt dus snel in de bonen). Na de extractie laat men de druk zakken: het \(\mathrm{CO_2}\) wordt een gas en verdwijnt volledig, zonder residu van een toxisch oplosmiddel.
-
-\textbf{(d)} In de fles zijn vloeistof en damp in evenwicht; de druk is de dampdruk van \(\mathrm{CO_2}\) bij \(20\,^\circ\mathrm{C}\), ongeveer \(57\,\mathrm{bar}\). Boven de kritische temperatuur van \(31\,^\circ\mathrm{C}\) kan \(\mathrm{CO_2}\) bij geen enkele druk vloeibaar zijn: de fles bevat dan één superkritische fase en de druk stijgt sterk. Daarom moeten blussers en \(\mathrm{CO_2}\)-flessen voor frisdrankmachines koel bewaard worden.
-\end{oplossing}
-
-\begin{oefening}
-Een vaak gehoorde verklaring voor het glijden van een schaats is dat de druk onder het ijzer het ijs doet smelten. Controleer die verklaring. Gebruik voor water bij \(0\,^\circ\mathrm{C}\): \(\Delta H_{\text{fus}} = 6.01\,\mathrm{kJ/mol}\), \(V_m(\mathrm{l}) = 18.02\,\mathrm{cm^3/mol}\) en \(V_m(\mathrm{s}) = 19.65\,\mathrm{cm^3/mol}\).
-
-\begin{enumerate}
-\item[(a)]
-  Bereken \(\mathrm{d}p/\mathrm{d}T\) voor de smeltlijn van water met de vergelijking van Clapeyron. Waarom is het teken negatief?
-\item[(b)]
-  Een schaatser van \(70\,\mathrm{kg}\) staat op één schaats. Het contactoppervlak bedraagt \(3\,\mathrm{mm} \times 10\,\mathrm{cm}\). Hoeveel daalt het smeltpunt?
-\item[(c)]
-  Hoe klein zou het contactoppervlak moeten zijn om ijs van \(-10\,^\circ\mathrm{C}\) te laten smelten?
-\item[(d)]
-  Wat besluit je over de verklaring? Wat is de werkelijke oorzaak?
-\end{enumerate}
-\end{oefening}
-\begin{oplossing}
-\textbf{Resultaat:} (a) \(\mathrm{d}p/\mathrm{d}T\) = \textbf{\ensuremath{-}135 bar/K}. (b) Druk 23 bar, smeltpunt \textbf{slechts 0.17 K lager}. (c) Ongeveer \textbf{5 mm\ensuremath{^{2}}} (1350 bar). (d) Drukvorming verklaart het glijden niet. De oorzaak is wrijvingswarmte en een dun vloeibaar laagje dat altijd op ijs aanwezig is.
-
-\textbf{(a)}
-
-\[
-\frac{\mathrm{d}p}{\mathrm{d}T} = \frac{\Delta H_{\text{fus}}}{T\,\Delta V_{\text{fus}}} = \frac{6010}{(273.15)(-1.63\times10^{-6})} = -1.35\times10^{7}\,\mathrm{Pa/K} = -135\,\mathrm{bar/K}
-\]
-
-Het teken is negatief omdat ijs een groter volume heeft dan vloeibaar water (\(\Delta V_{\text{fus}} < 0\)), door het open waterstofbrugnetwerk. Water is een van de weinige stoffen waarbij druk het smeltpunt verlaagt.
-
-\textbf{(b)} \(p = F/A = (70)(9.81)/(3\times10^{-4}) = 2.3\times10^{6}\,\mathrm{Pa} = 23\,\mathrm{bar}\), zodat \(\Delta T = 23/(-135) = -0.17\,\mathrm{K}\).
-
-\textbf{(c)} Voor \(\Delta T = -10\,\mathrm{K}\) is \(1350\,\mathrm{bar}\) nodig. Dan moet \(A = 687/(1.35\times10^{8}) = 5\times10^{-6}\,\mathrm{m^2} = 5\,\mathrm{mm^2}\), kleiner dan een speldenkop voor een volwassene.
-
-\textbf{(d)} Bij gewone schaatstemperaturen kan druk het ijs niet doen smelten. Je kan bovendien ook schaatsen op ijs van \(-20\,^\circ\mathrm{C}\), en ook met schoenen glijd je uit. Twee andere verschijnselen verklaren het: de wrijving tussen schaats en ijs levert warmte die een dun laagje doet smelten, en het ijsoppervlak draagt zelfs ver onder \(0\,^\circ\mathrm{C}\) een vloeistofachtig laagje van enkele moleculen dik. Voor een auto is het effect nog kleiner: \(1500\,\mathrm{kg}\) op vier banden van elk \(150\,\mathrm{cm^2}\) geeft slechts \(2.5\,\mathrm{bar}\), of \(0.02\,\mathrm{K}\). Deze oefening toont hoe een snelle berekening een populaire verklaring kan weerleggen.
-\end{oplossing}
-
-\begin{oefening}
-Om oploskoffie te maken wordt koffie-extract ingevroren en daarna onder vacuüm gebracht. Het ijs sublimeert zonder te smelten, zodat de aroma's niet door verhitting verloren gaan. Het tripelpunt van water ligt bij \(273.16\,\mathrm{K}\) en \(611.7\,\mathrm{Pa}\). De sublimatie-enthalpie van ijs bedraagt \(\Delta H_{\text{sub}} = 51.0\,\mathrm{kJ/mol}\).
-
-\begin{enumerate}
-\item[(a)]
-  Bereken de sublimatiedruk van ijs bij \(-20\,^\circ\mathrm{C}\) en bij \(-40\,^\circ\mathrm{C}\) met de vergelijking van Clausius--Clapeyron.
-\item[(b)]
-  Onder welke druk moet de vriesdroger werken om het ijs bij \(-20\,^\circ\mathrm{C}\) te laten sublimeren? Waarom mag de druk nooit boven \(611.7\,\mathrm{Pa}\) komen?
-\item[(c)]
-  Hoeveel energie per kilogram verwijderd water moet worden toegevoerd? Vergelijk met verdampen bij \(100\,^\circ\mathrm{C}\) (\(2257\,\mathrm{kJ/kg}\)).
-\item[(d)]
-  Waarom bouwt men toch vriesdrogers, ondanks dit hogere energieverbruik?
-\end{enumerate}
-\end{oefening}
-\begin{oplossing}
-\textbf{Resultaat:} (a) \textbf{104 Pa} bij \ensuremath{-}20 °C en \textbf{13 Pa} bij \ensuremath{-}40 °C. (b) Onder ongeveer \textbf{100 Pa}, dus 1/1000 van de atmosfeerdruk. Boven het tripelpunt zou het ijs smelten. (c) \textbf{2.83 MJ/kg}, ongeveer 25 \% meer dan verdampen. (d) Kwaliteit: geen verhitting, behoud van aroma en structuur.
-
-\textbf{(a)} Met het tripelpunt als referentie:
-
-\[
-\ln\frac{p}{611.7\,\mathrm{Pa}} = -\frac{51\,000}{8.314}\left(\frac{1}{253.15}-\frac{1}{273.16}\right) = -1.77
-\]
-
-zodat \(p(-20\,^\circ\mathrm{C}) = 104\,\mathrm{Pa}\) (tabelwaarde \(103\,\mathrm{Pa}\)). Op dezelfde manier is \(p(-40\,^\circ\mathrm{C}) = 13\,\mathrm{Pa}\).
-
-\textbf{(b)} De waterdampdruk boven het product moet lager zijn dan \(104\,\mathrm{Pa}\), anders is er geen netto sublimatie. In de praktijk werkt men bij \(10\) à \(100\,\mathrm{Pa}\) en vangt men de damp op een condensor van ongeveer \(-50\,^\circ\mathrm{C}\). Boven de tripelpuntsdruk bestaat vloeibaar water als stabiele fase, zodat het ijs bij opwarmen zou smelten in plaats van te sublimeren. Dat is precies wat je wil vermijden.
-
-\textbf{(c)} \(51.0/0.018015 = 2830\,\mathrm{kJ/kg}\). Dat is de som van smelt- en verdampingsenthalpie en dus meer dan voor verdampen alleen (\(2257\,\mathrm{kJ/kg}\) bij \(100\,^\circ\mathrm{C}\)). Daar komen nog de energie voor de vacuümpomp en de koeling van de condensor bij.
-
-\textbf{(d)} De vluchtige aroma's van koffie ontbinden of verdampen bij verhitten. Door het water bij lage temperatuur te verwijderen blijft de smaak beter bewaard en houdt het product een poreuze structuur die snel oplost. Om dezelfde reden worden ook vaccins, bloedplasma en astronautenvoeding gevriesdroogd.
-\end{oplossing}
-
-\begin{oefening}
-Stel het $T$--$x$--$y$-diagram op van een ideaal mengsel van $n$-hexaan (A) en $n$-heptaan (B) bij \SI{1.013}{\bar}. Antoineconstanten ($\log_{10} p^*/\si{mmHg} = A - B/(T/\si{\celsius} + C)$): hexaan $A = 6.87601$, $B = 1171.17$, $C = 224.41$; heptaan $A = 6.89677$, $B = 1264.90$, $C = 216.54$.
-\begin{enumerate}
-\item[(a)] Bereken de kookpunten van de zuivere componenten.
-\item[(b)] Maak in Excel een tabel met $x_A = 0, 0.1, \ldots, 1$. Zoek voor elke $x_A$ de bubbelpunttemperatuur met Doelzoeken, en bereken $y_A$. Teken het $T$--$x$--$y$- en het $x$--$y$-diagram.
-\item[(c)] Een vloeistof met $x_A = 0.50$ wordt opgewarmd. Bij welke temperatuur begint ze te koken, en wat is de samenstelling van de eerste damp?
-\item[(d)] Bereken de relatieve vluchtigheid bij de kooktemperatuur uit (c). Is die constant over het hele diagram?
-\end{enumerate}
-\end{oefening}
-\begin{oplossing}
-\textbf{Resultaat:} (a) Hexaan \SI{68.7}{\celsius}, heptaan \SI{98.4}{\celsius}. (c) \SI{80.5}{\celsius}, $y_A = 0.71$. (d) $\alpha \approx 2.5$, licht dalend met de temperatuur.
-
-\textbf{(a)} Het kookpunt is de temperatuur waarbij $p^* = \SI{760}{mmHg}$: $T = B/(A - \log_{10}760) - C$. Hexaan: $1171.17/(6.87601 - 2.88081) - 224.41 = 68.7\,{}^\circ\mathrm{C}$. Heptaan: $1264.90/(6.89677 - 2.88081) - 216.54 = 98.4\,{}^\circ\mathrm{C}$.
-
-\textbf{(b)} Per rij: een cel met $T$ (beginwaarde bv.\ \SI{80}{\celsius}), cellen met $p_A^*(T)$ en $p_B^*(T)$, een cel met $x_A p_A^* + (1-x_A)p_B^* - 1.013$, en Doelzoeken die laatste cel op nul brengt door $T$ te wijzigen. Dan $y_A = x_A p_A^*/1.013$.
-
-\textbf{(c)} Bij \SI{80.5}{\celsius}: $p_A^* = \SI{1.446}{\bar}$, $p_B^* = \SI{0.580}{\bar}$, en $0.5(1.446) + 0.5(0.580) = \SI{1.013}{\bar}$. De eerste damp heeft $y_A = 0.5 \times 1.446/1.013 = 0.71$.
-
-\textbf{(d)} $\alpha = p_A^*/p_B^* = 1.446/0.580 = 2.5$. Bij \SI{68.7}{\celsius} is $\alpha \approx 2.6$, bij \SI{98.4}{\celsius} ongeveer 2.3: voor ruwe berekeningen mag je met een gemiddelde waarde werken.
-\end{oplossing}
-
-\begin{oefening}
 Een stoomketel wordt gevoed met \SI{20}{\tonne\per\hour} water dat in evenwicht is met lucht bij \SI{15}{\celsius}. Voor zuurstof in water is $k_\mathrm{H} = \SI{1.3e-3}{\mole\per\litre\per\bar}$ bij \SI{25}{\celsius}, met $-\Delta_\mathrm{opl}H/R = \SI{1700}{\kelvin}$.
 \begin{enumerate}
 \item[(a)] Bereken de opgeloste zuurstof in \si{\milli\gram\per\litre} bij \SI{15}{\celsius}.
@@ -475,6 +464,34 @@ Een stoomketel wordt gevoed met \SI{20}{\tonne\per\hour} water dat in evenwicht 
 \end{oplossing}
 
 \begin{oefening}
+Een waterige afvalstroom bevat \(0.050\,\mathrm{mol/l}\) benzoëzuur (conserveermiddel E210). De verdelingscoëfficiënt tussen tolueen en water bedraagt \(K_D = c_{\text{tol}}/c_{\text{water}} = 12\). Men extraheert \(1.0\,\mathrm{l}\) waterige oplossing met tolueen.
+
+\begin{enumerate}
+\item[(a)]
+  Bereken de resterende concentratie in het water na één extractie met \(0.50\,\mathrm{l}\) tolueen, en het percentage dat verwijderd is.
+\item[(b)]
+  Hoeveel opeenvolgende extracties met telkens \(0.50\,\mathrm{l}\) vers tolueen zijn nodig om minstens \(99\,\%\) te verwijderen?
+\item[(c)]
+  Vergelijk één extractie met \(0.50\,\mathrm{l}\) met twee extracties met elk \(0.25\,\mathrm{l}\). Wat besluit je?
+\end{enumerate}
+\end{oefening}
+\begin{oplossing}
+\textbf{Resultaat:} (a) \(c\) = \textbf{7.1\ensuremath{\cdot{}}10\ensuremath{^{-3}} mol/l}; \textbf{85.7 \%} verwijderd. (b) \textbf{3 extracties} (2.4 is theoretisch nodig). (c) Twee keer \(0.25\,\mathrm{l}\) verwijdert \textbf{93.8 \%}: verdeeld extraheren is efficiënter.
+
+\textbf{(a)} Massabalans: \(c_0 V_w = c_w V_w + K_D c_w V_o\), dus
+
+\[
+c_w = c_0\frac{V_w}{V_w + K_D V_o} = 0.050 \cdot \frac{1}{1 + 12(0.50)} = \frac{0.050}{7} = 7.1\times10^{-3}\,\mathrm{mol/l}
+\]
+
+Er blijft \(1/7 = 14.3\,\%\) achter: \(85.7\,\%\) is verwijderd.
+
+\textbf{(b)} Na \(n\) stappen blijft \((1/7)^n\) over. \((1/7)^n \leq 0.01\) geeft \(n \geq \ln 100/\ln 7 = 2.37\), dus drie extracties (na drie stappen blijft \(0.29\,\%\) over).
+
+\textbf{(c)} Per stap met \(0.25\,\mathrm{l}\) blijft \(1/(1 + 12 \times 0.25) = 1/4\) over; na twee stappen \(1/16 = 6.25\,\%\). Met dezelfde totale hoeveelheid oplosmiddel verwijdert men \(93.8\,\%\) in plaats van \(85.7\,\%\). Meerdere kleine extracties (of een tegenstroomkolom) zijn efficiënter dan één grote, een principe dat je ook toepast bij het spoelen van een maatbeker of bij het zetten van thee in twee keer.
+\end{oplossing}
+
+\begin{oefening}
 Gebruik het ternaire diagram water--aceton--MIBK van figuur~\ref{fig:ternair}.
 \begin{enumerate}
 \item[(a)] Lees de samenstelling af van het plooipunt.
@@ -493,4 +510,62 @@ Gebruik het ternaire diagram water--aceton--MIBK van figuur~\ref{fig:ternair}.
 \textbf{(c)} \SI{150}{\kilo\gram} met 30 kg aceton, 70 kg water en 50 kg MIBK: (20\,\%, 46.7\,\%, 33.3\,\%). Dit punt ligt op de rechte FS, dichter bij F, en nog binnen de binodale curve.
 
 \textbf{(d)} Water dat in het extract terechtkomt (en MIBK in het raffinaat) moet achteraf weer verwijderd worden. Een extractiemiddel met een groot tweefasengebied geeft zuiverdere fasen, en het extractiemiddel kan via destillatie gemakkelijker worden teruggewonnen en hergebruikt.
+\end{oplossing}
+
+\begin{oefening}
+Om wegen ijsvrij te houden, strooit men NaCl (\(M = 58.44\,\mathrm{g/mol}\)). Gebruik \(K_f = 1.86\,\mathrm{K\,kg/mol}\) voor water en veronderstel volledige dissociatie en een ideale verdunde oplossing.
+
+\begin{enumerate}
+\item[(a)]
+  Hoeveel gram NaCl per kg water is nodig om het vriespunt te verlagen tot \(-5\,^\circ\mathrm{C}\)?
+\item[(b)]
+  Waarom telt elk mol NaCl dubbel? Hoeveel \(\mathrm{CaCl_2}\) (\(M = 111.0\,\mathrm{g/mol}\)) zou je per kg water nodig hebben voor hetzelfde effect?
+\item[(c)]
+  Waarom heeft strooien bij \(-25\,^\circ\mathrm{C}\) geen zin meer met NaCl?
+\end{enumerate}
+\end{oefening}
+\begin{oplossing}
+\textbf{Resultaat:} (a) \textbf{79 g NaCl} per kg water. (b) Colligatief: het aantal deeltjes telt; \textbf{100 g CaCl\ensuremath{_{2}}} (3 ionen per formule-eenheid). (c) Onder het \textbf{eutecticum van \ensuremath{-}21 °C} bevriest de pekel volledig.
+
+\textbf{(a)} De vereiste molaliteit aan opgeloste deeltjes is \(m = \Delta T_f/K_f = 5/1.86 = 2.69\,\mathrm{mol/kg}\). Elk NaCl geeft twee ionen, dus \(1.34\,\mathrm{mol}\) NaCl per kg water, of \((1.34)(58.44) = 79\,\mathrm{g}\).
+
+\textbf{(b)} Vriespuntsverlaging is een colligatieve eigenschap: ze hangt enkel af van het aantal opgeloste deeltjes, omdat elk deeltje de chemische potentiaal van het water evenveel verlaagt. \(\mathrm{CaCl_2}\) geeft drie ionen: \(2.69/3 = 0.896\,\mathrm{mol}\), of \((0.896)(111.0) = 99.5 \approx 100\,\mathrm{g}\) per kg water. Per gram is NaCl dus iets efficiënter, maar \(\mathrm{CaCl_2}\) werkt tot lagere temperaturen (eutecticum \(-50\,^\circ\mathrm{C}\)) en lost exotherm op.
+
+\textbf{(c)} Het eutectisch punt van NaCl--water ligt bij \(-21\,^\circ\mathrm{C}\). Daaronder is geen vloeibare pekel meer stabiel, hoeveel zout je ook toevoegt: ijs en vast zout coëxisteren. In werkelijkheid werkt NaCl al slecht onder ongeveer \(-10\,^\circ\mathrm{C}\), omdat het zout eerst moet oplossen in een dun laagje water. In Scandinavië en Canada gebruikt men dan zand of \(\mathrm{CaCl_2}\).
+\end{oplossing}
+
+\begin{oefening}
+Zeewater bevat ongeveer \(0.55\,\mathrm{mol/l}\) opgeloste zouten, hoofdzakelijk NaCl, dat volledig dissocieert.
+
+\begin{enumerate}
+\item[(a)]
+  Bereken de osmotische druk van zeewater bij \(25\,^\circ\mathrm{C}\).
+\item[(b)]
+  Welke druk moet een installatie voor omgekeerde osmose minstens leveren om zuiver water te produceren?
+\item[(c)]
+  Bereken de minimale arbeid om \(1\,\mathrm{m^3}\) zuiver water te winnen, in kWh. Een moderne installatie verbruikt ongeveer \(3\,\mathrm{kWh/m^3}\). Waarom is dat meer?
+\item[(d)]
+  Waarom mag je als schipbreukeling geen zeewater drinken?
+\end{enumerate}
+\end{oefening}
+\begin{oplossing}
+\textbf{Resultaat:} (a) \(\Pi\) = \textbf{27 bar}. (b) Meer dan \textbf{27 bar} (in de praktijk 55--70 bar). (c) \(W_{\min}\) = \textbf{0.76 kWh/m\ensuremath{^{3}}}. (d) Zeewater is \textbf{hypertoon}: het onttrekt water aan je cellen.
+
+\textbf{(a)} Elk mol NaCl geeft twee ionen, dus \(c = 1.10\,\mathrm{mol/l} = 1100\,\mathrm{mol/m^3}\):
+
+\[
+\Pi = cRT = (1100)(8.314)(298.15) = 2.73\times10^{6}\,\mathrm{Pa} = 27\,\mathrm{bar}
+\]
+
+\textbf{(b)} Om water door het membraan van de zoute naar de zoete kant te persen, moet de uitwendige druk groter zijn dan \(\Pi\). Omdat het zeewater tijdens het proces steeds zouter wordt (het concentraat), werken installaties in de praktijk bij \(55\)--\(70\,\mathrm{bar}\).
+
+\textbf{(c)} De minimale arbeid is de arbeid om een volume \(V\) tegen de osmotische druk in te persen:
+
+\[
+W_{\min} = \Pi V = (2.73\times10^{6}\,\mathrm{Pa})(1\,\mathrm{m^3}) = 2.73\,\mathrm{MJ} = 0.76\,\mathrm{kWh}
+\]
+
+Dit is dezelfde ondergrens als de Gibbs-vrije energie van ontmenging (hoofdstuk~\ref{ch:spontaniteit}). Echte installaties verbruiken vier keer meer: de druk moet boven \(\Pi\) liggen om een redelijk debiet te krijgen, het concentraat wordt zouter, en pompen en membranen hebben verliezen (irreversibiliteiten). Toch is omgekeerde osmose veel zuiniger dan verdampen: om \(1\,\mathrm{m^3}\) water te verdampen is ongeveer \(630\,\mathrm{kWh}\) warmte nodig.
+
+\textbf{(d)} Bloed heeft een osmotische druk van ongeveer \(7.9\,\mathrm{bar}\) (zie het voorbeeld van de fysiologische zoutoplossing), zeewater \(27\,\mathrm{bar}\). De nieren kunnen urine maken die hoogstens ongeveer zo zout is als zeewater, zodat ze meer water nodig hebben om het zout uit te scheiden dan je ermee binnenkrijgt. Je droogt uit.
 \end{oplossing}

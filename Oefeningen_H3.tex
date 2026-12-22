@@ -4,6 +4,37 @@
 
 Neem $R = \SI{8.314}{\joule\per\mole\per\kelvin}$ en $p^\circ = \SI{1}{\bar}$.
 
+\begin{oefening}
+Een doos is door een wand in twee gelijke helften verdeeld. Er bevinden zich \(N\) gasmoleculen in de doos, die vrij heen en weer kunnen bewegen.
+
+\begin{enumerate}
+\item[(a)]
+  Wat is de kans dat op een willekeurig ogenblik alle \(N\) moleculen zich in de linkerhelft bevinden? Bereken die kans voor \(N = 10\), \(N = 100\) en \(N = N_A\).
+\item[(b)]
+  Bereken met \(S = k_B\ln\Omega\) de entropieverandering wanneer \(1\,\mathrm{mol}\) gas zich spontaan in één helft zou samenballen.
+\item[(c)]
+  Leg met deze resultaten uit waarom de tweede hoofdwet een statistische wet is, en waarom ze toch nooit geschonden wordt in het dagelijks leven.
+\end{enumerate}
+\end{oefening}
+\begin{oplossing}
+\textbf{Resultaat:} (a) \(P = (1/2)^N\): \textbf{10\ensuremath{^{-3}}}, \textbf{10\ensuremath{^{-30}}} en \(10^{-1.8\times10^{23}}\). (b) \(\Delta S\) = \textbf{\ensuremath{-}5.76 J/(mol\ensuremath{\cdot{}}K)}.
+
+\textbf{(a)} Elke molecule zit met kans \(1/2\) links, onafhankelijk van de andere: \(P = (1/2)^N\).
+
+\begin{itemize}
+\item
+  \(N = 10\): \(P = 1/1024 \approx 10^{-3}\).
+\item
+  \(N = 100\): \(P = 10^{-30}\).
+\item
+  \(N = 6.022\times10^{23}\): \(P = 10^{-1.8\times10^{23}}\).
+\end{itemize}
+
+\textbf{(b)} Het aantal posities per molecule halveert, dus \(\Omega_2/\Omega_1 = (1/2)^{N}\) en \(\Delta S = k_B\ln(1/2)^{N_A} = -R\ln 2 = -5.76\,\mathrm{J/(mol\cdot K)}\).
+
+\textbf{(c)} Niets in de bewegingswetten verbiedt dat alle moleculen in één helft terechtkomen; het is gewoon onvoorstelbaar onwaarschijnlijk. Voor 10 moleculen zie je het af en toe gebeuren, maar voor macroscopische hoeveelheden is de kans zo klein dat je er in de leeftijd van het heelal niet op hoeft te rekenen. Een geordende toestand (een opgeruimde kamer, een ongemengde inktdruppel) komt overeen met heel weinig microtoestanden, een wanordelijke toestand met ontzettend veel. Spontane processen evolueren naar de toestand met het meeste microtoestanden; orde scheppen vraagt arbeid.
+\end{oplossing}
+
 \begin{oefening}\label{oef:meng-scheiden}
 Een vat bevat aanvankelijk \(1\,\mathrm{mol}\) stikstof, \(1\,\mathrm{mol}\) zuurstof en \(1\,\mathrm{mol}\) argon, elk in afzonderlijke compartimenten bij gelijke temperatuur en druk. De compartimenten worden geopend en de gassen mengen spontaan.
 
@@ -29,6 +60,67 @@ Een vat bevat aanvankelijk \(1\,\mathrm{mol}\) stikstof, \(1\,\mathrm{mol}\) zuu
 \end{oplossing}
 
 \begin{oefening}
+In \S\ref{sec:warmte-verdelen} werd de telling van energieporties niet uitgewerkt. In deze oefening doe je dat zelf in een rekenblad. Een voorwerp met $N$ deeltjes bevat $q$ gelijke energieporties, en elk deeltje kan een willekeurig aantal porties dragen. Het aantal manieren om de porties te verdelen is
+\[
+\Omega(N,q) = \frac{(q+N-1)!}{q!\,(N-1)!}.
+\]
+\begin{enumerate}
+\item[(a)] Twee kleine voorwerpen A en B hebben elk 3 deeltjes en delen samen 6 porties. Bereken $\Omega_A$, $\Omega_B$ en $\Omega_\text{tot} = \Omega_A\Omega_B$ voor $q_A = 0, 1, \ldots, 6$. Welke verdeling is het waarschijnlijkst? Hoe groot is de kans dat alle porties in A zitten?
+\item[(b)] Neem nu de situatie van figuur~\ref{fig:warmte-porties}: $N_A = 300$, $N_B = 200$ en samen 100 porties. De faculteiten worden te groot voor Excel, dus werk je met de logaritme:
+\[
+\log_{10}\Omega = \frac{\mathtt{GAMMALN}(q+N) - \mathtt{GAMMALN}(q+1) - \mathtt{GAMMALN}(N)}{\ln 10},
+\]
+met \texttt{GAMMALN}$(x) = \ln\bigl((x-1)!\bigr)$ (in een Nederlandstalige Excel: \texttt{GAMMA.LN}). Maak een tabel voor $q_A = 0, 1, \ldots, 100$ met $\log_{10}\Omega_A$, $\log_{10}\Omega_B$ en $\log_{10}\Omega_\text{tot}$, en zet $\log_{10}\Omega_\text{tot}$ uit tegen $q_A$.
+\item[(c)] Bij welke $q_A$ is $\Omega_\text{tot}$ maximaal? Vergelijk daar het aantal porties per deeltje in A en in B. Controleer de waarden $10^{106.6}$ en $10^{114.8}$ uit het bijschrift van de figuur.
+\item[(d)] Bereken de kans dat het systeem zich in een verdeling met $q_A$ tussen 50 en 70 bevindt. Hoe verandert de relatieve breedte van die piek als je $N_A$, $N_B$ en het aantal porties allemaal met 1000 vermenigvuldigt? Wat besluit je over warmte die vanzelf van koud naar warm zou stromen?
+\end{enumerate}
+\emph{Hint (d):} de kans op een verdeling is $\Omega_\text{tot}(q_A)/\sum\Omega_\text{tot}$. Reken met $10^{\log_{10}\Omega_\text{tot} - 114.8}$ om te grote getallen te vermijden.
+\end{oefening}
+\begin{oplossing}
+\textbf{Resultaat:} (a) Meest waarschijnlijk is $q_A = 3$ (100 van de 462 microtoestanden, \SI{22}{\percent}); alle porties in A: 28/462 = \SI{6}{\percent}. (c) Maximum bij $q_A = 60$: \num{0.20} porties per deeltje in A \'en in B. (d) Ongeveer \SI{95}{\percent}; de relatieve breedte wordt ongeveer $\sqrt{1000} \approx 30$ keer kleiner.
+
+\textbf{(a)} Met $N = 3$ is $\Omega = (q+2)!/(q!\,2!) = (q+1)(q+2)/2$:
+\begin{center}
+\begin{tabular}{cccccccc}
+\toprule
+$q_A$ & 0 & 1 & 2 & 3 & 4 & 5 & 6 \\
+\midrule
+$\Omega_A$ & 1 & 3 & 6 & 10 & 15 & 21 & 28 \\
+$\Omega_B$ & 28 & 21 & 15 & 10 & 6 & 3 & 1 \\
+$\Omega_\text{tot}$ & 28 & 63 & 90 & 100 & 90 & 63 & 28 \\
+\bottomrule
+\end{tabular}
+\end{center}
+Samen zijn er 462 microtoestanden. De gelijke verdeling ($q_A = 3$) is de waarschijnlijkste, maar met \SI{22}{\percent} zeker niet de enige: bij zo weinig deeltjes zit alle energie nog in \SI{6}{\percent} van de gevallen in A. Kleine systemen fluctueren sterk.
+
+\textbf{(b) en (c)} Het maximum ligt bij $q_A = 60$, $q_B = 40$, met $\log_{10}\Omega_\text{tot} = 114.84$. Daar heeft elk deeltje in A $60/300 = 0.20$ porties en in B $40/200 = 0.20$ porties: de energie per deeltje is gelijk, en dat is wat gelijke temperatuur betekent. Bij $q_A = 90$ vind je $\log_{10}\Omega_\text{tot} = 106.61$, dus $10^{8.2} = 1.7\times10^8$ keer minder microtoestanden.
+
+\textbf{(d)} De som van de kansen van $q_A = 50$ tot 70 is \num{0.95}. Vrijwel alle microtoestanden liggen dicht bij de gelijke verdeling. De breedte van de piek groeit met $\sqrt{N}$, terwijl de positie met $N$ groeit; de relatieve breedte schaalt dus als $1/\sqrt{N}$. Met duizend keer meer deeltjes wordt de piek relatief ongeveer 30 keer smaller, en voor een voorwerp met $10^{23}$ deeltjes zijn afwijkingen van de gelijke verdeling onmeetbaar klein. Warmte die vanzelf van koud naar warm stroomt, is dus niet verboden, maar zo onwaarschijnlijk dat ze nooit waargenomen wordt: de tweede hoofdwet is een statistische wet.
+\end{oplossing}
+
+\begin{oefening}
+Wis je één bit in een geheugen, dan breng je een systeem dat in twee toestanden kon zijn (0 of 1) naar één gekende toestand (0).
+
+\begin{enumerate}
+\item[(a)]
+  Gebruik \(S = k_B\ln W\) om de entropieverandering van de bit te berekenen.
+\item[(b)]
+  Die entropie moet als warmte naar de omgeving (\(300\,\mathrm{K}\)). Hoeveel energie kost het wissen van één bit minstens? Dit is de limiet van Landauer.
+\item[(c)]
+  Hoeveel is dat voor een harde schijf van \(1\,\mathrm{TB}\) (\(8 \times 10^{12}\) bits)? Een huidige chip gebruikt grootteorde \(10^{-15}\,\mathrm{J}\) per bitbewerking. Hoe ver zitten we van de limiet?
+\end{enumerate}
+\end{oefening}
+\begin{oplossing}
+\textbf{Resultaat:} (a) \(\Delta S\) = \(-k_B\ln 2\) = \textbf{\ensuremath{-}9.57 \ensuremath{\times} 10\textsuperscript{\ensuremath{-}24} J/K}. (b) \textbf{2.87 \ensuremath{\times} 10\textsuperscript{\ensuremath{-}21} J}. (c) \textbf{2.3 \ensuremath{\times} 10\textsuperscript{\ensuremath{-}8} J}; een chip zit ongeveer een factor \textbf{\(10^5\)--\(10^6\)} boven de limiet.
+
+\textbf{(a)} Van \(W = 2\) naar \(W = 1\): \(\Delta S = k_B\ln 1 - k_B\ln 2 = -1.381 \times 10^{-23} \times 0.693 = -9.57 \times 10^{-24}\,\mathrm{J/K}\).
+
+\textbf{(b)} De totale entropie mag niet dalen, dus moet de omgeving minstens \(+k_B\ln 2\) krijgen, als warmte \(Q \geq T k_B\ln 2 = 300 \times 9.57 \times 10^{-24} = 2.87 \times 10^{-21}\,\mathrm{J}\).
+
+\textbf{(c)} \(8 \times 10^{12} \times 2.87 \times 10^{-21} = 2.3 \times 10^{-8}\,\mathrm{J}\): verwaarloosbaar. Een echte chip verbruikt per bitbewerking ongeveer \(10^{-15}/2.9 \times 10^{-21} \approx 3 \times 10^5\) keer meer. De tweede hoofdwet is dus nog lang niet de beperkende factor; de warmte van een computer komt uit elektrische weerstand, niet uit de thermodynamica van informatie. Toch toont het voorbeeld dat entropie en informatie hetzelfde begrip zijn.
+\end{oplossing}
+
+\begin{oefening}
 Thallium smelt bij \(304\,^\circ\mathrm{C}\) met een smeltenthalpie van \(\Delta H_{\text{fus}} = 4.27\,\mathrm{kJ/mol}\).
 
 \begin{enumerate}
@@ -51,40 +143,6 @@ Thallium smelt bij \(304\,^\circ\mathrm{C}\) met een smeltenthalpie van \(\Delta
 \end{oplossing}
 
 \begin{oefening}
-Voor het smelten van ijs geldt \(\Delta H_{\text{fus}} = 6.0\,\mathrm{kJ/mol}\) en \(\Delta S_{\text{fus}} = 22.0\,\mathrm{J/(mol\cdot K)}\) (verondersteld constant).
-
-\begin{enumerate}
-\item[(a)]
-  Bereken \(\Delta G\) bij \(-10\,^\circ\mathrm{C}\), \(0\,^\circ\mathrm{C}\) en \(+10\,^\circ\mathrm{C}\).
-\item[(b)]
-  Bepaal bij welke temperatuur ijs en vloeibaar water in evenwicht zijn.
-\item[(c)]
-  Verklaar vanuit het teken van \(\Delta G\) waarom ijs bij \(-10\,^\circ\mathrm{C}\) niet spontaan smelt.
-\end{enumerate}
-\end{oefening}
-\begin{oplossing}
-\textbf{Resultaat:} (a) \(\Delta G\) = \textbf{+211}, \textbf{\ensuremath{\approx{}} 0} en \textbf{\ensuremath{-}229 J/mol} bij 263, 273 en 283 K. (b) \(T\) = \textbf{272.7 K} (\ensuremath{\approx{}} 0 °C). (c) Bij \ensuremath{-}10 °C is \textbf{bevriezen} spontaan.
-
-\textbf{(a)} Met \(\Delta G = \Delta H - T\Delta S\):
-
-\begin{center}
-\begin{tabular}{ll}
-\toprule
-\(T\) & \(\Delta G\) (J/mol) \\
-\midrule
-\(263.15\,\mathrm{K}\) & \(+211\) \\
-\(273.15\,\mathrm{K}\) & \(-9\) (\ensuremath{\approx{}} 0) \\
-\(283.15\,\mathrm{K}\) & \(-229\) \\
-\bottomrule
-\end{tabular}
-\end{center}
-
-\textbf{(b)} \(\Delta G = 0\) bij \(T = \Delta H/\Delta S = 6000/22.0 = 272.7\,\mathrm{K}\), of \(-0.4\,^\circ\mathrm{C}\). Het kleine verschil met \(0\,^\circ\mathrm{C}\) komt door de afronding van de gegevens.
-
-\textbf{(c)} Bij \(-10\,^\circ\mathrm{C}\) is \(\Delta G > 0\): de enthalpiekost van het smelten weegt zwaarder dan de entropiewinst \(T\Delta S\). Het omgekeerde proces, bevriezen, is dan spontaan. Daarom strooit men zout op wegen: zout verlaagt de chemische potentiaal van het vloeibare water (hoofdstuk~\ref{ch:niet-reagerend}), waardoor het smeltpunt daalt.
-\end{oplossing}
-
-\begin{oefening}
 Een kop met \(250\,\mathrm{g}\) koffie (behandel als water, \(C_p = 4.18\,\mathrm{J/(g\cdot K)}\)) koelt af van \(80\,^\circ\mathrm{C}\) tot de kamertemperatuur van \(20\,^\circ\mathrm{C}\). De kamer is zo groot dat haar temperatuur niet verandert.
 
 \begin{enumerate}
@@ -104,6 +162,28 @@ Een kop met \(250\,\mathrm{g}\) koffie (behandel als water, \(C_p = 4.18\,\mathr
 \textbf{(b)} De koffie geeft \(Q = mC_p\Delta T = (250)(4.18)(60) = 62.7\,\mathrm{kJ}\) af aan de kamer bij een constante temperatuur van \(293.15\,\mathrm{K}\): \(\Delta S_{\text{kamer}} = Q/T = 62\,700/293.15 = +214\,\mathrm{J/K}\).
 
 \textbf{(c)} \(\Delta S_{\text{tot}} = -195 + 214 = +19\,\mathrm{J/K} > 0\): het proces is spontaan. Het omgekeerde proces (koffie die vanzelf weer heet wordt door warmte uit de kamer op te nemen) zou \(\Delta S_{\text{tot}} = -19\,\mathrm{J/K}\) geven en is daarom onmogelijk, hoewel het perfect voldoet aan de eerste hoofdwet. Dit is precies de beperking van de eerste hoofdwet uit hoofdstuk~\ref{ch:energie}.
+\end{oplossing}
+
+\begin{oefening}
+Een persluchtcompressor in een fabriek comprimeert lucht (ideaal gas) van \(1\,\mathrm{bar}\) tot \(8\,\mathrm{bar}\). Door intensieve koeling blijft de lucht op \(25\,^\circ\mathrm{C}\); de koelwarmte gaat naar de omgeving op dezelfde temperatuur. Reken per mol lucht.
+
+\begin{enumerate}
+\item[(a)]
+  Bereken de entropieverandering van de lucht. Is een entropiedaling hier in strijd met de tweede hoofdwet?
+\item[(b)]
+  Bij een omkeerbare isotherme compressie is de arbeid \(W = nRT\ln(p_2/p_1)\). Hoeveel warmte gaat dan naar de omgeving, en wat is \(\Delta S_{\text{tot}}\)?
+\item[(c)]
+  Een echte compressor verbruikt \(30\,\%\) meer arbeid dan de omkeerbare. Alle extra arbeid komt als warmte in de omgeving terecht. Bereken \(\Delta S_{\text{tot}}\) en toon dat de extra arbeid gelijk is aan \(T\,\Delta S_{\text{tot}}\).
+\end{enumerate}
+\end{oefening}
+\begin{oplossing}
+\textbf{Resultaat:} (a) \(\Delta S_{\text{lucht}}\) = \textbf{\ensuremath{-}17.3 J/(mol\ensuremath{\cdot{}}K)}. (b) \(Q\) = \textbf{5.15 kJ} naar de omgeving, \(\Delta S_{\text{tot}}\) = \textbf{0}. (c) \(\Delta S_{\text{tot}}\) = \textbf{+5.19 J/(mol\ensuremath{\cdot{}}K)}, verloren arbeid \textbf{1.55 kJ/mol}.
+
+\textbf{(a)} Isotherm: \(\Delta S = -nR\ln(p_2/p_1) = -8.314\ln 8 = -17.3\,\mathrm{J/(mol\cdot K)}\). Dat mag: de lucht is geen geïsoleerd systeem. De tweede hoofdwet geldt voor lucht \emph{plus} omgeving samen (zie de lokale entropieafname in dit hoofdstuk).
+
+\textbf{(b)} \(W = 8.314 \times 298.15 \times \ln 8 = 5.15\,\mathrm{kJ/mol}\). Bij constante \(T\) blijft \(U\) van een ideaal gas gelijk, dus gaat dezelfde \(5.15\,\mathrm{kJ}\) als warmte naar de omgeving: \(\Delta S_{\text{omg}} = 5155/298.15 = +17.3\,\mathrm{J/K}\) en \(\Delta S_{\text{tot}} = 0\). Omkeerbaar betekent precies dat.
+
+\textbf{(c)} De omgeving krijgt nu \(1.3 \times 5.15 = 6.70\,\mathrm{kJ}\): \(\Delta S_{\text{omg}} = 6701/298.15 = 22.5\,\mathrm{J/K}\), zodat \(\Delta S_{\text{tot}} = 22.5 - 17.3 = +5.19\,\mathrm{J/K}\). De extra arbeid is \(0.3 \times 5.15 = 1.55\,\mathrm{kJ}\), en inderdaad \(T\,\Delta S_{\text{tot}} = 298.15 \times 5.19 = 1.55\,\mathrm{kJ}\). Elke joule entropie die je produceert, kost je \(T\) joule arbeid: dit is de wet van Gouy--Stodola, de basis van elke exergieanalyse. Perslucht is daardoor een van de duurste energiedragers in een fabriek.
 \end{oplossing}
 
 \begin{oefening}
@@ -144,34 +224,59 @@ Hoe kleiner het temperatuurverschil, hoe minder arbeid de tweede hoofdwet vraagt
 \end{oplossing}
 
 \begin{oefening}
-Een doos is door een wand in twee gelijke helften verdeeld. Er bevinden zich \(N\) gasmoleculen in de doos, die vrij heen en weer kunnen bewegen.
+Een bedrijf loost \(1\,\mathrm{kg}\) warm water van \(90\,^\circ\mathrm{C}\) per seconde. De omgeving (rivier) is \(15\,^\circ\mathrm{C}\). Neem \(c_p = 4.18\,\mathrm{kJ/(kg\cdot K)}\).
 
 \begin{enumerate}
 \item[(a)]
-  Wat is de kans dat op een willekeurig ogenblik alle \(N\) moleculen zich in de linkerhelft bevinden? Bereken die kans voor \(N = 10\), \(N = 100\) en \(N = N_A\).
+  Hoeveel warmte geeft het water af als het afkoelt tot \(15\,^\circ\mathrm{C}\)?
 \item[(b)]
-  Bereken met \(S = k_B\ln\Omega\) de entropieverandering wanneer \(1\,\mathrm{mol}\) gas zich spontaan in één helft zou samenballen.
+  Hoeveel arbeid kan je daar hoogstens uit halen? Het water koelt af terwijl je de warmte gebruikt, dus je kan het rendement van Carnot \eqref{eq:carnot} niet zomaar met \(T_\mathrm{h} = 363\,\mathrm{K}\) toepassen. Gebruik \(W_{\max} = Q - T_0\,\Delta S_{\text{water}}\).
 \item[(c)]
-  Leg met deze resultaten uit waarom de tweede hoofdwet een statistische wet is, en waarom ze toch nooit geschonden wordt in het dagelijks leven.
+  Herhaal voor water van \(45\,^\circ\mathrm{C}\). Wat betekent dit voor een warmtenet of een warmtepomp?
 \end{enumerate}
 \end{oefening}
 \begin{oplossing}
-\textbf{Resultaat:} (a) \(P = (1/2)^N\): \textbf{10\ensuremath{^{-3}}}, \textbf{10\ensuremath{^{-30}}} en \(10^{-1.8\times10^{23}}\). (b) \(\Delta S\) = \textbf{\ensuremath{-}5.76 J/(mol\ensuremath{\cdot{}}K)}.
+\textbf{Resultaat:} (a) \(Q\) = \textbf{314 kW}. (b) \(W_{\max}\) = \textbf{34.9 kW}, slechts \textbf{11 \%}. (c) \(Q\) = 125 kW, \(W_{\max}\) = \textbf{6.1 kW} (4.9 \%).
 
-\textbf{(a)} Elke molecule zit met kans \(1/2\) links, onafhankelijk van de andere: \(P = (1/2)^N\).
+\textbf{(a)} \(Q = m c_p \Delta T = 1 \times 4.18 \times 75 = 313.5\,\mathrm{kJ/s} = 314\,\mathrm{kW}\).
 
-\begin{itemize}
-\item
-  \(N = 10\): \(P = 1/1024 \approx 10^{-3}\).
-\item
-  \(N = 100\): \(P = 10^{-30}\).
-\item
-  \(N = 6.022\times10^{23}\): \(P = 10^{-1.8\times10^{23}}\).
-\end{itemize}
+\textbf{(b)} De entropie die het water verliest, is \(\Delta S = m c_p\ln(T_0/T) = 4.18\ln(288.15/363.15) = -0.967\,\mathrm{kJ/K}\) per seconde. Minstens \(T_0|\Delta S| = 288.15 \times 0.967 = 278.7\,\mathrm{kW}\) moet als warmte naar de rivier, anders daalt de totale entropie. Er blijft \(W_{\max} = 313.5 - 278.7 = 34.9\,\mathrm{kW}\) over, \(11\,\%\) van de warmte. Met het Carnotrendement bij \(90\,^\circ\mathrm{C}\) zou je \(21\,\%\) vinden: te optimistisch, want het water is maar even zo warm.
 
-\textbf{(b)} Het aantal posities per molecule halveert, dus \(\Omega_2/\Omega_1 = (1/2)^{N}\) en \(\Delta S = k_B\ln(1/2)^{N_A} = -R\ln 2 = -5.76\,\mathrm{J/(mol\cdot K)}\).
+\textbf{(c)} \(Q = 4.18 \times 30 = 125\,\mathrm{kW}\) en \(W_{\max} = 125.4 - 288.15 \times 4.18\ln(318.15/288.15) = 6.1\,\mathrm{kW}\). Lauwe restwarmte bevat veel energie, maar je kan er bijna geen arbeid uit halen. Er elektriciteit mee maken loont niet; ze rechtstreeks gebruiken om gebouwen te verwarmen (warmtenet) of als bron voor een warmtepomp, wel.
+\end{oplossing}
 
-\textbf{(c)} Niets in de bewegingswetten verbiedt dat alle moleculen in één helft terechtkomen; het is gewoon onvoorstelbaar onwaarschijnlijk. Voor 10 moleculen zie je het af en toe gebeuren, maar voor macroscopische hoeveelheden is de kans zo klein dat je er in de leeftijd van het heelal niet op hoeft te rekenen. Een geordende toestand (een opgeruimde kamer, een ongemengde inktdruppel) komt overeen met heel weinig microtoestanden, een wanordelijke toestand met ontzettend veel. Spontane processen evolueren naar de toestand met het meeste microtoestanden; orde scheppen vraagt arbeid.
+\begin{oefening}
+Voor het smelten van ijs geldt \(\Delta H_{\text{fus}} = 6.0\,\mathrm{kJ/mol}\) en \(\Delta S_{\text{fus}} = 22.0\,\mathrm{J/(mol\cdot K)}\) (verondersteld constant).
+
+\begin{enumerate}
+\item[(a)]
+  Bereken \(\Delta G\) bij \(-10\,^\circ\mathrm{C}\), \(0\,^\circ\mathrm{C}\) en \(+10\,^\circ\mathrm{C}\).
+\item[(b)]
+  Bepaal bij welke temperatuur ijs en vloeibaar water in evenwicht zijn.
+\item[(c)]
+  Verklaar vanuit het teken van \(\Delta G\) waarom ijs bij \(-10\,^\circ\mathrm{C}\) niet spontaan smelt.
+\end{enumerate}
+\end{oefening}
+\begin{oplossing}
+\textbf{Resultaat:} (a) \(\Delta G\) = \textbf{+211}, \textbf{\ensuremath{\approx{}} 0} en \textbf{\ensuremath{-}229 J/mol} bij 263, 273 en 283 K. (b) \(T\) = \textbf{272.7 K} (\ensuremath{\approx{}} 0 °C). (c) Bij \ensuremath{-}10 °C is \textbf{bevriezen} spontaan.
+
+\textbf{(a)} Met \(\Delta G = \Delta H - T\Delta S\):
+
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+\(T\) & \(\Delta G\) (J/mol) \\
+\midrule
+\(263.15\,\mathrm{K}\) & \(+211\) \\
+\(273.15\,\mathrm{K}\) & \(-9\) (\ensuremath{\approx{}} 0) \\
+\(283.15\,\mathrm{K}\) & \(-229\) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{(b)} \(\Delta G = 0\) bij \(T = \Delta H/\Delta S = 6000/22.0 = 272.7\,\mathrm{K}\), of \(-0.4\,^\circ\mathrm{C}\). Het kleine verschil met \(0\,^\circ\mathrm{C}\) komt door de afronding van de gegevens.
+
+\textbf{(c)} Bij \(-10\,^\circ\mathrm{C}\) is \(\Delta G > 0\): de enthalpiekost van het smelten weegt zwaarder dan de entropiewinst \(T\Delta S\). Het omgekeerde proces, bevriezen, is dan spontaan. Daarom strooit men zout op wegen: zout verlaagt de chemische potentiaal van het vloeibare water (hoofdstuk~\ref{ch:niet-reagerend}), waardoor het smeltpunt daalt.
 \end{oplossing}
 
 \begin{oefening}\label{oef:h3-7}
@@ -201,41 +306,39 @@ Een instant-koudekompres bevat ammoniumnitraat en een zakje water. Wanneer je he
 \end{oplossing}
 
 \begin{oefening}
-Het kookpunt van water is de temperatuur waarbij vloeibaar water en waterdamp bij de heersende druk \(p\) in evenwicht zijn. Gebruik \(\Delta H_{\text{vap}} = 40.7\,\mathrm{kJ/mol}\) en \(\Delta S^\circ_{\text{vap}} = 109\,\mathrm{J/(mol\cdot K)}\) (beide constant) en behandel de damp als ideaal gas.
+Voor de vorming van roest geldt:
+
+\[
+\mathrm{4\,Fe(s) + 3\,O_2(g) \rightarrow 2\,Fe_2O_3(s)}
+\]
+
+met \(\Delta_f H^\circ(\mathrm{Fe_2O_3}) = -824.2\,\mathrm{kJ/mol}\) en \(\Delta_f G^\circ(\mathrm{Fe_2O_3}) = -742.2\,\mathrm{kJ/mol}\) bij \(298\,\mathrm{K}\).
 
 \begin{enumerate}
 \item[(a)]
-  Toon aan dat voor de verdamping \(\Delta G = \Delta H_{\text{vap}} - T\Delta S^\circ_{\text{vap}} + RT\ln(p/p^\circ)\), en leid daaruit een uitdrukking af voor het kookpunt \(T_b\) bij druk \(p\).
+  Bereken \(\Delta_r H^\circ\) en \(\Delta_r G^\circ\). Is roesten spontaan bij kamertemperatuur?
 \item[(b)]
-  Bereken het kookpunt in Leuven (\(1.0\,\mathrm{bar}\)), op de top van de Mont Blanc (\(0.55\,\mathrm{bar}\)) en op de Mount Everest (\(0.33\,\mathrm{bar}\)).
+  Bereken \(\Delta_r S^\circ\) uit (a). Verklaar het teken.
 \item[(c)]
-  Waarom duurt het langer om in de bergen een ei hard te koken? Hoe lost een snelkookpan dat op?
+  Boven welke temperatuur zou roest vanzelf ontbinden in ijzer en zuurstof (neem \(\Delta_r H^\circ\) en \(\Delta_r S^\circ\) constant)? Wat betekent dat voor ijzer aan de lucht?
+\item[(d)]
+  Als de reactie zo gunstig is, waarom bestaan er dan nog stalen bruggen?
 \end{enumerate}
 \end{oefening}
 \begin{oplossing}
-\textbf{Resultaat:} (b) \(T_b\) = \textbf{100 °C} (Leuven), \textbf{84 °C} (Mont Blanc), \textbf{71 °C} (Everest).
+\textbf{Resultaat:} (a) \(\Delta_r H^\circ = \) \textbf{\ensuremath{-}1648 kJ/mol}, \(\Delta_r G^\circ = \) \textbf{\ensuremath{-}1484 kJ/mol}: sterk spontaan. (b) \(\Delta_r S^\circ = \) \textbf{\ensuremath{-}550 J/(mol\ensuremath{\cdot{}}K)}. (c) Pas boven ongeveer \textbf{3000 K}. (d) Thermodynamica zegt niets over de \textbf{snelheid}.
 
-\textbf{(a)} De chemische potentiaal van de damp is \(\mu_g = \mu_g^\circ + RT\ln(p/p^\circ)\); die van de vloeistof hangt nauwelijks af van de druk. Dus \(\Delta G = \mu_g - \mu_l = \Delta G^\circ_{\text{vap}} + RT\ln(p/p^\circ)\), met \(\Delta G^\circ_{\text{vap}} = \Delta H_{\text{vap}} - T\Delta S^\circ_{\text{vap}}\). In evenwicht is \(\Delta G = 0\):
+\textbf{(a)} Elementen in hun standaardtoestand hebben \(\Delta_f H^\circ = \Delta_f G^\circ = 0\), dus \(\Delta_r H^\circ = 2(-824.2) = -1648.4\,\mathrm{kJ/mol}\) en \(\Delta_r G^\circ = 2(-742.2) = -1484.4\,\mathrm{kJ/mol}\). \(\Delta_r G^\circ\) is sterk negatief: roesten is spontaan.
 
+\textbf{(b)} Uit \(\Delta G = \Delta H - T\Delta S\):
 \[
-T_b = \frac{\Delta H_{\text{vap}}}{\Delta S^\circ_{\text{vap}} - R\ln(p/p^\circ)}
+\Delta_r S^\circ = \frac{\Delta_r H^\circ - \Delta_r G^\circ}{T} = \frac{-1\,648\,400 + 1\,484\,400}{298} = -550\,\mathrm{J/(mol\cdot K)}
 \]
+Negatief, omdat 3 mol gas vastgelegd wordt in een vaste stof. Met tabelwaarden voor \(S^\circ\) (Fe 27.3, \(\mathrm{O_2}\) 205.2, \(\mathrm{Fe_2O_3}\) 87.4 J/(mol·K)) vind je hetzelfde. Het roesten verloopt dus \emph{ondanks} de entropiedaling van het systeem: de grote warmte die vrijkomt, verhoogt de entropie van de omgeving veel meer.
 
-\textbf{(b)}
+\textbf{(c)} \(\Delta_r G^\circ = 0\) bij \(T = \Delta_r H^\circ/\Delta_r S^\circ = 1\,648\,400/550 \approx 3000\,\mathrm{K}\), boven het smeltpunt van ijzer. Bij elke temperatuur die we in het dagelijks leven of in een fabriek tegenkomen, is ijzer aan de lucht thermodynamisch onstabiel. Om ijzer uit erts te winnen, heb je daarom een reductiemiddel nodig, zoals koolstof in de hoogoven (oefening over de hoogoven verderop).
 
-\begin{center}
-\begin{tabular}{lll}
-\toprule
-Plaats & \(p\) (bar) & \(T_b\) \\
-\midrule
-Leuven & 1.0 & \(100\,^\circ\mathrm{C}\) \\
-Mont Blanc & 0.55 & \(84\,^\circ\mathrm{C}\) \\
-Mount Everest & 0.33 & \(71\,^\circ\mathrm{C}\) \\
-\bottomrule
-\end{tabular}
-\end{center}
-
-\textbf{(c)} Bij lagere druk kookt water bij een lagere temperatuur. Eiwitten in het ei stollen trager bij \(84\,^\circ\mathrm{C}\) dan bij \(100\,^\circ\mathrm{C}\) (kinetiek, hoofdstuk~\ref{ch:kinetiek}). Een snelkookpan werkt bij ongeveer \(2\,\mathrm{bar}\); dan stijgt het kookpunt tot ongeveer \(120\,^\circ\mathrm{C}\) en garen de gerechten veel sneller. In hoofdstuk~\ref{ch:niet-reagerend} wordt deze berekening veralgemeend tot de vergelijking van Clausius--Clapeyron.
+\textbf{(d)} Thermodynamica zegt enkel \emph{dat} een proces kan verlopen, niet \emph{hoe snel}. Roesten vereist water en opgeloste zouten en verloopt via een elektrochemisch mechanisme (hoofdstuk~\ref{ch:elektrochemie}) dat beperkt wordt door transport en door de activeringsenergie. Door het ijzer af te schermen (verf, galvaniseren, kathodische bescherming) vertraagt men het proces tot tientallen jaren. Spontaniteit is niet snelheid.
 \end{oplossing}
 
 \begin{oefening}\label{oef:h3-9}
@@ -289,113 +392,6 @@ Stof & \(\Delta H_f^\circ\) (kJ/mol) & \(S^\circ\) (J/(mol\ensuremath{\cdot{}}K)
 \end{oplossing}
 
 \begin{oefening}
-Voor de vorming van roest geldt:
-
-\[
-\mathrm{4\,Fe(s) + 3\,O_2(g) \rightarrow 2\,Fe_2O_3(s)} \qquad \Delta G_f^\circ(\mathrm{Fe_2O_3}) = -742.2\,\mathrm{kJ/mol}
-\]
-
-\begin{enumerate}
-\item[(a)]
-  Bereken \(\Delta_r G^\circ\) en \(K\) bij \(298\,\mathrm{K}\).
-\item[(b)]
-  Bij welke partiële zuurstofdruk zouden ijzer en roest in evenwicht zijn? Wat betekent dat praktisch?
-\item[(c)]
-  Als de reactie zo gunstig is, waarom bestaan er dan nog stalen bruggen?
-\end{enumerate}
-\end{oefening}
-\begin{oplossing}
-\textbf{Resultaat:} (a) \(K\) \ensuremath{\approx{}} \textbf{10\ensuremath{^{260}}}. (b) \(p_{\mathrm{O_2}}\) \ensuremath{\approx{}} \textbf{10\ensuremath{^{-87}} bar}. (c) Thermodynamica zegt niets over de \textbf{snelheid}.
-
-\textbf{(a)} \(\Delta_r G^\circ = 2(-742.2) = -1484.4\,\mathrm{kJ/mol}\), zodat \(\ln K = 1\,484\,400/(8.314 \times 298) = 599\) en \(K \approx 10^{260}\).
-
-\textbf{(b)} Met vaste stoffen met activiteit 1 is \(K = (p_{\mathrm{O_2}}/p^\circ)^{-3}\), dus \(p_{\mathrm{O_2}} = K^{-1/3} = \exp(-599/3)\,\mathrm{bar} \approx 10^{-87}\,\mathrm{bar}\). Elk spoor zuurstof dat groter is dan deze belachelijk kleine druk volstaat om ijzer thermodynamisch te laten oxideren. IJzer is aan de lucht dus nooit stabiel.
-
-\textbf{(c)} Thermodynamica zegt enkel \emph{dat} een proces kan verlopen, niet \emph{hoe snel}. Roesten vereist water en elektrolyten en verloopt via een elektrochemisch mechanisme (hoofdstuk~\ref{ch:elektrochemie}) dat beperkt wordt door transport en door de activeringsenergie. Door het ijzer af te schermen (verf, galvaniseren, kathodische bescherming) vertraagt men het proces tot tientallen jaren. Spontaniteit is niet snelheid.
-\end{oplossing}
-
-\begin{oefening}
-Natte was droogt aan de lijn, ook bij \(25\,^\circ\mathrm{C}\), ver onder het kookpunt van water. De relatieve luchtvochtigheid RH is de verhouding \(p_{\mathrm{H_2O}}/p^*\), met \(p^*\) de dampdruk van water (\(3.17\,\mathrm{kPa}\) bij \(25\,^\circ\mathrm{C}\)).
-
-\begin{enumerate}
-\item[(a)]
-  Toon aan dat voor het verdampen van vloeibaar water in lucht geldt: \(\Delta G_m = RT\ln(\text{RH})\). Vertrek van de chemische potentiaal van een ideaal gas.
-\item[(b)]
-  Bereken \(\Delta G_m\) bij RH = 60 \%, 95 \% en 100 \%. Wanneer droogt de was, en wanneer niet?
-\item[(c)]
-  Hoeveel energie is nodig om \(1.5\,\mathrm{kg}\) water uit de was te verdampen? Neem \(\Delta H_{\text{vap}} = 2.44\,\mathrm{MJ/kg}\) bij \(25\,^\circ\mathrm{C}\). Waar haalt de was aan de lijn die energie vandaan?
-\end{enumerate}
-\end{oefening}
-\begin{oplossing}
-\textbf{Resultaat:} (b) \(\Delta G_m\) = \textbf{\ensuremath{-}1.27 kJ/mol} (60 \%), \textbf{\ensuremath{-}0.13 kJ/mol} (95 \%) en \textbf{0} (100 \%): bij mist droogt de was niet. (c) \textbf{3.7 MJ, ongeveer 1 kWh}, aangevoerd als warmte uit de lucht en de zon.
-
-\textbf{(a)} De vloeistof is in evenwicht met haar damp bij de dampdruk: \(\mu(\mathrm{l}) = \mu(\mathrm{g}, p^*)\). Voor de damp in de lucht geldt \(\mu(\mathrm{g}, p) = \mu^\circ + RT\ln(p/p^\circ)\). Het verschil is
-
-\[
-\Delta G_m = \mu(\mathrm{g}, p) - \mu(\mathrm{l}) = RT\ln\frac{p}{p^*} = RT\ln(\text{RH})
-\]
-
-\textbf{(b)} \(RT = 2479\,\mathrm{J/mol}\):
-
-\begin{itemize}
-\item
-  RH = 60 \%: \(\Delta G_m = 2479\ln 0.60 = -1.27\,\mathrm{kJ/mol}\), dus verdampen is spontaan;
-\item
-  RH = 95 \%: \(-0.13\,\mathrm{kJ/mol}\), nog spontaan maar de drijvende kracht is tien keer kleiner, dus de was droogt traag;
-\item
-  RH = 100 \%: \(\Delta G_m = 0\), evenwicht, de was droogt niet.
-\end{itemize}
-
-Wind helpt omdat hij de vochtige lucht rond de was vervangt door drogere lucht, zodat RH lokaal laag blijft.
-
-\textbf{(c)} \(Q = 1.5 \times 2.44 = 3.7\,\mathrm{MJ} \approx 1.0\,\mathrm{kWh}\). Verdampen is endotherm. De natte was koelt af onder de luchttemperatuur, waardoor warmte uit de lucht naar de was stroomt, aangevuld met zonnestraling. Een droogkast moet die energie elektrisch leveren, en vaak nog meer door verliezen. Daarom is drogen aan de lijn zoveel goedkoper.
-\end{oplossing}
-
-\begin{oefening}
-Een persluchtcompressor in een fabriek comprimeert lucht (ideaal gas) van \(1\,\mathrm{bar}\) tot \(8\,\mathrm{bar}\). Door intensieve koeling blijft de lucht op \(25\,^\circ\mathrm{C}\); de koelwarmte gaat naar de omgeving op dezelfde temperatuur. Reken per mol lucht.
-
-\begin{enumerate}
-\item[(a)]
-  Bereken de entropieverandering van de lucht. Is een entropiedaling hier in strijd met de tweede hoofdwet?
-\item[(b)]
-  Bij een omkeerbare isotherme compressie is de arbeid \(W = nRT\ln(p_2/p_1)\). Hoeveel warmte gaat dan naar de omgeving, en wat is \(\Delta S_{\text{tot}}\)?
-\item[(c)]
-  Een echte compressor verbruikt \(30\,\%\) meer arbeid dan de omkeerbare. Alle extra arbeid komt als warmte in de omgeving terecht. Bereken \(\Delta S_{\text{tot}}\) en toon dat de extra arbeid gelijk is aan \(T\,\Delta S_{\text{tot}}\).
-\end{enumerate}
-\end{oefening}
-\begin{oplossing}
-\textbf{Resultaat:} (a) \(\Delta S_{\text{lucht}}\) = \textbf{\ensuremath{-}17.3 J/(mol\ensuremath{\cdot{}}K)}. (b) \(Q\) = \textbf{5.15 kJ} naar de omgeving, \(\Delta S_{\text{tot}}\) = \textbf{0}. (c) \(\Delta S_{\text{tot}}\) = \textbf{+5.19 J/(mol\ensuremath{\cdot{}}K)}, verloren arbeid \textbf{1.55 kJ/mol}.
-
-\textbf{(a)} Isotherm: \(\Delta S = -nR\ln(p_2/p_1) = -8.314\ln 8 = -17.3\,\mathrm{J/(mol\cdot K)}\). Dat mag: de lucht is geen geïsoleerd systeem. De tweede hoofdwet geldt voor lucht \emph{plus} omgeving samen (zie de lokale entropieafname in dit hoofdstuk).
-
-\textbf{(b)} \(W = 8.314 \times 298.15 \times \ln 8 = 5.15\,\mathrm{kJ/mol}\). Bij constante \(T\) blijft \(U\) van een ideaal gas gelijk, dus gaat dezelfde \(5.15\,\mathrm{kJ}\) als warmte naar de omgeving: \(\Delta S_{\text{omg}} = 5155/298.15 = +17.3\,\mathrm{J/K}\) en \(\Delta S_{\text{tot}} = 0\). Omkeerbaar betekent precies dat.
-
-\textbf{(c)} De omgeving krijgt nu \(1.3 \times 5.15 = 6.70\,\mathrm{kJ}\): \(\Delta S_{\text{omg}} = 6701/298.15 = 22.5\,\mathrm{J/K}\), zodat \(\Delta S_{\text{tot}} = 22.5 - 17.3 = +5.19\,\mathrm{J/K}\). De extra arbeid is \(0.3 \times 5.15 = 1.55\,\mathrm{kJ}\), en inderdaad \(T\,\Delta S_{\text{tot}} = 298.15 \times 5.19 = 1.55\,\mathrm{kJ}\). Elke joule entropie die je produceert, kost je \(T\) joule arbeid: dit is de wet van Gouy--Stodola, de basis van elke exergieanalyse. Perslucht is daardoor een van de duurste energiedragers in een fabriek.
-\end{oplossing}
-
-\begin{oefening}
-Een bedrijf loost \(1\,\mathrm{kg}\) warm water van \(90\,^\circ\mathrm{C}\) per seconde. De omgeving (rivier) is \(15\,^\circ\mathrm{C}\). Neem \(c_p = 4.18\,\mathrm{kJ/(kg\cdot K)}\).
-
-\begin{enumerate}
-\item[(a)]
-  Hoeveel warmte geeft het water af als het afkoelt tot \(15\,^\circ\mathrm{C}\)?
-\item[(b)]
-  Hoeveel arbeid kan je daar hoogstens uit halen? Het water koelt af terwijl je de warmte gebruikt, dus je kan het rendement van Carnot \eqref{eq:carnot} niet zomaar met \(T_\mathrm{h} = 363\,\mathrm{K}\) toepassen. Gebruik \(W_{\max} = Q - T_0\,\Delta S_{\text{water}}\).
-\item[(c)]
-  Herhaal voor water van \(45\,^\circ\mathrm{C}\). Wat betekent dit voor een warmtenet of een warmtepomp?
-\end{enumerate}
-\end{oefening}
-\begin{oplossing}
-\textbf{Resultaat:} (a) \(Q\) = \textbf{314 kW}. (b) \(W_{\max}\) = \textbf{34.9 kW}, slechts \textbf{11 \%}. (c) \(Q\) = 125 kW, \(W_{\max}\) = \textbf{6.1 kW} (4.9 \%).
-
-\textbf{(a)} \(Q = m c_p \Delta T = 1 \times 4.18 \times 75 = 313.5\,\mathrm{kJ/s} = 314\,\mathrm{kW}\).
-
-\textbf{(b)} De entropie die het water verliest, is \(\Delta S = m c_p\ln(T_0/T) = 4.18\ln(288.15/363.15) = -0.967\,\mathrm{kJ/K}\) per seconde. Minstens \(T_0|\Delta S| = 288.15 \times 0.967 = 278.7\,\mathrm{kW}\) moet als warmte naar de rivier, anders daalt de totale entropie. Er blijft \(W_{\max} = 313.5 - 278.7 = 34.9\,\mathrm{kW}\) over, \(11\,\%\) van de warmte. Met het Carnotrendement bij \(90\,^\circ\mathrm{C}\) zou je \(21\,\%\) vinden: te optimistisch, want het water is maar even zo warm.
-
-\textbf{(c)} \(Q = 4.18 \times 30 = 125\,\mathrm{kW}\) en \(W_{\max} = 125.4 - 288.15 \times 4.18\ln(318.15/288.15) = 6.1\,\mathrm{kW}\). Lauwe restwarmte bevat veel energie, maar je kan er bijna geen arbeid uit halen. Er elektriciteit mee maken loont niet; ze rechtstreeks gebruiken om gebouwen te verwarmen (warmtenet) of als bron voor een warmtepomp, wel.
-\end{oplossing}
-
-\begin{oefening}
 In een hoogoven wordt ijzererts gereduceerd. Een vereenvoudigde reactie met koolstof is
 \[
 \mathrm{Fe_2O_3(s) + \tfrac{3}{2}\,C(s) \longrightarrow 2\,Fe(s) + \tfrac{3}{2}\,CO_2(g)}
@@ -420,26 +416,4 @@ Gegevens bij \(298\,\mathrm{K}\): \(\Delta_fH^\circ\) (kJ/mol): \(\mathrm{Fe_2O_
 \textbf{(b)} \(\Delta_rG^\circ = 234.0 - 298.15 \times 0.279 = +151\,\mathrm{kJ/mol}\): niet spontaan. Het teken keert om bij \(T = \Delta_rH^\circ/\Delta_rS^\circ = 233\,950/279.3 = 838\,\mathrm{K}\).
 
 \textbf{(c)} \(\Delta_rG^\circ = 234.0 - 1200 \times 0.279 = -101\,\mathrm{kJ/mol}\). Dit is het type \(\Delta H > 0\), \(\Delta S > 0\): enkel spontaan bij hoge temperatuur, waar de entropieterm wint. In de echte hoogoven reduceert vooral CO het erts, maar het principe is hetzelfde. Hoofdstuk~\ref{ch:reagerend} werkt zulke evenwichten kwantitatief uit.
-\end{oplossing}
-
-\begin{oefening}
-Wis je één bit in een geheugen, dan breng je een systeem dat in twee toestanden kon zijn (0 of 1) naar één gekende toestand (0).
-
-\begin{enumerate}
-\item[(a)]
-  Gebruik \(S = k_B\ln W\) om de entropieverandering van de bit te berekenen.
-\item[(b)]
-  Die entropie moet als warmte naar de omgeving (\(300\,\mathrm{K}\)). Hoeveel energie kost het wissen van één bit minstens? Dit is de limiet van Landauer.
-\item[(c)]
-  Hoeveel is dat voor een harde schijf van \(1\,\mathrm{TB}\) (\(8 \times 10^{12}\) bits)? Een huidige chip gebruikt grootteorde \(10^{-15}\,\mathrm{J}\) per bitbewerking. Hoe ver zitten we van de limiet?
-\end{enumerate}
-\end{oefening}
-\begin{oplossing}
-\textbf{Resultaat:} (a) \(\Delta S\) = \(-k_B\ln 2\) = \textbf{\ensuremath{-}9.57 \ensuremath{\times} 10\textsuperscript{\ensuremath{-}24} J/K}. (b) \textbf{2.87 \ensuremath{\times} 10\textsuperscript{\ensuremath{-}21} J}. (c) \textbf{2.3 \ensuremath{\times} 10\textsuperscript{\ensuremath{-}8} J}; een chip zit ongeveer een factor \textbf{\(10^5\)--\(10^6\)} boven de limiet.
-
-\textbf{(a)} Van \(W = 2\) naar \(W = 1\): \(\Delta S = k_B\ln 1 - k_B\ln 2 = -1.381 \times 10^{-23} \times 0.693 = -9.57 \times 10^{-24}\,\mathrm{J/K}\).
-
-\textbf{(b)} De totale entropie mag niet dalen, dus moet de omgeving minstens \(+k_B\ln 2\) krijgen, als warmte \(Q \geq T k_B\ln 2 = 300 \times 9.57 \times 10^{-24} = 2.87 \times 10^{-21}\,\mathrm{J}\).
-
-\textbf{(c)} \(8 \times 10^{12} \times 2.87 \times 10^{-21} = 2.3 \times 10^{-8}\,\mathrm{J}\): verwaarloosbaar. Een echte chip verbruikt per bitbewerking ongeveer \(10^{-15}/2.9 \times 10^{-21} \approx 3 \times 10^5\) keer meer. De tweede hoofdwet is dus nog lang niet de beperkende factor; de warmte van een computer komt uit elektrische weerstand, niet uit de thermodynamica van informatie. Toch toont het voorbeeld dat entropie en informatie hetzelfde begrip zijn.
 \end{oplossing}
