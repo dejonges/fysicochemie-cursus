@@ -2,7 +2,7 @@
 import numpy as np
 from matplotlib.ticker import NullFormatter
 
-from huisstijl import K, figuur, kader, label, achter  # noqa: F401
+from huisstijl import K, figuur, kader, label, achter, pijl, schema  # noqa: F401
 
 
 def reikwijdte():
@@ -134,4 +134,186 @@ def trouton():
     ax.set_ylim(0, 46)
     ax.set_xlabel("normaal kookpunt $T_b$ (K)")
     ax.set_ylabel(r"$\Delta H_\mathrm{vap}$ (kJ/mol)")
+    return kader(fig)
+
+
+# ------------------------------------------------------------------ schema's
+def _wolk(ax, x, y, rx, ry, kleur, vlak, hoek=0, z=2):
+    from matplotlib.patches import Ellipse
+    ax.add_patch(Ellipse((x, y), 2 * rx, 2 * ry, angle=hoek, facecolor=vlak, edgecolor=kleur, lw=1.4, zorder=z))
+
+
+def _dipool(ax, x, y, kleur, vlak, links="−", rechts="+", rx=0.55, ry=0.32):
+    _wolk(ax, x, y, rx, ry, kleur, vlak)
+    label(ax, x - rx * 0.55, y, f"$\\delta{links}$", kleur, ha="center", va="center", fontsize=11, zorder=5)
+    label(ax, x + rx * 0.55, y, f"$\\delta{rechts}$", kleur, ha="center", va="center", fontsize=11, zorder=5)
+
+
+def im_krachten():
+    """Overzicht van de zes soorten krachten tussen moleculen, schematisch."""
+    from matplotlib.patches import Circle
+    fig, axs = figuur(11.0, 5.0, nrows=2, ncols=3)
+    titels = [
+        ("ion–ion", r"$V \propto 1/r$"),
+        ("ion–dipool", r"$V \propto 1/r^4$"),
+        ("dipool–dipool (Keesom)", r"$V \propto 1/(T r^6)$"),
+        ("dipool–geïnduceerde dipool (Debye)", r"$V \propto 1/r^6$"),
+        ("dispersie (London)", r"$V \propto 1/r^6$"),
+        ("waterstofbrug", "gericht, 0.18–0.25 nm"),
+    ]
+    for ax, (t, f) in zip(axs.flat, titels):
+        schema(fig, ax)
+        ax.set_xlim(-2.2, 2.2)
+        ax.set_ylim(-1.4, 1.3)
+        label(ax, 0, 1.12, t, K.accent, ha="center", fontsize=12, fontweight="bold")
+        label(ax, 0, -1.3, f, K.tekst, ha="center", fontsize=11.5)
+    # (1) ion-ion
+    ax = axs[0, 0]
+    ax.add_patch(Circle((-0.9, 0), 0.32, facecolor=K.vlak_blauw, edgecolor=K.blauw, lw=1.4))
+    ax.add_patch(Circle((0.9, 0), 0.5, facecolor=K.vlak_rood, edgecolor=K.rood, lw=1.4))
+    label(ax, -0.9, 0, "Na$^+$", K.blauw, ha="center", va="center", fontsize=11)
+    label(ax, 0.9, 0, "Cl$^-$", K.rood, ha="center", va="center", fontsize=11)
+    label(ax, 0, -0.75, "volle ladingen", K.zacht, ha="center", fontsize=10.5)
+    # (2) ion-dipool: Na+ omringd door watermoleculen, O naar het ion
+    ax = axs[0, 1]
+    ax.add_patch(Circle((-1.1, 0), 0.32, facecolor=K.vlak_blauw, edgecolor=K.blauw, lw=1.4, zorder=3))
+    label(ax, -1.1, 0, "Na$^+$", K.blauw, ha="center", va="center", fontsize=11, zorder=4)
+    _dipool(ax, 0.55, 0, K.rood, K.vlak_rood)
+    label(ax, 0.55, -0.6, "water: $\\delta-$ (O) naar het ion", K.zacht, ha="center", fontsize=10.5)
+    # (3) dipool-dipool
+    ax = axs[0, 2]
+    _dipool(ax, -0.85, 0, K.rood, K.vlak_rood)
+    _dipool(ax, 0.85, 0, K.rood, K.vlak_rood)
+    label(ax, 0, -0.65, "kop aan staart: aantrekking", K.zacht, ha="center", fontsize=10.5)
+    # (4) dipool - geinduceerde dipool
+    ax = axs[1, 0]
+    _dipool(ax, -0.85, 0, K.rood, K.vlak_rood)
+    _wolk(ax, 0.95, 0, 0.62, 0.36, K.blauw, K.vlak_blauw)
+    label(ax, 0.62, 0, "$\\delta-$", K.blauw, ha="center", va="center", fontsize=11)
+    label(ax, 1.28, 0, "$\\delta+$", K.blauw, ha="center", va="center", fontsize=11)
+    label(ax, 0, -0.68, "polair + apolair (vervormde wolk)", K.zacht, ha="center", fontsize=10.5)
+    # (5) dispersie
+    ax = axs[1, 1]
+    for x in (-0.85, 0.85):
+        _wolk(ax, x, 0, 0.55, 0.42, K.blauw, K.vlak_blauw)
+        ax.add_patch(Circle((x + 0.12, 0.2), 0.06, facecolor=K.tekst, edgecolor="none", zorder=4))
+        label(ax, x - 0.28, 0, "$\\delta-$", K.blauw, ha="center", va="center", fontsize=10.5, zorder=5)
+        label(ax, x + 0.3, -0.05, "$\\delta+$", K.blauw, ha="center", va="center", fontsize=10.5, zorder=5)
+    label(ax, 0, -0.75, "kortstondige dipolen, in de pas", K.zacht, ha="center", fontsize=10.5)
+    # (6) waterstofbrug O-H...O
+    ax = axs[1, 2]
+    ax.add_patch(Circle((-1.25, 0), 0.3, facecolor=K.vlak_rood, edgecolor=K.rood, lw=1.4, zorder=3))
+    ax.add_patch(Circle((-0.45, 0), 0.17, facecolor=K.vlak_grijs, edgecolor=K.tekst, lw=1.2, zorder=3))
+    ax.add_patch(Circle((0.85, 0), 0.3, facecolor=K.vlak_rood, edgecolor=K.rood, lw=1.4, zorder=3))
+    ax.plot([-0.95, -0.62], [0, 0], color=K.tekst, lw=2.2, zorder=2)
+    ax.plot([-0.27, 0.42], [0, 0], color=K.blauw, lw=2, ls=(0, (2, 2)), zorder=2)
+    label(ax, -1.25, 0, "O", K.rood, ha="center", va="center", fontsize=11, zorder=4)
+    label(ax, -0.45, 0, "H", K.tekst, ha="center", va="center", fontsize=10, zorder=4)
+    label(ax, 0.85, 0, "O", K.rood, ha="center", va="center", fontsize=11, zorder=4)
+    for dy in (-0.09, 0.09):
+        ax.plot(0.47, dy, "o", color=K.rood, ms=3.2, zorder=4)
+    label(ax, 0.1, 0.22, "H-brug", K.blauw, ha="center", fontsize=10.5)
+    label(ax, 0, -0.7, "H op N, O of F + vrij elektronenpaar", K.zacht, ha="center", fontsize=10.5)
+    return kader(fig)
+
+
+def _druppel(ax, x0, theta_deg, V=1.0, kleur=None, vlak=None):
+    """Bolkap met contacthoek theta en (ongeveer) gelijk volume."""
+    th = np.radians(theta_deg)
+    # volume bolkap per R^3: pi/3 (2 - 3cos + cos^3)
+    R = (V / (np.pi / 3 * (2 - 3 * np.cos(th) + np.cos(th) ** 3))) ** (1 / 3)
+    yc = -R * np.cos(th)
+    phi = np.linspace(-np.pi / 2 - th, -np.pi / 2 + th, 200) + np.pi
+    x = x0 + R * np.cos(phi)
+    y = yc + R * np.sin(phi)
+    y = np.where(y < 0, 0, y)
+    ax.fill(x, y, color=vlak, zorder=2)
+    ax.plot(x, y, color=kleur, lw=1.8, zorder=3)
+    return R, yc
+
+
+def bevochtiging():
+    """Waterdruppels op glas, polyetheen en teflon: contacthoek en oppervlakte-energie."""
+    from matplotlib.patches import Arc, Rectangle
+    fig, ax = figuur(10.0, 3.6)
+    schema(fig, ax)
+    ax.set_xlim(-0.2, 12.2)
+    ax.set_ylim(-1.25, 2.4)
+    gevallen = [(2.0, 20, "schoon glas", "> 100 mJ/m²", "bevochtigt"),
+                (6.0, 95, "polyetheen (PE)", "31 mJ/m²", "parelt"),
+                (10.0, 110, "teflon (PTFE)", "19 mJ/m²", "parelt sterk")]
+    for x0, th, naam, e, woord in gevallen:
+        ax.add_patch(Rectangle((x0 - 1.9, -0.35), 3.8, 0.35, facecolor=K.vlak_grijs, edgecolor=K.zacht, lw=1))
+        R, yc = _druppel(ax, x0, th, V=1.2, kleur=K.blauw, vlak=K.vlak_blauw)
+        a = R * np.sin(np.radians(th))
+        # raaklijn in het rechter contactpunt
+        t = np.radians(th)
+        L = 0.75
+        ax.plot([x0 + a, x0 + a - L * np.cos(t)], [0, L * np.sin(t)], color=K.oker, lw=1.4, zorder=4)
+        ax.add_patch(Arc((x0 + a, 0), 0.7, 0.7, theta1=180 - th, theta2=180, color=K.oker, lw=1.3, zorder=4))
+        label(ax, x0 + a + 0.15, 0.42 if th > 60 else 0.18, f"{th}°", K.oker, fontsize=11)
+        label(ax, x0, -0.6, naam, K.tekst, ha="center", va="top", fontsize=11.5, fontweight="bold")
+        label(ax, x0, -0.95, f"oppervlakte-energie {e}", K.zacht, ha="center", va="top", fontsize=10.5)
+        label(ax, x0, 2.15, woord, K.blauw, ha="center", fontsize=11)
+    return kader(fig)
+
+
+def hechting():
+    """(a) Droog contact enkel op toppen; (b) vloeibare lijm vult de ruwheid; (c) F/A tegen afstand D."""
+    from matplotlib.ticker import NullFormatter
+    fig, (a1, a2) = figuur(11.0, 4.6, ncols=2, gridspec_kw=dict(width_ratios=[1.05, 1]))
+    schema(fig, a1)
+    a1.set_xlim(0, 10)
+    a1.set_ylim(-0.2, 7.4)
+    rng = np.random.default_rng(7)
+    x = np.linspace(0, 10, 400)
+
+    def profiel(seed):
+        r = np.random.default_rng(seed)
+        y = np.zeros_like(x)
+        for k in range(1, 9):
+            y += r.normal(0, 0.28 / k ** 0.7) * np.sin(k * 1.3 * x + r.uniform(0, 6))
+        return y
+
+    for y0, titel, lijm in [(4.0, "(a) zonder lijm: contact op enkele toppen", False),
+                            (0.2, "(b) met vloeibare lijm: overal contact", True)]:
+        onder = profiel(1) * 0.9
+        boven = profiel(2) * 0.9
+        # schuif boven zo dat de toppen net raken
+        gap = 1.35 + boven - onder
+        verschuif = gap.min()
+        b = 1.35 + boven - verschuif  # bovenste oppervlak raakt onder in 1 punt
+        a1.fill_between(x, y0, y0 + 0.6 + onder, color=K.vlak_grijs, lw=0)
+        a1.plot(x, y0 + 0.6 + onder, color=K.zacht, lw=1.3)
+        a1.fill_between(x, y0 + 0.6 + b, y0 + 2.6, color=K.vlak_accent, lw=0)
+        a1.plot(x, y0 + 0.6 + b, color=K.accent, lw=1.3)
+        if lijm:
+            a1.fill_between(x, y0 + 0.6 + onder, y0 + 0.6 + b, color=K.vlak_oker, lw=0)
+            a1.plot(x, y0 + 0.6 + onder + 0 * x, color=K.oker, lw=0.0)
+            label(a1, 9.9, y0 + 1.45, "lijm", K.oker, ha="right", fontsize=10.5, bbox=achter())
+        else:
+            i = np.argmin(b - onder)
+            a1.plot(x[i], y0 + 0.6 + onder[i], "o", color=K.rood, ms=6, zorder=5)
+            label(a1, x[i], y0 + 2.85, "contact", K.rood, ha="center", fontsize=10.5)
+            pijl(a1, (x[i], y0 + 2.8), (x[i], y0 + 0.75 + onder[i] + 0.4), K.rood, lw=1.2)
+        label(a1, 0.05, y0 + 2.85 if lijm else y0 + 3.2, titel, K.tekst, fontsize=11)
+
+    D = np.logspace(np.log10(0.3), 2, 200)  # nm
+    AH = 1e-19
+    FA = AH / (6 * np.pi * (D * 1e-9) ** 3) / 1e5  # bar
+    a2.loglog(D, FA, color=K.accent, lw=2.4)
+    for d, t, dx in [(0.4, "0.4 nm: 800 bar", 1.25), (40, "40 nm: 0.0008 bar", 1.25)]:
+        f = AH / (6 * np.pi * (d * 1e-9) ** 3) / 1e5
+        a2.plot(d, f, "o", color=K.oker, ms=7, zorder=5)
+        label(a2, d * dx, f * 1.6, t, K.oker, fontsize=10.5)
+    a2.axhline(1, color=K.zacht, lw=0.9, ls=(0, (3, 3)))
+    label(a2, 0.33, 1.6, "1 bar", K.zacht, fontsize=10)
+    a2.set_xlim(0.3, 100)
+    a2.set_ylim(1e-5, 5e3)
+    a2.xaxis.set_minor_formatter(NullFormatter())
+    a2.set_xticks([0.3, 1, 3, 10, 30, 100])
+    a2.set_xticklabels(["0.3", "1", "3", "10", "30", "100"])
+    a2.set_xlabel("afstand $D$ tussen de oppervlakken (nm)")
+    a2.set_ylabel("aantrekking $F/A$ (bar)")
+    a2.set_title("(c) Van der Waals tussen twee vlakken", fontsize=11.5, color=K.tekst, loc="left")
     return kader(fig)
