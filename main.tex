@@ -69,15 +69,17 @@
 \newtcolorbox{casus}[1]{breakable, colback=teal!3!white,colframe=teal!55!black,fonttitle=\bfseries,title={Casus: #1}, before upper={\setlength{\parskip}{0.6em}}}
 \newtcolorbox{casusuitgewerkt}[1]{breakable, colback=teal!3!white,colframe=teal!55!black,fonttitle=\bfseries,title={Casus uitgewerkt: #1}, before upper={\setlength{\parskip}{0.6em}}}
 
+\usepackage{needspace}
 \newcounter{oefeningcounter}[chapter]
 \renewcommand{\theoefeningcounter}{\thechapter.\arabic{oefeningcounter}}
 
 % definitie van de omgeving
 \newenvironment{oefening}[1][]{%
   \par\vspace{0.8em} % witruimte vóór oefening
+  \needspace{8\baselineskip}% titel nooit alleen onderaan een pagina
   \noindent\refstepcounter{oefeningcounter}%
   \textbf{Oefening \theoefeningcounter%
-  \ifx\relax#1\relax\else\ (#1)\fi}\par\vspace{0.4em}
+  \ifx\relax#1\relax\else\ (#1)\fi}\par\nopagebreak[4]\vspace{0.4em}\nopagebreak[4]
 }{%
   \par\vspace{0.8em} % witruimte na oefening
 }

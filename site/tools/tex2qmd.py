@@ -112,7 +112,7 @@ def in_spans(pos, spans):
 PREFIX = {'kilo': 'k', 'mega': 'M', 'giga': 'G', 'milli': 'm', 'micro': r'\mu ', 'nano': 'n',
           'centi': 'c', 'pico': 'p', 'deci': 'd', 'femto': 'f', 'tera': 'T', 'hecto': 'h'}
 UNIT = {'joule': 'J', 'mole': 'mol', 'kelvin': 'K', 'metre': 'm', 'meter': 'm', 'second': 's',
-        'pascal': 'Pa', 'litre': 'L', 'liter': 'L', 'gram': 'g', 'kilogram': 'kg', 'bar': 'bar',
+        'pascal': 'Pa', 'litre': 'l', 'liter': 'l', 'gram': 'g', 'kilogram': 'kg', 'bar': 'bar',
         'atm': 'atm', 'atmosphere': 'atm', 'hour': 'h', 'minute': 'min', 'newton': 'N', 'watt': 'W',
         'volt': 'V', 'ampere': 'A', 'coulomb': 'C', 'hertz': 'Hz', 'angstrom': r'\unicode{x212B}',
         'electronvolt': 'eV', 'calorie': 'cal', 'molar': 'M', 'ohm': r'\Omega', 'siemens': 'S',
