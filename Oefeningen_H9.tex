@@ -5,71 +5,6 @@
 Neem $R = \SI{8.314}{\joule\per\mole\per\kelvin}$, $N_A = \SI{6.022e23}{\per\mole}$ en $T(\mathrm{K}) = \theta(^\circ\mathrm{C}) + 273.15$.
 
 \begin{oefening}
-Verse, gepasteuriseerde melk blijft ongeveer \(10\) dagen goed in een koelkast op \(4\,^\circ\mathrm{C}\), maar slechts \(1\) dag op het aanrecht bij \(20\,^\circ\mathrm{C}\). Neem aan dat de houdbaarheid omgekeerd evenredig is met de snelheidsconstante van het bederf.
-
-\begin{enumerate}
-\item[(a)]
-  Bereken de schijnbare activeringsenergie van het bederf.
-\item[(b)]
-  Hoe lang blijft de melk goed in een auto op een zomerdag (\(30\,^\circ\mathrm{C}\))? En in een slecht afgestelde koelkast op \(7\,^\circ\mathrm{C}\)?
-\item[(c)]
-  Met welke factor stijgt de bederfsnelheid tussen \(20\) en \(30\,^\circ\mathrm{C}\)? Vergelijk met de vuistregel ``verdubbeling per \(10\,\mathrm{K}\)''. Welke activeringsenergie hoort bij die vuistregel?
-\item[(d)]
-  Extrapoleer naar de diepvries (\(-18\,^\circ\mathrm{C}\)). Waarom is dat getal niet betrouwbaar?
-\end{enumerate}
-\end{oefening}
-\begin{oplossing}
-\textbf{Resultaat:} (a) \(E_a \approx\) \textbf{97 kJ/mol}. (b) Bij \(30\,^\circ\mathrm{C}\) ongeveer \textbf{6 uur}; bij \(7\,^\circ\mathrm{C}\) ongeveer \textbf{6.4 dagen}. (c) Factor \textbf{3.7}; de vuistregel hoort bij \(E_a \approx 51\,\mathrm{kJ/mol}\). (d) Formeel ongeveer een jaar, maar bevriezen verandert het mechanisme.
-
-\textbf{(a)} Omdat \(t \propto 1/k\), geldt \(k_{20}/k_4 = t_4/t_{20} = 10\). Met de geïntegreerde Arrheniusvergelijking:
-
-\[
-E_a = \frac{R\,\ln(k_2/k_1)}{1/T_1 - 1/T_2} = \frac{(8.314)\ln 10}{1/277.15 - 1/293.15} = 9.7\times10^{4}\,\mathrm{J/mol} \approx 97\,\mathrm{kJ/mol}.
-\]
-
-Dit is een \emph{schijnbare} activeringsenergie: bederf is de som van bacteriegroei en vele enzymreacties, maar de temperatuursafhankelijkheid laat zich goed met één Arrheniusterm beschrijven.
-
-\textbf{(b)} Met \(t(T) = t_{20}\exp\!\left[\dfrac{E_a}{R}\left(\dfrac{1}{T} - \dfrac{1}{293.15}\right)\right]\):
-
-\begin{itemize}
-\item
-  \(30\,^\circ\mathrm{C}\): \(t = 24\,\mathrm{h}\times e^{-1.32} = 6.4\,\mathrm{h}\).
-\item
-  \(7\,^\circ\mathrm{C}\): \(t = 153\,\mathrm{h} = 6.4\,\mathrm{dagen}\). Drie graden te warm kost dus bijna vier dagen houdbaarheid. Daarom raadt het voedselagentschap een koelkasttemperatuur van hoogstens \(4\,^\circ\mathrm{C}\) aan.
-\end{itemize}
-
-\textbf{(c)} \(k_{30}/k_{20} = \exp\!\left[\dfrac{97200}{8.314}\left(\dfrac{1}{293.15} - \dfrac{1}{303.15}\right)\right] = 3.7\). Een verdubbeling per \(10\,\mathrm{K}\) rond kamertemperatuur vraagt \(E_a = R\ln 2/(1/293.15 - 1/303.15) \approx 51\,\mathrm{kJ/mol}\). De vuistregel is dus maar zo goed als de aanname dat \(E_a\) ongeveer \(50\,\mathrm{kJ/mol}\) bedraagt; voor bederf met een hogere \(E_a\) is het temperatuureffect veel groter.
-
-\textbf{(d)} De formule geeft \(t \approx 9100\,\mathrm{h} \approx 380\,\mathrm{dagen}\). Dat getal heeft weinig betekenis: bij bevriezen ondergaat het water een faseovergang (hoofdstuk~\ref{ch:niet-reagerend}), bacteriën stoppen met groeien en de reacties in de resterende, geconcentreerde vloeistoffase verlopen anders. Bovendien beschadigen ijskristallen de emulsie van de melk (vetbolletjes en eiwitten), zodat de textuur verandert. Een Arrheniusextrapolatie is enkel geldig zolang het mechanisme niet verandert.
-\end{oplossing}
-
-\begin{oefening}
-De lever breekt alcohol af via het enzym alcoholdehydrogenase. Al bij lage alcoholconcentraties is dat enzym verzadigd, zodat het bloedalcoholgehalte met een constante snelheid van ongeveer \(0.15\,\text{‰}\) per uur daalt. Cafeïne wordt daarentegen volgens een eerste-orde kinetiek afgebroken, met een halfwaardetijd van ongeveer \(5\) uur.
-
-\begin{enumerate}
-\item[(a)]
-  Na een feest bedraagt het bloedalcoholgehalte \(1.2\,\text{‰}\). Hoe lang duurt het voor je onder de wettelijke limiet van \(0.5\,\text{‰}\) zakt? Wanneer is alle alcohol afgebroken?
-\item[(b)]
-  Bereken de ``halfwaardetijd'' van alcohol vanaf \(1.2\,\text{‰}\) en vanaf \(0.6\,\text{‰}\). Waarom is dat begrip hier weinig zinvol?
-\item[(c)]
-  Je drinkt om 16 uur een koffie met \(95\,\mathrm{mg}\) cafeïne. Hoeveel cafeïne zit er om 23 uur nog in je lichaam? Na hoeveel tijd is het minder dan \(10\,\mathrm{mg}\)?
-\item[(d)]
-  Verklaar met \S~\ref{sec:michaelis-menten} waarom de afbraak van alcohol nulde orde is. Helpt koffie drinken om sneller nuchter te worden?
-\end{enumerate}
-\end{oefening}
-\begin{oplossing}
-\textbf{Resultaat:} (a) Na \textbf{4.7 uur} onder \(0.5\,\text{‰}\), na \textbf{8 uur} alcoholvrij. (b) \(4\,\mathrm{h}\) tegenover \(2\,\mathrm{h}\): bij nulde orde hangt \(t_{1/2}\) af van de beginconcentratie. (c) Om 23 uur nog \textbf{36 mg}; minder dan \(10\,\mathrm{mg}\) na \textbf{16 uur}. (d) Verzadigd enzym; koffie verandert de afbraaksnelheid niet.
-
-\textbf{(a)} Voor een nulde-orde reactie daalt de concentratie lineair (vergelijking~\eqref{eq:nulde-orde}): \(c(t) = c_0 - k\,t\). Dus \(t = (1.2 - 0.5)/0.15 = 4.7\,\mathrm{h}\) en de volledige afbraak duurt \(1.2/0.15 = 8.0\,\mathrm{h}\). Wie om 2 uur 's nachts stopt met drinken, mag pas rond 7 uur weer rijden, en is pas rond 10 uur alcoholvrij.
-
-\textbf{(b)} \(t_{1/2} = c_0/(2k)\): vanaf \(1.2\,\text{‰}\) is dat \(4.0\,\mathrm{h}\), vanaf \(0.6\,\text{‰}\) slechts \(2.0\,\mathrm{h}\). Een halfwaardetijd is enkel een nuttige constante bij eerste-orde kinetiek, waar ze onafhankelijk is van de beginconcentratie.
-
-\textbf{(c)} \(k = \ln 2/t_{1/2} = 0.139\,\mathrm{1/h}\). Na \(7\,\mathrm{h}\): \(m = 95\,e^{-0.139\cdot 7} = 36\,\mathrm{mg}\), ongeveer een derde van de dosis, nog genoeg om de slaap te verstoren. Voor \(10\,\mathrm{mg}\): \(t = \ln(95/10)/k = 16\,\mathrm{h}\).
-
-\textbf{(d)} Alcohol wordt afgebroken door een enzym met een kleine \(K_M\). Al bij een laag alcoholgehalte geldt \([S] \gg K_M\), zodat volgens Michaelis--Menten \(r \approx r_{\max}\): de snelheid hangt niet meer af van de concentratie (nulde orde). De enige manier om sneller af te breken is meer enzym (\(r_{\max} = k_2[E]_0\)), en dat kan je niet op een avond veranderen. Koffie maakt je wakkerder, maar verlaagt het alcoholgehalte niet.
-\end{oplossing}
-
-\begin{oefening}
 In 1991 werd in de Alpen de ijsmummie Ötzi gevonden. Levende organismen nemen koolstof op met een constante verhouding \(\mathrm{^{14}C/^{12}C}\); na de dood vervalt \(\mathrm{^{14}C}\) volgens een eerste-orde kinetiek met een halfwaardetijd van \(5730\) jaar. In weefsel van Ötzi bedraagt de \(\mathrm{^{14}C}\)-activiteit nog \(53\,\%\) van die van levend weefsel.
 
 \begin{enumerate}
@@ -93,6 +28,32 @@ In 1991 werd in de Alpen de ijsmummie Ötzi gevonden. Levende organismen nemen k
 \textbf{(c)} \(e^{-k\cdot 50000} = 2.4\times10^{-3}\), of \(0.24\,\%\). Na zo'n negen halfwaardetijden is er zo weinig \(\mathrm{^{14}C}\) over dat besmetting met een spoor recente koolstof het resultaat volledig verstoort. Dinosaurussen zijn meer dan \(66\) miljoen jaar oud: daarvoor gebruikt men isotopen met een veel langere halfwaardetijd in het omringende gesteente (bijvoorbeeld \(\mathrm{^{40}K \rightarrow {}^{40}Ar}\)).
 
 \textbf{(d)} Bij eerste orde hangt de vervallen fractie enkel af van \(k\,t\), niet van hoeveel \(\mathrm{^{14}C}\) het monster bevatte. Je meet een verhouding (activiteit nu tegenover levend weefsel) en die verhouding bepaalt de tijd. Bij een tweede-orde proces zou je de beginconcentratie moeten kennen, en die is precies wat je niet weet.
+\end{oplossing}
+
+\begin{oefening}
+Na de ongevallen in Tsjernobyl (1986) en Fukushima (2011) waren vooral twee radioactieve isotopen belangrijk: jodium-131 (\(t_{1/2} = 8.02\,\mathrm{d}\)) en cesium-137 (\(t_{1/2} = 30.1\,\mathrm{jaar}\)). Radioactief verval is een eerste-ordeproces.
+
+\begin{enumerate}
+\item[(a)]
+  Welk deel van het jodium-131 is na 80 dagen nog over? Na hoeveel dagen is nog 1 \% over?
+\item[(b)]
+  Welk deel van het cesium-137 uit Tsjernobyl is in 2024 nog aanwezig?
+\item[(c)]
+  Bereken de activiteit \(A = kN\) (in becquerel, vervallen per seconde) van \(1\,\mu\mathrm{g}\) jodium-131 (\(M = 131\,\mathrm{g/mol}\)).
+\item[(d)]
+  Bij een kernongeval krijgt de bevolking jodiumtabletten met gewoon, niet-radioactief jodium. Waarom helpen die tegen jodium-131, maar niet tegen cesium-137? Waarom is jodium-131 op korte termijn gevaarlijker en cesium-137 op lange termijn?
+\end{enumerate}
+\end{oefening}
+\begin{oplossing}
+\textbf{Resultaat:} (a) Na 80 dagen \textbf{0.1 \%}; 1 \% na \textbf{53 dagen}. (b) Nog \textbf{42 \%}. (c) \(A\) = \textbf{4.6\ensuremath{\cdot{}}10\ensuremath{^{9}} Bq}. (d) Stabiel jodium verzadigt de schildklier. Een korte halfwaardetijd betekent een hoge activiteit maar een snel verdwijnen.
+
+\textbf{(a)} \(N/N_0 = (1/2)^{t/t_{1/2}} = (1/2)^{80/8.02} = 2^{-10} \approx 1.0\times10^{-3}\). Voor 1 \%: \(t = t_{1/2}\ln 100/\ln 2 = 8.02 \times 6.64 = 53\,\mathrm{d}\).
+
+\textbf{(b)} Van 1986 tot 2024 is 38 jaar: \((1/2)^{38/30.1} = 0.42\). Bijna de helft is er dus nog, wat verklaart waarom de zone rond Tsjernobyl nog steeds afgesloten is.
+
+\textbf{(c)} \(k = \ln 2/(8.02 \times 86\,400\,\mathrm{s}) = 1.00\times10^{-6}\,\mathrm{s^{-1}}\) en \(N = (10^{-6}/131)(6.022\times10^{23}) = 4.6\times10^{15}\) atomen, zodat \(A = kN = 4.6\times10^{9}\,\mathrm{Bq}\). Een microgram is dus al zeer radioactief.
+
+\textbf{(d)} De schildklier neemt jodium actief op. Een grote dosis stabiel jodium verzadigt de opname, zodat het radioactieve jodium niet meer wordt vastgehouden en via de nieren verdwijnt. Cesium gedraagt zich chemisch als kalium en verspreidt zich door het hele lichaam: daartegen helpt jodium niet. Bij gelijke hoeveelheid is de activiteit omgekeerd evenredig met de halfwaardetijd: jodium-131 straalt dus intens maar verdwijnt na enkele maanden. Cesium-137 straalt zwakker, maar blijft tientallen jaren in de bodem en de voedselketen.
 \end{oplossing}
 
 \begin{oefening}
@@ -182,6 +143,118 @@ Bij tweede orde vertraagt de reactie dramatisch bij verdunning. In geconcentreer
 \end{oplossing}
 
 \begin{oefening}
+Verse, gepasteuriseerde melk blijft ongeveer \(10\) dagen goed in een koelkast op \(4\,^\circ\mathrm{C}\), maar slechts \(1\) dag op het aanrecht bij \(20\,^\circ\mathrm{C}\). Neem aan dat de houdbaarheid omgekeerd evenredig is met de snelheidsconstante van het bederf.
+
+\begin{enumerate}
+\item[(a)]
+  Bereken de schijnbare activeringsenergie van het bederf.
+\item[(b)]
+  Hoe lang blijft de melk goed in een auto op een zomerdag (\(30\,^\circ\mathrm{C}\))? En in een slecht afgestelde koelkast op \(7\,^\circ\mathrm{C}\)?
+\item[(c)]
+  Met welke factor stijgt de bederfsnelheid tussen \(20\) en \(30\,^\circ\mathrm{C}\)? Vergelijk met de vuistregel ``verdubbeling per \(10\,\mathrm{K}\)''. Welke activeringsenergie hoort bij die vuistregel?
+\item[(d)]
+  Extrapoleer naar de diepvries (\(-18\,^\circ\mathrm{C}\)). Waarom is dat getal niet betrouwbaar?
+\end{enumerate}
+\end{oefening}
+\begin{oplossing}
+\textbf{Resultaat:} (a) \(E_a \approx\) \textbf{97 kJ/mol}. (b) Bij \(30\,^\circ\mathrm{C}\) ongeveer \textbf{6 uur}; bij \(7\,^\circ\mathrm{C}\) ongeveer \textbf{6.4 dagen}. (c) Factor \textbf{3.7}; de vuistregel hoort bij \(E_a \approx 51\,\mathrm{kJ/mol}\). (d) Formeel ongeveer een jaar, maar bevriezen verandert het mechanisme.
+
+\textbf{(a)} Omdat \(t \propto 1/k\), geldt \(k_{20}/k_4 = t_4/t_{20} = 10\). Met de geïntegreerde Arrheniusvergelijking:
+
+\[
+E_a = \frac{R\,\ln(k_2/k_1)}{1/T_1 - 1/T_2} = \frac{(8.314)\ln 10}{1/277.15 - 1/293.15} = 9.7\times10^{4}\,\mathrm{J/mol} \approx 97\,\mathrm{kJ/mol}.
+\]
+
+Dit is een \emph{schijnbare} activeringsenergie: bederf is de som van bacteriegroei en vele enzymreacties, maar de temperatuursafhankelijkheid laat zich goed met één Arrheniusterm beschrijven.
+
+\textbf{(b)} Met \(t(T) = t_{20}\exp\!\left[\dfrac{E_a}{R}\left(\dfrac{1}{T} - \dfrac{1}{293.15}\right)\right]\):
+
+\begin{itemize}
+\item
+  \(30\,^\circ\mathrm{C}\): \(t = 24\,\mathrm{h}\times e^{-1.32} = 6.4\,\mathrm{h}\).
+\item
+  \(7\,^\circ\mathrm{C}\): \(t = 153\,\mathrm{h} = 6.4\,\mathrm{dagen}\). Drie graden te warm kost dus bijna vier dagen houdbaarheid. Daarom raadt het voedselagentschap een koelkasttemperatuur van hoogstens \(4\,^\circ\mathrm{C}\) aan.
+\end{itemize}
+
+\textbf{(c)} \(k_{30}/k_{20} = \exp\!\left[\dfrac{97200}{8.314}\left(\dfrac{1}{293.15} - \dfrac{1}{303.15}\right)\right] = 3.7\). Een verdubbeling per \(10\,\mathrm{K}\) rond kamertemperatuur vraagt \(E_a = R\ln 2/(1/293.15 - 1/303.15) \approx 51\,\mathrm{kJ/mol}\). De vuistregel is dus maar zo goed als de aanname dat \(E_a\) ongeveer \(50\,\mathrm{kJ/mol}\) bedraagt; voor bederf met een hogere \(E_a\) is het temperatuureffect veel groter.
+
+\textbf{(d)} De formule geeft \(t \approx 9100\,\mathrm{h} \approx 380\,\mathrm{dagen}\). Dat getal heeft weinig betekenis: bij bevriezen ondergaat het water een faseovergang (hoofdstuk~\ref{ch:niet-reagerend}), bacteriën stoppen met groeien en de reacties in de resterende, geconcentreerde vloeistoffase verlopen anders. Bovendien beschadigen ijskristallen de emulsie van de melk (vetbolletjes en eiwitten), zodat de textuur verandert. Een Arrheniusextrapolatie is enkel geldig zolang het mechanisme niet verandert.
+\end{oplossing}
+
+\begin{oefening}
+Fotochrome brillenglazen bevatten zilverhalogenide. UV-licht reduceert de zilverionen tot kleine zilverclusters die het glas donker kleuren. Zonder UV keren de clusters terug naar de kleurloze toestand. Dat ontkleuren is een eerste-ordeproces met een halfwaardetijd van \(60\,\mathrm{s}\) bij \(25\,^\circ\mathrm{C}\) en een activeringsenergie van \(60\,\mathrm{kJ/mol}\).
+
+\begin{enumerate}
+\item[(a)]
+  Hoe lang duurt het bij \(25\,^\circ\mathrm{C}\) tot nog 10 \% van de verkleuring overblijft?
+\item[(b)]
+  Bereken de halfwaardetijd bij \(0\,^\circ\mathrm{C}\).
+\item[(c)]
+  Hoe lang duurt het nu tot de glazen voor 90 \% ontkleurd zijn? Wat merk je daarvan als je in de winter een winkel binnenstapt?
+\item[(d)]
+  In de auto worden fotochrome glazen nauwelijks donker. Waarom?
+\end{enumerate}
+\end{oefening}
+\begin{oplossing}
+\textbf{Resultaat:} (a) \textbf{200 s, ruim 3 minuten}. (b) \(t_{1/2}\) = \textbf{550 s, ongeveer 9 minuten}. (c) \textbf{30 minuten}: je ziet binnen lang slechter. (d) De voorruit houdt het UV-licht tegen.
+
+\textbf{(a)} Eerste orde: \(\ln(A_0/A) = kt\) met \(k = \ln 2/t_{1/2} = 0.0116\,\mathrm{s^{-1}}\). Voor \(A/A_0 = 0.10\): \(t = \ln 10/k = 3.32\,t_{1/2} = 200\,\mathrm{s}\).
+
+\textbf{(b)} Met Arrhenius:
+
+\[
+\frac{k(273\,\mathrm{K})}{k(298\,\mathrm{K})} = \exp\left[-\frac{E_a}{R}\left(\frac{1}{273.15}-\frac{1}{298.15}\right)\right] = \exp(-2.22) = 0.109
+\]
+
+De halfwaardetijd wordt \(60/0.109 = 550\,\mathrm{s}\), ongeveer 9 minuten.
+
+\textbf{(c)} \(t = 3.32 \times 550 = 1830\,\mathrm{s} \approx 30\,\mathrm{min}\). Na een wandeling in de wintersneeuw blijven je glazen binnen nog lang donker. In de zomer zijn ze binnen enkele minuten helder. Bovendien worden ze in de kou ook donkerder: bij gelijke UV-intensiteit ligt de stationaire toestand hoger, omdat het ontkleuren trager gaat.
+
+\textbf{(d)} Het donker worden vraagt fotonen met voldoende energie om de zilverionen te reduceren, dus UV-licht. Gelaagd autoglas absorbeert vrijwel alle UV-straling. Zichtbaar licht heeft per foton te weinig energie. Er zijn speciale glazen die ook op zichtbaar licht reageren.
+\end{oplossing}
+
+\begin{oefening}
+Bleekwater (natriumhypochloriet) ontkleurt de blauwe voedingskleurstof briljantblauw (E133). Om de snelheid te volgen, meet men de absorbantie $A$ van de oplossing bij \SI{630}{\nano\metre}; die is evenredig met de concentratie van de kleurstof (wet van Lambert--Beer). Het bleekwater is in grote overmaat. Bij \SI{25}{\celsius} meet men:
+\begin{center}
+\begin{tabular}{lccccccccc}
+\toprule
+$t$ (min) & 0 & 2 & 4 & 6 & 8 & 10 & 15 & 20 & 25 \\
+$A$ & 0.800 & 0.630 & 0.494 & 0.386 & 0.304 & 0.237 & 0.132 & 0.078 & 0.038 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{enumerate}
+\item[(a)] Waarom mag je de snelheid beschrijven met een snelheidswet in de kleurstof alleen, hoewel ook hypochloriet verbruikt wordt? Welke methode uit \S\ref{sec:bepaling-orde} herken je?
+\item[(b)] Zet in Excel $A$, $\ln A$ en $1/A$ uit tegen $t$, en voeg telkens een lineaire trendlijn met $R^2$ toe. Welke orde heeft de reactie in de kleurstof? Bepaal de schijnbare snelheidsconstante.
+\item[(c)] Bij \SI{15}{\celsius} en \SI{35}{\celsius} vindt men op dezelfde manier $k = \SI{0.055}{\per\minute}$ en $k = \SI{0.25}{\per\minute}$. Maak een Arrheniusgrafiek ($\ln k$ tegen $1/T$) en bepaal $E_a$ en de pre-exponenti\"ele factor.
+\item[(d)] Hoe lang duurt het om \SI{95}{\percent} van de kleurstof af te breken bij \SI{25}{\celsius}, en bij \SI{5}{\celsius}? Waarom bleekt een koude was trager?
+\end{enumerate}
+\end{oefening}
+\begin{oplossing}
+\textbf{Resultaat:} (b) Eerste orde: $\ln A$ tegen $t$ is een rechte ($R^2 = 0.999$), $k = \SI{0.120}{\per\minute}$. (c) $E_a \approx \SI{56}{\kilo\joule\per\mole}$, $A \approx \SI{7e8}{\per\minute}$. (d) \SI{25}{\minute} bij \SI{25}{\celsius}, ongeveer \SI{2}{\hour} bij \SI{5}{\celsius}.
+
+\textbf{(a)} Omdat hypochloriet in grote overmaat is, verandert zijn concentratie tijdens de proef nauwelijks. In $r = k[\text{E133}]^m[\ce{OCl-}]^n$ is $k[\ce{OCl-}]^n$ dan een constante, de schijnbare snelheidsconstante. Dat is de isolatiemethode.
+
+\textbf{(b)} De drie trendlijnen geven:
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+grafiek & $R^2$ & vorm \\
+\midrule
+$A$ tegen $t$ (nulde orde) & 0.85 & duidelijk gekromd \\
+$\ln A$ tegen $t$ (eerste orde) & 0.999 & recht \\
+$1/A$ tegen $t$ (tweede orde) & 0.84 & duidelijk gekromd \\
+\bottomrule
+\end{tabular}
+\end{center}
+De reactie is van eerste orde in de kleurstof. De helling van $\ln A$ tegen $t$ is $-0.120$, dus $k = \SI{0.120}{\per\minute}$, en het snijpunt geeft $A_0 = 0.80$. Kijk niet enkel naar $R^2$: een gekromde reeks punten rond een rechte is het duidelijkste signaal dat de orde niet klopt.
+
+\textbf{(c)} Met $1/T$ = \SI{3.470e-3}{}, \SI{3.354e-3}{} en \SI{3.245e-3}{\per\kelvin} en $\ln k = -2.900$, $-2.120$ en $-1.386$ geeft de trendlijn een helling $-E_a/R = \SI{-6.72e3}{\kelvin}$, dus $E_a = \SI{56}{\kilo\joule\per\mole}$. Het snijpunt geeft $\ln A = 20.4$, of $A \approx \SI{7e8}{\per\minute}$.
+
+\textbf{(d)} Voor een eerste-ordereactie is $t = \ln(A_0/A)/k = \ln 20/k$. Bij \SI{25}{\celsius}: $3.00/0.120 = \SI{25}{\minute}$. Bij \SI{5}{\celsius} geeft de Arrheniusvergelijking $k = \SI{0.024}{\per\minute}$, dus ongeveer \SI{126}{\minute}: vijf keer langer. Bij een activeringsenergie van \SI{56}{\kilo\joule\per\mole} halveert de snelheid ruwweg per \SI{10}{\kelvin} afkoeling. Daarom bevatten wasmiddelen voor koude was bleekactivatoren, die de bleekstof bij lage temperatuur actiever maken.
+\end{oplossing}
+
+\begin{oefening}
 Waterstofperoxide ontleedt volgens \(\mathrm{2\,H_2O_2 \rightarrow 2\,H_2O + O_2}\). Zonder katalysator is \(E_a = 75\,\mathrm{kJ/mol}\), met jodide-ionen \(56\,\mathrm{kJ/mol}\) en met het enzym katalase (aanwezig in bloed) \(23\,\mathrm{kJ/mol}\). Neem aan dat de pre-exponentiële factor gelijk blijft.
 
 \begin{enumerate}
@@ -216,6 +289,152 @@ Waterstofperoxide ontleedt volgens \(\mathrm{2\,H_2O_2 \rightarrow 2\,H_2O + O_2
 \textbf{(c)} Gelijke snelheid betekent \(E_{a,\text{onkat}}/T = E_{a,\text{jodide}}/298.15\), dus \(T = 298.15 \times 75/56 = 399\,\mathrm{K}\), ongeveer \(126\,^\circ\mathrm{C}\). Een katalysator doet bij kamertemperatuur wat anders een oven zou vragen.
 
 \textbf{(d)} Zonder katalysator is de ontleding bij kamertemperatuur zeer traag; licht en sporen metaalionen versnellen ze, daarom bewaart men het in een donkere fles, vaak met een stabilisator. Op een wonde komt het in contact met katalase uit bloed en weefsel, en het vrijgekomen zuurstofgas vormt het schuim. Katalase verlaagt enkel de activeringsenergie: \(\Delta_rG^\circ\) en de evenwichtsligging veranderen niet (\S~\ref{sec:katalyse-principe}), dus er komt uiteindelijk evenveel zuurstof vrij, alleen veel sneller. In je lichaam beschermt katalase cellen tegen het giftige \(\mathrm{H_2O_2}\) dat bij de stofwisseling ontstaat.
+\end{oplossing}
+
+\begin{oefening}
+Gebruik voor stikstof bij \(25\,^\circ\mathrm{C}\) een botsingsdoorsnede \(\sigma = 0.43\,\mathrm{nm^2}\) en \(k_B = 1.381\times10^{-23}\,\mathrm{J/K}\).
+
+\begin{enumerate}
+\item[(a)]
+  Bereken de gemiddelde snelheid en de vrije weglengte bij \(1\,\mathrm{bar}\), \(10^{-3}\,\mathrm{mbar}\) en \(10^{-6}\,\mathrm{mbar}\).
+\item[(b)]
+  Een coatingkamer is \(50\,\mathrm{cm}\) groot. Bij welke van die drukken botsen de moleculen vooral met de wand?
+\item[(c)]
+  Bereken het Knudsengetal in een porie van \(10\,\mathrm{nm}\) bij \(1\,\mathrm{bar}\) en bij \(30\,\mathrm{bar}\). Welk type diffusie verwacht je?
+\item[(d)]
+  Hoeveel sneller ontsnapt helium dan stikstof door een klein lek?
+\end{enumerate}
+\end{oefening}
+\begin{oplossing}
+\textbf{Resultaat:} (a) \(\bar v\) = \textbf{475 m/s}; \(\lambda\) = \textbf{68 nm}, \textbf{6.8 cm} en \textbf{68 m}. (b) Bij \(10^{-6}\,\mathrm{mbar}\) (en deels al bij \(10^{-3}\)). (c) \(\mathrm{Kn}\) = \textbf{6.8} en \textbf{0.23}. (d) \textbf{2.6} keer.
+
+\textbf{(a)} \(\bar v = \sqrt{8RT/\pi M} = \sqrt{8(8.314)(298)/(\pi \cdot 0.028)} = 475\,\mathrm{m/s}\). Bij \(1\,\mathrm{bar}\): \(\lambda = k_BT/(\sqrt2\,\sigma p) = 4.12\times10^{-21}/(1.414 \times 0.43\times10^{-18} \times 10^5) = 68\,\mathrm{nm}\). \(\lambda\) is omgekeerd evenredig met \(p\): bij \(10^{-3}\,\mathrm{mbar} = 0.1\,\mathrm{Pa}\) wordt dat \(6.8\,\mathrm{cm}\), bij \(10^{-6}\,\mathrm{mbar}\) \(68\,\mathrm{m}\).
+
+\textbf{(b)} Bij \(10^{-6}\,\mathrm{mbar}\) is \(\lambda\) honderd keer groter dan de kamer: een atoom uit de verdampingsbron vliegt in een rechte lijn naar het substraat. Dat is nodig voor een zuivere coating. Bij \(10^{-3}\,\mathrm{mbar}\) is \(\lambda/L = 0.14\): een overgangsgebied.
+
+\textbf{(c)} \(\mathrm{Kn} = \lambda/d_p\): bij \(1\,\mathrm{bar}\) is \(68/10 = 6.8\), dus Knudsendiffusie: de moleculen botsen vooral met de poriewand, en de diffusieco\"effici\"ent hangt af van \(\bar v\) en de poriegrootte. Bij \(30\,\mathrm{bar}\) is \(\lambda = 2.3\,\mathrm{nm}\) en \(\mathrm{Kn} = 0.23\): gewone (moleculaire) diffusie begint mee te spelen.
+
+\textbf{(d)} Graham: \(\sqrt{M_{\mathrm{N_2}}/M_\mathrm{He}} = \sqrt{28/4} = 2.6\). Daarom gebruikt men helium als lekzoekgas: het vindt ook de kleinste lekken.
+\end{oplossing}
+
+\begin{oefening}
+In een fijnchemicaliënbedrijf wordt een vloeistoffasereactie \(A \rightleftharpoons B\) uitgevoerd. Bij \(60\,^\circ\mathrm{C}\) is de voorwaartse reactie van eerste orde met \(k = 0.020\,\mathrm{1/s}\), \(E_{a,\text{voorw}} = 60\,\mathrm{kJ/mol}\), \(\Delta_rH^\circ = -40\,\mathrm{kJ/mol}\) en \(K = 200\). Het debiet bedraagt \(Q = 2.0\,\mathrm{L/s}\) en de gewenste omzetting \(X = 0.95\). Behandel de reactie eerst als aflopend. Voor een eerste-ordereactie geldt in een propstroomreactor (PFR) \(\tau = \frac{1}{k}\ln\frac{1}{1-X}\) en in een continu geroerde tankreactor (CSTR) \(\tau = \frac{X}{k(1-X)}\), met \(\tau = V/Q\) de verblijftijd. Je leert die ontwerpvergelijkingen afleiden in reactorentechnologie.
+
+\begin{enumerate}
+\item[(a)]
+  Bereken de verblijftijd en het reactorvolume voor een plug-flow reactor en voor een CSTR.
+\item[(b)]
+  Men overweegt bij \(80\,^\circ\mathrm{C}\) te werken. Bereken de nieuwe \(k\) en de nieuwe volumes.
+\item[(c)]
+  Bereken \(E_{a,\text{terug}}\) en de factor waarmee \(k_{\text{terug}}\) stijgt tussen \(60\) en \(80\,^\circ\mathrm{C}\). Bereken daaruit \(K\) bij \(80\,^\circ\mathrm{C}\) en controleer met Van 't Hoff (hoofdstuk~\ref{ch:reagerend}).
+\item[(d)]
+  Bereken de evenwichtsomzetting \(X_{eq} = K/(1 + K)\) bij beide temperaturen. Boven welke temperatuur kan de gewenste omzetting van \(95\,\%\) thermodynamisch niet meer bereikt worden?
+\item[(e)]
+  Formuleer een advies: welke reactor en welke temperatuur, en waar moet de ingenieur nog op letten?
+\end{enumerate}
+\end{oefening}
+\begin{oplossing}
+\textbf{Resultaat:} (a) PFR: \(\tau = 150\,\mathrm{s}\), \textbf{300 L}; CSTR: \(\tau = 950\,\mathrm{s}\), \textbf{1900 L}. (b) \(k =\) \textbf{0.068 1/s}; PFR \textbf{88 L}, CSTR \textbf{560 L}. (c) \(E_{a,\text{terug}} = 100\,\mathrm{kJ/mol}\); \(k_{\text{terug}}\) \ensuremath{\times{}}7.7 tegenover \(k_{\text{voorw}}\) \ensuremath{\times{}}3.4, zodat \(K\) daalt tot \textbf{88}. (d) \(X_{eq} = 0.995\) en \(0.989\); boven ongeveer \textbf{398 K (125 °C)} is 95 \% onhaalbaar. (e) Plug-flow bij ongeveer \(80\,^\circ\mathrm{C}\), met goede koeling.
+
+\textbf{(a)} Met de gegeven ontwerpvergelijkingen:
+
+\begin{itemize}
+\item
+  PFR: \(\tau = \dfrac{1}{k}\ln\dfrac{1}{1 - X} = \dfrac{\ln 20}{0.020} = 150\,\mathrm{s}\), \(V = Q\tau = 300\,\mathrm{L}\).
+\item
+  CSTR: \(\tau = \dfrac{X}{k(1 - X)} = \dfrac{0.95}{0.020 \times 0.05} = 950\,\mathrm{s}\), \(V = 1900\,\mathrm{L}\).
+\end{itemize}
+
+Bij hoge omzetting is een CSTR meer dan zes keer groter: de hele tank werkt bij de lage eindconcentratie.
+
+\textbf{(b)} \(\dfrac{k_{80}}{k_{60}} = \exp\!\left[\dfrac{60000}{8.314}\left(\dfrac{1}{333.15} - \dfrac{1}{353.15}\right)\right] = 3.41\), dus \(k = 0.068\,\mathrm{1/s}\). Alle verblijftijden delen door \(3.41\): PFR \(88\,\mathrm{L}\), CSTR \(560\,\mathrm{L}\).
+
+\textbf{(c)} Vergelijking~\eqref{eq:Ea-verschil-drH}: \(E_{a,\text{terug}} = E_{a,\text{voorw}} - \Delta_rH^\circ = 60 + 40 = 100\,\mathrm{kJ/mol}\). Dezelfde berekening geeft voor de terugreactie een factor \(7.73\). Dus \(K_{80} = 200 \times 3.41/7.73 = 88\). Controle met Van 't Hoff: \(K_{80} = 200\exp\!\left[-\dfrac{-40000}{8.314}\left(\dfrac{1}{353.15} - \dfrac{1}{333.15}\right)\right] = 88\). Beide wegen geven hetzelfde, zoals in \S~\ref{sec:brug-thermo-kinetiek}.
+
+\textbf{(d)} \(X_{eq} = 200/201 = 0.995\) bij \(60\,^\circ\mathrm{C}\) en \(88/89 = 0.989\) bij \(80\,^\circ\mathrm{C}\). Voor \(X_{eq} = 0.95\) is \(K = 19\) nodig:
+
+\[
+\frac{1}{T} = \frac{1}{333.15} + \frac{R}{\Delta_rH^\circ}\ln\frac{200}{19} \;\Rightarrow\; T \approx 398\,\mathrm{K} \approx 125\,^\circ\mathrm{C}.
+\]
+
+Merk ook op dat de aanname ``aflopend'' bij \(80\,^\circ\mathrm{C}\) minder goed klopt: met \(X = 0.95\) zit je dicht bij \(X_{eq} = 0.989\), zodat de terugreactie de netto snelheid merkbaar verlaagt en het werkelijke volume iets groter zal zijn dan berekend.
+
+\textbf{(e)} Een plug-flow reactor bij ongeveer \(80\,^\circ\mathrm{C}\) is meer dan twintig keer kleiner dan een CSTR bij \(60\,^\circ\mathrm{C}\). Hoger gaan levert steeds minder op, omdat het evenwicht opschuift naar \(A\). De ingenieur moet letten op de warmteafvoer: per mol omgezet \(A\) komt \(40\,\mathrm{kJ}\) vrij, en in een PFR concentreert die warmte zich aan de ingang. Een te warme zone verhoogt de snelheid verder (de reactor kan ``op hol slaan'') en verlaagt tegelijk de haalbare omzetting. Dit is het compromis tussen thermodynamica en kinetiek uit \S~\ref{sec:temperatuursgevoeligheid}, op kleine schaal.
+\end{oplossing}
+
+\begin{oefening}
+Een gekoelde batchreactor voert een exotherme polymerisatie uit met \(E_a = 120\,\mathrm{kJ/mol}\). Het koelwater heeft \(60\,^\circ\mathrm{C}\); de reactor draait op \(66\,^\circ\mathrm{C}\). De reactiemassa bevat \(2.0\,\mathrm{mol/L}\) monomeer, \(\Delta_rH = -80\,\mathrm{kJ/mol}\) en \(\rho c_p = 4.0\,\mathrm{kJ/(L\cdot K)}\).
+
+\begin{enumerate}
+\item[(a)]
+  Volgens Semenov wordt een gekoelde reactor instabiel en slaat hij op hol zodra het verschil tussen reactor- en koeltemperatuur groter wordt dan \(\Delta T_\mathrm{krit} \approx RT_c^2/E_a\), met \(T_c\) de temperatuur van het koelmiddel. Bereken dit kritische temperatuurverschil. Hoeveel marge is er nog?
+\item[(b)]
+  De koeling valt uit. Bereken de adiabatische temperatuurstijging als alle monomeer reageert.
+\item[(c)]
+  Met welke factor ligt de reactiesnelheid hoger bij de eindtemperatuur dan bij \(66\,^\circ\mathrm{C}\) (de concentratiedaling verwaarloosd)?
+\item[(d)]
+  Noem drie maatregelen die een ingenieur kan nemen.
+\end{enumerate}
+\end{oefening}
+\begin{oplossing}
+\textbf{Resultaat:} (a) \(\Delta T_\mathrm{krit}\) \ensuremath{\approx} \textbf{7.7 K}; marge \textbf{1.7 K}. (b) \textbf{40 K}, tot ongeveer \textbf{106 °C}. (c) Ongeveer een factor \textbf{90}.
+
+\textbf{(a)} \(\Delta T_\mathrm{krit} = RT_c^2/E_a = 8.314 \times 333.15^2/120\,000 = 7.7\,\mathrm{K}\). De reactor draait \(6\,\mathrm{K}\) boven het koelwater: nog amper \(1.7\,\mathrm{K}\) marge. Een iets warmer koelwater of wat vervuiling op de koelmantel volstaat.
+
+\textbf{(b)} \(\Delta T_\mathrm{ad} = c_0(-\Delta_rH)/(\rho c_p) = 2.0 \times 80/4.0 = 40\,\mathrm{K}\) (zie hoofdstuk~\ref{ch:energie}, \S~\ref{sec:warmte-effecten}). De eindtemperatuur is \(106\,^\circ\mathrm{C}\), boven het kookpunt van veel oplosmiddelen: de druk stijgt.
+
+\textbf{(c)} \(\exp\!\left[-\dfrac{120\,000}{8.314}\left(\dfrac{1}{379.15} - \dfrac{1}{339.15}\right)\right] = 89\). De reactie loopt bijna honderd keer sneller: de temperatuurstijging versnelt zichzelf.
+
+\textbf{(d)} Bijvoorbeeld: het monomeer geleidelijk doseren (semibatch), zodat er nooit veel onomgezet monomeer aanwezig is; de concentratie verlagen met meer oplosmiddel; een koeler koelmiddel of een groter koeloppervlak gebruiken; een noodsysteem voorzien (inhibitor injecteren, noodkoeling, een correct gedimensioneerde breekplaat met opvangtank).
+\end{oplossing}
+
+\begin{oefening}
+Een farmaceutische stap heeft een gewenste reactie met \(E_{a,1} = 50\,\mathrm{kJ/mol}\) en een parallelle nevenreactie met \(E_{a,2} = 90\,\mathrm{kJ/mol}\), beide van dezelfde orde. Bij \(60\,^\circ\mathrm{C}\) is de selectiviteit \(0.95\).
+
+\begin{enumerate}
+\item[(a)]
+  Bereken de verhouding van de snelheidsconstanten \(k_2/k_1\) bij \(60\,^\circ\mathrm{C}\).
+\item[(b)]
+  Bij welke temperatuur daalt de selectiviteit tot \(0.80\)?
+\item[(c)]
+  Hoeveel sneller verloopt de gewenste reactie bij die temperatuur? Bespreek de afweging.
+\end{enumerate}
+\end{oefening}
+\begin{oplossing}
+\textbf{Resultaat:} (a) \textbf{0.053}. (b) Ongeveer \textbf{100 °C}. (c) Een factor \textbf{7}.
+
+\textbf{(a)} \(S = 1/(1 + k_2/k_1) = 0.95\) geeft \(k_2/k_1 = 0.05/0.95 = 0.0526\).
+
+\textbf{(b)} \(S = 0.80\) vraagt \(k_2/k_1 = 0.25\), een factor \(4.75\) hoger. Omdat \(k_2/k_1 \propto \exp[-(E_{a,2}-E_{a,1})/RT]\):
+\[
+\ln 4.75 = -\frac{40\,000}{8.314}\left(\frac{1}{T} - \frac{1}{333.15}\right) \;\Rightarrow\; T = 373\,\mathrm{K} \approx 100\,^\circ\mathrm{C}.
+\]
+
+\textbf{(c)} \(k_1(373)/k_1(333) = \exp\!\left[-\dfrac{50\,000}{8.314}\left(\dfrac{1}{373.4} - \dfrac{1}{333.15}\right)\right] = 7.0\). De reactor kan zeven keer kleiner of de batch zeven keer korter, maar een vijfde van de dure grondstof gaat verloren en het bijproduct moet nog verwijderd worden. In de fijnchemie, waar de grondstof duur is en zuiverheid alles, kiest men bijna altijd de lagere temperatuur of zoekt men een selectievere katalysator.
+\end{oplossing}
+
+\begin{oefening}
+In een batchreactor wordt een grondstof A omgezet in het gewenste product B, dat zelf verder reageert tot een ongewenst bijproduct C: \(A \rightarrow B \rightarrow C\), beide stappen eerste orde met \(k_1 = 0.25\,\mathrm{h^{-1}}\) en \(k_2 = 0.05\,\mathrm{h^{-1}}\).
+
+\begin{enumerate}
+\item[(a)]
+  Na hoeveel uur is de concentratie van B maximaal, en hoeveel procent van A is dan B geworden?
+\item[(b)]
+  Bereken op dat moment de omzetting van A en de selectiviteit naar B.
+\item[(c)]
+  Men stopt de batch al na \(4\) uur en recycleert de niet-omgezette A. Bereken omzetting en selectiviteit. Waarom kan dit economisch beter zijn?
+\item[(d)]
+  Zet \([A]\), \([B]\) en \([C]\) uit in Excel van \(0\) tot \(30\) uur en controleer (a).
+\end{enumerate}
+\end{oefening}
+\begin{oplossing}
+\textbf{Resultaat:} (a) \textbf{8.0 h}, \textbf{66.9 \%}. (b) \(X\) = \textbf{0.87}, \(S\) = \textbf{0.77}. (c) \(X\) = \textbf{0.63}, \(S\) = \textbf{0.89}.
+
+\textbf{(a)} Met vergelijking~\eqref{eq:serie-max}: \(t_\mathrm{max} = \ln(0.05/0.25)/(0.05 - 0.25) = 8.05\,\mathrm{h}\) en \([B]_\mathrm{max}/[A]_0 = (0.25/0.05)^{0.05/(0.05-0.25)} = 5^{-0.25} = 0.669\).
+
+\textbf{(b)} \([A]/[A]_0 = e^{-0.25 \times 8.05} = 0.134\), dus \(X = 0.866\) en \(S = 0.669/0.866 = 0.77\): bijna een kwart van wat reageerde, is al verloren als C.
+
+\textbf{(c)} Na \(4\,\mathrm{h}\): \([A]/[A]_0 = e^{-1} = 0.368\) en \([B]/[A]_0 = \dfrac{0.25}{0.05-0.25}(e^{-1} - e^{-0.2}) = 0.564\). Dus \(X = 0.632\) en \(S = 0.564/0.632 = 0.89\). Per batch maak je minder B, maar het verlies aan grondstof daalt van 23 naar 11 \%. Als A gemakkelijk af te scheiden en te recycleren is, en de grondstof duur, wint de kortere batch. Bovendien zijn de batches korter, zodat je er meer per dag draait.
 \end{oplossing}
 
 \begin{oefening}
@@ -263,6 +482,71 @@ Een ``prodrug'' \(A\) wordt in de lever omgezet in de actieve stof \(B\), die op
 \end{oplossing}
 
 \begin{oefening}
+De lever breekt alcohol af via het enzym alcoholdehydrogenase. Al bij lage alcoholconcentraties is dat enzym verzadigd, zodat het bloedalcoholgehalte met een constante snelheid van ongeveer \(0.15\,\text{‰}\) per uur daalt. Cafeïne wordt daarentegen volgens een eerste-orde kinetiek afgebroken, met een halfwaardetijd van ongeveer \(5\) uur.
+
+\begin{enumerate}
+\item[(a)]
+  Na een feest bedraagt het bloedalcoholgehalte \(1.2\,\text{‰}\). Hoe lang duurt het voor je onder de wettelijke limiet van \(0.5\,\text{‰}\) zakt? Wanneer is alle alcohol afgebroken?
+\item[(b)]
+  Bereken de ``halfwaardetijd'' van alcohol vanaf \(1.2\,\text{‰}\) en vanaf \(0.6\,\text{‰}\). Waarom is dat begrip hier weinig zinvol?
+\item[(c)]
+  Je drinkt om 16 uur een koffie met \(95\,\mathrm{mg}\) cafeïne. Hoeveel cafeïne zit er om 23 uur nog in je lichaam? Na hoeveel tijd is het minder dan \(10\,\mathrm{mg}\)?
+\item[(d)]
+  Verklaar met \S~\ref{sec:michaelis-menten} waarom de afbraak van alcohol nulde orde is. Helpt koffie drinken om sneller nuchter te worden?
+\end{enumerate}
+\end{oefening}
+\begin{oplossing}
+\textbf{Resultaat:} (a) Na \textbf{4.7 uur} onder \(0.5\,\text{‰}\), na \textbf{8 uur} alcoholvrij. (b) \(4\,\mathrm{h}\) tegenover \(2\,\mathrm{h}\): bij nulde orde hangt \(t_{1/2}\) af van de beginconcentratie. (c) Om 23 uur nog \textbf{36 mg}; minder dan \(10\,\mathrm{mg}\) na \textbf{16 uur}. (d) Verzadigd enzym; koffie verandert de afbraaksnelheid niet.
+
+\textbf{(a)} Voor een nulde-orde reactie daalt de concentratie lineair (vergelijking~\eqref{eq:nulde-orde}): \(c(t) = c_0 - k\,t\). Dus \(t = (1.2 - 0.5)/0.15 = 4.7\,\mathrm{h}\) en de volledige afbraak duurt \(1.2/0.15 = 8.0\,\mathrm{h}\). Wie om 2 uur 's nachts stopt met drinken, mag pas rond 7 uur weer rijden, en is pas rond 10 uur alcoholvrij.
+
+\textbf{(b)} \(t_{1/2} = c_0/(2k)\): vanaf \(1.2\,\text{‰}\) is dat \(4.0\,\mathrm{h}\), vanaf \(0.6\,\text{‰}\) slechts \(2.0\,\mathrm{h}\). Een halfwaardetijd is enkel een nuttige constante bij eerste-orde kinetiek, waar ze onafhankelijk is van de beginconcentratie.
+
+\textbf{(c)} \(k = \ln 2/t_{1/2} = 0.139\,\mathrm{1/h}\). Na \(7\,\mathrm{h}\): \(m = 95\,e^{-0.139\cdot 7} = 36\,\mathrm{mg}\), ongeveer een derde van de dosis, nog genoeg om de slaap te verstoren. Voor \(10\,\mathrm{mg}\): \(t = \ln(95/10)/k = 16\,\mathrm{h}\).
+
+\textbf{(d)} Alcohol wordt afgebroken door een enzym met een kleine \(K_M\). Al bij een laag alcoholgehalte geldt \([S] \gg K_M\), zodat volgens Michaelis--Menten \(r \approx r_{\max}\): de snelheid hangt niet meer af van de concentratie (nulde orde). De enige manier om sneller af te breken is meer enzym (\(r_{\max} = k_2[E]_0\)), en dat kan je niet op een avond veranderen. Koffie maakt je wakkerder, maar verlaagt het alcoholgehalte niet.
+\end{oplossing}
+
+\begin{oefening}
+Lactosevrije melk wordt gemaakt door lactase toe te voegen, dat lactose splitst in glucose en galactose. Melk bevat ongeveer \(48\,\mathrm{g/L}\) lactose (\(M = 342.3\,\mathrm{g/mol}\)). Neem voor het enzym \(K_M = 2.0\times10^{-2}\,\mathrm{mol/L}\) en \(k_{\text{cat}} = k_2 = 60\,\mathrm{1/s}\).
+
+\begin{enumerate}
+\item[(a)]
+  Bereken \(r/r_{\max}\) bij het begin, na \(90\,\%\) omzetting en na \(99\,\%\) omzetting.
+\item[(b)]
+  In welk regime (welke orde) verloopt de reactie in het begin en op het einde?
+\item[(c)]
+  Bij welke lactoseconcentratie werkt het enzym aan \(90\,\%\) van zijn maximale snelheid?
+\item[(d)]
+  De fabrikant halveert de hoeveelheid lactase om kosten te besparen. Wat gebeurt er met de behandelingstijd?
+\item[(e)]
+  Bereken \(k_{\text{cat}}/K_M\) en vergelijk met de diffusielimiet van ongeveer \(10^{9}\)--\(10^{10}\,\mathrm{L/(mol\cdot s)}\) (de grootste waarde die diffusie in water toelaat). Is dit enzym diffusie-perfect?
+\end{enumerate}
+\end{oefening}
+\begin{oplossing}
+\textbf{Resultaat:} (a) \(r/r_{\max} =\) \textbf{0.88}, \textbf{0.41} en \textbf{0.065}. (b) Eerst bijna \textbf{nulde orde}, op het einde \textbf{eerste orde}. (c) \([S] = 9K_M =\) \textbf{0.18 mol/L}. (d) De tijd \textbf{verdubbelt}. (e) \(k_{\text{cat}}/K_M = 3\times10^{3}\,\mathrm{L/(mol\cdot s)}\): ver onder de diffusielimiet.
+
+\textbf{(a)} \([S]_0 = 48/342.3 = 0.140\,\mathrm{mol/L}\). Met \(r/r_{\max} = [S]/(K_M + [S])\):
+
+\begin{itemize}
+\item
+  begin: \(0.140/0.160 = 0.88\)
+\item
+  \(90\,\%\) omgezet, \([S] = 0.014\): \(0.014/0.034 = 0.41\)
+\item
+  \(99\,\%\) omgezet, \([S] = 0.0014\): \(0.0014/0.0214 = 0.065\)
+\end{itemize}
+
+\textbf{(b)} In het begin is \([S] = 7K_M\): het enzym is grotendeels verzadigd en de snelheid hangt weinig af van \([S]\) (bijna nulde orde). Op het einde is \([S] \ll K_M\) en geldt \(r \approx (r_{\max}/K_M)[S]\), eerste orde. De laatste procenten lactose vragen dus onevenredig veel tijd, en dat bepaalt hoe lang de melk behandeld moet worden.
+
+\textbf{(c)} \(\dfrac{[S]}{K_M + [S]} = 0.90 \Rightarrow [S] = 9K_M = 0.18\,\mathrm{mol/L}\).
+
+\textbf{(d)} \(r_{\max} = k_2[E]_0\) is evenredig met de enzymconcentratie, in elk regime. Halveer je \([E]_0\), dan halveert de snelheid op elk moment en verdubbelt de tijd voor dezelfde omzetting. Of dat goedkoper is, hangt af van de kost van het enzym tegenover de kost van grotere of langer bezette tanks.
+
+\textbf{(e)} \(k_{\text{cat}}/K_M = 60/0.020 = 3.0\times10^{3}\,\mathrm{L/(mol\cdot s)}\), ongeveer een miljoen keer kleiner dan de diffusielimiet. Bijna elke ontmoeting tussen enzym en lactose leidt dus niet tot reactie: de chemische stap, niet het transport, bepaalt de snelheid. Goed roeren of de viscositeit verlagen helpt hier niet; een hogere temperatuur (binnen de stabiliteit van het enzym) of meer enzym wel.
+\end{oplossing}
+
+\begin{oefening}
 Aan de anode van een PEM-brandstofcel (hoofdstuk~\ref{ch:elektrochemie}) adsorbeert waterstof op platina. Waterstof uit aardgas bevat vaak sporen CO, dat veel sterker adsorbeert. Neem een eenvoudige Langmuir-isotherme met \(K_{\mathrm{H_2}} = 2.0\,\mathrm{1/bar}\) en \(K_{\mathrm{CO}} = 1.0\times10^{6}\,\mathrm{1/bar}\), bij \(p_{\mathrm{H_2}} = 1.0\,\mathrm{bar}\).
 
 \begin{enumerate}
@@ -281,7 +565,7 @@ Aan de anode van een PEM-brandstofcel (hoofdstuk~\ref{ch:elektrochemie}) adsorbe
 
 \textbf{(a)} Vergelijking~\eqref{eq:langmuir}: \(\theta = \dfrac{2.0 \times 1.0}{1 + 2.0} = 0.67\). Half bedekt bij \(K p = 1\), dus \(p = 1/K = 0.50\,\mathrm{bar}\).
 
-\textbf{(b)} Met de competitieve isotherme (8.28) en noemer \(1 + K_{\mathrm{H_2}}p_{\mathrm{H_2}} + K_{\mathrm{CO}}p_{\mathrm{CO}}\):
+\textbf{(b)} Met de competitieve isotherm~\eqref{eq:langmuir-competitief} en noemer \(1 + K_{\mathrm{H_2}}p_{\mathrm{H_2}} + K_{\mathrm{CO}}p_{\mathrm{CO}}\):
 
 \begin{center}
 \begin{tabular}{lllll}
@@ -353,249 +637,6 @@ Bij lage CO-druk is de reactie eerste orde in CO; boven het optimum wordt ze neg
 \textbf{(c)} Bij Eley--Rideal is \(r = k\theta_{\mathrm{CO}}p_{\mathrm{O}}\) met \(\theta_{\mathrm{CO}} = x/(1 + x)\). Bij de drukken \(0.001\), \(0.015\) en \(0.2\,\mathrm{bar}\) is dat \(0.09\), \(0.60\) en \(0.95\) van het plateau. Er is geen maximum: een volledig met CO bedekt oppervlak is dan juist ideaal. Experimenteel ziet men bij CO-oxidatie op Pt een duidelijk maximum, wat het Langmuir--Hinshelwood-mechanisme bevestigt.
 
 \textbf{(d)} Adsorptie is exotherm, dus bij lage temperatuur is \(K_{\mathrm{CO}}\) zeer groot en \(x \gg b\): het oppervlak is volledig met CO bedekt (\(\theta_{\mathrm{CO}} \to 1\)), zuurstof vindt geen plaats meer en \(r \to 0\). Pas wanneer de katalysator ongeveer \(250\)--\(300\,^\circ\mathrm{C}\) bereikt (de ``light-off''-temperatuur), desorbeert genoeg CO en schiet de omzetting omhoog. Daarom komt het grootste deel van de CO-uitstoot van een rit vrij in de eerste minuten, en daarom plaatsen fabrikanten de katalysator zo dicht mogelijk bij de motor of verwarmen ze hem elektrisch voor.
-\end{oplossing}
-
-\begin{oefening}
-Lactosevrije melk wordt gemaakt door lactase toe te voegen, dat lactose splitst in glucose en galactose. Melk bevat ongeveer \(48\,\mathrm{g/L}\) lactose (\(M = 342.3\,\mathrm{g/mol}\)). Neem voor het enzym \(K_M = 2.0\times10^{-2}\,\mathrm{mol/L}\) en \(k_{\text{cat}} = k_2 = 60\,\mathrm{1/s}\).
-
-\begin{enumerate}
-\item[(a)]
-  Bereken \(r/r_{\max}\) bij het begin, na \(90\,\%\) omzetting en na \(99\,\%\) omzetting.
-\item[(b)]
-  In welk regime (welke orde) verloopt de reactie in het begin en op het einde?
-\item[(c)]
-  Bij welke lactoseconcentratie werkt het enzym aan \(90\,\%\) van zijn maximale snelheid?
-\item[(d)]
-  De fabrikant halveert de hoeveelheid lactase om kosten te besparen. Wat gebeurt er met de behandelingstijd?
-\item[(e)]
-  Bereken \(k_{\text{cat}}/K_M\) en vergelijk met de diffusielimiet van ongeveer \(10^{9}\)--\(10^{10}\,\mathrm{L/(mol\cdot s)}\) (de grootste waarde die diffusie in water toelaat). Is dit enzym diffusie-perfect?
-\end{enumerate}
-\end{oefening}
-\begin{oplossing}
-\textbf{Resultaat:} (a) \(r/r_{\max} =\) \textbf{0.88}, \textbf{0.41} en \textbf{0.065}. (b) Eerst bijna \textbf{nulde orde}, op het einde \textbf{eerste orde}. (c) \([S] = 9K_M =\) \textbf{0.18 mol/L}. (d) De tijd \textbf{verdubbelt}. (e) \(k_{\text{cat}}/K_M = 3\times10^{3}\,\mathrm{L/(mol\cdot s)}\): ver onder de diffusielimiet.
-
-\textbf{(a)} \([S]_0 = 48/342.3 = 0.140\,\mathrm{mol/L}\). Met \(r/r_{\max} = [S]/(K_M + [S])\):
-
-\begin{itemize}
-\item
-  begin: \(0.140/0.160 = 0.88\)
-\item
-  \(90\,\%\) omgezet, \([S] = 0.014\): \(0.014/0.034 = 0.41\)
-\item
-  \(99\,\%\) omgezet, \([S] = 0.0014\): \(0.0014/0.0214 = 0.065\)
-\end{itemize}
-
-\textbf{(b)} In het begin is \([S] = 7K_M\): het enzym is grotendeels verzadigd en de snelheid hangt weinig af van \([S]\) (bijna nulde orde). Op het einde is \([S] \ll K_M\) en geldt \(r \approx (r_{\max}/K_M)[S]\), eerste orde. De laatste procenten lactose vragen dus onevenredig veel tijd, en dat bepaalt hoe lang de melk behandeld moet worden.
-
-\textbf{(c)} \(\dfrac{[S]}{K_M + [S]} = 0.90 \Rightarrow [S] = 9K_M = 0.18\,\mathrm{mol/L}\).
-
-\textbf{(d)} \(r_{\max} = k_2[E]_0\) is evenredig met de enzymconcentratie, in elk regime. Halveer je \([E]_0\), dan halveert de snelheid op elk moment en verdubbelt de tijd voor dezelfde omzetting. Of dat goedkoper is, hangt af van de kost van het enzym tegenover de kost van grotere of langer bezette tanks.
-
-\textbf{(e)} \(k_{\text{cat}}/K_M = 60/0.020 = 3.0\times10^{3}\,\mathrm{L/(mol\cdot s)}\), ongeveer een miljoen keer kleiner dan de diffusielimiet. Bijna elke ontmoeting tussen enzym en lactose leidt dus niet tot reactie: de chemische stap, niet het transport, bepaalt de snelheid. Goed roeren of de viscositeit verlagen helpt hier niet; een hogere temperatuur (binnen de stabiliteit van het enzym) of meer enzym wel.
-\end{oplossing}
-
-\begin{oefening}
-In een fijnchemicaliënbedrijf wordt een vloeistoffasereactie \(A \rightleftharpoons B\) uitgevoerd. Bij \(60\,^\circ\mathrm{C}\) is de voorwaartse reactie van eerste orde met \(k = 0.020\,\mathrm{1/s}\), \(E_{a,\text{voorw}} = 60\,\mathrm{kJ/mol}\), \(\Delta_rH^\circ = -40\,\mathrm{kJ/mol}\) en \(K = 200\). Het debiet bedraagt \(Q = 2.0\,\mathrm{L/s}\) en de gewenste omzetting \(X = 0.95\). Behandel de reactie eerst als aflopend.
-
-\begin{enumerate}
-\item[(a)]
-  Bereken de verblijftijd en het reactorvolume voor een plug-flow reactor en voor een CSTR.
-\item[(b)]
-  Men overweegt bij \(80\,^\circ\mathrm{C}\) te werken. Bereken de nieuwe \(k\) en de nieuwe volumes.
-\item[(c)]
-  Bereken \(E_{a,\text{terug}}\) en de factor waarmee \(k_{\text{terug}}\) stijgt tussen \(60\) en \(80\,^\circ\mathrm{C}\). Bereken daaruit \(K\) bij \(80\,^\circ\mathrm{C}\) en controleer met Van 't Hoff (hoofdstuk~\ref{ch:reagerend}).
-\item[(d)]
-  Bereken de evenwichtsomzetting \(X_{eq} = K/(1 + K)\) bij beide temperaturen. Boven welke temperatuur kan de gewenste omzetting van \(95\,\%\) thermodynamisch niet meer bereikt worden?
-\item[(e)]
-  Formuleer een advies: welke reactor en welke temperatuur, en waar moet de ingenieur nog op letten?
-\end{enumerate}
-\end{oefening}
-\begin{oplossing}
-\textbf{Resultaat:} (a) PFR: \(\tau = 150\,\mathrm{s}\), \textbf{300 L}; CSTR: \(\tau = 950\,\mathrm{s}\), \textbf{1900 L}. (b) \(k =\) \textbf{0.068 1/s}; PFR \textbf{88 L}, CSTR \textbf{560 L}. (c) \(E_{a,\text{terug}} = 100\,\mathrm{kJ/mol}\); \(k_{\text{terug}}\) \ensuremath{\times{}}7.7 tegenover \(k_{\text{voorw}}\) \ensuremath{\times{}}3.4, zodat \(K\) daalt tot \textbf{88}. (d) \(X_{eq} = 0.995\) en \(0.989\); boven ongeveer \textbf{398 K (125 °C)} is 95 \% onhaalbaar. (e) Plug-flow bij ongeveer \(80\,^\circ\mathrm{C}\), met goede koeling.
-
-\textbf{(a)} Met de vergelijkingen (8.36) en (8.38):
-
-\begin{itemize}
-\item
-  PFR: \(\tau = \dfrac{1}{k}\ln\dfrac{1}{1 - X} = \dfrac{\ln 20}{0.020} = 150\,\mathrm{s}\), \(V = Q\tau = 300\,\mathrm{L}\).
-\item
-  CSTR: \(\tau = \dfrac{X}{k(1 - X)} = \dfrac{0.95}{0.020 \times 0.05} = 950\,\mathrm{s}\), \(V = 1900\,\mathrm{L}\).
-\end{itemize}
-
-Bij hoge omzetting is een CSTR meer dan zes keer groter: de hele tank werkt bij de lage eindconcentratie.
-
-\textbf{(b)} \(\dfrac{k_{80}}{k_{60}} = \exp\!\left[\dfrac{60000}{8.314}\left(\dfrac{1}{333.15} - \dfrac{1}{353.15}\right)\right] = 3.41\), dus \(k = 0.068\,\mathrm{1/s}\). Alle verblijftijden delen door \(3.41\): PFR \(88\,\mathrm{L}\), CSTR \(560\,\mathrm{L}\).
-
-\textbf{(c)} Vergelijking~\eqref{eq:Ea-verschil-drH}: \(E_{a,\text{terug}} = E_{a,\text{voorw}} - \Delta_rH^\circ = 60 + 40 = 100\,\mathrm{kJ/mol}\). Dezelfde berekening geeft voor de terugreactie een factor \(7.73\). Dus \(K_{80} = 200 \times 3.41/7.73 = 88\). Controle met Van 't Hoff: \(K_{80} = 200\exp\!\left[-\dfrac{-40000}{8.314}\left(\dfrac{1}{353.15} - \dfrac{1}{333.15}\right)\right] = 88\). Beide wegen geven hetzelfde, zoals in \S~\ref{sec:brug-thermo-kinetiek}.
-
-\textbf{(d)} \(X_{eq} = 200/201 = 0.995\) bij \(60\,^\circ\mathrm{C}\) en \(88/89 = 0.989\) bij \(80\,^\circ\mathrm{C}\). Voor \(X_{eq} = 0.95\) is \(K = 19\) nodig:
-
-\[
-\frac{1}{T} = \frac{1}{333.15} + \frac{R}{\Delta_rH^\circ}\ln\frac{200}{19} \;\Rightarrow\; T \approx 398\,\mathrm{K} \approx 125\,^\circ\mathrm{C}.
-\]
-
-Merk ook op dat de aanname ``aflopend'' bij \(80\,^\circ\mathrm{C}\) minder goed klopt: met \(X = 0.95\) zit je dicht bij \(X_{eq} = 0.989\), zodat de terugreactie de netto snelheid merkbaar verlaagt en het werkelijke volume iets groter zal zijn dan berekend.
-
-\textbf{(e)} Een plug-flow reactor bij ongeveer \(80\,^\circ\mathrm{C}\) is meer dan twintig keer kleiner dan een CSTR bij \(60\,^\circ\mathrm{C}\). Hoger gaan levert steeds minder op, omdat het evenwicht opschuift naar \(A\). De ingenieur moet letten op de warmteafvoer: per mol omgezet \(A\) komt \(40\,\mathrm{kJ}\) vrij, en in een PFR concentreert die warmte zich aan de ingang. Een te warme zone verhoogt de snelheid verder (de reactor kan ``op hol slaan'') en verlaagt tegelijk de haalbare omzetting. Dit is het compromis tussen thermodynamica en kinetiek uit \S~\ref{sec:temperatuursgevoeligheid}, op kleine schaal.
-\end{oplossing}
-
-\begin{oefening}
-Fotochrome brillenglazen bevatten zilverhalogenide. UV-licht reduceert de zilverionen tot kleine zilverclusters die het glas donker kleuren. Zonder UV keren de clusters terug naar de kleurloze toestand. Dat ontkleuren is een eerste-ordeproces met een halfwaardetijd van \(60\,\mathrm{s}\) bij \(25\,^\circ\mathrm{C}\) en een activeringsenergie van \(60\,\mathrm{kJ/mol}\).
-
-\begin{enumerate}
-\item[(a)]
-  Hoe lang duurt het bij \(25\,^\circ\mathrm{C}\) tot nog 10 \% van de verkleuring overblijft?
-\item[(b)]
-  Bereken de halfwaardetijd bij \(0\,^\circ\mathrm{C}\).
-\item[(c)]
-  Hoe lang duurt het nu tot de glazen voor 90 \% ontkleurd zijn? Wat merk je daarvan als je in de winter een winkel binnenstapt?
-\item[(d)]
-  In de auto worden fotochrome glazen nauwelijks donker. Waarom?
-\end{enumerate}
-\end{oefening}
-\begin{oplossing}
-\textbf{Resultaat:} (a) \textbf{200 s, ruim 3 minuten}. (b) \(t_{1/2}\) = \textbf{550 s, ongeveer 9 minuten}. (c) \textbf{30 minuten}: je ziet binnen lang slechter. (d) De voorruit houdt het UV-licht tegen.
-
-\textbf{(a)} Eerste orde: \(\ln(A_0/A) = kt\) met \(k = \ln 2/t_{1/2} = 0.0116\,\mathrm{s^{-1}}\). Voor \(A/A_0 = 0.10\): \(t = \ln 10/k = 3.32\,t_{1/2} = 200\,\mathrm{s}\).
-
-\textbf{(b)} Met Arrhenius:
-
-\[
-\frac{k(273\,\mathrm{K})}{k(298\,\mathrm{K})} = \exp\left[-\frac{E_a}{R}\left(\frac{1}{273.15}-\frac{1}{298.15}\right)\right] = \exp(-2.22) = 0.109
-\]
-
-De halfwaardetijd wordt \(60/0.109 = 550\,\mathrm{s}\), ongeveer 9 minuten.
-
-\textbf{(c)} \(t = 3.32 \times 550 = 1830\,\mathrm{s} \approx 30\,\mathrm{min}\). Na een wandeling in de wintersneeuw blijven je glazen binnen nog lang donker. In de zomer zijn ze binnen enkele minuten helder. Bovendien worden ze in de kou ook donkerder: bij gelijke UV-intensiteit ligt de stationaire toestand hoger, omdat het ontkleuren trager gaat.
-
-\textbf{(d)} Het donker worden vraagt fotonen met voldoende energie om de zilverionen te reduceren, dus UV-licht. Gelaagd autoglas absorbeert vrijwel alle UV-straling. Zichtbaar licht heeft per foton te weinig energie. Er zijn speciale glazen die ook op zichtbaar licht reageren.
-\end{oplossing}
-
-\begin{oefening}
-Na de ongevallen in Tsjernobyl (1986) en Fukushima (2011) waren vooral twee radioactieve isotopen belangrijk: jodium-131 (\(t_{1/2} = 8.02\,\mathrm{d}\)) en cesium-137 (\(t_{1/2} = 30.1\,\mathrm{jaar}\)). Radioactief verval is een eerste-ordeproces.
-
-\begin{enumerate}
-\item[(a)]
-  Welk deel van het jodium-131 is na 80 dagen nog over? Na hoeveel dagen is nog 1 \% over?
-\item[(b)]
-  Welk deel van het cesium-137 uit Tsjernobyl is in 2024 nog aanwezig?
-\item[(c)]
-  Bereken de activiteit \(A = kN\) (in becquerel, vervallen per seconde) van \(1\,\mu\mathrm{g}\) jodium-131 (\(M = 131\,\mathrm{g/mol}\)).
-\item[(d)]
-  Bij een kernongeval krijgt de bevolking jodiumtabletten met gewoon, niet-radioactief jodium. Waarom helpen die tegen jodium-131, maar niet tegen cesium-137? Waarom is jodium-131 op korte termijn gevaarlijker en cesium-137 op lange termijn?
-\end{enumerate}
-\end{oefening}
-\begin{oplossing}
-\textbf{Resultaat:} (a) Na 80 dagen \textbf{0.1 \%}; 1 \% na \textbf{53 dagen}. (b) Nog \textbf{42 \%}. (c) \(A\) = \textbf{4.6\ensuremath{\cdot{}}10\ensuremath{^{9}} Bq}. (d) Stabiel jodium verzadigt de schildklier. Een korte halfwaardetijd betekent een hoge activiteit maar een snel verdwijnen.
-
-\textbf{(a)} \(N/N_0 = (1/2)^{t/t_{1/2}} = (1/2)^{80/8.02} = 2^{-10} \approx 1.0\times10^{-3}\). Voor 1 \%: \(t = t_{1/2}\ln 100/\ln 2 = 8.02 \times 6.64 = 53\,\mathrm{d}\).
-
-\textbf{(b)} Van 1986 tot 2024 is 38 jaar: \((1/2)^{38/30.1} = 0.42\). Bijna de helft is er dus nog, wat verklaart waarom de zone rond Tsjernobyl nog steeds afgesloten is.
-
-\textbf{(c)} \(k = \ln 2/(8.02 \times 86\,400\,\mathrm{s}) = 1.00\times10^{-6}\,\mathrm{s^{-1}}\) en \(N = (10^{-6}/131)(6.022\times10^{23}) = 4.6\times10^{15}\) atomen, zodat \(A = kN = 4.6\times10^{9}\,\mathrm{Bq}\). Een microgram is dus al zeer radioactief.
-
-\textbf{(d)} De schildklier neemt jodium actief op. Een grote dosis stabiel jodium verzadigt de opname, zodat het radioactieve jodium niet meer wordt vastgehouden en via de nieren verdwijnt. Cesium gedraagt zich chemisch als kalium en verspreidt zich door het hele lichaam: daartegen helpt jodium niet. Bij gelijke hoeveelheid is de activiteit omgekeerd evenredig met de halfwaardetijd: jodium-131 straalt dus intens maar verdwijnt na enkele maanden. Cesium-137 straalt zwakker, maar blijft tientallen jaren in de bodem en de voedselketen.
-\end{oplossing}
-
-\begin{oefening}
-In een batchreactor wordt een grondstof A omgezet in het gewenste product B, dat zelf verder reageert tot een ongewenst bijproduct C: \(A \rightarrow B \rightarrow C\), beide stappen eerste orde met \(k_1 = 0.25\,\mathrm{h^{-1}}\) en \(k_2 = 0.05\,\mathrm{h^{-1}}\).
-
-\begin{enumerate}
-\item[(a)]
-  Na hoeveel uur is de concentratie van B maximaal, en hoeveel procent van A is dan B geworden?
-\item[(b)]
-  Bereken op dat moment de omzetting van A en de selectiviteit naar B.
-\item[(c)]
-  Men stopt de batch al na \(4\) uur en recycleert de niet-omgezette A. Bereken omzetting en selectiviteit. Waarom kan dit economisch beter zijn?
-\item[(d)]
-  Zet \([A]\), \([B]\) en \([C]\) uit in Excel van \(0\) tot \(30\) uur en controleer (a).
-\end{enumerate}
-\end{oefening}
-\begin{oplossing}
-\textbf{Resultaat:} (a) \textbf{8.0 h}, \textbf{66.9 \%}. (b) \(X\) = \textbf{0.87}, \(S\) = \textbf{0.77}. (c) \(X\) = \textbf{0.63}, \(S\) = \textbf{0.89}.
-
-\textbf{(a)} Met vergelijking~\eqref{eq:serie-max}: \(t_\mathrm{max} = \ln(0.05/0.25)/(0.05 - 0.25) = 8.05\,\mathrm{h}\) en \([B]_\mathrm{max}/[A]_0 = (0.25/0.05)^{0.05/(0.05-0.25)} = 5^{-0.25} = 0.669\).
-
-\textbf{(b)} \([A]/[A]_0 = e^{-0.25 \times 8.05} = 0.134\), dus \(X = 0.866\) en \(S = 0.669/0.866 = 0.77\): bijna een kwart van wat reageerde, is al verloren als C.
-
-\textbf{(c)} Na \(4\,\mathrm{h}\): \([A]/[A]_0 = e^{-1} = 0.368\) en \([B]/[A]_0 = \dfrac{0.25}{0.05-0.25}(e^{-1} - e^{-0.2}) = 0.564\). Dus \(X = 0.632\) en \(S = 0.564/0.632 = 0.89\). Per batch maak je minder B, maar het verlies aan grondstof daalt van 23 naar 11 \%. Als A gemakkelijk af te scheiden en te recycleren is, en de grondstof duur, wint de kortere batch. Bovendien zijn de batches korter, zodat je er meer per dag draait.
-\end{oplossing}
-
-\begin{oefening}
-Een farmaceutische stap heeft een gewenste reactie met \(E_{a,1} = 50\,\mathrm{kJ/mol}\) en een parallelle nevenreactie met \(E_{a,2} = 90\,\mathrm{kJ/mol}\), beide van dezelfde orde. Bij \(60\,^\circ\mathrm{C}\) is de selectiviteit \(0.95\).
-
-\begin{enumerate}
-\item[(a)]
-  Bereken de verhouding van de snelheidsconstanten \(k_2/k_1\) bij \(60\,^\circ\mathrm{C}\).
-\item[(b)]
-  Bij welke temperatuur daalt de selectiviteit tot \(0.80\)?
-\item[(c)]
-  Hoeveel sneller verloopt de gewenste reactie bij die temperatuur? Bespreek de afweging.
-\end{enumerate}
-\end{oefening}
-\begin{oplossing}
-\textbf{Resultaat:} (a) \textbf{0.053}. (b) Ongeveer \textbf{100 °C}. (c) Een factor \textbf{7}.
-
-\textbf{(a)} \(S = 1/(1 + k_2/k_1) = 0.95\) geeft \(k_2/k_1 = 0.05/0.95 = 0.0526\).
-
-\textbf{(b)} \(S = 0.80\) vraagt \(k_2/k_1 = 0.25\), een factor \(4.75\) hoger. Omdat \(k_2/k_1 \propto \exp[-(E_{a,2}-E_{a,1})/RT]\):
-\[
-\ln 4.75 = -\frac{40\,000}{8.314}\left(\frac{1}{T} - \frac{1}{333.15}\right) \;\Rightarrow\; T = 373\,\mathrm{K} \approx 100\,^\circ\mathrm{C}.
-\]
-
-\textbf{(c)} \(k_1(373)/k_1(333) = \exp\!\left[-\dfrac{50\,000}{8.314}\left(\dfrac{1}{373.4} - \dfrac{1}{333.15}\right)\right] = 7.0\). De reactor kan zeven keer kleiner of de batch zeven keer korter, maar een vijfde van de dure grondstof gaat verloren en het bijproduct moet nog verwijderd worden. In de fijnchemie, waar de grondstof duur is en zuiverheid alles, kiest men bijna altijd de lagere temperatuur of zoekt men een selectievere katalysator.
-\end{oplossing}
-
-\begin{oefening}
-Een gekoelde batchreactor voert een exotherme polymerisatie uit met \(E_a = 120\,\mathrm{kJ/mol}\). Het koelwater heeft \(60\,^\circ\mathrm{C}\); de reactor draait op \(66\,^\circ\mathrm{C}\). De reactiemassa bevat \(2.0\,\mathrm{mol/L}\) monomeer, \(\Delta_rH = -80\,\mathrm{kJ/mol}\) en \(\rho c_p = 4.0\,\mathrm{kJ/(L\cdot K)}\).
-
-\begin{enumerate}
-\item[(a)]
-  Bereken het kritische temperatuurverschil volgens Semenov. Hoeveel marge is er nog?
-\item[(b)]
-  De koeling valt uit. Bereken de adiabatische temperatuurstijging als alle monomeer reageert.
-\item[(c)]
-  Met welke factor ligt de reactiesnelheid hoger bij de eindtemperatuur dan bij \(66\,^\circ\mathrm{C}\) (de concentratiedaling verwaarloosd)?
-\item[(d)]
-  Noem drie maatregelen die een ingenieur kan nemen.
-\end{enumerate}
-\end{oefening}
-\begin{oplossing}
-\textbf{Resultaat:} (a) \(\Delta T_\mathrm{krit}\) \ensuremath{\approx} \textbf{7.7 K}; marge \textbf{1.7 K}. (b) \textbf{40 K}, tot ongeveer \textbf{106 °C}. (c) Ongeveer een factor \textbf{90}.
-
-\textbf{(a)} \(\Delta T_\mathrm{krit} = RT_c^2/E_a = 8.314 \times 333.15^2/120\,000 = 7.7\,\mathrm{K}\). De reactor draait \(6\,\mathrm{K}\) boven het koelwater: nog amper \(1.7\,\mathrm{K}\) marge. Een iets warmer koelwater of wat vervuiling op de koelmantel volstaat.
-
-\textbf{(b)} \(\Delta T_\mathrm{ad} = c_0(-\Delta_rH)/(\rho c_p) = 2.0 \times 80/4.0 = 40\,\mathrm{K}\) (zie hoofdstuk~\ref{ch:energie}, \S~\ref{sec:warmte-effecten}). De eindtemperatuur is \(106\,^\circ\mathrm{C}\), boven het kookpunt van veel oplosmiddelen: de druk stijgt.
-
-\textbf{(c)} \(\exp\!\left[-\dfrac{120\,000}{8.314}\left(\dfrac{1}{379.15} - \dfrac{1}{339.15}\right)\right] = 89\). De reactie loopt bijna honderd keer sneller: de temperatuurstijging versnelt zichzelf.
-
-\textbf{(d)} Bijvoorbeeld: het monomeer geleidelijk doseren (semibatch), zodat er nooit veel onomgezet monomeer aanwezig is; de concentratie verlagen met meer oplosmiddel; een koeler koelmiddel of een groter koeloppervlak gebruiken; een noodsysteem voorzien (inhibitor injecteren, noodkoeling, een correct gedimensioneerde breekplaat met opvangtank).
-\end{oplossing}
-
-\begin{oefening}
-Gebruik voor stikstof bij \(25\,^\circ\mathrm{C}\) een botsingsdoorsnede \(\sigma = 0.43\,\mathrm{nm^2}\) en \(k_B = 1.381\times10^{-23}\,\mathrm{J/K}\).
-
-\begin{enumerate}
-\item[(a)]
-  Bereken de gemiddelde snelheid en de vrije weglengte bij \(1\,\mathrm{bar}\), \(10^{-3}\,\mathrm{mbar}\) en \(10^{-6}\,\mathrm{mbar}\).
-\item[(b)]
-  Een coatingkamer is \(50\,\mathrm{cm}\) groot. Bij welke van die drukken botsen de moleculen vooral met de wand?
-\item[(c)]
-  Bereken het Knudsengetal in een porie van \(10\,\mathrm{nm}\) bij \(1\,\mathrm{bar}\) en bij \(30\,\mathrm{bar}\). Welk type diffusie verwacht je?
-\item[(d)]
-  Hoeveel sneller ontsnapt helium dan stikstof door een klein lek?
-\end{enumerate}
-\end{oefening}
-\begin{oplossing}
-\textbf{Resultaat:} (a) \(\bar v\) = \textbf{475 m/s}; \(\lambda\) = \textbf{68 nm}, \textbf{6.8 cm} en \textbf{68 m}. (b) Bij \(10^{-6}\,\mathrm{mbar}\) (en deels al bij \(10^{-3}\)). (c) \(\mathrm{Kn}\) = \textbf{6.8} en \textbf{0.23}. (d) \textbf{2.6} keer.
-
-\textbf{(a)} \(\bar v = \sqrt{8RT/\pi M} = \sqrt{8(8.314)(298)/(\pi \cdot 0.028)} = 475\,\mathrm{m/s}\). Bij \(1\,\mathrm{bar}\): \(\lambda = k_BT/(\sqrt2\,\sigma p) = 4.12\times10^{-21}/(1.414 \times 0.43\times10^{-18} \times 10^5) = 68\,\mathrm{nm}\). \(\lambda\) is omgekeerd evenredig met \(p\): bij \(10^{-3}\,\mathrm{mbar} = 0.1\,\mathrm{Pa}\) wordt dat \(6.8\,\mathrm{cm}\), bij \(10^{-6}\,\mathrm{mbar}\) \(68\,\mathrm{m}\).
-
-\textbf{(b)} Bij \(10^{-6}\,\mathrm{mbar}\) is \(\lambda\) honderd keer groter dan de kamer: een atoom uit de verdampingsbron vliegt in een rechte lijn naar het substraat. Dat is nodig voor een zuivere coating. Bij \(10^{-3}\,\mathrm{mbar}\) is \(\lambda/L = 0.14\): een overgangsgebied.
-
-\textbf{(c)} \(\mathrm{Kn} = \lambda/d_p\): bij \(1\,\mathrm{bar}\) is \(68/10 = 6.8\), dus Knudsendiffusie: de moleculen botsen vooral met de poriewand, en de diffusieco\"effici\"ent hangt af van \(\bar v\) en de poriegrootte. Bij \(30\,\mathrm{bar}\) is \(\lambda = 2.3\,\mathrm{nm}\) en \(\mathrm{Kn} = 0.23\): gewone (moleculaire) diffusie begint mee te spelen.
-
-\textbf{(d)} Graham: \(\sqrt{M_{\mathrm{N_2}}/M_\mathrm{He}} = \sqrt{28/4} = 2.6\). Daarom gebruikt men helium als lekzoekgas: het vindt ook de kleinste lekken.
 \end{oplossing}
 
 \begin{oefening}
