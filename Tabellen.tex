@@ -1,7 +1,85 @@
 \chapter{Tabellen}
 \label{ch:tabellen}
 
-Deze bijlage verzamelt de stofgegevens die je bij de oefeningen nodig hebt. Bij elke tabel staat de bron.
+Deze bijlage verzamelt de constanten en stofgegevens die je in de cursus en bij de oefeningen nodig hebt, en meer. Bij elke tabel staat de bron. Geeft een oefening zelf een waarde, dan gebruik je die. Enkele kortere tabellen staan in de hoofdstukken zelf: de co\"effici\"enten van $C_{p,m}(T)$ (tabel~\ref{tab:cp_coeff}), gemiddelde bindingsenthalpie\"en (tabel~\ref{tab:bindingsenthalpie}) en oplosbaarheidsparameters (tabel~\ref{tab:hildebrand}).
+
+\section{Constanten en omrekeningsfactoren}
+\label{sec:tab-constanten}
+\begin{table}[htb]
+\centering
+\small
+\caption{Fundamentele constanten. Waarden met (exact) liggen sinds 2019 per definitie vast. De laatste kolom geeft de afgeronde waarde voor berekeningen. Bron: CODATA 2018 (E.~Tiesinga e.a., \emph{Rev.\ Mod.\ Phys.} 93 (2021) 025010).}
+\label{tab:constanten}
+\begin{tabular}{llll}
+\toprule
+grootheid & symbool & waarde & afgerond \\
+\midrule
+lichtsnelheid in vacu\"um & $c$ & \SI{299792458}{\metre\per\second} (exact) & \SI{2.998e8}{\metre\per\second} \\
+constante van Planck & $h$ & \SI{6.62607015e-34}{\joule\second} (exact) & \SI{6.626e-34}{\joule\second} \\
+ & $\hbar = h/2\pi$ & \SI{1.054571817e-34}{\joule\second} & \SI{1.055e-34}{\joule\second} \\
+elementaire lading & $e$ & \SI{1.602176634e-19}{\coulomb} (exact) & \SI{1.602e-19}{\coulomb} \\
+constante van Avogadro & $N_A$ & \SI{6.02214076e23}{\per\mole} (exact) & \SI{6.022e23}{\per\mole} \\
+constante van Boltzmann & $k_\mathrm{B}$ & \SI{1.380649e-23}{\joule\per\kelvin} (exact) & \SI{1.381e-23}{\joule\per\kelvin} \\
+gasconstante & $R = N_Ak_\mathrm{B}$ & \SI{8.314462618}{\joule\per\mole\per\kelvin} & \SI{8.314}{\joule\per\mole\per\kelvin} \\
+ &  & \SI{0.08314462618}{\litre\bar\per\mole\per\kelvin} & \SI{0.08314}{\litre\bar\per\mole\per\kelvin} \\
+constante van Faraday & $F = N_Ae$ & \SI{96485.33212}{\coulomb\per\mole} & \SI{96485}{\coulomb\per\mole} \\
+massa van het elektron & $m_e$ & \SI{9.1093837015e-31}{\kilogram} & \SI{9.109e-31}{\kilogram} \\
+atomaire massa-eenheid & u & \SI{1.66053906660e-27}{\kilogram} & \SI{1.6605e-27}{\kilogram} \\
+elektrische veldconstante & $\varepsilon_0$ & \SI{8.8541878128e-12}{\coulomb\squared\per\joule\per\metre} & \SI{8.854e-12}{\coulomb\squared\per\joule\per\metre} \\
+ & $4\pi\varepsilon_0$ & \SI{1.11265005545e-10}{\coulomb\squared\per\joule\per\metre} & \SI{1.113e-10}{\coulomb\squared\per\joule\per\metre} \\
+constante van Stefan--Boltzmann & $\sigma$ & \SI{5.670374419e-8}{\watt\per\metre\squared\per\kelvin\tothe{4}} & \SI{5.670e-8}{\watt\per\metre\squared\per\kelvin\tothe{4}} \\
+constante van Wien & $\lambda_\mathrm{max}T$ & \SI{2.897771955e-3}{\metre\kelvin} & \SI{2898}{\micro\metre\kelvin} \\
+standaardvalversnelling & $g$ & \SI{9.80665}{\metre\per\second\squared} (exact) & \SI{9.81}{\metre\per\second\squared} \\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{table}[htb]
+\centering
+\small
+\caption{Omrekeningsfactoren en standaardwaarden. Bron: CODATA 2018 en BIPM, \emph{The International System of Units}, 9e editie (2019).}
+\label{tab:omrekening}
+\begin{tabular}{ll@{\qquad}ll}
+\toprule
+\multicolumn{2}{l}{omrekening} & \multicolumn{2}{l}{standaardwaarde} \\
+\midrule
+\SI{1}{\bar} & $= \SI{e5}{\pascal}$ (exact) & standaarddruk $p^\circ$ & \SI{1}{\bar} \\
+\SI{1}{\atm} & $= \SI{101325}{\pascal}$ (exact) & standaardconcentratie $c^\circ$ & \SI{1}{\mole\per\litre} \\
+\SI{1}{mmHg} & $= \SI{133.322}{\pascal}$ & standaardmolaliteit $b^\circ$ & \SI{1}{\mole\per\kilogram} \\
+\SI{1}{\litre} & $= \SI{e-3}{\metre\cubed}$ & $T$ (\si{\kelvin}) & $= \theta$ (\si{\celsius}) $+ 273.15$ \\
+\SI{1}{\electronvolt} & $= \SI{1.602177e-19}{\joule}$ & $RT$ bij \SI{298.15}{\kelvin} & \SI{2.479}{\kilo\joule\per\mole} \\
+\SI{1}{\electronvolt} per deeltje & $= \SI{96.485}{\kilo\joule\per\mole}$ & $RT\ln 10/F$ bij \SI{298.15}{\kelvin} & \SI{0.05916}{\volt} \\
+\SI{1}{cal} & $= \SI{4.184}{\joule}$ (exact) & $V_m$ ideaal gas, \SI{0}{\celsius}, \SI{1}{\bar} & \SI{22.711}{\litre\per\mole} \\
+\SI{1}{\kilo\watt\hour} & $= \SI{3.6}{\mega\joule}$ (exact) & $V_m$ ideaal gas, \SI{25}{\celsius}, \SI{1}{\bar} & \SI{24.790}{\litre\per\mole} \\
+\SI{1}{D} (debye) & $= \SI{3.33564e-30}{\coulomb\metre}$ & zuiver water (\SI{1.00}{\kilogram\per\litre}) & \SI{55.5}{\mole\per\litre} \\
+\SI{1}{\angstrom} & $= \SI{100}{\pico\metre}$ & $hc$ per golfgetal (\SI{1}{\per\centi\metre}) & \SI{11.96}{\joule\per\mole} \\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{table}[htb]
+\centering
+\small
+\caption{Relatieve atoommassa's, gelijk aan de molaire massa in \si{\gram\per\mole}. Bron: IUPAC, \emph{Standard atomic weights} (2021), afgerond.}
+\label{tab:atoommassa}
+\begin{tabular}{lrr@{\qquad}lrr@{\qquad}lrr}
+\toprule
+element & $Z$ & $M$ & element & $Z$ & $M$ & element & $Z$ & $M$ \\
+\midrule
+H & 1 & 1.008 & S & 16 & 32.06 & Br & 35 & 79.904 \\
+He & 2 & 4.003 & Cl & 17 & 35.45 & Kr & 36 & 83.798 \\
+Li & 3 & 6.94 & Ar & 18 & 39.95 & Ag & 47 & 107.87 \\
+C & 6 & 12.011 & K & 19 & 39.098 & Sn & 50 & 118.71 \\
+N & 7 & 14.007 & Ca & 20 & 40.078 & I & 53 & 126.90 \\
+O & 8 & 15.999 & Ti & 22 & 47.867 & Xe & 54 & 131.29 \\
+F & 9 & 18.998 & Cr & 24 & 51.996 & Cs & 55 & 132.91 \\
+Ne & 10 & 20.180 & Mn & 25 & 54.938 & Pt & 78 & 195.08 \\
+Na & 11 & 22.990 & Fe & 26 & 55.845 & Au & 79 & 196.97 \\
+Mg & 12 & 24.305 & Co & 27 & 58.933 & Hg & 80 & 200.59 \\
+Al & 13 & 26.982 & Ni & 28 & 58.693 & Pb & 82 & 207.2 \\
+Si & 14 & 28.085 & Cu & 29 & 63.546 & U & 92 & 238.03 \\
+P & 15 & 30.974 & Zn & 30 & 65.38 &  &  &  \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \section{Kritieke constanten en Van der Waals-parameters}
 
@@ -37,6 +115,494 @@ Xe & 289.7 & 58.40 & 118.0 & 0.286 & 0.419 & 5.16 \\
 \ce{SO2} & 430.8 & 78.84 & 122.0 & 0.269 & 0.686 & 5.68 \\
 \ce{C6H6} (benzeen) & 562.1 & 48.95 & 256.0 & 0.268 & 1.882 & 11.93 \\
 \ce{H2O} & 647.1 & 220.64 & 55.9 & 0.229 & 0.553 & 3.05 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Thermochemische gegevens bij \SI{298.15}{\kelvin}}
+\label{sec:tab-thermo}
+
+De tabellen geven de standaardvormingsenthalpie $\Delta_fH^\circ$, de standaardvormings-Gibbs-energie $\Delta_fG^\circ$, de standaardmolaire entropie $S_m^\circ$ en de molaire warmtecapaciteit $C_{p,m}^\circ$ bij \SI{298.15}{\kelvin} en $p^\circ = \SI{1}{\bar}$. Elementen in hun stabiele vorm hebben per definitie $\Delta_fH^\circ = \Delta_fG^\circ = 0$. Voor ionen in water geldt bovendien per afspraak $\Delta_fH^\circ = \Delta_fG^\circ = S_m^\circ = 0$ voor \ce{H+(aq)}; daarom kan $S_m^\circ$ van een ion negatief zijn. Een reactiegrootheid volgt als $\Delta_rX^\circ = \sum\nu_i\,X_i(\text{producten}) - \sum\nu_i\,X_i(\text{reagentia})$, met $X = \Delta_fH^\circ$, $\Delta_fG^\circ$, $S_m^\circ$ of $C_{p,m}^\circ$.
+\begin{table}[htb]
+\centering
+\small
+\caption{Thermochemische gegevens van elementen en anorganische verbindingen bij \SI{298.15}{\kelvin} (deel 1). Bron: \emph{The NBS tables of chemical thermodynamic properties}, D.D.~Wagman e.a., \emph{J.\ Phys.\ Chem.\ Ref.\ Data} 11, suppl.~2 (1982), zoals overgenomen in P.~Atkins en J.~de Paula, \emph{Physical Chemistry}, 10e editie (2014), tabel 2C.5.}
+\label{tab:thermo-anorganisch}
+\begin{tabular}{lrrrrr}
+\toprule
+stof & $M$ & $\Delta_fH^\circ$ & $\Delta_fG^\circ$ & $S_m^\circ$ & $C_{p,m}^\circ$ \\
+ & (\si{\gram\per\mole}) & (\si{\kilo\joule\per\mole}) & (\si{\kilo\joule\per\mole}) & (\si{\joule\per\kelvin\per\mole}) & (\si{\joule\per\kelvin\per\mole}) \\
+\midrule
+\ce{Al(s)} & 26.98 & 0 & 0 & 28.33 & 24.35 \\
+\ce{Al2O3(s)} & 101.96 & $-1675.7$ & $-1582.3$ & 50.92 & 79.04 \\
+\ce{Ar(g)} & 39.95 & 0 & 0 & 154.84 & 20.79 \\
+\ce{C(s)}, grafiet & 12.011 & 0 & 0 & 5.740 & 8.527 \\
+\ce{C(s)}, diamant & 12.011 & $+1.895$ & $+2.900$ & 2.377 & 6.113 \\
+\ce{CO(g)} & 28.01 & $-110.53$ & $-137.17$ & 197.67 & 29.14 \\
+\ce{CO2(g)} & 44.01 & $-393.51$ & $-394.36$ & 213.74 & 37.11 \\
+\ce{Ca(s)} & 40.08 & 0 & 0 & 41.42 & 25.31 \\
+\ce{CaO(s)} & 56.08 & $-635.09$ & $-604.03$ & 39.75 & 42.80 \\
+\ce{CaCO3(s)}, calciet & 100.09 & $-1206.9$ & $-1128.8$ & 92.9 & 81.88 \\
+\ce{CaCl2(s)} & 110.99 & $-795.8$ & $-748.1$ & 104.6 & 72.59 \\
+\ce{Cl2(g)} & 70.91 & 0 & 0 & 223.07 & 33.91 \\
+\ce{HCl(g)} & 36.46 & $-92.31$ & $-95.30$ & 186.91 & 29.12 \\
+\ce{Cu(s)} & 63.55 & 0 & 0 & 33.15 & 24.44 \\
+\ce{Cu2O(s)} & 143.09 & $-168.6$ & $-146.0$ & 93.14 & 63.64 \\
+\ce{CuO(s)} & 79.55 & $-157.3$ & $-129.7$ & 42.63 & 42.30 \\
+\ce{CuSO4(s)} & 159.61 & $-771.36$ & $-661.8$ & 109 & 100.0 \\
+\ce{Fe(s)} & 55.85 & 0 & 0 & 27.28 & 25.10 \\
+\ce{Fe2O3(s)}, hematiet & 159.69 & $-824.2$ & $-742.2$ & 87.40 & 103.85 \\
+\ce{Fe3O4(s)}, magnetiet & 231.54 & $-1118.4$ & $-1015.4$ & 146.4 & 143.43 \\
+\ce{FeS2(s)}, pyriet & 119.98 & $-178.2$ & $-166.9$ & 52.93 & 62.17 \\
+\ce{H2(g)} & 2.016 & 0 & 0 & 130.68 & 28.82 \\
+\ce{H2O(l)} & 18.015 & $-285.83$ & $-237.13$ & 69.91 & 75.29 \\
+\ce{H2O(g)} & 18.015 & $-241.82$ & $-228.57$ & 188.83 & 33.58 \\
+\ce{H2O2(l)} & 34.01 & $-187.78$ & $-120.35$ & 109.6 & 89.1 \\
+\ce{He(g)} & 4.003 & 0 & 0 & 126.15 & 20.79 \\
+\ce{Hg(l)} & 200.59 & 0 & 0 & 76.02 & 27.98 \\
+\ce{I2(s)} & 253.81 & 0 & 0 & 116.14 & 54.44 \\
+\ce{Mg(s)} & 24.31 & 0 & 0 & 32.68 & 24.89 \\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{table}[htb]
+\centering
+\small
+\caption{Thermochemische gegevens van elementen en anorganische verbindingen bij \SI{298.15}{\kelvin} (deel 2). Bron: \emph{The NBS tables of chemical thermodynamic properties}, D.D.~Wagman e.a., \emph{J.\ Phys.\ Chem.\ Ref.\ Data} 11, suppl.~2 (1982), zoals overgenomen in P.~Atkins en J.~de Paula, \emph{Physical Chemistry}, 10e editie (2014), tabel 2C.5.}
+\label{tab:thermo-anorganisch-2}
+\begin{tabular}{lrrrrr}
+\toprule
+stof & $M$ & $\Delta_fH^\circ$ & $\Delta_fG^\circ$ & $S_m^\circ$ & $C_{p,m}^\circ$ \\
+ & (\si{\gram\per\mole}) & (\si{\kilo\joule\per\mole}) & (\si{\kilo\joule\per\mole}) & (\si{\joule\per\kelvin\per\mole}) & (\si{\joule\per\kelvin\per\mole}) \\
+\midrule
+\ce{MgO(s)} & 40.31 & $-601.70$ & $-569.43$ & 26.94 & 37.15 \\
+\ce{N2(g)} & 28.013 & 0 & 0 & 191.61 & 29.13 \\
+\ce{NH3(g)} & 17.03 & $-46.11$ & $-16.45$ & 192.45 & 35.06 \\
+\ce{NO(g)} & 30.01 & $+90.25$ & $+86.55$ & 210.76 & 29.84 \\
+\ce{NO2(g)} & 46.01 & $+33.18$ & $+51.31$ & 240.06 & 37.20 \\
+\ce{N2O4(g)} & 92.01 & $+9.16$ & $+97.89$ & 304.29 & 77.28 \\
+\ce{HNO3(l)} & 63.01 & $-174.10$ & $-80.71$ & 155.60 & 109.87 \\
+\ce{NH4Cl(s)} & 53.49 & $-314.43$ & $-202.87$ & 94.6 & -- \\
+\ce{NH4NO3(s)} & 80.04 & $-365.56$ & $-183.87$ & 151.08 & 84.1 \\
+\ce{Na(s)} & 22.99 & 0 & 0 & 51.21 & 28.24 \\
+\ce{NaCl(s)} & 58.44 & $-411.15$ & $-384.14$ & 72.13 & 50.50 \\
+\ce{NaOH(s)} & 40.00 & $-425.61$ & $-379.49$ & 64.46 & 59.54 \\
+\ce{O2(g)} & 31.999 & 0 & 0 & 205.14 & 29.36 \\
+\ce{O3(g)} & 48.00 & $+142.7$ & $+163.2$ & 238.93 & 39.20 \\
+\ce{K(s)} & 39.10 & 0 & 0 & 64.18 & 29.58 \\
+\ce{KCl(s)} & 74.55 & $-436.75$ & $-409.14$ & 82.59 & 51.30 \\
+\ce{Pb(s)} & 207.2 & 0 & 0 & 64.81 & 26.44 \\
+\ce{PbO2(s)} & 239.2 & $-277.4$ & $-217.33$ & 68.6 & 64.64 \\
+\ce{S(s)}, rombisch & 32.06 & 0 & 0 & 31.80 & 22.64 \\
+\ce{SO2(g)} & 64.06 & $-296.83$ & $-300.19$ & 248.22 & 39.87 \\
+\ce{SO3(g)} & 80.06 & $-395.72$ & $-371.06$ & 256.76 & 50.67 \\
+\ce{H2S(g)} & 34.08 & $-20.63$ & $-33.56$ & 205.79 & 34.23 \\
+\ce{H2SO4(l)} & 98.08 & $-813.99$ & $-690.00$ & 156.90 & 138.9 \\
+\ce{Si(s)} & 28.09 & 0 & 0 & 18.83 & 20.00 \\
+\ce{SiO2(s)}, kwarts & 60.08 & $-910.94$ & $-856.64$ & 41.84 & 44.43 \\
+\ce{Ag(s)} & 107.87 & 0 & 0 & 42.55 & 25.35 \\
+\ce{AgCl(s)} & 143.32 & $-127.07$ & $-109.79$ & 96.2 & 50.79 \\
+\ce{Ag2O(s)} & 231.74 & $-31.05$ & $-11.20$ & 121.3 & 65.86 \\
+\ce{Zn(s)} & 65.38 & 0 & 0 & 41.63 & 25.40 \\
+\ce{ZnO(s)} & 81.38 & $-348.28$ & $-318.30$ & 43.64 & 40.25 \\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{table}[htb]
+\centering
+\footnotesize
+\caption{Thermochemische gegevens van organische verbindingen bij \SI{298.15}{\kelvin}, met de standaardverbrandingsenthalpie $\Delta_cH^\circ$ (producten \ce{CO2(g)}, \ce{H2O(l)} en \ce{N2(g)}). Bron: NBS-tabellen (1982) en J.B.~Pedley e.a., \emph{Thermochemical data of organic compounds} (1986), zoals overgenomen in Atkins en de Paula (2014), tabel 2C.4.}
+\label{tab:thermo-organisch}
+\begin{tabular}{lrrrrrr}
+\toprule
+stof & $M$ & $\Delta_fH^\circ$ & $\Delta_fG^\circ$ & $S_m^\circ$ & $C_{p,m}^\circ$ & $\Delta_cH^\circ$ \\
+ & (\si{\gram\per\mole}) & (\si{\kilo\joule\per\mole}) & (\si{\kilo\joule\per\mole}) & (\si{\joule\per\kelvin\per\mole}) & (\si{\joule\per\kelvin\per\mole}) & (\si{\kilo\joule\per\mole}) \\
+\midrule
+\ce{CH4(g)}, methaan & 16.04 & $-74.81$ & $-50.72$ & 186.26 & 35.31 & $-890$ \\
+\ce{C2H2(g)}, ethyn & 26.04 & $+226.73$ & $+209.20$ & 200.94 & 43.93 & $-1300$ \\
+\ce{C2H4(g)}, etheen & 28.05 & $+52.26$ & $+68.15$ & 219.56 & 43.56 & $-1411$ \\
+\ce{C2H6(g)}, ethaan & 30.07 & $-84.68$ & $-32.82$ & 229.60 & 52.63 & $-1560$ \\
+\ce{C3H6(g)}, propeen & 42.08 & $+20.42$ & $+62.78$ & 267.05 & 63.89 & $-2058$ \\
+\ce{C3H8(g)}, propaan & 44.10 & $-103.85$ & $-23.49$ & 269.91 & 73.5 & $-2220$ \\
+\ce{C4H10(g)}, butaan & 58.12 & $-126.15$ & $-17.03$ & 310.23 & 97.45 & $-2878$ \\
+\ce{C6H6(l)}, benzeen & 78.11 & $+49.0$ & $+124.3$ & 173.3 & 136.1 & $-3268$ \\
+\ce{C6H6(g)}, benzeen & 78.11 & $+82.93$ & $+129.72$ & 269.31 & 81.67 & $-3302$ \\
+\ce{C6H12(l)}, cyclohexaan & 84.16 & $-156$ & $+26.8$ & 204.4 & 156.5 & $-3920$ \\
+\ce{C6H14(l)}, hexaan & 86.18 & $-198.7$ & -- & 204.3 & -- & $-4163$ \\
+\ce{C7H8(g)}, tolueen & 92.14 & $+50.0$ & $+122.0$ & 320.7 & 103.6 & $-3953$ \\
+\ce{C7H16(l)}, heptaan & 100.20 & $-224.4$ & $+1.0$ & 328.6 & 224.3 & -- \\
+\ce{C8H18(l)}, octaan & 114.23 & $-249.9$ & $+6.4$ & 361.1 & -- & $-5471$ \\
+\ce{CH3OH(l)}, methanol & 32.04 & $-238.66$ & $-166.27$ & 126.8 & 81.6 & $-726$ \\
+\ce{CH3OH(g)}, methanol & 32.04 & $-200.66$ & $-161.96$ & 239.81 & 43.89 & $-764$ \\
+\ce{C2H5OH(l)}, ethanol & 46.07 & $-277.69$ & $-174.78$ & 160.7 & 111.46 & $-1368$ \\
+\ce{C2H5OH(g)}, ethanol & 46.07 & $-235.10$ & $-168.49$ & 282.70 & 65.44 & $-1409$ \\
+\ce{HCHO(g)}, methanal & 30.03 & $-108.57$ & $-102.53$ & 218.77 & 35.40 & $-571$ \\
+\ce{CH3CHO(g)}, ethanal & 44.05 & $-166.19$ & $-128.86$ & 250.3 & 57.3 & $-1192$ \\
+\ce{CH3COCH3(l)}, aceton & 58.08 & $-248.1$ & $-155.4$ & 200.4 & 124.7 & $-1790$ \\
+\ce{HCOOH(l)}, mierenzuur & 46.03 & $-424.72$ & $-361.35$ & 128.95 & 99.04 & $-255$ \\
+\ce{CH3COOH(l)}, azijnzuur & 60.05 & $-484.5$ & $-389.9$ & 159.8 & 124.3 & $-875$ \\
+\ce{CH3COOC2H5(l)}, ethylacetaat & 88.11 & $-479.0$ & $-332.7$ & 259.4 & 170.1 & $-2231$ \\
+\ce{C6H5COOH(s)}, benzo\"ezuur & 122.12 & $-385.1$ & $-245.3$ & 167.6 & 146.8 & $-3227$ \\
+\ce{C6H12O6(s)}, $\alpha$-D-glucose & 180.16 & $-1274$ & -- & -- & -- & $-2808$ \\
+\ce{C12H22O11(s)}, sacharose & 342.30 & $-2222$ & $-1543$ & 360.2 & -- & $-5645$ \\
+\ce{CO(NH2)2(s)}, ureum & 60.06 & $-333.51$ & $-197.33$ & 104.60 & 93.14 & $-632$ \\
+\ce{NH2CH2COOH(s)}, glycine & 75.07 & $-532.9$ & $-373.4$ & 103.5 & 99.2 & $-969$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{table}[htb]
+\centering
+\small
+\caption{Thermochemische gegevens van opgeloste stoffen en ionen in water bij \SI{298.15}{\kelvin} (standaardtoestand \SI{1}{\mole\per\kilogram}); $\Delta_fH^\circ$ en $\Delta_fG^\circ$ in \si{\kilo\joule\per\mole}, $S_m^\circ$ in \si{\joule\per\kelvin\per\mole}. Bron: \emph{The NBS tables of chemical thermodynamic properties}, D.D.~Wagman e.a., \emph{J.\ Phys.\ Chem.\ Ref.\ Data} 11, suppl.~2 (1982), zoals overgenomen in P.~Atkins en J.~de Paula, \emph{Physical Chemistry}, 10e editie (2014), tabel 2C.5.}
+\label{tab:thermo-ionen}
+\begin{tabular}{lrrr@{\qquad}lrrr}
+\toprule
+ion & $\Delta_fH^\circ$ & $\Delta_fG^\circ$ & $S_m^\circ$ & ion & $\Delta_fH^\circ$ & $\Delta_fG^\circ$ & $S_m^\circ$ \\
+\midrule
+\ce{H+(aq)} & 0 & 0 & 0 & \ce{NH4+(aq)} & $-132.51$ & $-79.31$ & $+113.4$ \\
+\ce{OH-(aq)} & $-229.99$ & $-157.24$ & $-10.75$ & \ce{F-(aq)} & $-332.63$ & $-278.79$ & $-13.8$ \\
+\ce{Li+(aq)} & $-278.49$ & $-293.31$ & $+13.4$ & \ce{Cl-(aq)} & $-167.16$ & $-131.23$ & $+56.5$ \\
+\ce{Na+(aq)} & $-240.12$ & $-261.91$ & $+59.0$ & \ce{Br-(aq)} & $-121.55$ & $-103.96$ & $+82.4$ \\
+\ce{K+(aq)} & $-252.38$ & $-283.27$ & $+102.5$ & \ce{I-(aq)} & $-55.19$ & $-51.57$ & $+111.3$ \\
+\ce{Mg^{2+}(aq)} & $-466.85$ & $-454.8$ & $-138.1$ & \ce{NO3-(aq)} & $-205.0$ & $-108.74$ & $+146.4$ \\
+\ce{Ca^{2+}(aq)} & $-542.83$ & $-553.58$ & $-53.1$ & \ce{SO4^{2-}(aq)} & $-909.27$ & $-744.53$ & $+20.1$ \\
+\ce{Al^{3+}(aq)} & $-531$ & $-485$ & $-321.7$ & \ce{HSO4-(aq)} & $-887.34$ & $-755.91$ & $+131.8$ \\
+\ce{Fe^{2+}(aq)} & $-89.1$ & $-78.90$ & $-137.7$ & \ce{CO3^{2-}(aq)} & $-677.14$ & $-527.81$ & $-56.9$ \\
+\ce{Fe^{3+}(aq)} & $-48.5$ & $-4.7$ & $-315.9$ & \ce{HCO3-(aq)} & $-691.99$ & $-586.77$ & $+91.2$ \\
+\ce{Cu^{2+}(aq)} & $+64.77$ & $+65.49$ & $-99.6$ & \ce{CO2(aq)} & $-413.80$ & $-385.98$ & $+117.6$ \\
+\ce{Zn^{2+}(aq)} & $-153.89$ & $-147.06$ & $-112.1$ & \ce{NH3(aq)} & $-80.29$ & $-26.50$ & $+111.3$ \\
+\ce{Ag+(aq)} & $+105.58$ & $+77.11$ & $+72.68$ & \ce{CH3COO-(aq)} & $-486.01$ & $-369.31$ & $+86.6$ \\
+\ce{Pb^{2+}(aq)} & $-1.7$ & $-24.43$ & $+10.5$ & \ce{CH3COOH(aq)} & $-485.76$ & $-396.46$ & $+178.7$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Faseovergangen en dampdruk}
+\label{sec:tab-fase}
+\begin{table}[htb]
+\centering
+\small
+\caption{Smeltpunt $T_f$ en kookpunt $T_b$ bij \SI{1}{atm}, met de smelt- en verdampingsenthalpie bij die temperatuur. $^a$ Tripelpunt (\SI{5.18}{\bar}). $^b$ Sublimatie bij \SI{1}{atm}. Bij \SI{298}{\kelvin} is $\Delta_\text{vap}H^\circ$ groter: \SI{44.02}{\kilo\joule\per\mole} voor water en \SI{37.99}{\kilo\joule\per\mole} voor methanol. Bron: P.~Atkins en J.~de Paula, \emph{Physical Chemistry}, 10e editie, Oxford University Press (2014), Resource section, tabellen 2C.1 en 3A.2 (gegevens AIP en Kaye \& Laby); cyclohexaan, azijnzuur en kookpunt van methanol: NIST Chemistry WebBook. Een korter overzicht met de dominante intermoleculaire kracht staat in tabel~\ref{tab:verdampingsenthalpie}.}
+\label{tab:faseovergangen}
+\begin{tabular}{lrrrr}
+\toprule
+stof & $T_f$ & $\Delta_\text{fus}H$ & $T_b$ & $\Delta_\text{vap}H$ \\
+ & (\si{\kelvin}) & (\si{\kilo\joule\per\mole}) & (\si{\kelvin}) & (\si{\kilo\joule\per\mole}) \\
+\midrule
+\ce{He} & -- & -- & 4.22 & 0.084 \\
+\ce{H2} & 13.96 & 0.117 & 20.38 & 0.916 \\
+\ce{N2} & 63.15 & 0.719 & 77.35 & 5.586 \\
+\ce{O2} & 54.36 & 0.444 & 90.18 & 6.820 \\
+\ce{Ar} & 83.81 & 1.188 & 87.29 & 6.506 \\
+\ce{Cl2} & 172.1 & 6.41 & 239.1 & 20.41 \\
+\ce{Br2} & 265.9 & 10.57 & 332.4 & 29.45 \\
+\ce{I2} & 386.8 & 15.52 & 458.4 & 41.80 \\
+\ce{Hg} & 234.3 & 2.292 & 629.7 & 59.30 \\
+\ce{Na} & 371.0 & 2.601 & 1156 & 98.01 \\
+\ce{Ag} & 1234 & 11.30 & 2436 & 250.6 \\
+\midrule
+\ce{H2O} & 273.15 & 6.008 & 373.15 & 40.656 \\
+\ce{NH3} & 195.4 & 5.652 & 239.7 & 23.35 \\
+\ce{H2S} & 187.6 & 2.377 & 212.8 & 18.67 \\
+\ce{CO2} & 216.6\,$^a$ & 8.33 & 194.6\,$^b$ & 25.23\,$^b$ \\
+\ce{CS2} & 161.2 & 4.39 & 319.4 & 26.74 \\
+\midrule
+methaan, \ce{CH4} & 90.68 & 0.941 & 111.7 & 8.18 \\
+ethaan, \ce{C2H6} & 89.85 & 2.86 & 184.6 & 14.7 \\
+hexaan, \ce{C6H14} & 178 & 13.08 & 342.1 & 28.85 \\
+benzeen, \ce{C6H6} & 278.61 & 10.59 & 353.2 & 30.8 \\
+cyclohexaan, \ce{C6H12} & 279.7 & 2.68 & 353.9 & 30.1 \\
+tetrachloormethaan, \ce{CCl4} & 250.3 & 2.47 & 349.9 & 30.00 \\
+methanol, \ce{CH3OH} & 175.2 & 3.16 & 337.8 & 35.2 \\
+ethanol, \ce{C2H5OH} & 158.7 & 4.60 & 351.4 & 38.6 \\
+azijnzuur, \ce{CH3COOH} & 289.8 & 11.7 & 391.4 & 24.2 \\
+naftaleen, \ce{C10H8} & 354 & 18.80 & 490.9 & 51.51 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Voor de dampdruk van zuivere vloeistoffen gebruikt men in de praktijk de empirische \emph{vergelijking van Antoine},
+\[
+\log_{10}\frac{p^*}{\text{mmHg}} = A - \frac{B}{C + \theta/\si{\celsius}},
+\]
+met $\theta$ de temperatuur in graden Celsius en $p^*$ in mmHg (\SI{1}{mmHg} = \SI{133.322}{\pascal}; \SI{760}{mmHg} = \SI{1}{atm}). Met $C = \SI{-273.15}{}$ wordt dit de integraalvorm van Clausius--Clapeyron; de extra constante $C$ vangt de lichte temperatuurafhankelijkheid van $\Delta_\text{vap}H$ op. Buiten het opgegeven temperatuurgebied is de vergelijking niet betrouwbaar.
+\begin{table}[htb]
+\centering
+\small
+\caption{Antoine-constanten (dampdruk in mmHg, temperatuur in \si{\celsius}). Bron: J.A.~Dean, \emph{Lange's Handbook of Chemistry}, 15e editie, McGraw-Hill (1999), tabel 5.8.}
+\label{tab:antoine}
+\begin{tabular}{lrrrc}
+\toprule
+stof & $A$ & $B$ & $C$ & geldig (\si{\celsius}) \\
+\midrule
+water & 8.07131 & 1730.63 & 233.426 & 1--100 \\
+methanol & 8.08097 & 1582.271 & 239.726 & 15--84 \\
+ethanol & 8.20417 & 1642.89 & 230.300 & $-57$--80 \\
+1-propanol & 7.84767 & 1499.21 & 204.64 & 2--120 \\
+2-propanol & 8.11778 & 1580.92 & 219.61 & 0--101 \\
+aceton & 7.02447 & 1161.0 & 224.0 & $-13$--55 \\
+benzeen & 6.90565 & 1211.033 & 220.790 & 8--103 \\
+tolueen & 6.95464 & 1344.8 & 219.482 & 6--137 \\
+hexaan & 6.87601 & 1171.17 & 224.41 & $-25$--92 \\
+heptaan & 6.89677 & 1264.90 & 216.54 & $-2$--124 \\
+octaan & 6.91868 & 1351.99 & 209.15 & 19--152 \\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{table}[htb]
+\centering
+\small
+\caption{Cryoscopische constante $K_f$ en ebullioscopische constante $K_b$ van oplosmiddelen: $\Delta T = K\,b$, met $b$ de molaliteit van de opgeloste deeltjes. Bron: P.~Atkins en J.~de Paula, \emph{Physical Chemistry}, 10e editie, Oxford University Press (2014), Resource section, tabel 5B.1 (gegevens Kaye \& Laby).}
+\label{tab:kf-kb}
+\begin{tabular}{lcc}
+\toprule
+oplosmiddel & $K_f$ & $K_b$ \\
+ & (\si{\kelvin\kilo\gram\per\mole}) & (\si{\kelvin\kilo\gram\per\mole}) \\
+\midrule
+water & 1.86 & 0.51 \\
+benzeen & 5.12 & 2.53 \\
+azijnzuur & 3.90 & 3.07 \\
+fenol & 7.27 & 3.04 \\
+naftaleen & 6.94 & 5.8 \\
+tetrachloormethaan & 30 & 4.95 \\
+koolstofdisulfide & 3.8 & 2.37 \\
+kamfer & 40 & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Oplosbaarheid van gassen in water}
+\label{sec:tab-henry}
+\begin{table}[htb]
+\centering
+\small
+\caption{Oplosbaarheid van gassen in water bij \SI{25}{\celsius}: $k_\mathrm{H} = c/p$ (concentratieschaal) en de Henry-constante op molfractieschaal $H = p/x \approx 55.5/k_\mathrm{H}$ (vergelijking~\ref{eq:henry}). De temperatuurafhankelijkheid volgt uit $k_\mathrm{H}(T) = k_\mathrm{H}(\SI{298.15}{\kelvin})\exp\!\big[\tfrac{-\Delta_\text{opl}H}{R}\big(\tfrac{1}{T} - \tfrac{1}{\SI{298.15}{\kelvin}}\big)\big]$; een positieve $-\Delta_\text{opl}H/R$ betekent dat het gas slechter oplost bij hogere temperatuur. Voor \ce{CO2}, \ce{H2S}, \ce{SO2} en \ce{NH3} geldt de waarde voor de opgeloste molecule, zonder de zuur-basereacties. Bron: R.~Sander, \emph{Atmos.\ Chem.\ Phys.}\ 15, 4399--4981 (2015), aanbevolen waarden, omgerekend.}
+\label{tab:henry}
+\begin{tabular}{lccc}
+\toprule
+gas & $k_\mathrm{H}$ & $H$ & $-\Delta_\text{opl}H/R$ \\
+ & (\si{\mole\per\litre\per\bar}) & (\si{\bar}) & (\si{\kelvin}) \\
+\midrule
+\ce{He} & \num{3.8e-4} & \num{1.5e5} & 100 \\
+\ce{H2} & \num{7.8e-4} & \num{7.1e4} & 500 \\
+\ce{N2} & \num{6.4e-4} & \num{8.7e4} & 1300 \\
+\ce{O2} & \num{1.3e-3} & \num{4.3e4} & 1700 \\
+\ce{Ar} & \num{1.4e-3} & \num{4.0e4} & 1500 \\
+\ce{CO} & \num{9.7e-4} & \num{5.7e4} & 1300 \\
+\ce{CH4} & \num{1.4e-3} & \num{4.0e4} & 1600 \\
+\ce{CO2} & \num{3.4e-2} & \num{1.6e3} & 2400 \\
+\ce{H2S} & \num{0.10} & \num{5.6e2} & 2100 \\
+\ce{SO2} & \num{1.2} & \num{46} & 3100 \\
+\ce{NH3} & \num{59} & \num{0.94} & 4200 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Standaardreductiepotentialen}
+\label{sec:tab-potentialen}
+\begin{table}[htb]
+\centering
+\footnotesize
+\caption{Standaardreductiepotentialen bij \SI{298}{\kelvin} ten opzichte van de standaardwaterstofelektrode, gerangschikt van sterk oxiderend naar sterk reducerend. Uitgebreide versie van tabel~\ref{tab:reductiepotentialen}. Bron: P.~Atkins en J.~de Paula, \emph{Physical Chemistry}, 10e editie, Oxford University Press (2014), Resource section, tabel 6D.1; \ce{PbO2}/\ce{PbSO4}, \ce{Ag2O}/\ce{Ag}, \ce{Ag2S}/\ce{Ag} en \ce{Zn(OH)2}/\ce{Zn}: A.J.~Bard, R.~Parsons en J.~Jordan, \emph{Standard Potentials in Aqueous Solution}, Marcel Dekker (1985).}
+\label{tab:potentialen-uitgebreid}
+\begin{tabular}{lr@{\qquad}lr}
+\toprule
+halfreactie & $E^\circ$ (\si{\volt}) & halfreactie & $E^\circ$ (\si{\volt}) \\
+\midrule
+\ce{F2 + 2 e- -> 2 F-} & $+2.87$ & \ce{Cu^{2+} + e- -> Cu+} & $+0.16$ \\
+\ce{O3 + 2 H+ + 2 e- -> O2 + H2O} & $+2.07$ & \ce{Sn^{4+} + 2 e- -> Sn^{2+}} & $+0.15$ \\
+\ce{S2O8^{2-} + 2 e- -> 2 SO4^{2-}} & $+2.05$ & \ce{AgBr + e- -> Ag + Br-} & $+0.07$ \\
+\ce{H2O2 + 2 H+ + 2 e- -> 2 H2O} & $+1.78$ & \ce{2 H+ + 2 e- -> H2} & 0.00 \\
+\ce{Au+ + e- -> Au} & $+1.69$ & \ce{Fe^{3+} + 3 e- -> Fe} & $-0.04$ \\
+\ce{PbO2 + SO4^{2-} + 4 H+ + 2 e- -> PbSO4 + 2 H2O} & $+1.69$ & \ce{Pb^{2+} + 2 e- -> Pb} & $-0.13$ \\
+\ce{Ce^{4+} + e- -> Ce^{3+}} & $+1.61$ & \ce{Sn^{2+} + 2 e- -> Sn} & $-0.14$ \\
+\ce{MnO4- + 8 H+ + 5 e- -> Mn^{2+} + 4 H2O} & $+1.51$ & \ce{Ni^{2+} + 2 e- -> Ni} & $-0.23$ \\
+\ce{Au^{3+} + 3 e- -> Au} & $+1.40$ & \ce{Co^{2+} + 2 e- -> Co} & $-0.28$ \\
+\ce{Cl2 + 2 e- -> 2 Cl-} & $+1.36$ & \ce{PbSO4 + 2 e- -> Pb + SO4^{2-}} & $-0.36$ \\
+\ce{Cr2O7^{2-} + 14 H+ + 6 e- -> 2 Cr^{3+} + 7 H2O} & $+1.33$ & \ce{Cd^{2+} + 2 e- -> Cd} & $-0.40$ \\
+\ce{O2 + 4 H+ + 4 e- -> 2 H2O} & $+1.23$ & \ce{Fe^{2+} + 2 e- -> Fe} & $-0.44$ \\
+\ce{MnO2 + 4 H+ + 2 e- -> Mn^{2+} + 2 H2O} & $+1.23$ & \ce{Ag2S + 2 e- -> 2 Ag + S^{2-}} & $-0.69$ \\
+\ce{Pt^{2+} + 2 e- -> Pt} & $+1.20$ & \ce{Cr^{3+} + 3 e- -> Cr} & $-0.74$ \\
+\ce{Br2 + 2 e- -> 2 Br-} & $+1.09$ & \ce{Zn^{2+} + 2 e- -> Zn} & $-0.76$ \\
+\ce{NO3- + 4 H+ + 3 e- -> NO + 2 H2O} & $+0.96$ & \ce{Cd(OH)2 + 2 e- -> Cd + 2 OH-} & $-0.81$ \\
+\ce{ClO- + H2O + 2 e- -> Cl- + 2 OH-} & $+0.89$ & \ce{2 H2O + 2 e- -> H2 + 2 OH-} & $-0.83$ \\
+\ce{Hg^{2+} + 2 e- -> Hg} & $+0.86$ & \ce{Mn^{2+} + 2 e- -> Mn} & $-1.18$ \\
+\ce{Ag+ + e- -> Ag} & $+0.80$ & \ce{Zn(OH)2 + 2 e- -> Zn + 2 OH-} & $-1.25$ \\
+\ce{Fe^{3+} + e- -> Fe^{2+}} & $+0.77$ & \ce{Ti^{2+} + 2 e- -> Ti} & $-1.63$ \\
+\ce{I2 + 2 e- -> 2 I-} & $+0.54$ & \ce{Al^{3+} + 3 e- -> Al} & $-1.66$ \\
+\ce{Cu+ + e- -> Cu} & $+0.52$ & \ce{Mg^{2+} + 2 e- -> Mg} & $-2.37$ \\
+\ce{NiOOH + H2O + e- -> Ni(OH)2 + OH-} & $+0.49$ & \ce{Na+ + e- -> Na} & $-2.71$ \\
+\ce{O2 + 2 H2O + 4 e- -> 4 OH-} & $+0.40$ & \ce{Ca^{2+} + 2 e- -> Ca} & $-2.87$ \\
+\ce{Ag2O + H2O + 2 e- -> 2 Ag + 2 OH-} & $+0.342$ & \ce{K+ + e- -> K} & $-2.93$ \\
+\ce{Cu^{2+} + 2 e- -> Cu} & $+0.34$ & \ce{Li+ + e- -> Li} & $-3.04$ \\
+\ce{Hg2Cl2 + 2 e- -> 2 Hg + 2 Cl-} & $+0.27$ &  &  \\
+\ce{AgCl + e- -> Ag + Cl-} & $+0.22$ &  &  \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Moleculaire eigenschappen}
+\label{sec:tab-moleculen}
+\begin{table}[htb]
+\centering
+\small
+\caption{Eigenschappen van diatomische moleculen: vibratiegolfgetal $\tilde\nu$, evenwichtsbindingslengte $R_e$, krachtconstante $k_f$, rotatieconstante $B$ en dissociatie-energie $D_0$ (vanuit het vibratiegrondniveau). Bron: P.~Atkins en J.~de Paula, \emph{Physical Chemistry}, 10e editie, Oxford University Press (2014), Resource section, tabel 12D.1 (gegevens AIP). Het golfgetal $\\tilde\\nu$ hoort bij de harmonische benadering; door de anharmoniciteit ligt de waargenomen infraroodband iets lager (\\ce{HCl}: \\SI{2886}{\\per\\centi\\metre}, \\ce{CO}: \\SI{2143}{\\per\\centi\\metre}). $D_0$ geldt bij \\SI{0}{\\kelvin} en is daardoor enkele kJ/mol kleiner dan de bindingsenthalpie bij \\SI{298}{\\kelvin}. Gemiddelde bindingsenthalpie\"en van polyatomische moleculen staan in tabel~\ref{tab:bindingsenthalpie}.}
+\label{tab:diatomisch}
+\begin{tabular}{lrrrrr}
+\toprule
+molecule & $\tilde\nu$ & $R_e$ & $k_f$ & $B$ & $D_0$ \\
+ & (\si{\per\centi\metre}) & (\si{\pico\metre}) & (\si{\newton\per\metre}) & (\si{\per\centi\metre}) & (\si{\kilo\joule\per\mole}) \\
+\midrule
+\ce{H2} & 4401 & 74.14 & 575 & 60.86 & 432.1 \\
+\ce{D2} & 3118 & 74.15 & 577 & 30.44 & 439.6 \\
+\ce{HF} & 4138 & 91.68 & 966 & 20.96 & 564.4 \\
+\ce{HCl} & 2991 & 127.45 & 516 & 10.59 & 427.7 \\
+\ce{HBr} & 2649 & 141.44 & 412 & 8.465 & 362.7 \\
+\ce{HI} & 2308 & 160.92 & 314 & 6.511 & 294.9 \\
+\ce{N2} & 2358 & 109.76 & 2294 & 1.999 & 941.7 \\
+\ce{O2} & 1580 & 120.75 & 1177 & 1.446 & 493.5 \\
+\ce{F2} & 892 & 141.78 & 445 & 0.883 & 154.4 \\
+\ce{Cl2} & 560 & 198.75 & 323 & 0.244 & 239.3 \\
+\ce{CO} & 2170 & 112.81 & 1903 & 1.931 & 1071.8 \\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{table}[htb]
+\centering
+\small
+\caption{Dipoolmoment $\mu$ en polariseerbaarheidsvolume $\alpha\prime = \alpha/4\pi\varepsilon_0$. \SI{1}{D} = \SI{3.336e-30}{\coulomb\metre}. Bron: P.~Atkins en J.~de Paula, \emph{Physical Chemistry}, 10e editie, Oxford University Press (2014), Resource section, tabel 16A.1 (gegevens \emph{CRC Handbook of Chemistry and Physics} en C.J.F.~B\"ottcher en P.~Bordewijk, \emph{Theory of Electric Polarization}, Elsevier (1978)).}
+\label{tab:dipool}
+\begin{tabular}{lcc}
+\toprule
+molecule & $\mu$ (\si{D}) & $\alpha\prime$ ($10^{-30}$ \si{\metre\cubed}) \\
+\midrule
+\ce{He} & 0 & 0.20 \\
+\ce{Ar} & 0 & 1.66 \\
+\ce{H2} & 0 & 0.819 \\
+\ce{N2} & 0 & 1.77 \\
+\ce{CO2} & 0 & 2.63 \\
+\ce{CH4} & 0 & 2.60 \\
+\ce{CO} & 0.117 & 1.98 \\
+\ce{HF} & 1.91 & 0.51 \\
+\ce{HCl} & 1.08 & 2.63 \\
+\ce{HBr} & 0.80 & 3.61 \\
+\ce{HI} & 0.42 & 5.45 \\
+\ce{H2O} & 1.85 & 1.48 \\
+\ce{NH3} & 1.47 & 2.22 \\
+\ce{CH3OH} & 1.71 & 3.23 \\
+\ce{C2H5OH} & 1.69 & -- \\
+\ce{CH3Cl} & 1.87 & 4.53 \\
+\ce{CH2Cl2} & 1.57 & 6.80 \\
+\ce{CHCl3} & 1.01 & 8.50 \\
+\ce{CCl4} & 0 & 10.3 \\
+\ce{C6H6} & 0 & 10.4 \\
+tolueen & 0.36 & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{table}[htb]
+\centering
+\small
+\caption{Lennard-Jones-parameters: putdiepte $\varepsilon$ (als $\varepsilon/k_\mathrm{B}$) en de afstand $r_0$ van het potentiaalminimum (de afstand waarop $V = 0$ is $\sigma = r_0/2^{1/6}$). Bron: F.~Cuadros, I.~Cachadi\~na en W.~Ahumada, \emph{Molec.\ Eng.}\ 6, 319 (1996), zoals overgenomen in P.~Atkins en J.~de Paula, \emph{Physical Chemistry}, 10e editie, Oxford University Press (2014), Resource section, tabel 16B.2.}
+\label{tab:lennard-jones}
+\begin{tabular}{lcc}
+\toprule
+molecule & $\varepsilon/k_\mathrm{B}$ (\si{\kelvin}) & $r_0$ (\si{\pico\metre}) \\
+\midrule
+\ce{Ar} & 111.84 & 362.3 \\
+\ce{Kr} & 154.87 & 389.5 \\
+\ce{Xe} & 213.96 & 426.0 \\
+\ce{N2} & 91.85 & 391.9 \\
+\ce{O2} & 113.27 & 365.4 \\
+\ce{F2} & 104.29 & 357.1 \\
+\ce{Cl2} & 296.27 & 448.5 \\
+\ce{CO2} & 201.71 & 444.4 \\
+\ce{C2H2} & 209.11 & 463.5 \\
+\ce{C2H4} & 200.78 & 458.9 \\
+\ce{C2H6} & 216.12 & 478.2 \\
+\ce{C6H6} & 377.46 & 617.4 \\
+\ce{CCl4} & 378.86 & 624.1 \\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{table}[htb]
+\centering
+\small
+\caption{Oppervlaktespanning $\gamma$ van vloeistoffen bij \SI{20}{\celsius}, tenzij anders vermeld. Bron: P.~Atkins en J.~de Paula, \emph{Physical Chemistry}, 10e editie, Oxford University Press (2014), Resource section, tabel 16C.1 (gegevens Kaye \& Laby).}
+\label{tab:oppervlaktespanning}
+\begin{tabular}{lc}
+\toprule
+vloeistof & $\gamma$ (\si{\milli\newton\per\metre}) \\
+\midrule
+water & 72.75 \\
+water, \SI{25}{\celsius} & 72.0 \\
+water, \SI{100}{\celsius} & 58.0 \\
+kwik & 472 \\
+benzeen & 28.88 \\
+tetrachloormethaan & 27.0 \\
+ethanol & 22.8 \\
+methanol & 22.6 \\
+hexaan & 18.4 \\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{table}[htb]
+\centering
+\small
+\caption{Botsingsdoorsnede $\sigma = \pi d^2$ van gasmoleculen. Bron: P.~Atkins en J.~de Paula, \emph{Physical Chemistry}, 10e editie, Oxford University Press (2014), Resource section, tabel 1B.1 (gegevens Kaye \& Laby).}
+\label{tab:botsingsdoorsnede}
+\begin{tabular}{lc}
+\toprule
+gas & $\sigma$ (\si{\nano\metre\squared}) \\
+\midrule
+\ce{He} & 0.21 \\
+\ce{Ne} & 0.24 \\
+\ce{H2} & 0.27 \\
+\ce{Ar} & 0.36 \\
+\ce{O2} & 0.40 \\
+\ce{N2} & 0.43 \\
+\ce{CH4} & 0.46 \\
+\ce{CO2} & 0.52 \\
+\ce{SO2} & 0.58 \\
+\ce{C2H4} & 0.64 \\
+\ce{C6H6} & 0.88 \\
+\ce{Cl2} & 0.93 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Kinetische gegevens}
+\label{sec:tab-kinetiek}
+\begin{table}[htb]
+\centering
+\small
+\caption{Arrhenius-parameters $k = A\,\mathrm{e}^{-E_a/RT}$ van enkele reacties. Bron: P.~Atkins en J.~de Paula, \emph{Physical Chemistry}, 10e editie, Oxford University Press (2014), Resource section, tabellen 20D.1 en 21A.1 (gegevens J.~Nicholas, \emph{Chemical Kinetics}, Harper \& Row (1976); A.A.~Frost en R.G.~Pearson, \emph{Kinetics and Mechanism}, Wiley (1961); M.J.~Pilling en P.W.~Seakins, \emph{Reaction Kinetics}, Oxford University Press (1995)).}
+\label{tab:arrhenius}
+\begin{tabular}{lrr}
+\toprule
+reactie & $A$ & $E_a$ (\si{\kilo\joule\per\mole}) \\
+\midrule
+\multicolumn{3}{l}{\emph{Eerste orde, gasfase} ($A$ in \si{\per\second})} \\
+cyclopropaan $\to$ propeen & \num{1.58e15} & 272 \\
+\ce{CH3NC -> CH3CN} & \num{3.98e13} & 160 \\
+cyclobutaan $\to$ 2\,\ce{C2H4} & \num{3.98e13} & 261 \\
+\ce{C2H5I -> C2H4 + HI} & \num{2.51e17} & 209 \\
+\ce{2 N2O5 -> 4 NO2 + O2} & \num{4.94e13} & 103.4 \\
+\ce{N2O -> N2 + O} & \num{7.94e11} & 250 \\
+\midrule
+\multicolumn{3}{l}{\emph{Tweede orde, gasfase} ($A$ in \si{\litre\per\mole\per\second})} \\
+\ce{O + N2 -> NO + N} & \num{1e11} & 315 \\
+\ce{OH + H2 -> H2O + H} & \num{8e10} & 42 \\
+\ce{Cl + H2 -> HCl + H} & \num{8e10} & 23 \\
+\ce{NO + Cl2 -> NOCl + Cl} & \num{4.0e9} & 85 \\
+\ce{2 NOCl -> 2 NO + Cl2} & \num{9.4e9} & 102 \\
+\ce{2 NO2 -> 2 NO + O2} & \num{2.0e9} & 111 \\
+\ce{H2 + C2H4 -> C2H6} & \num{1.24e6} & 180 \\
+\midrule
+\multicolumn{3}{l}{\emph{Tweede orde, in oplossing} ($A$ in \si{\litre\per\mole\per\second})} \\
+\ce{C2H5Br + OH-} in water & \num{4.30e11} & 89.5 \\
+\ce{CO2 + OH-} in water & \num{1.5e10} & 38 \\
+sacharose + \ce{H2O} (zuur water) & \num{1.50e15} & 107.9 \\
 \bottomrule
 \end{tabular}
 \end{table}

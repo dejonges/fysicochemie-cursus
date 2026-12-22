@@ -2,7 +2,7 @@
 % Een oefening:  \begin{oefening} ... \end{oefening}   (boek en website)
 % De oplossing:  \begin{oplossing} ... \end{oplossing}       (enkel website, dichtgeklapt)
 
-Neem $R = \SI{8.314}{\joule\per\mole\per\kelvin}$ tenzij anders vermeld.
+Constanten, omrekeningsfactoren en stofgegevens vind je in de tabellen van bijlage~\ref{ch:tabellen}.
 
 \begin{oefening}
 Je controleert 's ochtends de bandenspanning van je auto bij \SI{10}{\celsius}: de manometer toont \SI{2.2}{\bar}. Een bandenmanometer meet de \emph{overdruk} ten opzichte van de buitenlucht (\SI{1.0}{\bar}). Het luchtvolume in de band bedraagt \SI{25}{\litre} en verandert nauwelijks.
@@ -34,7 +34,7 @@ De manometer toont $3.60 - 1.0 = \SI{2.6}{\bar}$. Let op: wie hier met de overdr
 \end{oplossing}
 
 \begin{oefening}
-Koolstofdioxide bij hoge druk wijkt sterk af van ideaal gedrag. De Van der Waals-constanten voor $\mathrm{CO_2}$ zijn $a = \SI{0.364}{\pascal\metre\tothe{6}\per\mole\tothe{2}}$ en $b = \SI{4.27e-5}{\metre\cubed\per\mole}$.
+Koolstofdioxide bij hoge druk wijkt sterk af van ideaal gedrag. De Van der Waals-constanten voor $\mathrm{CO_2}$ zijn $a = \SI{0.366}{\pascal\metre\tothe{6}\per\mole\tothe{2}}$ en $b = \SI{4.29e-5}{\metre\cubed\per\mole}$ (tabel~\ref{tab:vdw-kort}).
 \begin{enumerate}
 \item[(a)] Bereken de druk die de vergelijking van Van der Waals voorspelt voor \SI{1}{\mole} $\mathrm{CO_2}$ bij $T = \SI{300}{\kelvin}$ en $V_m = \SI{0.5}{\litre\per\mole}$.
 \item[(b)] Vergelijk met de druk die de ideale gaswet voorspelt onder dezelfde omstandigheden.
@@ -42,11 +42,11 @@ Koolstofdioxide bij hoge druk wijkt sterk af van ideaal gedrag. De Van der Waals
 \end{enumerate}    
 \end{oefening}
 \begin{oplossing}
-\textbf{Resultaat:} (a) $p_{\text{vdW}} = \SI{40.0}{\bar}$. (b) $p_{\text{ideaal}} = \SI{49.9}{\bar}$. (c) $Z_{\text{vdW}} = 0.80$, $Z_{\text{ideaal}} = 1$; de aantrekkingskrachten domineren.
+\textbf{Resultaat:} (a) $p_{\text{vdW}} = \SI{39.9}{\bar}$. (b) $p_{\text{ideaal}} = \SI{49.9}{\bar}$. (c) $Z_{\text{vdW}} = 0.80$, $Z_{\text{ideaal}} = 1$; de aantrekkingskrachten domineren.
 
 \textbf{(a)} Met $V_m = 5.0\times10^{-4}\,\mathrm{m^3/mol}$:
 \[
-p = \frac{RT}{V_m - b} - \frac{a}{V_m^2} = \frac{(8.314)(300)}{4.573\times10^{-4}} - \frac{0.364}{2.5\times10^{-7}} = 5.45\times10^{6} - 1.46\times10^{6} = 4.00\times10^{6}\,\mathrm{Pa}
+p = \frac{RT}{V_m - b} - \frac{a}{V_m^2} = \frac{(8.314)(300)}{4.571\times10^{-4}} - \frac{0.366}{2.5\times10^{-7}} = 5.46\times10^{6} - 1.46\times10^{6} = 3.99\times10^{6}\,\mathrm{Pa}
 \]
 
 \textbf{(b)} $p_{\text{ideaal}} = RT/V_m = 4.99\times10^{6}\,\mathrm{Pa} \approx 50\,\mathrm{bar}$. De ideale gaswet overschat de druk met ongeveer 25\,\%.
@@ -393,7 +393,7 @@ De standaardreactie-enthalpie van de ammoniaksynthese
 \[
 \mathrm{N_2(g) + 3\,H_2(g) \rightarrow 2\,NH_3(g)}
 \]
-bedraagt $\Delta_r H^\circ(\SI{298}{\kelvin}) = \SI{-92.4}{\kilo\joule\per\mole}$. De molair warmtecapaciteiten (constant verondersteld) zijn:
+bedraagt $\Delta_r H^\circ(\SI{298}{\kelvin}) = \SI{-92.2}{\kilo\joule\per\mole}$. De molaire warmtecapaciteiten (constant verondersteld) zijn:
 \begin{itemize}
 \item $C_{p,m}(\mathrm{N_2}) = \SI{29.1}{\joule\per\mole\per\kelvin}$
 \item $C_{p,m}(\mathrm{H_2}) = \SI{28.8}{\joule\per\mole\per\kelvin}$
@@ -402,14 +402,14 @@ bedraagt $\Delta_r H^\circ(\SI{298}{\kelvin}) = \SI{-92.4}{\kilo\joule\per\mole}
 Bereken de reactie-enthalpie bij \SI{500}{\celsius} (\SI{773}{\kelvin}). Is de reactie bij hoge temperatuur meer of minder exotherm dan bij kamertemperatuur? Verklaar.    
 \end{oefening}
 \begin{oplossing}
-\textbf{Resultaat:} $\Delta_r C_p^\circ = \SI{-45.3}{\joule\per\mole\per\kelvin}$ en $\Delta_r H^\circ(\SI{773}{\kelvin}) = \SI{-113.9}{\kilo\joule\per\mole}$: met deze gegevens wordt de reactie bij hoge temperatuur \emph{meer} exotherm.
+\textbf{Resultaat:} $\Delta_r C_p^\circ = \SI{-45.3}{\joule\per\mole\per\kelvin}$ en $\Delta_r H^\circ(\SI{773}{\kelvin}) = \SI{-113.7}{\kilo\joule\per\mole}$: met deze gegevens wordt de reactie bij hoge temperatuur \emph{meer} exotherm.
 
 \[
 \Delta_r C_p^\circ = 2(35.1) - 29.1 - 3(28.8) = -45.3\,\mathrm{J/(mol\cdot K)}
 \]
 Met de wet van Kirchhoff:
 \[
-\Delta_r H^\circ(773\,\mathrm{K}) = -92.4 + (-45.3\times10^{-3})(773-298) = -92.4 - 21.5 = -113.9\,\mathrm{kJ/mol}
+\Delta_r H^\circ(773\,\mathrm{K}) = -92.2 + (-45.3\times10^{-3})(773-298) = -92.2 - 21.5 = -113.7\,\mathrm{kJ/mol}
 \]
 De reden is dat $\Delta_r C_p^\circ < 0$: de producten (2~mol $\mathrm{NH_3}$) hebben samen een kleinere warmtecapaciteit dan de reagentia (4~mol gas). Bij opwarmen van 298~K naar 773~K neemt de enthalpie van de reagentia dus sterker toe dan die van de producten, waardoor het enthalpieverschil groter wordt. Nauwkeurige tabelwaarden (met temperatuurafhankelijke $C_p$) geven ongeveer $-105$ \`a $-110\,\mathrm{kJ/mol}$: ook daar wordt de reactie meer exotherm. Wat wel waar is: de evenwichtsligging wordt bij hoge temperatuur ongunstiger (hoofdstuk~\ref{ch:reagerend}), maar dat heeft te maken met $\Delta_r G^\circ$, niet met een kleinere reactiewarmte.
 \end{oplossing}

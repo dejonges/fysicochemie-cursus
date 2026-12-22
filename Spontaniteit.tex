@@ -462,7 +462,7 @@ Stof & $S_m^\circ$ (\si{\joule\per\mole\per\kelvin}) \\
 \midrule
 $\mathrm{N_2(g)}$ & 191.6 \\
 $\mathrm{H_2(g)}$ & 130.7 \\
-$\mathrm{NH_3(g)}$ & 192.8 \\
+$\mathrm{NH_3(g)}$ & 192.5 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -470,7 +470,7 @@ $\mathrm{NH_3(g)}$ & 192.8 \\
 \begin{voorbeeld}{Reactie-entropie van de ammoniaksynthese}
 Voor \ce{N2(g) + 3 H2(g) <=> 2 NH3(g)} geeft tabel~\ref{tab:standaardentropie}:
 \[
-\Delta_r S^\circ = 2(192.8) - [191.6 + 3(130.7)] = 385.6 - 583.7 = \SI{-198.1}{\joule\per\mole\per\kelvin}.
+\Delta_r S^\circ = 2(192.5) - [191.6 + 3(130.7)] = 385.0 - 583.7 = \SI{-198.7}{\joule\per\mole\per\kelvin}.
 \]
 \end{voorbeeld}
 
@@ -515,13 +515,13 @@ Een daling van $G$ van het systeem is dus hetzelfde als een stijging van de entr
 Het woord ``vrij'' heeft ook een concrete betekenis: $-\Delta G$ is de maximale nuttige arbeid, naast de volumearbeid tegen de atmosfeer, die een proces bij constante $T$ en $p$ kan leveren. Een brandstofcel of batterij zet $-\Delta G$ om in elektrische arbeid (hoofdstuk~\ref{ch:elektrochemie}), niet $-\Delta H$.
 
 \begin{voorbeeld}{Werkt de ammoniakreactor bij elke temperatuur?}
-Voor \ce{N2 + 3 H2 -> 2 NH3} is $\Delta_r H^\circ = \SI{-92.2}{\kilo\joule\per\mole}$ (hoofdstuk~\ref{ch:energie}) en $\Delta_r S^\circ = \SI{-198.1}{\joule\per\mole\per\kelvin}$. Bij \SI{298}{\kelvin}:
+Voor \ce{N2 + 3 H2 -> 2 NH3} is $\Delta_r H^\circ = \SI{-92.2}{\kilo\joule\per\mole}$ (hoofdstuk~\ref{ch:energie}) en $\Delta_r S^\circ = \SI{-198.7}{\joule\per\mole\per\kelvin}$. Bij \SI{298}{\kelvin}:
 \[
-\Delta_r G^\circ = \Delta_r H^\circ - T\Delta_r S^\circ = -92.2 - (298)(-0.1981) = -92.2 + 59.0 = \SI{-33.2}{\kilo\joule\per\mole}.
+\Delta_r G^\circ = \Delta_r H^\circ - T\Delta_r S^\circ = -92.2 - (298)(-0.1987) = -92.2 + 59.2 = \SI{-33.0}{\kilo\joule\per\mole}.
 \]
 De reactie is bij kamertemperatuur spontaan. De twee termen werken echter tegen elkaar: de enthalpie is gunstig, de entropie ongunstig. Bij hogere temperatuur weegt de entropieterm zwaarder, en bij
 \[
-T^* = \frac{\Delta_r H^\circ}{\Delta_r S^\circ} = \frac{-92\,200}{-198.1} = \SI{465}{\kelvin} \approx \SI{190}{\celsius}
+T^* = \frac{\Delta_r H^\circ}{\Delta_r S^\circ} = \frac{-92\,200}{-198.7} = \SI{464}{\kelvin} \approx \SI{190}{\celsius}
 \]
 wordt $\Delta_r G^\circ$ nul. De katalysator werkt pas goed bij 400 tot \SI{500}{\celsius}, ruim boven $T^*$: daar is $\Delta_r G^\circ$ positief. Dat de fabriek toch ammoniak maakt, komt door de hoge druk van \SI{200}{\bar}. Hoe druk en temperatuur samen de opbrengst bepalen, is het onderwerp van hoofdstuk~\ref{ch:reagerend}.
 \end{voorbeeld}
