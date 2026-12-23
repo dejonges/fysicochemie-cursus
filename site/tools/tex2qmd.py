@@ -304,6 +304,10 @@ def convert_chapter(texname, slug, chapnum):
     # onbekende omgevingen behandelt (verschilt tussen pandoc-versies)
     s = re.sub(r'\\end\{(?:' + '|'.join(CALLOUTS) + r')\}', '\n\nQCCQ\n\n', s)
 
+    # longtable: herhaalde kop (vervolgpagina's) enkel voor het boek
+    s = re.sub(r'\\endfirsthead.*?\\endhead', '', s, flags=re.S)
+    s = re.sub(r'\\(?:begingroup|endgroup)\b', '', s)
+
     # labels en verwijzingen als tokens
     s = re.sub(r'\\label\{([^}]*)\}', lambda m: tok_label(m.group(1)), s)
     s = re.sub(r'\\eqref\{([^}]*)\}', lambda m: 'QEQR' + tok_label(m.group(1))[4:], s)
